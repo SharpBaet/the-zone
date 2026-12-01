@@ -281,13 +281,13 @@
  },
  {
   "slug": "zone-meet",
-  "version": 5,
+  "version": 6,
   "verify_jwt": false,
-  "updated_at": 1795187577852,
+  "updated_at": 1796166999639,
   "files": [
    "index.ts"
   ],
-  "ezbr_sha256": "4e563adfb96d176c74738125513f5298d4555b98f9b978a14c043b2255982a9d"
+  "ezbr_sha256": "5bc9ecd2407363a65932f3ed3b978d0c859234dc15f6ee3dd8b1f135b2c4a4e6"
  },
  {
   "slug": "zone-notify",

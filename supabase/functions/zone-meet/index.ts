@@ -1,4 +1,7 @@
-// zone-meet v5 (Nov 20, 2026, later that morning: notes no longer wait for the sweep. The project is on the Pro plan since Nov 19, where a worker
+// zone-meet v6 (Dec 1, 2026: a transcript that comes back before "done" has marked the row transcribing is taken, not ignored (the row is still
+// "uploaded" for the second or two the ElevenLabs request takes); the sweep moves an "uploaded" row whose transcription was accepted on to
+// transcribing after 3 minutes, and fails one that was never accepted after 10, so the Zone shows Try again instead of "Transcribing" for a day.)
+// v5 (Nov 20, 2026, later that morning: notes no longer wait for the sweep. The project is on the Pro plan since Nov 19, where a worker
 // lives 400 seconds, so WALL_MS is 380000 (was 150000) and the notes are written in the background right after the transcript arrives. One zone-ai
 // call is still capped at 120 seconds, and the sweep now picks up a waiting row after 1 minute, not 3.)
 // v4 (Nov 20, 2026: Claire reversed "personal only". A work-calendar meeting can be recorded too: cal "work" is accepted and
@@ -28,7 +31,8 @@
 //   POST ?part=notes   { id } -> { ok, status: "writing" }            writes the notes again from the stored transcript
 //   POST ?part=remove  { id } -> { ok }                               deletes the row (transcript, notes, actions) and any audio left
 //   POST ?part=sweep   (x-zone-key only; pg_cron every 5 minutes) deletes audio older than 24 hours, fetches a finished transcript whose
-//        webhook never arrived, writes notes that were left waiting, fails rows stuck in transcribing for over an hour.
+//        webhook never arrived, writes notes that were left waiting, fails rows stuck in transcribing for over an hour, and (v6) moves or
+//        fails a row left in "uploaded".
 //   POST ?part=setup   (x-zone-key only) { action: "check" | "webhook" | "events", force? } registers the ElevenLabs webhook once and keeps its id and
 //        secret in zone_config (meet_webhook_id, meet_webhook_secret). The secret is never returned.
 // Statuses: recording -> uploaded -> transcribing -> writing -> ready, or failed (error says why; the transcript, if any, is kept).
@@ -111,8 +115,8 @@ async function dropRemote(sttId?: string | null) { const K = elevenKey(); if (!s
 // transcript in: store it, delete the audio. Returns "stored" when the notes should be written next.
 async function finish(row: any, tr: any) {
   const { segs, seconds } = segments(tr?.words);
-  if (!segs.length) { const { data } = await sb.from(T).update({ status: "failed", error: "no speech found in the recording", transcript: [], at: nowIso() }).eq("id", row.id).eq("status", "transcribing").select("id").maybeSingle(); if (data) { await dropAudio(row); await dropRemote(row.stt_id); } return "empty"; }
-  const { data } = await sb.from(T).update({ transcript: segs, status: "writing", seconds: row.seconds || seconds, error: null, at: nowIso() }).eq("id", row.id).eq("status", "transcribing").select("id").maybeSingle();
+  if (!segs.length) { const { data } = await sb.from(T).update({ status: "failed", error: "no speech found in the recording", transcript: [], at: nowIso() }).eq("id", row.id).in("status", ["uploaded", "transcribing"]).select("id").maybeSingle(); if (data) { await dropAudio(row); await dropRemote(row.stt_id); } return "empty"; }
+  const { data } = await sb.from(T).update({ transcript: segs, status: "writing", seconds: row.seconds || seconds, error: null, at: nowIso() }).eq("id", row.id).in("status", ["uploaded", "transcribing"]).select("id").maybeSingle();
   if (!data) return "already";
   await dropAudio(row); await dropRemote(row.stt_id); return "stored";
 }
@@ -159,9 +163,9 @@ async function hook(req: Request) {
   const id = String(meta?.id || ""); if (!isId(id)) return json({ ok: true, ignored: "no meeting id" });
   if (!safeEq(String(meta?.n || ""), await rowCode(id))) return json({ error: "bad code" }, 401);
   const { data: row } = await sb.from(T).select("id,person,status,audio_path,stt_id,seconds").eq("id", id).maybeSingle(); if (!row) return json({ ok: true, ignored: "no such meeting" });
-  if (row.status !== "transcribing") return json({ ok: true, ignored: `status ${row.status}` });
+  if (row.status !== "transcribing" && row.status !== "uploaded") return json({ ok: true, ignored: `status ${row.status}` }); // v6: "uploaded" too
   const tr = ev?.data?.transcription;
-  if (ev?.type === "webhook_error" || !tr) { await sb.from(T).update({ status: "failed", error: `transcription: ${one(ev?.error_message || ev?.data?.error_message || ev?.type || "failed", 240)}`, at: nowIso() }).eq("id", id).eq("status", "transcribing"); return json({ ok: true, failed: true }); }
+  if (ev?.type === "webhook_error" || !tr) { await sb.from(T).update({ status: "failed", error: `transcription: ${one(ev?.error_message || ev?.data?.error_message || ev?.type || "failed", 240)}`, at: nowIso() }).eq("id", id).in("status", ["uploaded", "transcribing"]); return json({ ok: true, failed: true }); }
   const res = await finish(row, tr); if (res === "stored") later(writeNotes(id));
   return json({ ok: true, result: res });
 }
@@ -182,6 +186,11 @@ async function sweep() {
       if (!got && Date.parse(row.at) < now - 3600000) { await sb.from(T).update({ status: "failed", error: "transcription did not come back within an hour", at: nowIso() }).eq("id", row.id).eq("status", "transcribing"); out.failed++; } } }
   // 4. notes left waiting (the worker that took the transcript had no time left, or died). v5: after 1 minute, and written in the background so this request answers at once
   { const { data: rows } = await sb.from(T).select("id").eq("status", "writing").lt("at", new Date(now - 60000).toISOString()).order("at").limit(3); for (const row of rows || []) { later(writeNotes(row.id)); out.notes.push("started"); } }
+  // 5. v6: "uploaded" is only meant to last while the ElevenLabs request is out. Accepted (stt_id) and still here after 3 minutes: on to transcribing,
+  // where step 3 asks for it. Never accepted after 10 minutes: failed, so the Zone offers Try again (done takes a failed row with its audio).
+  { const { data: rows } = await sb.from(T).select("id,stt_id,at").eq("status", "uploaded").lt("at", new Date(now - 180000).toISOString()).limit(20); out.unstuck = 0;
+    for (const row of rows || []) { if (row.stt_id) { await sb.from(T).update({ status: "transcribing", at: nowIso() }).eq("id", row.id).eq("status", "uploaded"); out.unstuck++; }
+      else if (Date.parse(row.at) < now - 600000) { await sb.from(T).update({ status: "failed", error: "the recording was sent, but transcription never started", at: nowIso() }).eq("id", row.id).eq("status", "uploaded"); out.failed++; } } }
   return out;
 }
 
@@ -242,7 +251,7 @@ if (import.meta.main) Deno.serve(async (req) => {
       const r = await fetch(`${XI}/v1/speech-to-text`, { method: "POST", headers: { "xi-api-key": K }, body: f }); const d: any = await r.json().catch(() => ({}));
       if (!r.ok) { const msg = `transcription was not accepted (${r.status}): ${typeof d?.detail === "string" ? d.detail : JSON.stringify(d?.detail?.message || d?.detail || d)}`.slice(0, 300); await sb.from(T).update({ status: "failed", error: msg, at: nowIso() }).eq("id", row.id); return json({ ok: false, error: msg }, 502); }
       const sttId = one(d?.transcription_id || d?.request_id, 120) || null;
-      await sb.from(T).update({ status: "transcribing", stt_id: sttId, at: nowIso() }).eq("id", row.id).eq("status", "uploaded");
+      await sb.from(T).update({ stt_id: sttId }).eq("id", row.id); await sb.from(T).update({ status: "transcribing", at: nowIso() }).eq("id", row.id).eq("status", "uploaded"); // v6: the id is kept even if the webhook already moved the row on
       return json({ ok: true, id: row.id, status: "transcribing", bytes: Number(obj.metadata?.size) || null, answer_keys: Object.keys(d || {}) });
     }
     if (part === "get") {

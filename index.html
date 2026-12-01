@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-01.1"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
+<meta name="zone-build" content="2026-12-01.2"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&display=swap" rel="stylesheet">
@@ -5225,11 +5225,11 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       row.append(mk("useful","Useful"),mk("missed","Missed something")); const saveWhy=async()=>{ const v=why.value.trim(); if(v!==(p.feedback_note||"")) { if(await save({feedback_note:v})) toast("Alice will use that next time"); } }; why.addEventListener("blur",saveWhy); why.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); why.blur(); } }); fb.append(row,why); pfoot=fb;
       if(p.kind==="event"){ const nb=el("div","zn-pnotes"); nb.append(el("p","zn-pfk","Your notes from this meeting")); const ta=el("textarea","zn-cta zn-pnta"); ta.rows=3; ta.placeholder="Decisions, open questions, who owes what. Alice opens the next prep for this meeting with these."; ta.setAttribute("aria-label","Your notes from this meeting"); ta.value=p.notes||""; const st=el("p","hint zn-pnst",p.notes?"Saved":""); const saveNotes=async()=>{ const v=ta.value.trim(); if(v===(p.notes||"")) return; st.textContent="Saving…"; st.textContent=(await save({notes:v}))?"Saved":"Not saved"; }; ta.addEventListener("blur",saveNotes); nb.append(ta,st); box.append(nb); } }
     openSheet({kicker:"✨ Alice · prep",title:p.title,body:[box],from,foot:pfoot||undefined,panel:true}); }
-  // ===== Nov 19: meeting recording, dashboard half (engine: zone-meet 3; its header comment is the reference for every call here). =====
+  // ===== Nov 19: meeting recording, dashboard half (engine: zone-meet 6 since Dec 1; its header comment is the reference for every call here). =====
   // Any calendar event can be recorded, work meetings included (Nov 20; it was personal and Fam only on Nov 19). Each person sees only her
   // own recordings; nothing here writes to a calendar. Audio goes from this device straight to Storage, in 10 second chunks kept in
   // IndexedDB until the upload is done, so a reload or crash does not lose a meeting. Action items become tasks only when she picks them.
-  const ZM={list:[],at:0,sig:"",loading:null,full:{},from:(()=>{ try{ return JSON.parse(localStorage.getItem("zone:meet:from")||"{}")||{}; }catch(e){ return {}; } })(),got:{},rec:null,up:null,lost:null,ui:null,tick:null,booted:false};
+  const ZM={list:[],at:0,sig:"",loading:null,full:{},from:(()=>{ try{ return JSON.parse(localStorage.getItem("zone:meet:from")||"{}")||{}; }catch(e){ return {}; } })(),got:(()=>{ try{ return JSON.parse(localStorage.getItem("zone:meet:got")||"{}")||{}; }catch(e){ return {}; } })(), /* Dec 1: got is kept on the device, so opening the Zone no longer fetches every meeting with tasks again */rec:null,up:null,lost:null,ui:null,tick:null,booted:false};
   const ZM_META="zone:meet:rec";
   // Nov 19, step 0 on Claire's iPhone (iOS 18.7, installed app): the screen wake lock works; locking the phone ends the recording for good. So the line says that, not "pauses and waits".
   const ZM_LINE={card:"Tell everyone you’re recording. Keep the Zone open and your screen on while it runs.",rec:"Your screen stays on while this is open. If you lock your phone or leave the Zone, the recording ends there. What you have so far is kept."};
@@ -5269,7 +5269,8 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   // which task came from which meeting: the page ids zone-meet stores (no Notion field), remembered on the device so the "From:" link is instant
   function zmFromKeep(m){ let ch=false; (m.actions||[]).forEach(a=>{ if(a&&a.page_id){ const k=zmPid(a.page_id); if(!ZM.from[k]||ZM.from[k].id!==m.id){ ZM.from[k]={id:m.id,t:m.title,d:m.date}; ch=true; } } }); if(ch){ try{ localStorage.setItem("zone:meet:from",JSON.stringify(ZM.from)); }catch(e){} } return ch; }
   async function zmFromSync(){ let ch=false; const live=new Set(ZM.list.map(m=>m.id)); Object.keys(ZM.from).forEach(k=>{ if(!live.has(ZM.from[k].id)&&dayDiff(TODAY(),ZM.from[k].d||TODAY())<=14){ delete ZM.from[k]; ch=true; } }); /* its notes were deleted */
-    for(const m of ZM.list){ if(m.tasks>0&&ZM.got[m.id]!==m.tasks){ const f=await zmGet(m.id); if(f){ ZM.got[m.id]=m.tasks; ch=true; } } } if(ch){ try{ localStorage.setItem("zone:meet:from",JSON.stringify(ZM.from)); }catch(e){} } return ch; }
+    let gch=false; Object.keys(ZM.got).forEach(id=>{ if(!live.has(id)){ delete ZM.got[id]; gch=true; } });
+    for(const m of ZM.list){ if(m.tasks>0&&ZM.got[m.id]!==m.tasks){ const f=await zmGet(m.id); if(f){ ZM.got[m.id]=m.tasks; ch=true; gch=true; } } } if(ch){ try{ localStorage.setItem("zone:meet:from",JSON.stringify(ZM.from)); }catch(e){} } if(gch){ try{ localStorage.setItem("zone:meet:got",JSON.stringify(ZM.got)); }catch(e){} } return ch; }
 
   // ----- an event, and where it can be opened from -----
   function zmEvOf(d,name,s,e,k){ const n=zmBare(String(name||"").replace(/^💼\s*/,"")); let cal="", id="", work=k==="work"||k==="m"||/^💼/.test(String(name||""));
@@ -5311,7 +5312,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const mime=order.find(t=>{ try{ return MediaRecorder.isTypeSupported(t); }catch(e){ return false; } })||""; const ext=/mp4/.test(mime)?"mp4":"webm";
     const off=()=>{ try{ stream.getTracks().forEach(t=>t.stop()); }catch(e){} };
     const j=await zmCall("start",{date:ev.d,title:ev.n,cal:ev.cal==="fam"?"fam":ev.cal==="work"?"work":ev.cal==="none"?"none":"me",event_id:ev.id||undefined,ext});
-    if(!j||!j.ok||!j.id||!j.upload){ off(); say(j&&j.refused==="work"?"That is a work meeting. The Zone records personal meetings only.":(j&&j.error)||"Couldn’t start the recording. Try again."); return false; }
+    if(!j||!j.ok||!j.id||!j.upload){ off(); say((j&&j.error)||"Couldn’t start the recording. Try again."); return false; }
     let rec; try{ rec=new MediaRecorder(stream,mime?{mimeType:mime,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000}); }catch(e){ off(); zmCall("remove",{id:j.id}); say("This browser couldn’t start a recorder."); return false; }
     const R=ZM.rec={id:j.id,key:zmKey(ev.d,ev.n),ev,upload:j.upload,mime:rec.mimeType||mime||"audio/webm",ext,rec,stream,startedAt:Date.now(),ms:0,runAt:Date.now(),state:"recording",n:0,mem:[],bars:[],saved:true};
     rec.ondataavailable=e=>{ if(R.gone) return; if(e.data&&e.data.size){ const i=R.n++; R.mem.push(e.data); zmDbPut(R.id,i,e.data).then(ok=>{ if(!ok) R.saved=false; }); zmMeta(R); } };
