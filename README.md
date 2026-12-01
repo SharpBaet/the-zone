@@ -1,1 +1,3 @@
 The Zone — the app shell (index.html, manifest, service worker, icons). Built from the "Zone build" chats; data lives in Supabase and Notion.
+
+Stylesheets live in `css/` (since build 2026-12-01.1). index.html links them as `./css/zone.css?b=<build>`: when a build changes a stylesheet, bump that `?b=` to the new build id so installed copies fetch it fresh. The service worker fetches `css/` files from the network first and keeps a copy for offline; a new stylesheet file must be added to `STYLES` in `sw.js`. `python3 tools/inline.py` writes `zone-onefile.html`, a one-file copy with the CSS inline, for use as a Claude artifact.
