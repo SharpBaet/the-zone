@@ -351,13 +351,13 @@
  },
  {
   "slug": "zone-projects",
-  "version": 3,
+  "version": 4,
   "verify_jwt": false,
-  "updated_at": 1796167918067,
+  "updated_at": 1796169178631,
   "files": [
    "index.ts"
   ],
-  "ezbr_sha256": "110c204488ed94a4c926a4bf1bd5a8f4da9312a4dc672aee477b70eacd7c7e7b"
+  "ezbr_sha256": "bb9368941cf2ce2f16485f87f74d54a8ce820e553b0926f5cd2da12b6d22b8d6"
  },
  {
   "slug": "zone-publish",
