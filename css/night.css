@@ -1,0 +1,680 @@
+/* The night theme: every rule keyed on a night class (:root.clay, .riso-night, .zn-night, .zn-pn, .znd-night, .zl-night).
+   Loaded right after zone.css. Moved out of zone.css on Dec 1; see the split plan.
+   One night rule stays in zone.css (the night glass for zn cards, marked there), because rules after it must keep winning. */
+/* Sagebrush by day, Adobe Clay after sunset. The design is dark in every mode, by choice. */
+:root.clay{ --bg:#2B1A16; --card:#3A2620; --tile:#4A3129; --line:#5C3E34; --bar:#311F1A; --muted:#D2BCA8; }
+/* weekend mode: "Prickly Pear" by day, "Neon Saguaro" after sunset (clay = after sunset) */
+:root.wknd.clay{ --bg:#110D26; --card:#1A1535; --tile:#262049; --line:#3B3270; --bar:#151030; --muted:#B9B0DA;
+  --us:#FF4FD8; --birdie:#3BE7FF; --quest:#FFE45C; --game:#FF7B47; --rest:#74F7A0; --on-c:#110D26; --plan-n:#8F86C2; --sleep:#2A2178; }
+/* after dark: neon signs, outline tags, a faint star field, and a glowing day name */
+:root.wknd.clay body{ background-image:radial-gradient(1.2px 1.2px at 22px 34px, rgba(255,255,255,.55) 50%, transparent 51%), radial-gradient(1px 1px at 120px 90px, rgba(255,255,255,.4) 50%, transparent 51%), radial-gradient(1.4px 1.4px at 170px 20px, rgba(255,255,255,.5) 50%, transparent 51%), radial-gradient(1px 1px at 70px 150px, rgba(255,255,255,.35) 50%, transparent 51%), radial-gradient(120% 40% at 50% 0%, color-mix(in srgb, var(--hero) 18%, transparent) 0%, transparent 70%);
+  background-size:200px 200px,200px 200px,200px 200px,200px 200px,100% 100%; background-repeat:repeat,repeat,repeat,repeat,no-repeat; background-attachment:fixed; }
+:root.wknd.clay #view-today > .card{ border-width:1.5px; box-shadow:0 0 0 1px color-mix(in srgb, var(--c) 35%, transparent), 0 0 22px color-mix(in srgb, var(--c) 32%, transparent), inset 0 0 20px color-mix(in srgb, var(--c) 10%, transparent); }
+/* loading: soft placeholder cards until the first Notion read lands */
+body.zn-night .toast,body.riso-night .toast{ border:1px solid rgba(255,255,255,.22); }
+/* ===================== WEEKDAY · THE PLANNER =====================
+   A riso-printed planner page on graph paper: blue for meetings, red for priorities, green for you, sun for actions.
+   Weekends keep the cream zine; nothing here touches :root.wknd. No stark white anywhere. */
+:root.clay:not(.wknd){ --bg:#141828; --card:#1C2135; --tile:#262C45; --line:rgba(255,255,255,.12); --bar:#1C2135; --ink:#EEF0FA; --muted:#A3A9C4;
+  --blue:#3EA0FF; --red:#FF6375; --green:#4CC38A; --lav:#9C98F0; color-scheme:dark; }
+:root.clay:not(.wknd) body{ background-image:linear-gradient(rgba(120,170,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(120,170,255,.06) 1px, transparent 1px) !important; }
+/* sheets: flat parchment, no outlines, no glow */
+:root.clay:not(.wknd) .card{ box-shadow:0 16px 30px -18px rgba(0,0,0,.85) !important; }
+/* ---------- Alice: her own ink (violet), her own desk ---------- */
+:root.clay{ --al:#9C98F0; }
+:root.wknd.clay{ --al:#A193FF; }
+/* ===================== WEEKEND · RISO ZINE =====================
+   Three fluorescent inks on paper, overprinted. One typeface. Light paper by day, ink-dark paper after sunset.
+   The ring is the one loud thing; the three anchor modules (ring, Birdie, Side B) are taped in; everything else lies flat. */
+:root.wknd.clay{ --bg:#1C1A27; --card:#25212F; --tile:#302B3F; --line:rgba(255,255,255,.11); --bar:#25212F; --ink:#F5F1FF; --muted:#B3ACCE;
+  --us:#FF5CBE; --birdie:#3EA0FF; --quest:#FFD43B; --game:#FF7A45; --rest:#4CC38A; --sleep:#3F5FD0; --plan-n:#8A84AE; --on-c:#1C1A27; }
+:root.wknd.clay body{ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>") !important; }
+/* printed sheets: flat, no outlines, no glow */
+:root.wknd.clay #view-today > .card{ box-shadow:0 16px 30px -18px rgba(0,0,0,.85) !important; }
+/* ---------- Side B as liner notes ---------- */
+:root.wknd:not(.clay) .wave rect{ mix-blend-mode:multiply; }
+/* Oct 22 (part 3): the riso evening (night palette) */
+body.riso-night #view-today > section.card:not([hidden]){ background:#123E47 !important; color:#F2EEFF !important; border-color:#F2EEFF !important; }
+body.riso-night #view-today > section.card:nth-of-type(3n){ box-shadow:6px 6px 0 #7FC9E0 !important; }
+body.riso-night #view-today > section.card:nth-of-type(3n+1){ box-shadow:6px 6px 0 #C6E24A !important; }
+body.riso-night #view-today > section.card:nth-of-type(3n+2){ box-shadow:6px 6px 0 #FF6FA5 !important; }
+body.riso-night #wdNeeds .ibact{ border-color:#F2EEFF; }
+body.riso-night #wdNeeds .ibact{ background:#1A4A55; color:#F2EEFF; }
+body.riso-night .bottom{ background:#0A2A31; border:2px solid #F2EEFF; }
+/* Oct 22 (part 9): Lilac & lime, the palette Claire picked (board R4Lilac). Lead lilac, accent lime, ink deep teal. */
+body.riso.riso-night{ background-color:#0E333B !important; background-image:linear-gradient(rgba(127,201,224,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(127,201,224,.07) 1px,transparent 1px) !important; color:#F2EEFF; }
+/* the app's own color variables follow the palette too, so everything outside the riso cards matches */
+body.riso.riso-night{ --bg:#0E333B; --card:#123E47; --tile:#1A4A55; --line:rgba(255,255,255,.12); --bar:#123E47; --ink:#F2EEFF; --muted:#A9C3C8; --blue:#7FC9E0; --red:#FF7A5E; --green:#4CC38A; --lav:#B49CF2; --sun:#C6E24A; --accent:#C6E24A; }
+body.riso.riso-wk:not(.riso-night){ --us:#FF6FA5; --birdie:#2A7FA8; --quest:#C6E24A; --game:#E2583E; --rest:#2FA27A; --plan-n:#B49CF2; --on-c:#0F3B44; }
+/* Oct 23: Today in color (board T3Color) */
+body.riso-night #view-today > section#wdNeeds:not([hidden]){ background:#123E47 !important; }
+/* ================= Oct 24: the rebuild, phase 1 — bento on dusk light (body.zn) ================= */
+body.zn.zn-night,body.zn.riso.zn-night{ background: radial-gradient(90% 40% at 100% 0%, #5B4BB5 0%, transparent 60%), radial-gradient(80% 40% at 0% 40%, #2E3A7A 0%, transparent 60%), radial-gradient(80% 30% at 100% 90%, #7A3E6E 0%, transparent 60%), #171B36 !important; color:#F3EEFF; }
+body.zn-night .zn-mast{ color:#F3EEFF; }
+/* the other tabs, until their phases: same cards, quieter */
+body.zn.zn-night header .iconbtn{ background:rgba(255,255,255,.12) !important; color:#F3EEFF !important; }
+/* motion (phase 4): cards settle in, bars grow, the sun breathes, segments answer a tap; all off under reduce-motion */
+body.zn-night .zn-hline{border-color:rgba(255,255,255,.1)}
+/* Oct 31: the tab bar keeps position:fixed (it had become part of the page at night since Oct 29); sheets (#layer) sit above the bar and the + */
+body.zn-night .zn-hero-night{background:linear-gradient(160deg,rgba(185,166,245,.18),rgba(255,180,138,.08)) !important;color:#F3EEFF}
+body.zn-night .zn-hero-night .zn-date,body.zn-night .zn-hero-night .zn-vibe{color:#F3EEFF}
+body.zn-night .zn-hero-night .zn-pill{background:rgba(255,255,255,.14);color:#fff}
+body.zn-night .zn-hero-night .zn-qcard{background:rgba(255,255,255,.1)}
+body.zn-night .zn-hero-night .zn-qrow2{color:#F3EEFF;border-color:rgba(255,255,255,.12)}
+body.zn-night .zn-hero-night .zn-qcard .zn-k{color:#C9B8F0}
+/* Oct 29: night reaches every tab. Under body.zn-night every zn card is dark glass; colored cards keep a whisper of their tint; text goes light. */
+body.zn.zn-night #znPlan .zn-card:not(.zn-glass) *,body.zn.zn-night #znUs .zn-card:not(.zn-glass) *,body.zn.zn-night #znMe .zn-card:not(.zn-glass) *{ color:inherit; }
+body.zn.zn-night #znMe .zn-gsmall,body.zn.zn-night #znUs .zn-shelfcard,body.zn.zn-night #znMe .zn-shelfcard{ background:linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.06)) !important; }
+body.zn.zn-night .zn-seclab,body.zn.zn-night .zn-seclab span,body.zn.zn-night .zn-k,body.zn.zn-night .zn-rslot,body.zn.zn-night .zn-hr,body.zn.zn-night .zn-ht,body.zn.zn-night .zn-mast,body.zn.zn-night .zn-mast *{ color:#F3EEFF; }
+body.zn.zn-night .zn-k,body.zn.zn-night .zn-seclab,body.zn.zn-night .zn-rslot,body.zn.zn-night .zn-hr{ opacity:.7; }
+body.zn.zn-night .zn-chip{ background:rgba(255,255,255,.12); color:#F3EEFF; }
+body.zn.zn-night .zn-chip.on{ background:#F3EEFF; color:#1F2340; }
+body.zn.zn-night .zn-pill{ background:rgba(255,255,255,.14); color:#F3EEFF; }
+body.zn.zn-night .zn-pill.zn-dark{ background:#F3EEFF; color:#1F2340; }
+body.zn.zn-night .zn-seg button{ background:rgba(255,255,255,.1); color:#F3EEFF; }
+body.zn.zn-night .zn-seg button[aria-selected="true"],body.zn.zn-night .zn-seg button.on{ background:#F3EEFF; color:#1F2340; }
+body.zn.zn-night input.zn-fin,body.zn.zn-night .zn-tfield input,body.zn.zn-night .zn-wbox textarea,body.zn.zn-night #znUs input,body.zn.zn-night #znUs textarea{ background:rgba(255,255,255,.1) !important; color:#F3EEFF !important; }
+body.zn.zn-night #znUs input::placeholder,body.zn.zn-night .zn-tfield input::placeholder{ color:rgba(243,238,255,.55); }
+body.zn.zn-night .zn-rrow,body.zn.zn-night .zn-trow,body.zn.zn-night .zn-prow2,body.zn.zn-night .zn-prompt,body.zn.zn-night .zn-plan{ border-color:rgba(255,255,255,.12); }
+body.zn.zn-night .zn-rchk{ border-color:rgba(255,255,255,.4); color:#F3EEFF; }
+body.zn.zn-night .zn-rrow.on .zn-rchk{ background:#F3EEFF; color:#1F2340; border-color:#F3EEFF; }
+body.zn.zn-night .zn-ric,body.zn.zn-night .zn-pic,body.zn.zn-night .zn-pic2{ background:rgba(255,255,255,.1); }
+body.zn.zn-night .zn-ptile{ background:color-mix(in srgb, var(--c) 26%, #15122E) !important; color:#F3EEFF !important; }
+body.zn.zn-night .zn-ptile *{ color:#F3EEFF; }
+body.zn.zn-night .zn-ptile .zn-pbigv{ color:color-mix(in srgb, var(--c) 70%, #FFFFFF) !important; }
+body.zn.zn-night .zn-ptile .zn-pic{ background:color-mix(in srgb, var(--c) 40%, #15122E); }
+body.zn.zn-night .zn-wk7 svg circle[stroke="#1F2340"]{ stroke:#F3EEFF; }
+body.zn.zn-night .zn-wk7 b{ color:#F3EEFF; }
+body.zn.zn-night .zn-mini i,body.zn.zn-night .zn-s30 i{ filter:brightness(1.2); }
+body.zn.zn-night .zn-wkrow i:not(.on):not(.half){ background:rgba(255,255,255,.12); }
+body.zn.zn-night .zn-tdue{ background:rgba(255,255,255,.14); }
+body.zn.zn-night .zn-tdue.late{ background:rgba(255,120,160,.3); color:#FFD1E0; }
+body.zn.zn-night .zn-pbar{ background:rgba(255,255,255,.12); }
+body.zn.zn-night .zn-why{ color:#F3EEFF; opacity:.8; }
+body.zn.zn-night .zn-empty,body.zn.zn-night .zn-evs{ color:#F3EEFF; opacity:.75; }
+body.zn.zn-night #znOurShelf .zn-card,body.zn.zn-night [id^="zn"] .zn-card.zn-side{ background:linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.06)) !important; border:1px solid rgba(255,255,255,.12); color:#F3EEFF !important; box-shadow:none !important; }
+body.zn.zn-night #znOurShelf .zn-card *{ color:inherit; }
+body.zn.zn-night .zn-card .zn-pill.zn-dark,body.zn.zn-night .zn-card .zn-pill.zn-dark *,body.zn.zn-night .zn-card .zn-btn,body.zn.zn-night .zn-rgo{ color:#1F2340 !important; background:#F3EEFF !important; }
+body.zn.zn-night .zn-card .zn-pill:not(.zn-dark){ color:#F3EEFF !important; }
+body.zn.zn-night .zn-ptile .zn-pq .zn-chip{ background:color-mix(in srgb, var(--c) 75%, #FFFFFF) !important; color:#1F2340 !important; }
+body.zn.zn-night #znOurShelf input,body.zn.zn-night #znOurShelf textarea,body.zn.zn-night #znUs .zn-card input,body.zn.zn-night #znUs .zn-card textarea{ background:rgba(255,255,255,.1) !important; color:#F3EEFF !important; }
+body.zn.zn-night #znOurShelf input::placeholder,body.zn.zn-night #znUs .zn-card input::placeholder{ color:rgba(243,238,255,.55) !important; }
+body.zn.zn-night .zn-card .zn-pbar,body.zn.zn-night .zn-card progress{ background:rgba(255,255,255,.14); }
+/* Oct 30: Settings joins the app's palette. Light cards on the day gradient; glass on the night sky. The sheet keeps its own variables, so this only re-points them. */
+body.zn.zn-night .set{ --card:rgba(255,255,255,.08); --tile:rgba(255,255,255,.1); --line:rgba(255,255,255,.14); --bar:rgba(255,255,255,.1); --ink:#F3EEFF; --muted:rgba(243,238,255,.72); --accent:#D6EC63; background:radial-gradient(90% 60% at 15% -10%,#3E2A7A 0%,transparent 55%),radial-gradient(70% 55% at 90% 20%,#5A2A5E 0%,transparent 55%),linear-gradient(180deg,#0A0A1F 0%,#141236 50%,#1B1640 100%) !important; color:#F3EEFF; }
+body.zn.zn-night .set .card{ box-shadow:none !important; border:1px solid rgba(255,255,255,.12) !important; }
+body.zn.zn-night .set .chip[aria-pressed="true"],body.zn.zn-night .set .btn,body.zn.zn-night .set button.btn{ background:#F3EEFF; color:#1F2340; border-color:#F3EEFF; }
+body.zn.zn-night .set .btn.ghost{ background:var(--tile); color:var(--ink); }
+body.zn.zn-night .set .zn-switch{ background:rgba(255,255,255,.2); }
+body.zn.zn-night .set .zn-switch[aria-checked="true"]{ background:#D6EC63; }
+/* Oct 30: the hero's quick-link card keeps a sane width on desktop */
+body.zn.zn-night .set .err{ color:#FFD1E0; }
+body.zn.zn-night .zn-wkrow2{border-color:rgba(255,255,255,.12)}
+body.zn.zn-night .zn-wkrow2.sel{background:rgba(255,255,255,.08)}
+body.zn.zn-night .zn-wkd{background:rgba(255,255,255,.1)}
+body.zn.zn-night .zn-wkrow2.sel .zn-wkd{background:#F3EEFF}
+body.zn.zn-night .zn-wkrow2.sel .zn-wkd b,body.zn.zn-night .zn-wkrow2.sel .zn-wkd span{color:#1F2340 !important}
+body.zn.zn-night .zn-wkmeter{background:rgba(255,255,255,.14)}
+body.zn.zn-night .zn-feedrow{border-color:rgba(255,255,255,.12)}
+body.zn.zn-night .zn-usnext2{background:linear-gradient(160deg,rgba(255,163,203,.22),rgba(255,180,138,.08)) !important;color:#F3EEFF}
+body.zn.zn-night .zn-usnext2 .zn-date,body.zn.zn-night .zn-usnext2 .zn-vibe,body.zn.zn-night .zn-usnext2 .zn-usbig *{color:#F3EEFF}
+/* Oct 30 · sprint 1 of the review */
+body.zn.zn-night{ --zn-muted:rgba(243,238,255,.78); }
+body.zn.zn-night .zn-btn,body.zn.zn-night .zn-pill.zn-dark,body.zn.zn-night .set .btn:not(.ghost),body.zn.zn-night .set .top .btn,body.zn.zn-night .set .plus{ background:#F3EEFF !important; color:#1F2340 !important; }
+body.zn.zn-night .zn-card,body.zn.zn-night .zn-glass,body.zn.zn-night .zn-ptile{ -webkit-backdrop-filter:blur(10px) saturate(1.1); backdrop-filter:blur(10px) saturate(1.1); }
+body.zn.zn-night .zn-ringbase{ stroke:rgba(255,255,255,.14); }
+body.zn.zn-night .zn-ringbase.ahead{ stroke:rgba(255,255,255,.35); }
+/* Oct 30: Today with color that means something. Neutral cards; color only where it says something. */
+body.zn:not(.zn-night) #znToday .zn-top,body.zn:not(.zn-night) #znToday .zn-day,body.zn:not(.zn-night) #znToday .zn-birdie,body.zn:not(.zn-night) #znToday .zn-wx,body.zn:not(.zn-night) #znToday .zn-else .zn-card,body.zn:not(.zn-night) #znToday .zn-donestrip{ background:rgba(255,255,255,.86) !important; background-image:none !important; color:#1F2340 !important; }
+body.zn:not(.zn-night) #znToday .zn-recov,body.zn:not(.zn-night) #znToday .zn-readnow,body.zn:not(.zn-night) #znMe .zn-gsmall,body.zn:not(.zn-night) #znMe .zn-recov{ background:linear-gradient(160deg,#E7EFE0,#F4F6EE) !important; }
+body.zn:not(.zn-night) #znToday .zn-water{ background:linear-gradient(160deg,#DCEAF6,#EEF5FB) !important; }
+/* the bold line icons */
+body.zn.zn-night .zn-ln{ color:#E6E0FF; }
+body.zn.zn-night .zn-qi .zn-ln{ color:#C9B8F0; }
+/* Oct 30: practice history */
+body.zn.zn-night .zn-hgrid2 i{ background:rgba(255,255,255,.08) }
+body.zn.zn-night .zn-hgrid2 i.on{ background:var(--c) }
+body.zn.zn-night .zn-hgrid2 i.half{ background:color-mix(in srgb, var(--c) 50%, #15122E) }
+body.zn.zn-night .zn-hgrid2 i.off{ background:rgba(255,255,255,.14) }
+body.zn.zn-night .zn-hgrid2 i.none{ background:transparent; box-shadow:inset 0 0 0 1px rgba(255,255,255,.1) }
+body.zn.zn-night .zn-hstats b{ color:#F3EEFF }
+/* Oct 30: form fields for the New and Edit sheets (these styles had only lived in a mockup) */
+body.zn.zn-night .zn-pill.zn-del{ color:#FFB3C8 !important; box-shadow:inset 0 0 0 1.5px rgba(255,179,200,.4) !important; }
+/* Oct 30: sheets stay light at night, so what's inside them keeps day colors (the capture sheet's chips were pale on white) */
+body.zn.zn-night .sheet{ --zn-muted:#5F5B78; color:#1F2340; }
+body.zn.zn-night .sheet .zn-chip{ background:rgba(31,35,64,.07) !important; color:#1F2340 !important; }
+body.zn.zn-night .sheet .zn-chip.on{ background:#1F2340 !important; color:#FFE27A !important; }
+body.zn.zn-night .sheet .zn-pill{ background:rgba(31,35,64,.07) !important; color:#1F2340 !important; }
+body.zn.zn-night .sheet .zn-pill.zn-dark,body.zn.zn-night .sheet .zn-btn{ background:#1F2340 !important; color:#FFE27A !important; }
+body.zn.zn-night .sheet .zn-pill.zn-del{ background:transparent !important; color:#B0244F !important; }
+body.zn.zn-night .sheet input,body.zn.zn-night .sheet textarea,body.zn.zn-night .sheet .zn-fin{ background:rgba(31,35,64,.06) !important; color:#1F2340 !important; }
+body.zn.zn-night .sheet input::placeholder,body.zn.zn-night .sheet textarea::placeholder{ color:rgba(31,35,64,.45) !important; }
+body.zn.zn-night .sheet .zn-rtx b,body.zn.zn-night .sheet .zn-ttx b,body.zn.zn-night .sheet .zn-hstats b,body.zn.zn-night .sheet .zn-why{ color:#1F2340 !important; }
+body.zn.zn-night .sheet .zn-ln{ color:#4A4767; }
+body.zn.zn-night .sheet .label,body.zn.zn-night .sheet .zn-k{ color:#5F5B78 !important; }
+/* Oct 31: accessibility pass, contrast (all measured with axe, WCAG AA) */
+body.zn:not(.zn-night) .zn-pbigv{ color:color-mix(in srgb, var(--c) 42%, #1F2340) !important; opacity:1 !important; }
+body.zn:not(.zn-night) .zn-pbigv small{ color:color-mix(in srgb, var(--c) 25%, #1F2340) !important; opacity:1 !important; }
+body.zn.zn-night .zn-filters .zn-chip.on{ background:#F3EEFF !important; color:#1F2340 !important; }
+body.zn:not(.zn-night) .zn-ptile .zn-pq .zn-chip,body.zn:not(.zn-night) .zn-ptile .zn-pq{ opacity:1 !important; }
+body.zn:not(.zn-night) .zn-ptile .zn-pq .zn-chip{ background:color-mix(in srgb, var(--c) 32%, #1F2340) !important; color:#FFFFFF !important; }
+body.zn.zn-night .zn-ptile .zn-s30l{ color:rgba(243,238,255,.8) !important; }
+/* Oct 31: Zone Radio · Us player */
+body.zn.zn-night .zn-podplay,body.zn.zn-night #znUs .zn-card .zn-podplay{background:#F3EEFF !important;color:#1F2340 !important}
+body.zn.zn-night .zn-podplay span{color:#1F2340 !important}
+body.zn.zn-night .zn-podbar input{accent-color:#C9B8F0}
+body.zn.zn-night .zn-podch .zn-chip.on{background:#F3EEFF !important;color:#1F2340 !important}
+/* Oct 31: the Us tab, tidied */
+body.zn:not(.zn-night) #znUs .zn-ideas{ background:rgba(255,255,255,.86) !important; background-image:none !important; }
+body.zn.zn-night .zn-shrow{ border-color:rgba(255,255,255,.12); }
+body.zn.zn-night .zn-shnone{ background:rgba(255,255,255,.1); }
+/* Nov 14 (bookshelf step 2): the finish sheet and the Year in books wall */
+body.zn.zn-night .sheet:has(.zn-finsheet){ background:#15152A !important; color:#F3EEFF !important; --zn-muted:#D9D2EE; }
+body.zn.zn-night .sheet:has(.zn-finsheet) .shead .k{ color:#D9CBFF !important; }
+body.zn.zn-night .sheet:has(.zn-finsheet) .shead h2{ color:#F3EEFF !important; }
+body.zn.zn-night .sheet:has(.zn-finsheet) .shx{ background:rgba(255,255,255,.14) !important; color:#F3EEFF !important; }
+body.zn.zn-night .sheet:has(.zn-finsheet) .shead{ background:#15152A !important; }
+body.zn.zn-night .sheet .zn-finsheet .zn-finlede,body.zn.zn-night .sheet .zn-finsheet label,body.zn.zn-night .sheet .zn-finsheet .zn-finquit{ color:#F3EEFF !important; }
+body.zn.zn-night .sheet.read .zn-finsheet .field{ border:1px solid rgba(255,255,255,.28) !important; background:rgba(255,255,255,.10) !important; color:#F3EEFF !important; }
+body.zn.zn-night .sheet.read .zn-finsheet .field::placeholder{ color:rgba(243,238,255,.6) !important; }
+body.zn.zn-night .sheet .zn-finsheet .zn-finhint{ color:#D9D2EE; }
+body.zn.zn-night .sheet .zn-finsheet .zn-finpass,body.zn.zn-night .sheet .zn-finsheet .zn-finpick{ background:rgba(255,255,255,.14) !important; color:#F3EEFF !important; }
+body.zn.zn-night .sheet .zn-finsheet .zn-finpass[aria-pressed="true"],body.zn.zn-night .sheet .zn-finsheet .zn-finpick[aria-pressed="true"],body.zn.zn-night .sheet .zn-finsheet .zn-btn{ background:#F3EEFF !important; color:#1F2340 !important; }
+/* ===== Nov 14 (bookshelf step 3): the companion card on the Me shelf, and Ask about the book ===== */
+body.zn.zn-night .zn-comp{ background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.16); }
+body.zn.zn-night .zn-compk{ color:#D9CBFF; }
+body.zn.zn-night .zn-compf > span,body.zn.zn-night .zn-compq{ color:#D9D2EE; }
+body.zn.zn-night .zn-comp .zn-compb,body.zn.zn-night .zn-shelfcard .zn-shacts .zn-pill.zn-line{ border-color:rgba(255,255,255,.16); }
+body.zn.zn-night #znMe .zn-shelfcard .zn-shacts .zn-pill.zn-ink{ background:#F3EEFF; color:#1F2340; }
+body.zn.zn-night .sheet:has(.zn-asksheet){ background:#15152A !important; color:#F3EEFF !important; --zn-muted:#D9D2EE; }
+body.zn.zn-night .sheet:has(.zn-asksheet) .shead{ background:#15152A !important; }
+body.zn.zn-night .sheet:has(.zn-asksheet) .shead .k{ color:#D9CBFF !important; }
+body.zn.zn-night .sheet:has(.zn-asksheet) .shead h2{ color:#F3EEFF !important; }
+body.zn.zn-night .sheet:has(.zn-asksheet) .shx{ background:rgba(255,255,255,.14) !important; color:#F3EEFF !important; }
+body.zn.zn-night .sheet .zn-asksheet .zn-askw > b,body.zn.zn-night .sheet .zn-asksheet .zn-askin > label{ color:#F3EEFF; }
+body.zn.zn-night .sheet .zn-asksheet .zn-askw > span{ color:#D9D2EE; }
+body.zn.zn-night .sheet .zn-asksheet .zn-askp{ background:rgba(255,255,255,.14) !important; color:#F3EEFF !important; }
+body.zn.zn-night .sheet .zn-asksheet .zn-askp[aria-pressed="true"],body.zn.zn-night .sheet .zn-asksheet .zn-askgo{ background:#F3EEFF !important; color:#1F2340 !important; }
+body.zn.zn-night .sheet .zn-asksheet .zn-askq{ background:#F3EEFF; color:#1F2340; }
+body.zn.zn-night .sheet .zn-asksheet .zn-aska{ background:rgba(185,166,245,.20); }
+body.zn.zn-night .sheet .zn-asksheet .zn-aska > span{ color:#D9CBFF; }
+body.zn.zn-night .sheet.read .zn-asksheet .field{ border:1px solid rgba(255,255,255,.28) !important; background:rgba(255,255,255,.10) !important; color:#F3EEFF !important; }
+body.zn.zn-night .sheet.read .zn-asksheet .field::placeholder{ color:rgba(243,238,255,.6) !important; }
+body.zn.zn-night .zn-wslot{ border-color:rgba(243,238,255,.4); }
+body.zn.zn-night .zn-wk{ color:#D9CBFF; }
+body.zn.zn-night .zn-wall .zn-seg button{ background:rgba(255,255,255,.14) !important; color:#F3EEFF !important; }
+body.zn.zn-night .zn-wall .zn-seg button[aria-pressed="true"]{ background:#F3EEFF !important; color:#1F2340 !important; }
+body.zn.zn-night .zn-card.zn-mast,body.zn.zn-night #znPlan .zn-mast.zn-card:not(.zn-glass),body.zn.zn-night #znUs .zn-mast.zn-card:not(.zn-glass),body.zn.zn-night #znMe .zn-mast.zn-card:not(.zn-glass),body.zn.zn-night #znToday .zn-mast.zn-card:not(.zn-glass):not(.zn-hero){ background:none !important; border:0 !important; box-shadow:none !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+/* Oct 31: connections */
+body.zn.zn-night .zn-railheart{ color:#FFB4CF; }
+body.zn.zn-night .zn-evechip{ background:rgba(255,163,203,.22) !important; color:#F3EEFF !important; }
+/* Oct 31: the tab bar and + in "Prism" (Claire's pick): frosted glass like the cards, the selected tab and the + carry the sun's rainbow */
+body.zn.zn-night .bottom{ background:rgba(30,26,64,.55) !important; border:1px solid rgba(255,255,255,.16) !important; box-shadow:0 10px 30px rgba(0,0,0,.35) !important; }
+body.zn.zn-night .bottom .tab{ color:rgba(243,238,255,.7) !important; }
+body.zn.zn-night .bottom .tab[aria-selected="true"]{ color:#1F2340 !important; }
+/* Oct 31: the readings system */
+body.zn.zn-night .zn-rdrow2{ background:rgba(255,255,255,.08); color:#F3EEFF; }
+body.zn.zn-night .zn-rdic{ background:rgba(255,255,255,.12); }
+body.zn.zn-night .zn-rdk,body.zn.zn-night .zn-rdgo{ color:color-mix(in srgb, var(--rc) 55%, #FFFFFF); }
+body.zn.zn-night .zn-rdword{ background:rgba(255,255,255,.12); color:#F3EEFF; }
+body.zn.zn-night .zn-rdtry{ color:rgba(243,238,255,.85); }
+/* ===== Nov 13: readings, redone (Claire's picks from the mockups): Listen, the path so far, past readings, one-tap look-back, the shelf ===== */
+body.zn.zn-night .zn-rx{ background:rgba(255,255,255,.08); color:#F3EEFF; }
+body.zn.zn-night .zn-rx .zn-rxsub,body.zn.zn-night .zn-rx .zn-rptx > span{ color:rgba(243,238,255,.78); }
+body.zn.zn-night .zn-rx .zn-rptx b{ color:#F3EEFF; }
+body.zn.zn-night .zn-rx .zn-rxring{ color:color-mix(in srgb, var(--rc) 45%, #FFFFFF); }
+body.zn.zn-night .zn-rx .zn-rpbar{ background:rgba(255,255,255,.18); }
+/* Oct 31: the Us page, games and date ideas */
+body.zn.zn-night .zn-gnrow{ border-color:rgba(255,255,255,.1); }
+body.zn.zn-night .zn-gnt b{ color:#F3EEFF; }
+body.zn.zn-night .zn-gnt small,body.zn.zn-night .zn-gns,body.zn.zn-night .zn-gnline{ color:rgba(243,238,255,.75) !important; }
+body.zn.zn-night .zn-ideas .zn-idea .zn-hows .zn-pill.zn-dark{ background:var(--ik) !important; color:#fff !important; }
+body.zn.zn-night .zn-idea{ background:rgba(255,255,255,.07) !important; }
+body.zn.zn-night .zn-idea .zn-ititle{ color:#F3EEFF; }
+body.zn.zn-night .zn-idea .zn-iwhy,body.zn.zn-night .zn-idea .zn-gsub{ color:rgba(243,238,255,.78); }
+body.zn.zn-night .zn-idea .zn-k{ color:color-mix(in srgb, var(--ik) 55%, #FFFFFF) !important; }
+body.zn.zn-night .zn-ideas .zn-iday{ color:#FFB4CF; }
+body.zn.zn-night .zn-idea .zn-hows .zn-chip{ background:rgba(255,255,255,.1) !important; color:#F3EEFF !important; }
+body.zn.zn-night .zn-idea .zn-hows a.zn-pill{ color:#FFB4CF !important; }
+/* Nov 1: close out today, in place on Tonight */
+html body.zn.zn-night .zn-cobtns .zn-pill.zn-copri{background:#F3EEFF !important;color:#1F2340 !important}
+html body.zn.zn-night .zn-cobtns .zn-pill.zn-coghost{background:transparent !important;border:1px solid rgba(255,255,255,.3) !important;color:#F3EEFF !important}
+/* Nov 1: the + in the middle of the tab bar (Claire's pick B) */
+body.zn.zn-night .bottom .zn-fab.zn-fab-mid { border-color:rgba(30,26,64,.95) !important }
+/* Nov 2: Plan · Work and a segment bar that scrolls */
+body.zn.zn-night .zn-wcap div{background:rgba(255,255,255,.08)}
+body.zn.zn-night .zn-wsz{background:rgba(255,255,255,.12)}
+/* Nov 2: prep (chips, the Today card, the sheet) */
+body.zn.zn-night .zn-prepchip{background:rgba(217,200,255,.25);color:#F3EEFF}
+/* Nov 3: Plan → Tasks */
+body.zn.zn-night .zn-tsearch{background:rgba(255,255,255,.1)}
+/* Nov 3: capture, round two */
+body.zn.zn-night .zn-cta{background:rgba(255,255,255,.1);color:#F3EEFF;border-color:rgba(255,255,255,.2)}
+/* Nov 4: inline pickers instead of prompts */
+body.zn.zn-night .zn-cmini{background:rgba(255,255,255,.1);color:#F3EEFF;border-color:rgba(255,255,255,.2)}
+/* Nov 16: A+B 2 band — sundial, Now card, next 8 hours */
+@media (min-width:1200px) {
+body.zn #znD2.znd-night .znd-wxr{color:#F3EEFF;background:linear-gradient(90deg,rgba(120,170,255,.30),rgba(190,160,255,.30));box-shadow:none}
+body.zn #znD2.znd-night .znd-wxr em{background:rgba(255,255,255,.12)} }
+/* Nov 16: A+B 2 stage 5 — the night board: the app's night sky behind, cards as thin outlined glass, light ink */
+@media (min-width:1200px) {
+body.zn #znD2.znd-night{--znd-card:rgba(255,255,255,.07);--znd-ink:#F3EEFF;--znd-line:rgba(255,255,255,.13);color:#F3EEFF}
+body.zn #znD2.znd-night .znd-bandcard.znd-bandnight{color:#F3EEFF;background:linear-gradient(118deg,rgba(255,255,255,0) 30%,rgba(255,120,170,.16) 40%,rgba(255,200,120,.13) 46%,rgba(214,236,99,.11) 52%,rgba(120,200,255,.14) 58%,rgba(170,140,255,.16) 64%,rgba(255,255,255,0) 74%),linear-gradient(160deg,#1E1850 0%,#14113A 60%,#1B1640 100%);border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+body.zn #znD2.znd-night .znd-dial{color:#F3EEFF}
+body.zn #znD2.znd-night .znd-wx{background:rgba(255,255,255,.12);color:#F3EEFF}
+body.zn #znD2.znd-night .znd-line{margin:10px 0 0;font:500 14.5px/1.4 'Plus Jakarta Sans',sans-serif;opacity:.85}
+body.zn #znD2.znd-night .znd-nowmeta{opacity:.75;justify-content:flex-start}
+body.zn #znD2.znd-night .znd-tick{border-left-color:rgba(255,255,255,.12)}
+body.zn #znD2.znd-night .znd-blk{color:#1F2340}
+body.zn #znD2.znd-night .znd-card,body.zn #znD2.znd-night .znd-slot > .zn-card:not(.zn-hero),body.zn #znD2.znd-night .zn-tadd{background:rgba(255,255,255,.07) !important;border:1px solid rgba(255,255,255,.13) !important;box-shadow:none !important;color:#F3EEFF;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+body.zn #znD2.znd-night .znd-h,body.zn #znD2.znd-night .znd-slot > .zn-card:not(.zn-hero) > .zn-h{background:rgba(255,255,255,.07);color:#F3EEFF}
+body.zn #znD2.znd-night .znd-coral > .znd-h{background:rgba(255,142,112,.22);color:#FFD6CB}
+body.zn #znD2.znd-night .znd-lilac > .znd-h{background:rgba(185,166,245,.24);color:#E2DAFF}
+body.zn #znD2.znd-night .znd-mint > .znd-h{background:rgba(166,222,197,.20);color:#D3F2E5}
+body.zn #znD2.znd-night .znd-sky > .znd-h{background:rgba(175,214,242,.20);color:#D9ECFA}
+body.zn #znD2.znd-night .znd-rainbow > .znd-h{background:linear-gradient(100deg,rgba(214,236,99,.55),rgba(175,214,242,.55),rgba(185,166,245,.55));color:#1F2340}
+body.zn #znD2.znd-night .znb-chk{border-color:rgba(243,238,255,.5);color:#1F2340}
+body.zn #znD2.znd-night .znb-tn,body.zn #znD2.znd-night .znb-meta{color:#F3EEFF}
+body.zn #znD2.znd-night .zn-pill:not(.zn-dark){background:rgba(255,255,255,.12);color:#F3EEFF}
+body.zn #znD2.znd-night .znd-link{color:#F3EEFF}
+body.zn #znD2.znd-night .zn-tadd .zn-cta{background:rgba(255,255,255,.10);color:#F3EEFF}
+body.zn #znD2.znd-night .znd-planline .znd-plm{opacity:.85}
+body.zn #znD2.znd-night #znDeskPanel.znd-drawer{box-shadow:0 24px 60px rgba(0,0,0,.5)}
+body.zn #znD2.znd-night #znDeskPanel.znd-drawer .zn-deskpanel{background:rgba(26,21,62,.97) !important;color:#F3EEFF !important;border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)} }
+/* Nov 12: the empty side panel, Up next + Waiting on you */
+body.zn.zn-night #znDeskPanel .zn-dpsec+.zn-dpsec{border-top-color:rgba(255,255,255,.14)}
+body.zn.zn-night #znDeskPanel .zn-dprow{border-bottom-color:rgba(255,255,255,.1)}
+/* Nov 12 (desktop pass, Claire's picks): no big column headings on the three-column Today; the add box is one line with Add always showing;
+   the open-hours strip is seven days; sheets that open in the side panel */
+body.zn.zn-night #znDeskPlan .zn-wcap7 .zn-we{background:rgba(190,170,255,.16)}
+body.zn.zn-night #znDeskPanel .zn-dpfoot{border-top-color:rgba(255,255,255,.14)}
+/* Nov 10: Plan as one screen */
+body.zn.zn-night .zn-wsd{background:rgba(255,255,255,.1);color:#F3EEFF}
+body.zn.zn-night .zn-wsd i{background:rgba(255,255,255,.18)}
+body.zn.zn-night .zn-wsd.today{box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
+body.zn.zn-night .zn-wsd.on{background:#F3EEFF;color:#1F2340}
+/* Nov 10: shorter Today and Me */
+body.zn.zn-night .zn-ttile{background:rgba(255,255,255,.1);color:#F3EEFF}
+body.zn.zn-night .zn-ttile.on{background:#F3EEFF;color:#1F2340}
+/* Nov 10: night on the desktop columns. The night card rules were written per tab id (#znToday, #znPlan, #znUs, #znMe), so the two new
+   desktop containers kept day-light cards under night-light text. Same dark glass here; chosen chips and the capacity bars flip to light. */
+body.zn.zn-night #znDeskPlan .zn-card:not(.zn-glass),body.zn.zn-night #znDeskPanel .zn-card:not(.zn-glass){background:rgba(255,255,255,.08) !important;border:1px solid rgba(255,255,255,.12);color:#F3EEFF !important;box-shadow:none !important}
+body.zn.zn-night #znDeskPlan .zn-card:not(.zn-glass) *,body.zn.zn-night #znDeskPanel .zn-card:not(.zn-glass) *{color:inherit}
+body.zn.zn-night #znDeskPlan .zn-mast.zn-card{background:none !important;border:0 !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+body.zn.zn-night #znDeskPlan .zn-chip.on,body.zn.zn-night #znDeskPanel .zn-chip.on,body.zn.zn-night #znPlan .zn-tfil .zn-chip.on,body.zn.zn-night #znMe .zn-tfil .zn-chip.on{background:#F3EEFF !important;color:#1F2340 !important}
+body.zn.zn-night #znDeskPlan .zn-chip:not(.on),body.zn.zn-night #znDeskPanel .zn-chip:not(.on){background:rgba(255,255,255,.12) !important;color:#F3EEFF !important}
+body.zn.zn-night #znDeskPanel .zn-chip.soft,body.zn.zn-night #znDeskPlan .zn-chip.soft{background:transparent !important;border-color:rgba(255,255,255,.35)}
+body.zn.zn-night .zn-wcap > div{background:rgba(255,255,255,.08)}
+body.zn.zn-night .zn-wcap i{background:rgba(255,255,255,.18)}
+body.zn.zn-night .zn-wcap i em{background:#F3EEFF}
+body.zn.zn-night #znDeskPanel .zn-tsbig,body.zn.zn-night #znDeskPlan .zn-rchk,body.zn.zn-night #znDeskPanel .zn-rchk{border-color:rgba(243,238,255,.6)}
+body.zn.zn-night #znDeskPanel .zn-tsbig.on{background:#F3EEFF;border-color:#F3EEFF}
+body.zn.zn-night #znDeskPanel .zn-tstitle{border-bottom-color:rgba(255,255,255,.25)}
+body.zn.zn-night #znDeskPanel .zn-tsfold,body.zn.zn-night #znDeskPanel .zn-more{border-top-color:rgba(255,255,255,.14)}
+body.zn.zn-night #znDeskPanel .zn-dpx{background:rgba(255,255,255,.14);color:#F3EEFF}
+body.zn.zn-night #znDeskPlan .zn-trow.zn-sel{background:rgba(243,238,255,.14)}
+body.zn.zn-night #znDeskPanel .zn-tsacts .zn-warn{color:#FFB4A8 !important}
+/* Nov 10: night readability — the search placeholder, and starred rows keep their gold star */
+body.zn.zn-night .zn-tsearch input{color:#F3EEFF}
+body.zn.zn-night .zn-tsearch input::placeholder{color:rgba(243,238,255,.62)}
+body.zn.zn-night .zn-card .zn-tstar:not(.on){opacity:.32}
+body.zn.zn-night .zn-card .zn-tstar.on{color:#FFD76A !important;opacity:1}
+/* Nov 11: Tonight, redone */
+body.zn.zn-night #znToday .zn-night3 .zn-card.zn-wind3:not(.zn-wind3-done){background:linear-gradient(135deg,#C9B8FF,#FFB8D9 55%,#FFD9A8) !important;color:#1F2340 !important;border:0 !important;box-shadow:0 10px 30px rgba(0,0,0,.25) !important}
+body.zn.zn-night #znToday .zn-night3 .zn-card.zn-wind3:not(.zn-wind3-done) *{color:inherit}
+body.zn.zn-night #znToday .zn-wind3:not(.zn-wind3-done) .zn-pill.zn-dark{background:#1F2340 !important;color:#FFE27A !important}
+body.zn.zn-night #znToday .zn-wind3:not(.zn-wind3-done) .zn-pill:not(.zn-dark){background:rgba(31,35,64,.1) !important;color:#1F2340 !important}
+/* Nov 11: desktop — the tab bar lives in a pinned top band instead of floating over the columns */
+@media (min-width:1200px) {
+body.zn.zn-night #main::before{background:linear-gradient(180deg,rgba(6,5,18,.92),rgba(6,5,18,.72) 60%,rgba(6,5,18,0))} }
+/* Nov 12: the planning board (Plan on a wide screen) */
+body.zn.zn-night .zn-bdfil .zn-chip.on{background:#F3EEFF !important;color:#1F2340 !important}
+body.zn.zn-night .zn-bdday.today b{background:#F3EEFF;color:#1F2340 !important}
+body.zn.zn-night .zn-bdcol{background:repeating-linear-gradient(180deg,rgba(255,255,255,.1) 0 1px,transparent 1px 52px),rgba(255,255,255,.04)}
+body.zn.zn-night .zn-bdcol.wkend{background-color:rgba(255,160,200,.07)}
+/* Nov 12: placed blocks move */
+body.zn.zn-night .zn-bdghost{color:#FFE2C2 !important}
+/* Nov 16 (planning polish, direction B · Colour blocks): one small system for Plan, the task sheet, Today's task rows, Up next and the board.
+   Type 12 / 13.5 / 15 / 17 / 22 / 30 · spacing 4 / 8 / 12 / 16 / 24 / 32 · corners 8 / 14 / 22 / pill · colour by meaning (coral only for overdue). */
+body.zn.zn-night{ --zb-ink:#F3EEFF;--zb-muted:rgba(243,238,255,.74);--zb-faint:rgba(243,238,255,.55);--zb-line:rgba(255,255,255,.12);--zb-card:rgba(255,255,255,.08);--zb-tile:rgba(255,255,255,.10);
+ --zb-corD:#FFB4A1;--zb-lilD:#CFC2FF;--zb-limD:#E4F5A0;--zb-mintD:#BDEBD6; }
+/* state labels: one per task, the same everywhere */
+body.zn.zn-night .znb-st.due{background:rgba(214,236,99,.22) !important}
+body.zn.zn-night .znb-st.now{color:#1F2340 !important}
+body.zn.zn-night .znb-st.done{background:rgba(166,222,197,.18) !important}
+/* Plan: title row, view switch, area menu */
+body.zn.zn-night .znb-ico{background:rgba(255,255,255,.10);color:#F3EEFF}
+body.zn.zn-night .znb-ico.on{background:#F3EEFF;color:#1F2340}
+body.zn.zn-night .znb-pill{background:rgba(255,255,255,.12);color:#F3EEFF}
+body.zn.zn-night .znb-menu{background:#241E52;border:1px solid rgba(255,255,255,.14)}
+body.zn.zn-night .znb-mi{color:#F3EEFF}
+body.zn.zn-night .znb-mi.on,body.zn.zn-night .znb-mi:hover{background:rgba(255,255,255,.10)}
+body.zn.zn-night .znb-segb.on{background:rgba(255,255,255,.18);color:#F3EEFF;box-shadow:none}
+/* colour-block group cards */
+body.zn.zn-night .znb-grp{border:1px solid var(--zb-line);box-shadow:none;-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1)}
+body.zn.zn-night .znb-g-over .znb-gh{background:rgba(255,142,112,.20)}
+body.zn.zn-night .znb-g-today .znb-gh{background:rgba(214,236,99,.18)}
+body.zn.zn-night .znb-g-week .znb-gh{background:rgba(185,166,245,.22)}
+body.zn.zn-night .znb-g-done .znb-gh{background:rgba(166,222,197,.16)}
+body.zn.zn-night .znb-g-later .znb-gh,body.zn.zn-night .znb-g-plain .znb-gh{background:rgba(255,255,255,.06)}
+/* one row style */
+body.zn.zn-night .znb-chk{border-color:rgba(243,238,255,.45)}
+body.zn.zn-night .znb-chk.on{background:#F3EEFF;border-color:#F3EEFF;color:#1F2340}
+/* the three tiles */
+body.zn.zn-night .znb-tile{border:1px solid var(--zb-line);box-shadow:none}
+/* desktop Up next: Needs a new time */
+body.zn.zn-night .znb-needs{background:rgba(255,142,112,.12);border:1px solid rgba(255,142,112,.25)}
+/* the task sheet (B). Sheets stay light at night; the desktop side panel follows the night tokens. */
+body.zn.zn-night .sheet .znb-ts textarea.znb-title,body.zn.zn-night #znDeskPanel .znb-ts textarea.znb-title{display:block;width:100%;border:0 !important;border-bottom:0 !important;background:none !important;box-shadow:none !important;resize:none;overflow:hidden !important;scrollbar-width:none;font:400 var(--zb-t5)/1.25 var(--zb-serif) !important;color:var(--zb-ink) !important;padding:0 !important;margin:0;outline:none;min-height:30px;letter-spacing:-.01em}
+body.zn.zn-night #znDeskPanel .znb-tscard{background:rgba(255,255,255,.06) !important;border:1px solid var(--zb-line);box-shadow:none}
+body.zn.zn-night .sheet .znb-chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 var(--zb-s3);border-radius:var(--zb-rp);border:0;background:var(--zb-tile) !important;color:var(--zb-ink) !important;font:600 var(--zb-t2) var(--zb-sans);white-space:nowrap;cursor:pointer}
+body.zn.zn-night .sheet .znb-chip.on{background:#1F2340 !important;color:#fff !important}
+body.zn.zn-night #znDeskPanel .znb-chip.on{background:#F3EEFF !important;color:#1F2340 !important}
+body.zn.zn-night .sheet .znb-field{height:44px;border:0 !important;border-radius:var(--zb-r2);background:var(--zb-tile) !important;padding:0 var(--zb-s3);font:500 var(--zb-t3) var(--zb-sans);color:var(--zb-ink) !important;width:100%;box-sizing:border-box}
+body.zn.zn-night .sheet .znb-stepadd{height:44px;border:0 !important;border-top:1px solid var(--zb-line) !important;border-radius:0;background:none !important;padding:0 0 0 36px;font:600 var(--zb-t3) var(--zb-sans);color:var(--zb-ink) !important;width:100%;box-sizing:border-box;outline:none}
+/* fixes from the first look */
+body.zn.zn-night .znb-search input{border:0 !important;outline:none !important;box-shadow:none !important;background:transparent !important;height:40px;padding:0 4px !important}
+/* the planning board (B) */
+body.zn.zn-night .znb-bdcol{background:rgba(255,255,255,.04) !important}
+body.zn.zn-night .znb-bdcol.wkend{background:rgba(255,160,200,.07) !important}
+body.zn.zn-night .znb-bdline{background:rgba(255,255,255,.1)}
+body.zn.zn-night .znb-bdback{background:rgba(185,166,245,.10) !important}
+body.zn.zn-night .znb-bdpop{background:#241E52;color:#F3EEFF;border:1px solid rgba(255,255,255,.14)}
+body.zn.zn-night .znb-bdg{background:rgba(255,255,255,.06)}
+body.zn.zn-night .znb-bdg-over{background:rgba(255,142,112,.18)}
+body.zn.zn-night .znb-bdg-slip,body.zn.zn-night .znb-bdg-week{background:rgba(185,166,245,.20)}
+body.zn.zn-night .zn-bdlist .znb-chip{background:rgba(255,255,255,.10) !important;color:#F3EEFF !important}
+body.zn.zn-night .zn-bdlist .znb-chip.on{background:#F3EEFF !important;color:#1F2340 !important}
+/* weekend parity: body.zn-wk also matches an older .zn-wk label rule (uppercase, wide tracking); the B pieces keep their own case */
+body.zn.zn-night .sheet .znb-chk{border-color:rgba(31,35,64,.32)}
+body.zn.zn-night .sheet .znb-chk.on{background:#1F2340;border-color:#1F2340;color:#fff}
+/* stage 4: weekend (warm background) and night (after the app's own night switch) */
+#znLand.zl-night{--zl-ink:#F3EEFF;--zl-muted:rgba(243,238,255,.76);--zl-faint:rgba(243,238,255,.56);--zl-line:rgba(255,255,255,.13);--zl-card:rgba(30,26,64,.92);--zl-card2:rgba(255,255,255,.08);--zl-tile:rgba(255,255,255,.10);--zl-lilD:#CFC2FF;
+ background:linear-gradient(118deg,transparent 30%,rgba(255,120,170,.16) 40%,rgba(255,200,120,.13) 46%,rgba(214,236,99,.11) 52%,rgba(120,200,255,.14) 58%,rgba(170,140,255,.16) 64%,transparent 74%),radial-gradient(90% 60% at 15% -10%,#2A1F5E 0%,transparent 55%),linear-gradient(180deg,#0A0A1F 0%,#141236 55%,#1B1640 100%)}
+#znLand.zl-night .zl-rail{background:rgba(255,255,255,.07);border:1px solid var(--zl-line);box-shadow:none}
+#znLand.zl-night .zl-rail.zl-hold{background:#D6EC63;color:#1F2340;border:0}
+#znLand.zl-night .zl-hold .zl-htitle,#znLand.zl-night .zl-hold .zl-hmeta{color:#1F2340}
+#znLand.zl-night .zl-hold .zl-st.time{background:rgba(31,35,64,.10);color:#1F2340}
+#znLand.zl-night .zl-dots span.v{background:rgba(255,255,255,.18);box-shadow:none}
+#znLand.zl-night .zl-ad{background:rgba(255,194,161,.25);color:#FFD9C4}
+#znLand.zl-night .zl-bgc{background:rgba(255,255,255,.04)}
+#znLand.zl-night .zl-bgc.today{background:rgba(255,255,255,.07)}
+#znLand.zl-night .zl-line{background:rgba(255,255,255,.08)}
+#znLand.zl-night .zl-b.mtg{background:rgba(175,214,242,.20);color:#F3EEFF}
+#znLand.zl-night .zl-b.own{background:rgba(255,194,161,.24);color:#F3EEFF}
+#znLand.zl-night .zl-b.merge{background:rgba(185,166,245,.24);color:#F3EEFF;box-shadow:inset 0 0 0 1px rgba(207,194,255,.7)}
+#znLand.zl-night .zl-b.merge .more{color:#CFC2FF}
+#znLand.zl-night .zl-b.task{background:rgba(214,236,99,.85);color:#1F2340}
+#znLand.zl-night .zl-b.done{background:rgba(166,222,197,.22);color:rgba(243,238,255,.75)}
+#znLand.zl-night .zl-b.tgt{background:rgba(214,236,99,.14);border-color:#D6EC63;color:#E4F5A0}
+#znLand.zl-night .zl-tile.over,#znLand.zl-night .zl-tile.left,#znLand.zl-night .zl-tile.slip,#znLand.zl-night .zl-tile.week{color:#F3EEFF}
+#znLand.zl-night .zl-scrim{background:rgba(0,0,0,.4)}
+#znLand.zl-night .zl-tray{background:rgba(30,26,64,.94);border:1px solid var(--zl-line)}
+#znLand.zl-night .zl-trow{background:rgba(255,255,255,.07)}
+#znLand.zl-night .zl-st.over{color:#FFB4A1}
+#znLand.zl-night .zl-st.slip{color:#CFC2FF}
+#znLand.zl-night .zl-pop{background:rgba(30,26,64,.97);color:#F3EEFF;border:1px solid var(--zl-line)}
+#znLand.zl-night .zl-popk,#znLand.zl-night .zl-popr small{color:rgba(243,238,255,.76)}
+#znLand.zl-night .zl-popx{background:rgba(255,255,255,.10);color:#F3EEFF}
+#znLand.zl-night .zl-popr{background:rgba(255,255,255,.08);color:#F3EEFF}
+#znLand.zl-night .zl-popr.zl-k-mtg{background:rgba(175,214,242,.20)}
+#znLand.zl-night .zl-popr.zl-k-own{background:rgba(255,194,161,.24)}
+#znLand.zl-night .zl-popr.zl-k-task{background:rgba(214,236,99,.85);color:#1F2340}
+#znLand.zl-night .zl-placed{background:#F3EEFF;color:#1F2340}
+#znLand.zl-night .zl-placed button{background:rgba(31,35,64,.12);color:#1F2340}
+#znLand.zl-night .zl-today{background:rgba(255,255,255,.10)}
+#znLand.zl-night .zl-hold .zl-st.over{color:#A63A20;background:rgba(255,142,112,.30)}
+#znLand.zl-night .zl-hold .zl-st.slip{color:#5B4BB8;background:rgba(108,91,201,.18)}
+/* Nov 18: night hybrid, phone (layout A, hybrid colour; Claire's pick). body.zn-pn = night and not the desktop board.
+   Cards: a solid header strip in the band's order down the page over a soft wash of the same hue. No pastel cards at night. */
+body.zn.zn-pn #znToday > .zn-mast{display:none !important}
+body.zn.zn-night.zn-pn #znToday .zn-card.zn-hero.zn-hero-night{background:linear-gradient(150deg,rgba(34,214,255,.55),rgba(110,96,255,.58)),#0A0A1C !important;border:1px solid rgba(255,255,255,.18) !important;border-radius:22px !important;color:#F7F3FF !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+body.zn.zn-pn .zn-hero-night .zn-hrow{align-items:center}
+body.zn.zn-pn .zn-hero-night .zn-date{font:500 26px/1.1 Fraunces,Georgia,serif;color:#F7F3FF}
+body.zn.zn-pn .zn-hero-night .zn-hrow .zn-pill{min-height:30px;background:rgba(255,255,255,.16) !important;color:#F7F3FF !important;font:600 12px 'Plus Jakarta Sans',sans-serif}
+body.zn.zn-pn .zn-tk-night{--ring:linear-gradient(#7FE6FF,#7FE6FF);--c0:#7FE6FF}
+body.zn.zn-pn .zn-tk-night .zn-tarc{filter:none}
+body.zn.zn-pn .zn-tk-night .zn-ttrack{background:transparent;box-shadow:inset 0 0 0 11px rgba(255,255,255,.18)}
+body.zn.zn-pn .zn-tk-night .zn-tknob{width:20px;height:20px;margin:-10px;background:#FFF6CF;box-shadow:none;overflow:hidden;transform:rotate(var(--deg)) translateY(-62.5px) rotate(calc(-1 * var(--deg)))}
+body.zn.zn-pn .zn-tk-night .zn-tknob::after{content:"";position:absolute;left:6px;top:-2px;width:17px;height:17px;border-radius:50%;background:#2B3C8A}
+body.zn.zn-pn .zn-tk-night .zn-tc b{font:600 40px/1 Fraunces,Georgia,serif}
+body.zn.zn-pn .zn-tk-night .zn-tc small{font:600 11px/1.25 'Plus Jakarta Sans',sans-serif;opacity:.85;max-width:74px;margin:3px auto 0}
+body.zn.zn-pn .zn-hero-night .zn-ttext .zn-tk{font:700 11px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:.1em;opacity:1;color:rgba(247,243,255,.82)}
+body.zn.zn-pn .zn-hero-night .zn-ttext .zn-tt{font:500 21px/1.22 Fraunces,Georgia,serif;margin:0 0 6px}
+body.zn.zn-pn .zn-hero-night .zn-ttext .zn-ts{font-size:13px;line-height:1.4;opacity:.85}
+body.zn.zn-pn .zn-pchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18)}
+body.zn.zn-pn .zn-pck{width:100%;font-size:12px;opacity:.8;margin-bottom:2px}
+body.zn.zn-pn .zn-pchip{display:inline-flex;align-items:center;min-height:36px;max-width:100%;box-sizing:border-box;padding:0 12px;border-radius:999px;border:0;background:rgba(255,255,255,.16);color:#F7F3FF !important;font:600 12px 'Plus Jakarta Sans',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+body.zn.zn-pn .zn-pchip.zn-pstatic{cursor:default;min-height:28px;align-self:center}
+body.zn.zn-pn .zn-pchip.on{background:rgba(214,236,99,.24);color:#E4F59A !important}
+body.zn.zn-pn .zn-pchip:disabled{opacity:.6;cursor:default}
+body.zn.zn-pn .zn-hero-night .zn-co{margin-top:12px}
+body.zn.zn-night.zn-pn #znToday .zn-card.zn-pc.zn-pc{border-radius:22px !important;padding:18px !important;color:#F7F3FF !important;box-shadow:none !important;overflow:hidden;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+body.zn.zn-night.zn-pn #znToday .zn-card.zn-pc.zn-pc.zn-pc-violet{background:linear-gradient(170deg,rgba(120,106,255,.26),rgba(120,106,255,.08)),#0A0A1C !important;border:1px solid rgba(120,106,255,.4) !important}
+body.zn.zn-night.zn-pn #znToday .zn-card.zn-pc.zn-pc.zn-pc-magenta{background:linear-gradient(170deg,rgba(214,74,255,.28),rgba(214,74,255,.09)),#0A0A1C !important;border:1px solid rgba(214,74,255,.42) !important}
+body.zn.zn-night.zn-pn #znToday .zn-card.zn-pc.zn-pc.zn-pc-pink{background:linear-gradient(170deg,rgba(255,84,150,.24),rgba(255,84,150,.08)),#0A0A1C !important;border:1px solid rgba(255,84,150,.4) !important}
+body.zn.zn-night.zn-pn #znToday .zn-card.zn-pc.zn-pc.zn-pc-amber{background:linear-gradient(170deg,rgba(255,176,66,.26),rgba(255,176,66,.08)),#0A0A1C !important;border:1px solid rgba(255,176,66,.42) !important}
+body.zn.zn-pn .zn-pc > .zn-phd{margin:-18px -18px 14px;padding:11px 18px;min-height:20px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+body.zn.zn-pn .zn-pc .zn-phk{font:700 11px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+body.zn.zn-pn .zn-pc .zn-phr{font:600 12.5px/1.2 'Plus Jakarta Sans',sans-serif;text-align:right}
+body.zn.zn-pn .zn-pc-violet > .zn-phd{background:#A99BFF}
+body.zn.zn-pn .zn-pc-violet > .zn-phd,body.zn.zn-pn .zn-pc-violet > .zn-phd *{color:#1D1650 !important}
+body.zn.zn-pn .zn-pc-magenta > .zn-phd{background:#E59BFF}
+body.zn.zn-pn .zn-pc-magenta > .zn-phd,body.zn.zn-pn .zn-pc-magenta > .zn-phd *{color:#3A0F4A !important}
+body.zn.zn-pn .zn-pc-pink > .zn-phd{background:#FF9FC6}
+body.zn.zn-pn .zn-pc-pink > .zn-phd,body.zn.zn-pn .zn-pc-pink > .zn-phd *{color:#4A0F28 !important}
+body.zn.zn-pn .zn-pc-amber > .zn-phd{background:#FFC27A}
+body.zn.zn-pn .zn-pc-amber > .zn-phd,body.zn.zn-pn .zn-pc-amber > .zn-phd *{color:#3D2304 !important}
+body.zn.zn-night.zn-pn #znToday .zn-pc.zn-pc .zn-pill{min-height:40px;padding:0 16px;background:rgba(255,255,255,.16) !important;color:#F7F3FF !important;font:600 14px 'Plus Jakarta Sans',sans-serif}
+body.zn.zn-night.zn-pn #znToday .zn-pc.zn-pc .zn-pill.zn-dark{background:#F7F3FF !important;color:#1F2340 !important}
+body.zn.zn-night.zn-pn #znToday .zn-pc.zn-pc .zn-pill.zn-psm,body.zn.zn-pn .zn-pill.zn-psm{min-height:36px;padding:0 12px;font-size:12.5px;flex:none}
+body.zn.zn-pn .zn-pc .zn-pill:disabled{opacity:.5}
+body.zn.zn-pn .zn-wind3.zn-pc .zn-n3t{font:500 22px/1.2 Fraunces,Georgia,serif;margin:0 0 4px}
+body.zn.zn-pn .zn-wind3.zn-pc .zn-n3s{font-size:13.5px;opacity:.85}
+body.zn.zn-pn .zn-wind3.zn-pc .zn-n3acts{margin-top:14px}
+body.zn.zn-pn .zn-wind3.zn-pc .zn-n3steps{gap:6px;margin-top:14px}
+body.zn.zn-pn .zn-wind3.zn-pc .zn-n3steps i{background:rgba(247,243,255,.3)}
+body.zn.zn-pn .zn-wind3.zn-pc .zn-n3steps i.on,body.zn.zn-pn .zn-wind3.zn-pc .zn-n3steps i.cur{background:#F7F3FF}
+body.zn.zn-pn .zn-ptom .zn-pback{margin:0 6px 12px 0;white-space:normal;overflow:visible;padding:6px 12px;line-height:1.3;border-radius:14px}
+body.zn.zn-pn .zn-ptl{position:relative;margin:8px 0 6px}
+body.zn.zn-pn .zn-ptlh{position:absolute;left:0;width:46px;font:600 11px/1 'Plus Jakarta Sans',sans-serif;opacity:.7;white-space:nowrap}
+body.zn.zn-pn .zn-ptll{position:absolute;left:56px;right:0;top:0;bottom:0}
+body.zn.zn-pn .zn-ptll::before{content:"";position:absolute;left:-6px;top:0;bottom:8px;border-left:1px solid rgba(255,255,255,.18)}
+body.zn.zn-pn .zn-pev{position:absolute;box-sizing:border-box;margin:0;border:0;border-radius:9px;padding:0 9px;display:flex;flex-direction:column;justify-content:center;min-width:0;overflow:hidden;text-align:left;font:600 11.5px/1.25 'Plus Jakarta Sans',sans-serif;color:#F7F3FF}
+body.zn.zn-pn button.zn-pev{cursor:pointer}
+body.zn.zn-pn .zn-pev b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.zn.zn-pn .zn-pev.two b{font-size:12.5px}
+body.zn.zn-pn .zn-pev span{font-weight:500;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}
+body.zn.zn-pn .zn-pev-work{background:rgba(175,214,242,.28)}
+body.zn.zn-pn .zn-pev-birdie{background:rgba(140,230,190,.36)}
+body.zn.zn-pn .zn-pev-us{background:rgba(255,163,203,.32)}
+body.zn.zn-pn .zn-pev-you{background:rgba(185,166,245,.34)}
+body.zn.zn-pn .zn-pev-task{background:#D6EC63}
+body.zn.zn-pn .zn-pev-task,body.zn.zn-pn .zn-pev-task *{color:#2B3307 !important}
+body.zn.zn-pn .zn-pev.zn-pclash{border:1.5px solid #FFB09E}
+body.zn.zn-pn .zn-pgap{position:absolute;left:0;right:0;box-sizing:border-box;margin:0;border-radius:9px;border:1px dashed rgba(228,245,154,.6);background:transparent;color:rgba(247,243,255,.85) !important;font:600 11.5px 'Plus Jakarta Sans',sans-serif;text-align:left;padding:0 10px;cursor:pointer}
+body.zn.zn-pn .zn-pgap:disabled{cursor:default}
+body.zn.zn-pn .zn-pclashln{display:flex;align-items:center;gap:10px;margin-top:8px;font:600 12.5px/1.3 'Plus Jakarta Sans',sans-serif}
+body.zn.zn-pn .zn-pclashln > span{flex:1;min-width:0;color:#FFC4B8 !important}
+body.zn.zn-pn .zn-pempty{margin:0 0 4px;font-size:13.5px;opacity:.85}
+body.zn.zn-pn .zn-p3k{margin:16px 0 0;font:700 11px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,243,255,.82) !important}
+body.zn.zn-pn .zn-p3k + .zn-p3row{margin-top:8px}
+body.zn.zn-pn .zn-p3row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.14)}
+body.zn.zn-pn .zn-p3n{width:28px;height:28px;flex:none;border-radius:50%;background:#D6EC63;color:#2B3307 !important;display:flex;align-items:center;justify-content:center;font:700 13px 'Plus Jakarta Sans',sans-serif}
+body.zn.zn-pn .zn-p3n.open{background:transparent;border:1px dashed rgba(255,255,255,.5);color:#F7F3FF !important;opacity:.7;box-sizing:border-box}
+body.zn.zn-pn .zn-ptx{flex:1;min-width:0;min-height:36px;display:flex;flex-direction:column;justify-content:center;background:none;border:0;padding:0;margin:0;text-align:left;color:inherit;font:inherit}
+body.zn.zn-pn button.zn-ptx{cursor:pointer}
+body.zn.zn-pn .zn-ptx b{display:block;font:600 15px/1.3 'Plus Jakarta Sans',sans-serif}
+body.zn.zn-pn .zn-ptx span{font-size:12px;opacity:.8}
+body.zn.zn-pn .zn-p3row.open .zn-ptx b{font-weight:500;opacity:.7}
+body.zn.zn-pn .zn-ppick{margin-top:12px}
+body.zn.zn-pn .zn-prail{display:flex;gap:10px;align-items:stretch;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px 2px;scroll-snap-type:x proximity}
+body.zn.zn-pn .zn-prail::-webkit-scrollbar{display:none}
+body.zn.zn-pn .zn-pinv{flex:none;width:150px;min-height:164px;box-sizing:border-box;border:0;border-radius:18px;padding:14px;background:rgba(255,255,255,.12);color:#F7F3FF !important;display:flex;flex-direction:column;justify-content:space-between;gap:8px;text-align:left;font:inherit;cursor:pointer;scroll-snap-align:start}
+body.zn.zn-pn .zn-pinv small{font:700 11px/1.25 'Plus Jakarta Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#FFD3E6 !important}
+body.zn.zn-pn .zn-pinv b{font:500 17px/1.25 Fraunces,Georgia,serif;color:#F7F3FF !important}
+body.zn.zn-pn .zn-pinv span{font-size:12px;opacity:.85;color:#F7F3FF !important}
+body.zn.zn-pn .zn-pinv.done{opacity:.55}
+body.zn.zn-pn .zn-phbtn{min-height:30px;padding:0 12px;border-radius:999px;border:0;background:rgba(61,35,4,.16);font:600 12.5px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+body.zn.zn-pn .zn-psb{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:8px;align-items:center;font:600 16px 'Plus Jakarta Sans',sans-serif}
+body.zn.zn-pn .zn-psbt{display:flex;align-items:center;gap:8px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.zn.zn-pn .zn-psbt i{width:10px;height:10px;flex:none;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+body.zn.zn-pn .zn-psb b{font:600 22px/1 Fraunces,Georgia,serif;text-align:right}
+body.zn.zn-pn .zn-psb .dim{opacity:.8}
+body.zn.zn-pn .zn-psb b.hid{opacity:.45}
+body.zn.zn-pn .zn-pgs{margin:10px 0 0;font-size:12.5px;opacity:.8}
+body.zn.zn-pn .zn-plist{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:10px;font-size:13.5px}
+body.zn.zn-pn .zn-p3k + .zn-plist{margin-top:10px}
+body.zn.zn-pn .zn-plist span:nth-child(odd){min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.zn.zn-pn .zn-plist span:nth-child(even){text-align:right;white-space:nowrap;opacity:.72}
+body.zn.zn-pn .zn-plist .zn-pnx{opacity:.72}
+/* Nov 18: the tab bar's selected pill and the + use the nav colours from the night mockups, in every mode, so the phone bar and the desktop nav match */
+body.zn.zn-night .bottom .zn-fab.zn-fab-mid{border-color:#1F2340 !important}
+body.zn.zn-night .bottom{background:rgba(18,16,40,.9) !important}
+/* Nov 18: Plan's day, things that share time sit side by side in one row */
+body.zn.zn-night .zn-rlapn{color:#FFB4A6 !important}
+/* Nov 18: night hybrid, desktop (parity with the phone's layout A in hybrid colour; Claire's pick from the Desktop night mockup).
+   The band is the one loud card; the columns' header strips run violet, magenta, pink, amber left to right with a wash of the same hue. */
+body.zn #znD2.znd-night .znd-bandcard.znd-bandnight{color:#F7F3FF;background:linear-gradient(120deg,rgba(34,214,255,.45) 0%,rgba(110,96,255,.55) 50%,rgba(170,80,255,.42) 100%),#0A0A1C;border:1px solid rgba(255,255,255,.18);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+body.zn #znD2.znd-night .znd-bandnight .znd-line{margin:12px 0 0;font:500 13.5px/1.4 'Plus Jakarta Sans',sans-serif;opacity:.88}
+body.zn #znD2.znd-night .znd-bandnight .znd-nexts{opacity:.8}
+/* the strip: an overlap lane (day and night), and at night the blocks are coloured by what they are */
+body.zn #znD2.znd-night .znd-tick{border-left-color:rgba(255,255,255,.14)}
+body.zn #znD2.znd-night .znd-blk.znd-k-work{background:#AFD6F2 !important;color:#13263A}
+body.zn #znD2.znd-night .znd-blk.znd-k-birdie{background:#8CE6BE !important;color:#0F3A2A}
+body.zn #znD2.znd-night .znd-blk.znd-k-us{background:#FFA3CB !important;color:#4A0F28}
+body.zn #znD2.znd-night .znd-blk.znd-k-you{background:#C4B5FF !important;color:#1D1650}
+body.zn #znD2.znd-night .znd-blk.znd-k-focus{background:#D6EC63 !important;color:#2B3307}
+body.zn #znD2.znd-night .znd-blk.znd-lap{outline-color:#FF9C8A}
+body.zn #znD2.znd-night .znd-blk.znd-open{background:transparent;border:1.5px dashed rgba(228,245,154,.6);color:rgba(247,243,255,.85)}
+body.zn #znD2.znd-night button.znd-blk:hover{filter:brightness(1.06);box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)}
+/* the columns */
+body.zn #znD2.znd-night .znd-card.znd-violet{background:linear-gradient(170deg,rgba(120,106,255,.26),rgba(120,106,255,.08)),#0A0A1C !important;border:1px solid rgba(120,106,255,.4) !important}
+body.zn #znD2.znd-night .znd-card.znd-magenta{background:linear-gradient(170deg,rgba(214,74,255,.28),rgba(214,74,255,.09)),#0A0A1C !important;border:1px solid rgba(214,74,255,.42) !important}
+body.zn #znD2.znd-night .znd-card.znd-pink{background:linear-gradient(170deg,rgba(255,84,150,.24),rgba(255,84,150,.08)),#0A0A1C !important;border:1px solid rgba(255,84,150,.4) !important}
+body.zn #znD2.znd-night .znd-card.znd-amber,body.zn #znD2.znd-night .znd-slot > .zn-card.zn-pgame{background:linear-gradient(170deg,rgba(255,176,66,.24),rgba(255,176,66,.07)),#0A0A1C !important;border:1px solid rgba(255,176,66,.4) !important}
+body.zn #znD2.znd-night .znd-violet > .znd-h{background:#A99BFF;color:#1D1650}
+body.zn #znD2.znd-night .znd-magenta > .znd-h{background:#E59BFF;color:#3A0F4A}
+body.zn #znD2.znd-night .znd-pink > .znd-h{background:#FF9FC6;color:#4A0F28}
+body.zn #znD2.znd-night .znd-amber > .znd-h{background:#FFC27A;color:#3D2304}
+body.zn #znD2.znd-night .znd-violet .zn-pill.zn-dark,body.zn #znD2.znd-night .znd-magenta .zn-pill.zn-dark,body.zn #znD2.znd-night .znd-pink .zn-pill.zn-dark,body.zn #znD2.znd-night .znd-amber .zn-pill.zn-dark{background:#F7F3FF !important;color:#1F2340 !important}
+body.zn #znD2.znd-night .znd-violet .znd-tn{background:#D6EC63;color:#2B3307}
+body.zn #znD2.znd-night .znd-violet .znd-tslot-empty .znd-tn{background:transparent;border:1px dashed rgba(255,255,255,.5);color:rgba(247,243,255,.7)}
+/* Your teams at night: the phone's scoreboard card in the amber column */
+body.zn #znD2.znd-night .znd-slot > .zn-card.zn-pgame{padding:0 0 14px !important;border-radius:22px !important;overflow:hidden;box-shadow:none !important;color:#F7F3FF}
+/* on the day: chips and tags on an event that has notes */
+body.zn-night .znb-row .zm-from{color:#D9CBFF}
+/* the bar above the tab bar (day: ink with a gold Stop; night: light with an ink Stop, because ink disappears on the night sky) */
+body.zn-night .zm-bar{background:#F3EEFF;color:#1F2340;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+body.zn-night .zm-bsub{color:#4A4762}
+body.zn-night .zm-bstop{background:#1F2340;color:#F3EEFF}
+/* Nov 20: Us projects, step 1 (the Us card, board 1A and weekend board 10; the project page, board 2A). Reading only. */
+body.zn.zn-night .zn-pjhead h2{ color:#F3EEFF; }
+/* night (board 8): dark glass card, a lavender strip on top, light ink; pastel chips keep dark ink */
+body.zn.zn-night .zn-card.zn-pjc,body.zn.zn-night .zn-card.zn-pjc.zn-pjwk{ background:rgba(169,155,255,.16) !important; border:1px solid rgba(255,255,255,.18); }
+body.zn.zn-night .zn-pjc,body.zn.zn-night .zn-pjc *{ color:#F7F3FF !important; }
+body.zn.zn-night .zn-pjc .zn-pjtop{ background:#A99BFF; margin:-18px -18px 0; padding:10px 16px; border-radius:21px 21px 0 0; }
+body.zn.zn-night .zn-pjc .zn-pjtop .zn-pjk,body.zn.zn-night .zn-pjc .zn-pjdate *,body.zn.zn-night .zn-pjc .zn-pjchip,body.zn.zn-night .zn-pjc .zn-pjlime,body.zn.zn-night .zn-pjc .zn-pjwho i.v{ color:#0A0A1C !important; }
+body.zn.zn-night .zn-pjc .zn-pjwho i.c{ color:#D6EC63 !important; background:#0A0A1C; }
+body.zn.zn-night .zn-pjc .zn-pjwho i+i{ border-color:#A99BFF; }
+body.zn.zn-night .zn-pjc .zn-pjtile{ background:rgba(255,255,255,.1); }
+body.zn.zn-night .zn-pjc .zn-pjdate{ background:#7FE6FF; }
+body.zn.zn-night .zn-pjc .zn-pjring{ border-color:#F7F3FF; }
+body.zn.zn-night .zn-pjc .zn-pjbtr{ background:rgba(255,255,255,.18); }
+body.zn.zn-night .zn-pjc .zn-pjbtr i{ background:#A99BFF; }
+body.zn.zn-night .zn-pjc .zn-pjtx small,body.zn.zn-night .zn-pjc .zn-pjtx > span,body.zn.zn-night .zn-pjc .zn-pjmoment small,body.zn.zn-night .zn-pjc .zn-pjfoot,body.zn.zn-night .zn-pjc .zn-pjbar:not(.now) .zn-pjbl{ color:rgba(247,243,255,.8) !important; }
+body.zn.zn-night .zn-pjc .zn-pjchip.ink{ background:rgba(255,255,255,.16); color:#F7F3FF !important; }
+body.zn.zn-night .zn-pjc .zn-pjmoment u{ color:#C9BEFF !important; }
+/* Nov 21: Us projects, step 3 (the New project sheet, board 7, and Project settings, board 6). Setting rows, toggle chips, swatches, the Save bar, Wrapping up. */
+body.zn.zn-night .zn-pjnewb{ background:#A99BFF; color:#0A0A1C; }
+body.zn.zn-night .zn-pjwrap > .zn-pjfoot{ color:rgba(247,243,255,.8); }
+/* night (board 9): the project page and the visit page go dark; forms opened from them keep the app's light night sheets */
+body.zn.zn-night .sheet.read:has(> .zn-pjdark){ background:linear-gradient(165deg,#0A0A1C 0%,#0A0A1C 30%,#1D1650 42%,#3A0F4A 50%,#4A0F28 56%,#0A0A1C 68%,#0A0A1C 100%) !important; color:#F7F3FF !important; }
+body.zn.zn-night .sheet.read:has(> .zn-pjdark) .shead{ background:transparent !important; }
+body.zn.zn-night .sheet.read:has(> .zn-pjdark) .shead .k{ color:#D9CBFF !important; }
+body.zn.zn-night .sheet.read:has(> .zn-pjdark) .shx{ background:rgba(255,255,255,.14) !important; color:#F7F3FF !important; }
+body.zn.zn-night .zn-pjdark,body.zn.zn-night .zn-pjdark *{ color:#F7F3FF; }
+body.zn.zn-night .zn-pjdark .zn-pjhero{ background:linear-gradient(150deg,rgba(34,214,255,.5),rgba(110,96,255,.55)),#0A0A1C; border:1px solid rgba(255,255,255,.18); }
+body.zn.zn-night .zn-pjmain .zn-pjhero .zn-pjmem,body.zn.zn-night .zn-pjmain .zn-pjhero .zn-pjadd{ display:none; }
+body.zn.zn-night .zn-pjdark .zn-pjgear{ background:rgba(255,255,255,.14); }
+body.zn.zn-night .zn-pjdark .zn-pjtrail{ background:rgba(10,10,28,.55); }
+body.zn.zn-night .zn-pjdark .zn-pjch{ color:#7FE6FF; }
+body.zn.zn-night .zn-pjdark .zn-pjch.alt{ color:#FF9FC6; }
+body.zn.zn-night .zn-pjdark .zn-pjrail i{ border-color:rgba(247,243,255,.6); }
+body.zn.zn-night .zn-pjdark .zn-pjrail u{ background:rgba(247,243,255,.25); }
+body.zn.zn-night .zn-pjdark .zn-pjms.done .zn-pjrail i{ background:#7FE6FF; border-color:#7FE6FF; color:#0A0A1C; }
+body.zn.zn-night .zn-pjdark .zn-pjms.done .zn-pjrail u{ background:#7FE6FF; }
+body.zn.zn-night .zn-pjdark .zn-pjms.here .zn-pjrail i{ background:#FFF6CF; border-color:#FFF6CF; box-shadow:0 0 0 5px rgba(255,246,207,.3),0 0 18px 4px rgba(255,246,207,.55); }
+body.zn.zn-night .zn-pjdark .zn-pjmtx small{ color:#FFF6CF; }
+body.zn.zn-night .zn-pjdark .zn-pjms.last:not(.done):not(.here) .zn-pjrail i{ background:#FF9FC6; border-color:#FF9FC6; }
+body.zn.zn-night .zn-pjdark .zn-pjmtx span,body.zn.zn-night .zn-pjdark .zn-pjnone,body.zn.zn-night .zn-pjdark .zn-pjtx > span,body.zn.zn-night .zn-pjdark .zn-pjupd small,body.zn.zn-night .zn-pjdark .zn-pjbody,body.zn.zn-night .zn-pjdark .zn-pjhint,body.zn.zn-night .zn-pjdark .zn-pjmini span,body.zn.zn-night .zn-pjdark .zn-pjreply small,body.zn.zn-night .zn-pjdark .zn-pjfoot,body.zn.zn-night .zn-pjdark .zn-pjvqrow > div > span,body.zn.zn-night .zn-pjdark .zn-pjvstep span{ color:rgba(247,243,255,.8); }
+body.zn.zn-night .zn-pjdark .zn-pjmsadd{ color:#C9BEFF; }
+body.zn.zn-night .zn-pjdark .zn-pjsec{ background:rgba(255,255,255,.07); box-shadow:none; border:1px solid rgba(255,255,255,.14); }
+body.zn.zn-night .zn-pjdark .zn-pjsh,body.zn.zn-night .zn-pjdark .zn-pjsh *{ color:#0A0A1C; }
+body.zn.zn-night .zn-pjdark [data-k="steps"]{ background:rgba(169,155,255,.16); }
+body.zn.zn-night .zn-pjdark [data-k="steps"] .zn-pjsh{ background:#A99BFF !important; }
+body.zn.zn-night .zn-pjdark [data-k="visits"]{ background:rgba(229,155,255,.14); }
+body.zn.zn-night .zn-pjdark [data-k="visits"] .zn-pjsh{ background:#E59BFF !important; }
+body.zn.zn-night .zn-pjdark [data-k="updates"],body.zn.zn-night .zn-pjdark [data-k="yours"]{ background:rgba(255,159,198,.14); }
+body.zn.zn-night .zn-pjdark [data-k="updates"] .zn-pjsh,body.zn.zn-night .zn-pjdark [data-k="yours"] .zn-pjsh{ background:#FF9FC6 !important; }
+body.zn.zn-night .zn-pjdark [data-k="paperwork"]{ background:rgba(255,246,207,.1); }
+body.zn.zn-night .zn-pjdark [data-k="paperwork"] .zn-pjsh{ background:#FFF6CF !important; }
+body.zn.zn-night .zn-pjdark [data-k="ask"],body.zn.zn-night .zn-pjdark [data-k="questions"]{ background:rgba(255,226,122,.1); }
+body.zn.zn-night .zn-pjdark [data-k="ask"] .zn-pjsh,body.zn.zn-night .zn-pjdark [data-k="questions"] .zn-pjsh{ background:#FFE27A !important; }
+body.zn.zn-night .zn-pjdark [data-k="nextvisit"] .zn-pjsh{ background:#7FE6FF !important; }
+body.zn.zn-night .zn-pjdark .zn-pjrow2,body.zn.zn-night .zn-pjdark .zn-pjupd,body.zn.zn-night .zn-pjdark .zn-pjvqrow{ border-bottom-color:rgba(255,255,255,.12); }
+body.zn.zn-night .zn-pjdark .zn-pjring{ border-color:#F7F3FF; }
+body.zn.zn-night .zn-pjdark .zn-pjchip{ background:rgba(255,255,255,.16); }
+body.zn.zn-night .zn-pjdark .zn-pjchip.peach,body.zn.zn-night .zn-pjdark .zn-pjchip.coral,body.zn.zn-night .zn-pjdark .zn-pjchip.zn-pjhrt{ background:#FF9FC6; color:#0A0A1C; }
+body.zn.zn-night .zn-pjdark .zn-pjchip.lav{ background:#7FE6FF; color:#0A0A1C; }
+body.zn.zn-night .zn-pjdark .zn-pjchip.yellow{ background:#FFF6CF; color:#0A0A1C; }
+body.zn.zn-night .zn-pjdark .zn-pjchip.lime,body.zn.zn-night .zn-pjdark .zn-pjms > .zn-pjchip{ background:#E4F59A; color:#0A0A1C; }
+body.zn.zn-night .zn-pjdark .zn-pjchip.mint{ background:#A6DEC5; color:#0A0A1C; }
+body.zn.zn-night .zn-pjdark .zn-pjchip.ink{ background:rgba(255,255,255,.16); color:#F7F3FF; }
+body.zn.zn-night .zn-pjdark .zn-pjchip.zn-pjrecc{ background:#F7F3FF; color:#0A0A1C; }
+body.zn.zn-night .zn-pjdark [data-k="visits"] .zn-pjdate{ background:#E59BFF; }
+body.zn.zn-night .zn-pjdark .zn-pjdate *{ color:#0A0A1C; }
+body.zn.zn-night .zn-pjdark .zn-pjupd.held{ background:rgba(255,246,207,.12); border-color:rgba(255,255,255,.4); }
+body.zn.zn-night .zn-pjdark .zn-pjheld .zn-pill.zn-dark{ background:#FFF6CF; color:#0A0A1C; }
+body.zn.zn-night .zn-pjdark .zn-pjav.c{ background:#0A0A1C; color:#D6EC63; box-shadow:0 0 0 1px rgba(255,255,255,.3); }
+body.zn.zn-night .zn-pjdark .zn-pjav.v{ color:#0A0A1C; }
+body.zn.zn-night .zn-pjdark .zn-pjav.a{ color:#0A0A1C; }
+body.zn.zn-night .zn-pjdark .zn-pjqacts .zn-pjchip:not(.lime){ background:rgba(255,255,255,.12); color:#F7F3FF; }
+body.zn.zn-night .zn-pjdark .zn-pjqacts .zn-pjchip.lime{ color:#0A0A1C; }
+body.zn.zn-night .zn-pjdark .zn-pjbtn{ background:#E4F59A; border-color:#E4F59A; color:#0A0A1C; }
+body.zn.zn-night .zn-pjdark .zn-pjbtn.ghost{ background:transparent; border-color:#F7F3FF; color:#F7F3FF; }
+body.zn.zn-night .zn-pjdark .zn-pjbtn.pink{ background:#FF9FC6; border-color:#FF9FC6; color:#0A0A1C; }
+body.zn.zn-night .zn-pjdark .zn-pjreplies{ border-left-color:rgba(255,255,255,.25); }
+body.zn.zn-night .zn-pjdark .zn-pjmini{ background:rgba(255,255,255,.08); box-shadow:0 0 0 1px rgba(255,255,255,.14); }
+body.zn.zn-night .zn-pjdark .zn-pjshadd{ color:#0A0A1C; }
+body.zn.zn-night .zn-pjdark .field{ background:rgba(255,255,255,.1) !important; color:#F7F3FF !important; border:1px solid rgba(255,255,255,.28) !important; }
+body.zn.zn-night .zn-pjdark .field::placeholder{ color:rgba(247,243,255,.6) !important; }
+body.zn.zn-night .sheet.read .zn-pjdark .btn{ background:#E4F59A !important; color:#0A0A1C !important; }
+body.zn.zn-night .sheet.read .zn-pjdark p,body.zn.zn-night .sheet.read .zn-pjdark li,body.zn.zn-night .sheet.read .zn-pjdark li b,body.zn.zn-night .sheet.read .zn-pjdark li span,body.zn.zn-night .sheet.read .zn-pjdark .zn-pjdth h3,body.zn.zn-night .sheet.read .zn-pjdark .zn-pjvrev h3,body.zn.zn-night .sheet.read .zn-pjdark h1{ color:#F7F3FF !important; }
+body.zn.zn-night .sheet.read .zn-pjdark p.zn-pjnone,body.zn.zn-night .sheet.read .zn-pjdark p.zn-pjhint,body.zn.zn-night .sheet.read .zn-pjdark p.zn-pjfoot{ color:rgba(247,243,255,.8) !important; }
+body.zn.zn-night .sheet.read .zn-pjdark .zn-pjheld .zn-pill.zn-dark{ background:#FFF6CF !important; color:#0A0A1C !important; }
+body.zn.zn-night .zn-pjmain .zn-pjfab{ display:flex; position:sticky; bottom:16px; align-self:flex-end; width:60px; height:60px; margin-top:-8px; border-radius:999px; border:0; background:#E4F59A; color:#0A0A1C; font:500 30px/1 'Plus Jakarta Sans',sans-serif; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 8px 24px rgba(0,0,0,.45); z-index:3; }
+body.zn.zn-night .zn-pjmain .zn-pjfab:focus-visible{ outline:3px solid #7FE6FF; outline-offset:3px; }
+/* the visit page at night (undrawn: board 9's treatment) */
+body.zn.zn-night .zn-pjdark .zn-pjvhero{ background:linear-gradient(150deg,rgba(34,214,255,.45),rgba(229,155,255,.45)),#0A0A1C; border:1px solid rgba(255,255,255,.18); }
+body.zn.zn-night .zn-pjdark .zn-pjvchip,body.zn.zn-night .zn-pjdark .zn-pjvchip *{ color:#0A0A1C; }
+body.zn.zn-night .zn-pjdark .zn-pjvgo .zn-pjchip.ink{ background:#E4F59A; color:#0A0A1C; }
+body.zn.zn-night .zn-pjdark .zn-pjvgo .zn-pjchip.off{ background:rgba(255,255,255,.1); }
+body.zn.zn-night .zn-pjdark .zn-pjvadd{ background:#F7F3FF; color:#0A0A1C; }
+body.zn.zn-night .zn-pjdark .zn-pjrec{ background:#F7F3FF; }
+body.zn.zn-night .zn-pjdark .zn-pjrec,body.zn.zn-night .zn-pjdark .zn-pjrec span{ color:#0A0A1C; }
+body.zn.zn-night .zn-pjdark .zn-pjvrev{ background:rgba(255,255,255,.07); }
+/* wide (board 12): the project page fills the screen in three columns; sheets opened on top of it stay the usual size */
+@media (min-width:1200px) {
+body.zn.zn-night .zn-pjdark .zn-pjdtrail{ background:linear-gradient(150deg,rgba(34,214,255,.5),rgba(110,96,255,.55)),#0A0A1C; border:1px solid rgba(255,255,255,.18); }
+body.zn.zn-night .zn-pjdark .zn-pjdk{ color:rgba(247,243,255,.8); }
+body.zn.zn-night .zn-pjdark .zn-pjdhead .zn-pjmem{ background:rgba(255,255,255,.14); } }
+body.zn.zn-night .zn-pjdark .zn-pjnvl,body.zn.zn-night .zn-pjdark .zn-pjnvt span{ color:rgba(247,243,255,.8); }
+/* Nov 23: Us projects, step 5 (Plan › Projects, board 13B): a record's row keeps the List counts as chips; Ours rows show who is on it. */
+body.zn.zn-night #znPlan .zn-prowpj .zn-pjrc{ background:rgba(255,255,255,.14); }
+body.zn.zn-night #znPlan .zn-prowpj .zn-pjrc.q{ background:#FFE27A; color:#0A0A1C; }
+body.zn.zn-night #znPlan .zn-prowpj .zn-pjrc.v{ background:#AFD6F2; color:#0A0A1C; }
+body.zn.zn-night #znPlan .zn-prowpj .zn-pjrc.late{ background:#FFC2A1; color:#0A0A1C; }
+body.zn.zn-night #znPlan .zn-prowpj .zn-pjwho i.c{ background:#0A0A1C; color:#D6EC63; }
+body.zn.zn-night #znPlan .zn-prowpj .zn-pjwho i.v{ color:#0A0A1C; }
+body.zn.zn-night .zn-prowpj .zn-pjwho i+i{ border-color:#1B1E3A; }
