@@ -164,7 +164,7 @@ Deno.serve(async (req) => {
       const g = j?.json; if (!r.ok || !j?.ok || !g || typeof g !== "object") return json({ ok: false, error: "the draft didn't come back. Try again?" }, 502);
       const dt = (v: unknown) => isDate(v) && String(v) >= d0 ? String(v) : null;
       const kind = kinds.some((k: any) => k.id === g.kind) ? g.kind : (kinds.find((k: any) => k.id === "blank")?.id || kinds[0].id);
-      const tr = cleanTrail((Array.isArray(g.trail) ? g.trail : []).slice(0, 6).map((c: any) => ({ title: c?.title, milestones: (Array.isArray(c?.milestones) ? c.milestones : []).slice(0, 6).map((m: any) => ({ title: m?.title, date: dt(m?.date) })) })).filter((c: any) => line(c.title, 80)));
+      const tr = cleanTrail((Array.isArray(g.trail) ? g.trail : []).slice(0, 6).map((c: any) => ({ title: c?.title, milestones: (Array.isArray(c?.milestones) ? c.milestones : []).slice(0, 6).map((m: any) => ({ title: m?.title, date: dt(m?.date) })).filter((m: any) => line(m.title, 120)) })).filter((c: any) => line(c.title, 80)));
       const steps = (Array.isArray(g.steps) ? g.steps : []).slice(0, 6).map((x: any) => ({ title: line(x?.title, 120), due: dt(x?.due) })).filter((x: any) => x.title);
       const questions = (Array.isArray(g.questions) ? g.questions : []).slice(0, 6).map((q: any) => line(q, 200)).filter(Boolean);
       return json({ ok: true, draft: { name: line(g.name, 80), kind, target_date: dt(g.target_date), trail: typeof tr === "string" ? [] : tr, steps, questions } });
