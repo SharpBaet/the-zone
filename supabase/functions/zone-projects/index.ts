@@ -1,4 +1,7 @@
-// zone-projects v2 (Nov 20 2026, "Us projects" build chat; v2: a partial sections list no longer switches the others off): the standard project record, for Mine and Ours projects.
+// zone-projects v3 (Dec 1 2026, Us projects step 9): after an add the other members can see (in an "ours" project whose speak.notify is on),
+// the other members are told through zone-notify ?part=project, in the background, so the answer is not held up. Told: a shared update or
+// a reply (not a held one, and not a heart), and a new visit, question or paper. A held update tells them when its writer shares it.
+// v2 (Nov 20 2026, "Us projects" build chat; v2: a partial sections list no longer switches the others off): the standard project record, for Mine and Ours projects.
 // Tables: zone_project_kinds (kinds are rows, so "save as a kind" needs no build), zone_projects (one record per project),
 // zone_project_trail (chapters, and milestones under them), zone_project_items (every other section: visits, updates,
 // paperwork, questions, people, costs, notes, and any kind-specific section such as packing).
@@ -85,6 +88,19 @@ function cleanTrail(input: unknown): { title: string; milestones: { title: strin
     out.push({ title, milestones: ms }); }
   let here = 0; for (const c of out) for (const m of c.milestones) if (m.state === "here" && ++here > 1) m.state = "upcoming";
   return out;
+}
+
+// v3: tell the other members of an "ours" project about something they can now see (zone-notify decides by each person's "projects" switch)
+const TELL = new Set(["updates", "visits", "questions", "paperwork"]);
+function tell(sb: any, key: string, p: any, by: string, r: any) {
+  try {
+    if (!key || p.whose !== "ours" || p.speak?.notify === false || !TELL.has(r.section)) return;
+    if (r.section === "updates" && (r.status !== "shared" || r.data?.kind === "heart")) return;
+    const to = (p.members || []).filter((m: string) => m !== by); if (!to.length) return;
+    const job = (async () => { for (const person of to) { try { await fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/zone-notify?part=project`, { method: "POST", headers: { "Content-Type": "application/json", "x-zone-key": key }, body: JSON.stringify({ person, by, project: { id: p.id, name: p.name }, item: { id: r.id, section: r.section, title: r.title || "", body: r.body || "", date: r.date || null, start_at: r.start_at || null, reply: !!r.link_id && r.section === "updates" } }) }); } catch { /* a missed push is not a failed write */ } } })();
+    // @ts-ignore EdgeRuntime exists on Supabase
+    if (typeof EdgeRuntime !== "undefined") EdgeRuntime.waitUntil(job);
+  } catch { /* never fail the write */ }
 }
 
 Deno.serve(async (req) => {
@@ -223,13 +239,13 @@ Deno.serve(async (req) => {
       const up = await itemFields(p, section, null); if (typeof up === "string") return bad(up); if (!up.title && !up.body) return bad("title or body?");
       const row: any = { ...up, project_id: p.id, section, by: person, source: ["app", "ring", "mail", "visit", "alice"].includes(b.source) ? b.source : "app" };
       if (section === "updates") { const held = b.share === true ? false : b.share === false ? true : !!p.speak?.hold_updates; row.status = held ? "held" : "shared"; row.shared_at = held ? null : new Date().toISOString(); }
-      const { data, error } = await sb.from("zone_project_items").insert(row).select(I_COLS).single(); if (error) return fail(error); return json({ ok: true, item: data }); }
+      const { data, error } = await sb.from("zone_project_items").insert(row).select(I_COLS).single(); if (error) return fail(error); tell(sb, KEY, p, person, data); /* v3 */ return json({ ok: true, item: data }); }
 
     if (part === "item_set" || part === "item_remove" || part === "share") { if (!isId(b.id)) return bad("id?");
       const { data: r } = await sb.from("zone_project_items").select(I_COLS).eq("id", b.id).maybeSingle(); const p = r ? await load(r.project_id) : null; if (!r || !p || (r.status === "held" && r.by !== person)) return bad("not found", 404);
       if (part === "item_remove") { const { error } = await sb.from("zone_project_items").delete().eq("id", r.id); if (error) return fail(error); return json({ ok: true, removed: r.id }); }
       if (part === "share") { if (r.section !== "updates") return bad("only updates are shared"); if (r.by !== person) return bad("only its writer can share an update", 403); if (r.status !== "held") return json({ ok: true, already: true, item: r });
-        const now = new Date().toISOString(); const { data, error } = await sb.from("zone_project_items").update({ status: "shared", shared_at: now, updated_at: now }).eq("id", r.id).eq("status", "held").select(I_COLS).single(); if (error) return fail(error); return json({ ok: true, already: false, item: data }); }
+        const now = new Date().toISOString(); const { data, error } = await sb.from("zone_project_items").update({ status: "shared", shared_at: now, updated_at: now }).eq("id", r.id).eq("status", "held").select(I_COLS).single(); if (error) return fail(error); tell(sb, KEY, p, person, data); /* v3 */ return json({ ok: true, already: false, item: data }); }
       if (r.section === "updates" && r.by !== person) return bad("only its writer can change an update", 403);
       const up = await itemFields(p, r.section, r); if (typeof up === "string") return bad(up); if (!Object.keys(up).length) return bad("nothing to change");
       if ((has(up, "title") ? up.title : r.title) === "" && (has(up, "body") ? up.body : r.body) === "") return bad("title or body?");

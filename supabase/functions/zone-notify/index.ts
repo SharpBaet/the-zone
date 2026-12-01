@@ -1,4 +1,8 @@
-// zone-notify v5 (Nov 12: no meeting reminder for a work-calendar block of four hours or more — all-day office hours, a hold; Claire's backdrop rule. The line stays on Work Week; only the push is skipped.
+// zone-notify v7 (Dec 1, Us projects step 9): projects. ?part=project (x-zone-key, sent by zone-projects v3) { person, by, project:{id,name}, item:{...} }
+// pushes "<by> added to <project>" to that person, on their "projects" switch, at most once an hour per project, and opens the project
+// (index.html#pj-<id>). The tick adds: 18:00-18:20, one push for each visit tomorrow in a project the person is on (active, visits switched on,
+// speak.notify on), with its time and the open questions linked to it, opening that visit (#pj-<id>.v-<visit id>). Held updates are never read.
+// v5 (Nov 12: no meeting reminder for a work-calendar block of four hours or more — all-day office hours, a hold; Claire's backdrop rule. The line stays on Work Week; only the push is skipped.
 // v4 Nov 9: plan — at 20:00-20:20 on nights before a weekday, if tomorrow's Top 3 isn't picked, one push that opens the app at
 // #plan-tomorrow (the evening ritual sheet); switch key "plan". v3 Nov 2: prep — the morning "Your Zone is ready" adds "· Prep ready for N meetings" when Alice prepped today's meetings
 // (zone_prep, kind event), and a meeting reminder for a prepped meeting ends "· prep ready"; v2 Oct 31: birdie — at 18:30-18:50, if Birdie's dinner isn't logged by either of them (Claire's Birdie Meals or the shared
@@ -54,13 +58,37 @@ async function birdieDinnerOwed(date: string): Promise<boolean> {
   try { const r = await fetch(`https://api.notion.com/v1/databases/${SETTINGS_DB}/query`, { method: "POST", headers: NH(), body: JSON.stringify({ filter: { property: "Setting", title: { equals: "BirdieToday" } }, page_size: 1 }) }); const j = await r.json(); const v = txt(j.results?.[0]?.properties?.Value); if (v.split(/\n+/).some((l: string) => l.startsWith(`${date}|dinner|`))) return false; } catch { /* */ }
   return true;
 }
+// v7: tomorrow's visits for one person (projects they are on, active, visits on, notify on), with open questions per visit
+async function visitsTomorrow(person: string, tom: string) {
+  const { data: ps } = await sb.from("zone_projects").select("id,name,sections,speak,status,members").contains("members", [person]).eq("status", "active");
+  const live = (ps || []).filter((p: any) => p.speak?.notify !== false && (p.sections || []).some((s: any) => s.key === "visits" && s.on)); if (!live.length) return [];
+  const { data: vs } = await sb.from("zone_project_items").select("id,project_id,title,date,start_at,status").in("project_id", live.map((p: any) => p.id)).eq("section", "visits").eq("date", tom);
+  const out: any[] = [];
+  for (const v of vs || []) { if (v.status === "cancelled" || v.status === "done") continue; const p = live.find((x: any) => x.id === v.project_id); const qon = (p.sections || []).some((s: any) => s.key === "questions" && s.on);
+    let qs = 0; if (qon) { const { count } = await sb.from("zone_project_items").select("id", { count: "exact", head: true }).eq("section", "questions").eq("link_id", v.id).eq("status", "open"); qs = count || 0; }
+    out.push({ p, v, qs }); }
+  return out;
+}
+const cap = (s: string) => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+async function projectPush(b: any) {
+  const person = String(b.person || ""), by = String(b.by || ""), p = b.project || {}, it = b.item || {}; if (!LOGS[person] || !p.id || person === by) return { ok: false, error: "bad project push" };
+  const sw = await switches(person); if (sw.projects === false) return { ok: true, skipped: "switched off" };
+  const { date } = nowCT(); const hour = new Date().toISOString().slice(0, 13); if (!(await once(person, date, `pj:${p.id}:${hour}`))) return { ok: true, skipped: "already told this hour" };
+  const what = it.section === "updates" ? (it.reply ? "replied" : "shared an update") : it.section === "visits" ? "added a visit" : it.section === "questions" ? "added a question" : "added a paper";
+  let body = String(it.body || it.title || "").replace(/\s+/g, " ").trim(); if (it.section === "visits" && it.date) { const d = new Date(it.date + "T12:00:00Z").toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric" }); body = `${it.title || "Visit"} · ${d}`; }
+  if (body.length > 140) body = body.slice(0, 139) + "…";
+  const n = await push(person, { title: `${cap(by)} ${what} · ${String(p.name || "a project").slice(0, 60)}`, body, url: `${APP_URL}#pj-${p.id}`, tag: `pj-${p.id}` });
+  return { ok: true, sent: n };
+}
 async function tick() {
   const { date, min } = nowCT(); const out: any = {};
   const birdieWindow = min >= 18 * 60 + 30 && min <= 18 * 60 + 50; const dinnerOwed = birdieWindow ? await birdieDinnerOwed(date) : false;
   const tomD = new Date(date + "T12:00:00Z"); tomD.setUTCDate(tomD.getUTCDate() + 1); const tomWd = tomD.getUTCDay(); const tomName = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][tomWd]; // v4
   for (const person of Object.keys(LOGS)) {
     const { count } = await sb.from("zone_push_subs").select("endpoint", { count: "exact", head: true }).eq("person", person); if (!count) { out[person] = "no devices"; continue; }
-    const sw = await switches(person); const on = (k: string) => sw[k] !== false; const row = await todayRow(person, date); if (!row) { out[person] = "no row yet"; continue; } const did: string[] = [];
+    const sw = await switches(person); const on = (k: string) => sw[k] !== false;
+    if (on("projects") && min >= 18 * 60 && min <= 18 * 60 + 20) { try { const tom = tomD.toISOString().slice(0, 10); for (const { p, v, qs } of await visitsTomorrow(person, tom)) { if (!(await once(person, date, `pjv:${v.id}`))) continue; const tm = v.start_at ? new Date(v.start_at).toLocaleTimeString("en-US", { timeZone: TZ, hour: "numeric", minute: "2-digit" }) : ""; await push(person, { title: `Tomorrow · ${String(p.name).slice(0, 60)}`, body: [String(v.title || "Visit") + (tm ? ` at ${tm}` : ""), qs ? `${qs} question${qs === 1 ? "" : "s"} ready` : "No questions yet. Add any tonight?"].join(" · "), url: `${APP_URL}#pj-${p.id}.v-${v.id}`, tag: `pjv-${v.id}` }); out[`${person}:visits`] = (out[`${person}:visits`] || 0) + 1; } } catch (e) { out[`${person}:visits`] = String((e as Error).message || e); } } // v7
+    const row = await todayRow(person, date); if (!row) { out[person] = "no row yet"; continue; } const did: string[] = [];
     const vibe = txt(row.Vibe).trim(); const water = typeof row.Water?.number === "number" ? row.Water.number : 0;
     const tomEmpty = !txt(row.Tomorrow).trim() || /^none$/i.test(txt(row.Tomorrow).trim());
     let preps: string[] = []; try { const { data } = await sb.from("zone_prep").select("title").eq("person", person).eq("date", date).eq("kind", "event"); preps = (data || []).map((x: any) => pnorm(x.title)); } catch { /* none */ } // v3
@@ -90,6 +118,7 @@ Deno.serve(async (req) => {
     if (!k?.value || req.headers.get("x-zone-key") !== k.value) return json({ error: "not allowed" }, 401);
     if (part === "send") { const person = String(body.person || ""); if (!LOGS[person]) return json({ error: "unknown person" }, 400); if (body.key) { const sw = await switches(person); if (sw[body.key] === false) return json({ ok: true, skipped: "switched off" }); } const n = await push(person, { title: String(body.title || "The Zone"), body: String(body.body || ""), url: body.url, tag: body.tag }); return json({ ok: true, sent: n }); }
     if (part === "tick") return json(await tick());
+    if (part === "project") return json(await projectPush(body)); // v7
     if (part === "dinner-check") { const { date } = nowCT(); return json({ ok: true, date, owed: await birdieDinnerOwed(date) }); } // v2: for testing
     return json({ error: "unknown part" }, 400);
   } catch (e) { return json({ ok: false, error: String((e as Error).message || e) }, 500); }
