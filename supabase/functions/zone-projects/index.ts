@@ -1,4 +1,8 @@
-// zone-projects v3 (Dec 1 2026, Us projects step 9): after an add the other members can see (in an "ours" project whose speak.notify is on),
+// zone-projects v4 (Dec 1 2026, Us projects step 8): ?part=draft { text, whose? } -> { draft: { name, kind, target_date, trail, steps, questions } }.
+// A few sentences go to zone-ai (prompt projects.draft, forced tool) with today's date and the active kinds; the answer is cleaned here
+// (kind must be an active kind, dates YYYY-MM-DD, the trail through cleanTrail) and returned. Nothing is saved: the app fills its New
+// project sheet with it, and create saves the trail as usual.
+// v3 (Dec 1 2026, Us projects step 9): after an add the other members can see (in an "ours" project whose speak.notify is on),
 // the other members are told through zone-notify ?part=project, in the background, so the answer is not held up. Told: a shared update or
 // a reply (not a held one, and not a heart), and a new visit, question or paper. A held update tells them when its writer shares it.
 // v2 (Nov 20 2026, "Us projects" build chat; v2: a partial sections list no longer switches the others off): the standard project record, for Mine and Ours projects.
@@ -12,6 +16,7 @@
 //         Or x-zone-key with { person } for jobs and tests.)
 //     ?part=kinds                                   -> { kinds }
 //     ?part=list      { done?: true }               -> { projects: [...summary] }   active and paused; done too when asked
+//     ?part=draft     { text, whose? }              -> { draft } (v4; nothing saved)
 //     ?part=get       { id }                        -> { project, trail, items, me, can_settings }
 //     ?part=create    { name, kind, whose?, colour?, target_date?, sections?, feeds?, speak?, trail?, settings_edit?, step_owner?, alice? }
 //     ?part=update    { id, ...the same fields, status? }   settings: the owner, or any member when settings_edit is "both"
@@ -142,6 +147,27 @@ Deno.serve(async (req) => {
         const q = on.includes("questions") ? its.filter((r) => r.project_id === p.id && r.section === "questions" && r.status === "open").length : 0;
         return { id: p.id, name: p.name, kind: p.kind, colour: p.colour, status: p.status, whose: p.whose, owner: p.owner, members: p.members, target_date: p.target_date, list_project: p.feeds?.list_project || p.name, speak: p.speak, here: h ? { title: h.title, date: h.date } : null, next_visit: nv ? { title: nv.title, date: nv.date, start_at: nv.start_at } : null, open_questions: q }; });
       return json({ ok: true, me: person, today: t0, projects });
+    }
+
+    if (part === "draft") { // v4
+      const text = str(b.text, 4000); if (text.length < 8) return bad("say a little more");
+      const { data: ks } = await sb.from("zone_project_kinds").select("id,name,sections").eq("active", true).order("pos", { ascending: true }).order("at", { ascending: true }); const kinds = ks || []; if (!kinds.length) return fail("no kinds");
+      const d0 = today(); const wd = new Date(d0 + "T12:00:00Z").toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long" });
+      const kindLines = kinds.map((k: any) => `- ${k.id}: ${k.name} (sections: ${(k.sections || []).filter((s: Sec) => s.on && s.key !== "trail" && s.key !== "steps").map((s: Sec) => s.label).join(", ") || "none"})`).join("\n");
+      const msg = `TODAY: ${d0} (${wd})\nWHOSE: ${b.whose === "ours" ? "ours (shared by the two of them)" : "mine (only the writer)"}\nKINDS:\n${kindLines}\n\nDESCRIPTION:\n${text}`;
+      const TOOL = { name: "project_draft", description: "The drafted project.", input_schema: { type: "object", required: ["name", "kind", "trail", "steps", "questions"], properties: {
+        name: { type: "string", description: "A short name, 2 to 6 words." }, kind: { type: "string", enum: kinds.map((k: any) => k.id) }, target_date: { type: ["string", "null"], description: "YYYY-MM-DD the project aims to be done by, or null." },
+        trail: { type: "array", maxItems: 6, items: { type: "object", required: ["title", "milestones"], properties: { title: { type: "string" }, milestones: { type: "array", maxItems: 6, items: { type: "object", required: ["title"], properties: { title: { type: "string" }, date: { type: ["string", "null"] } } } } } } },
+        steps: { type: "array", maxItems: 6, items: { type: "object", required: ["title"], properties: { title: { type: "string" }, due: { type: ["string", "null"] } } } },
+        questions: { type: "array", maxItems: 6, items: { type: "string" } } } } };
+      let r: Response, j: any; try { r = await fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/zone-ai`, { method: "POST", headers: { "Content-Type": "application/json", "x-zone-key": KEY }, body: JSON.stringify({ key: "projects.draft", person, messages: msg, tool: TOOL, max_tokens: 1500, budget_ms: 60000 }) }); j = await r.json().catch(() => ({})); } catch (e) { return fail(e); }
+      const g = j?.json; if (!r.ok || !j?.ok || !g || typeof g !== "object") return json({ ok: false, error: "the draft didn't come back. Try again?" }, 502);
+      const dt = (v: unknown) => isDate(v) && String(v) >= d0 ? String(v) : null;
+      const kind = kinds.some((k: any) => k.id === g.kind) ? g.kind : (kinds.find((k: any) => k.id === "blank")?.id || kinds[0].id);
+      const tr = cleanTrail((Array.isArray(g.trail) ? g.trail : []).slice(0, 6).map((c: any) => ({ title: c?.title, milestones: (Array.isArray(c?.milestones) ? c.milestones : []).slice(0, 6).map((m: any) => ({ title: m?.title, date: dt(m?.date) })) })).filter((c: any) => line(c.title, 80)));
+      const steps = (Array.isArray(g.steps) ? g.steps : []).slice(0, 6).map((x: any) => ({ title: line(x?.title, 120), due: dt(x?.due) })).filter((x: any) => x.title);
+      const questions = (Array.isArray(g.questions) ? g.questions : []).slice(0, 6).map((q: any) => line(q, 200)).filter(Boolean);
+      return json({ ok: true, draft: { name: line(g.name, 80), kind, target_date: dt(g.target_date), trail: typeof tr === "string" ? [] : tr, steps, questions } });
     }
 
     if (part === "get") { const p = await load(b.id); if (!p) return bad("not found", 404); return json(await view(p)); }
