@@ -1,0 +1,687 @@
+[
+ {
+  "slug": "zone-ai",
+  "version": 10,
+  "verify_jwt": false,
+  "updated_at": 1795296133114,
+  "files": [
+   "index.ts",
+   "retry.ts"
+  ],
+  "ezbr_sha256": "6e8c1b09fb0fa9fb12bfa96a353dca1593f53ad5100f4d084b8c46390e911c63"
+ },
+ {
+  "slug": "zone-api",
+  "version": 12,
+  "verify_jwt": false,
+  "updated_at": 1793402851733,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "8d788886ce8c8742f367064ec9e6b7977235be17d71bb27eeeeedae594e3bdb5"
+ },
+ {
+  "slug": "zone-ask",
+  "version": 7,
+  "verify_jwt": false,
+  "updated_at": 1793797029898,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "145601fa804f09b5c3c183ece46004632be4efcc8a84e36db3ac800b9190ab14"
+ },
+ {
+  "slug": "zone-birdie",
+  "version": 2,
+  "verify_jwt": false,
+  "updated_at": 1793489208165,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "0bb5073595112bde6269291370d82fcc0883cfa40353d99573165c3424a93d80"
+ },
+ {
+  "slug": "zone-books",
+  "version": 4,
+  "verify_jwt": false,
+  "updated_at": 1794701745821,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "5b91d4ffcf3f2202a12648ae46a5612382cdc46ec5aac30ccd1516f9e242aa73"
+ },
+ {
+  "slug": "zone-brief",
+  "version": 27,
+  "verify_jwt": false,
+  "updated_at": 1795296667491,
+  "files": [
+   "claire.ts",
+   "index.ts",
+   "jobs.ts",
+   "refresh.ts"
+  ],
+  "ezbr_sha256": "703afa7e4412d8ed1c80d5b5669a96c96bd787dce987e974b487c8479039e80f"
+ },
+ {
+  "slug": "zone-build-watch",
+  "version": 1,
+  "verify_jwt": false,
+  "updated_at": 1796089685231,
+  "files": [
+   "index.ts",
+   "rules.js"
+  ],
+  "ezbr_sha256": "ace6479c4bdf124a042082447ebf4fc837f2ffc796757e94ae1ea7a060c372fc"
+ },
+ {
+  "slug": "zone-cal",
+  "version": 6,
+  "verify_jwt": false,
+  "updated_at": 1792188329117,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "737c9d1537308bd139b30750a9e07ed6bceeb0aa27c2f684fa0dc3688cac7154"
+ },
+ {
+  "slug": "zone-calmove",
+  "version": 4,
+  "verify_jwt": false,
+  "updated_at": 1794569731353,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "b2d2419001abfd030e42ad0b10213e1188be4e129767d64d69e562c30ea922ca"
+ },
+ {
+  "slug": "zone-capture",
+  "version": 3,
+  "verify_jwt": false,
+  "updated_at": 1792502174992,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "7a70def4dc5421633139f9f905178e93c5cc5c73996e8ab1bd0c2b1ae19ceb42"
+ },
+ {
+  "slug": "zone-check",
+  "version": 9,
+  "verify_jwt": true,
+  "updated_at": 1792758213690,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "a8504183d93e341e508c68913e23afdd064b545b6a04ed1c8ab363a23ac6432e"
+ },
+ {
+  "slug": "zone-dates",
+  "version": 7,
+  "verify_jwt": true,
+  "updated_at": 1791411265690,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "ee7f8c703c2bcf498b6aaa23fb8e673d5a3a69df69edc60473d4d592d7940f41"
+ },
+ {
+  "slug": "zone-draft",
+  "version": 3,
+  "verify_jwt": false,
+  "updated_at": 1793665888485,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "69fc2a93ac02312ddc1df9e4356ce99d6e96e4512e67414b8770466401859119"
+ },
+ {
+  "slug": "zone-facts",
+  "version": 30,
+  "verify_jwt": true,
+  "updated_at": 1792176763572,
+  "files": [
+   "index.ts",
+   "library.ts",
+   "pathway.ts",
+   "sports.ts"
+  ],
+  "ezbr_sha256": "6a721f9e928df62dd7f7f1c491690919811416e236cd80ac456e30361f096161"
+ },
+ {
+  "slug": "zone-feedback",
+  "version": 5,
+  "verify_jwt": false,
+  "updated_at": 1795486246680,
+  "files": [
+   "index.ts",
+   "plan.js",
+   "stash.js"
+  ],
+  "ezbr_sha256": "c5d6e623aef277a36f97d273e753ac162fe076818e9472fc4d26e69860978d86"
+ },
+ {
+  "slug": "zone-gita",
+  "version": 11,
+  "verify_jwt": false,
+  "updated_at": 1792498898422,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "b406fff0edc7434f0a726d00347cc36298fa041d732992499a500def4bd96b3d"
+ },
+ {
+  "slug": "zone-gitawrite",
+  "version": 5,
+  "verify_jwt": false,
+  "updated_at": 1793238271478,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "32a4bc9b37c305626118af206a99cd9ea626b84a9609c701093f67bea753b6f9"
+ },
+ {
+  "slug": "zone-health",
+  "version": 5,
+  "verify_jwt": false,
+  "updated_at": 1792619276388,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "10aed3bf1e3faf269f979ab478c35b9921c3d03ed11f68f10b6e24ccf344e678"
+ },
+ {
+  "slug": "zone-history",
+  "version": 2,
+  "verify_jwt": false,
+  "updated_at": 1793400164993,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "d06d14d39af99e56784a62b372cb73a284968edef7270a72f9a6beb0f0acc79f"
+ },
+ {
+  "slug": "zone-hourly",
+  "version": 2,
+  "verify_jwt": false,
+  "updated_at": 1794747711376,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "f51312070db992e2e8224a498197cad31470786fd28645842119e9da9be23c57"
+ },
+ {
+  "slug": "zone-ics",
+  "version": 4,
+  "verify_jwt": false,
+  "updated_at": 1792416901066,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "a0ad08edcf83029e2131728256d86a3f6ab27800349bcaac337a232794ce0e00"
+ },
+ {
+  "slug": "zone-inbox",
+  "version": 19,
+  "verify_jwt": true,
+  "updated_at": 1793495531963,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "df10283159306015411447424ce3650abba973d3087bc03f5f7f28ac89a65651"
+ },
+ {
+  "slug": "zone-index",
+  "version": 18,
+  "verify_jwt": true,
+  "updated_at": 1794693618458,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "497e56184db46b739aadc870b47f15207228891c3c4499f57ed17f520a46a490"
+ },
+ {
+  "slug": "zone-kit",
+  "version": 1,
+  "verify_jwt": false,
+  "updated_at": 1795360305383,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "7cdec17fea9fc3fccc6eb784c99ec63ca228e37710cf8e913c06a06b12c6a220"
+ },
+ {
+  "slug": "zone-kit44",
+  "version": 1,
+  "verify_jwt": false,
+  "updated_at": 1795300409525,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "07770616da362d548a647e55c3e9f6dda4e648717bc44035813e99186458fbcd"
+ },
+ {
+  "slug": "zone-labels",
+  "version": 6,
+  "verify_jwt": true,
+  "updated_at": 1792756266764,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "64996b114fa96b97b89251a65630a9264604692db4cc6030d4577ea42a4ff973"
+ },
+ {
+  "slug": "zone-list",
+  "version": 12,
+  "verify_jwt": true,
+  "updated_at": 1793640852491,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "2e0a93a39e8f056f479fa96be5a072bc03273b0da714b8bbe61a9c3175f8669d"
+ },
+ {
+  "slug": "zone-meet",
+  "version": 5,
+  "verify_jwt": false,
+  "updated_at": 1795187577852,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "4e563adfb96d176c74738125513f5298d4555b98f9b978a14c043b2255982a9d"
+ },
+ {
+  "slug": "zone-notify",
+  "version": 6,
+  "verify_jwt": false,
+  "updated_at": 1794537376828,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "68e8dcb7459453cd28ff2d8995fc50cfad10ba7929a883c8fbbaadbb411df704"
+ },
+ {
+  "slug": "zone-owners",
+  "version": 4,
+  "verify_jwt": false,
+  "updated_at": 1792546254862,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "21ff956c61b9d55a0fac2ddabfc976516997948d39affd675dec39ccdb306f51"
+ },
+ {
+  "slug": "zone-peek",
+  "version": 2,
+  "verify_jwt": false,
+  "updated_at": 1792979880967,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "b592c14764085fcd265977c30cd01d9b9d02383b6badd7318cdb987db59f89fa"
+ },
+ {
+  "slug": "zone-preflight",
+  "version": 4,
+  "verify_jwt": false,
+  "updated_at": 1793583315668,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "395104f390588009426e1ebb467e8772f165b7a4694f70a1d4532957f62d52fd"
+ },
+ {
+  "slug": "zone-prefs",
+  "version": 2,
+  "verify_jwt": false,
+  "updated_at": 1794450786066,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "9398fccadef110d6fe5fd0c12c8d2fec3613967c801581bd6ad8fee8077316eb"
+ },
+ {
+  "slug": "zone-prep",
+  "version": 7,
+  "verify_jwt": false,
+  "updated_at": 1795227978750,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "abab533305293460e46d3985cd68978c8f1c944125077df7bda14986701e4e45"
+ },
+ {
+  "slug": "zone-projects",
+  "version": 2,
+  "verify_jwt": false,
+  "updated_at": 1795224700327,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "6c4ac80f47ee7640568522e56f71573f3d4829c022046c9fd3af1a7718f04a08"
+ },
+ {
+  "slug": "zone-publish",
+  "version": 16,
+  "verify_jwt": true,
+  "updated_at": 1790898570088,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "175faf09fb3d8231a46232172910d490630f7bf6cdeafbac7c22e9296fbb4323"
+ },
+ {
+  "slug": "zone-radio",
+  "version": 29,
+  "verify_jwt": true,
+  "updated_at": 1795300779545,
+  "files": [
+   "chapters.ts",
+   "index.ts"
+  ],
+  "ezbr_sha256": "55c1e1b16c0d1eeb608ebee448260a76c682409c651b79528740c5c77e98e98b"
+ },
+ {
+  "slug": "zone-radio-kit",
+  "version": 5,
+  "verify_jwt": true,
+  "updated_at": 1791683256850,
+  "files": [
+   "index.ts",
+   "kit.ts"
+  ],
+  "ezbr_sha256": "ed060821caa5ecc051c238a94ddf5a80ced59d82f50cd88d380d1cd0c7baa5f2"
+ },
+ {
+  "slug": "zone-radio-sample",
+  "version": 9,
+  "verify_jwt": true,
+  "updated_at": 1791805253237,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "782e486b1f97f7ef79c012f2402c63c4752358757c09be93708b59fbf34ac3de"
+ },
+ {
+  "slug": "zone-readings",
+  "version": 4,
+  "verify_jwt": false,
+  "updated_at": 1794625959711,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "6bd8772873c652cac35f72c387f25675fc948efeb43d0fdc67a77be7d356bc70"
+ },
+ {
+  "slug": "zone-recovery",
+  "version": 8,
+  "verify_jwt": false,
+  "updated_at": 1793472961291,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "0d147f50bc2f018aedbb5c3303746f66cc0dc2152e205469dcb5b6b96c8a9af5"
+ },
+ {
+  "slug": "zone-recs",
+  "version": 3,
+  "verify_jwt": false,
+  "updated_at": 1792585602529,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "362dc62411543766f4d22a4aed6667076f233131852bc173aff4b4ba7cc40b63"
+ },
+ {
+  "slug": "zone-replan",
+  "version": 3,
+  "verify_jwt": false,
+  "updated_at": 1793670374979,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "efa7470114ceb25d8408c2fa1dd2c61c5970024c3babb98d0318a5c49235f1ce"
+ },
+ {
+  "slug": "zone-roadmap",
+  "version": 2,
+  "verify_jwt": false,
+  "updated_at": 1795486826409,
+  "files": [
+   "index.ts",
+   "rules.js"
+  ],
+  "ezbr_sha256": "6269867cdc33d15793e0cf7c78aba29fece4c3bcd3f66307724f28a30b5f774f"
+ },
+ {
+  "slug": "zone-route",
+  "version": 3,
+  "verify_jwt": false,
+  "updated_at": 1795227981681,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "4484b6ad8bcd4c5af41f378c3080c7e1e97c23e8ef650feed14aac42a92b026a"
+ },
+ {
+  "slug": "zone-schema",
+  "version": 2,
+  "verify_jwt": false,
+  "updated_at": 1793625516263,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "0e3c913a9ba4cfe09e44b69162d495fa9d14690409bd7a02e0d6d406f250dfac"
+ },
+ {
+  "slug": "zone-series-load",
+  "version": 2,
+  "verify_jwt": false,
+  "updated_at": 1793461080463,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "3041c6c41aca738c0439fd540132ac5c48f0072bbac6ecaca0a5c899caed84e7"
+ },
+ {
+  "slug": "zone-settings",
+  "version": 17,
+  "verify_jwt": true,
+  "updated_at": 1792166044355,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "e840cbd2d13c4e66132c31c20ae1a28250d11dfea844d47e9e1b9ae2a23908dd"
+ },
+ {
+  "slug": "zone-setup",
+  "version": 4,
+  "verify_jwt": true,
+  "updated_at": 1792193330621,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "3c5517c184b8c0d041cc0d9b97b2c848dd1b4bb1b52dbcb51afdd934626ace12"
+ },
+ {
+  "slug": "zone-site",
+  "version": 2,
+  "verify_jwt": false,
+  "updated_at": 1793275851289,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "b99ad9f254cd270b7c5a06f74d1092fa707c34aa7f7886d4f7719b303901c752"
+ },
+ {
+  "slug": "zone-size",
+  "version": 4,
+  "verify_jwt": false,
+  "updated_at": 1793645998858,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "30315fd1e0d47e252d7ef18c5feb285dffd84d124b0d1d9e10517c92bf5e6a3c"
+ },
+ {
+  "slug": "zone-skip",
+  "version": 1,
+  "verify_jwt": false,
+  "updated_at": 1795223407558,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "7b0a0d35069fe3ca7f8c7bfc56a8f4aa75de8312dbcecf3ff50ea161256f46ae"
+ },
+ {
+  "slug": "zone-sky",
+  "version": 7,
+  "verify_jwt": true,
+  "updated_at": 1791677388009,
+  "files": [
+   "index.ts",
+   "sky.ts"
+  ],
+  "ezbr_sha256": "823d0541beca746aec2add1b4667f730b461746646f7c4d4d090de8914591e2a"
+ },
+ {
+  "slug": "zone-sofar",
+  "version": 5,
+  "verify_jwt": false,
+  "updated_at": 1795031861926,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "b3a14ab05baf064727944235cf5d85d12bb14c87bd88eb136dc31fdf7027154b"
+ },
+ {
+  "slug": "zone-spoilers",
+  "version": 2,
+  "verify_jwt": false,
+  "updated_at": 1792941782447,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "f8a8a2613740ff5aee42cd8df5991c531b730de04e48e3fd3331ffa77a17a445"
+ },
+ {
+  "slug": "zone-stream",
+  "version": 6,
+  "verify_jwt": false,
+  "updated_at": 1795296304226,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "f0b9bc9a85859f3d65fa0f37793482366be3bae2fd98b3c5d541dce0e9a4f6aa"
+ },
+ {
+  "slug": "zone-us",
+  "version": 8,
+  "verify_jwt": false,
+  "updated_at": 1795031335924,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "b03a239d61ac2c2cbbe87e6c5de9cdf791ede61c03500d12aa0caef5e6a6892d"
+ },
+ {
+  "slug": "zone-usfeed",
+  "version": 3,
+  "verify_jwt": false,
+  "updated_at": 1793476326358,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "998d3871f5fbb2260e1fd3361386eba628997fcf301de19ad89c8c073aebffdd"
+ },
+ {
+  "slug": "zone-usradio",
+  "version": 7,
+  "verify_jwt": false,
+  "updated_at": 1793489442765,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "27df12e16d9eb3df7d63aed89c3a3d180cce26f7c3ea92a2cf96b04f5b06fd9b"
+ },
+ {
+  "slug": "zone-vbrief",
+  "version": 5,
+  "verify_jwt": false,
+  "updated_at": 1793231326615,
+  "files": [
+   "index.ts",
+   "sports.ts"
+  ],
+  "ezbr_sha256": "86b8fe4557847303275634475e03e3b8fe03f98939b8a4239d16cf9f2ca774bb"
+ },
+ {
+  "slug": "zone-voice",
+  "version": 3,
+  "verify_jwt": false,
+  "updated_at": 1793040815555,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "39da8a737036b056c9282087692ce244c19a4cab492a577680e6d62db1b75160"
+ },
+ {
+  "slug": "zone-voice-test",
+  "version": 5,
+  "verify_jwt": false,
+  "updated_at": 1794883076269,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "a110cbd789551b7527487cbe8cf2f2c9745234857bacbc4ff1f1a5ec315675de"
+ },
+ {
+  "slug": "zone-vwrap",
+  "version": 2,
+  "verify_jwt": false,
+  "updated_at": 1792905421070,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "92ac5342e2bc190a02e39023c12e0fff1faaa4658f0274cb748e4cd8f10ef103"
+ },
+ {
+  "slug": "zone-watchdog",
+  "version": 8,
+  "verify_jwt": false,
+  "updated_at": 1795297028632,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "ea8c75b51f13cf848216c86bf14d791136ade7c92be74433a7fd16b34277bec7"
+ },
+ {
+  "slug": "zone-weather",
+  "version": 10,
+  "verify_jwt": false,
+  "updated_at": 1792529781777,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "7d5600c82cf1f09512ec2ba7f75cd297def4146d59350bccfc925a9e06d438c3"
+ },
+ {
+  "slug": "zone-weekids",
+  "version": 2,
+  "verify_jwt": false,
+  "updated_at": 1794604358827,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "361757e696fb61053480cd2c444cdce3db86d0d11f49fdf11783c925c53ffacf"
+ },
+ {
+  "slug": "zone-workcal",
+  "version": 4,
+  "verify_jwt": true,
+  "updated_at": 1792756303370,
+  "files": [
+   "index.ts"
+  ],
+  "ezbr_sha256": "9879c6d9505dcb88cb32087423886b540a67b43836b4c5099e3f6bfb96c7edfe"
+ }
+]
