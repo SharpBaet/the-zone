@@ -2753,6 +2753,56 @@ body.zn #znD2.znd-night .znd-bandcard.znd-bandnight{color:#F7F3FF;background:lin
 body.zn #znD2 .znd-wxpill{display:inline-flex;align-items:center;height:34px;padding:0 13px;border-radius:999px;background:rgba(255,255,255,.18);font:600 13px 'Plus Jakarta Sans',sans-serif;white-space:nowrap;flex:none}
 body.zn #znD2.znd-night .znd-bandnight .znd-line{margin:12px 0 0;font:500 13.5px/1.4 'Plus Jakarta Sans',sans-serif;opacity:.88}
 body.zn #znD2.znd-night .znd-bandnight .znd-nexts{opacity:.8}
+/* Dec 3 (round 3 C, board R3C3 v2 "Sky through the day"): the Now card and the sky column in the band */
+body.zn #znD2 .znd-bandcard.zsky-band{grid-template-columns:252px minmax(300px,1fr) minmax(320px,1fr);align-items:stretch}
+@media (max-width:1359px){ body.zn #znD2 .znd-bandcard.zsky-band{grid-template-columns:220px minmax(260px,1fr) minmax(300px,1fr)} }
+body.zn #znD2 .zsky-card{padding:18px 20px 16px;border-radius:22px;background:#1F2340;color:#F7F3FF;box-shadow:0 12px 28px rgba(31,35,64,.28);display:flex;flex-direction:column;align-self:start}
+body.zn #znD2 .zsky-card .znd-k{margin-top:16px;opacity:.75;color:#FFE27A}
+body.zn #znD2 .zsky-card .znd-wxr + .znd-k{margin-top:14px}
+body.zn #znD2 .zsky-card .znd-title{color:#fff;font-size:32px}
+body.zn #znD2 .zsky-card .znd-bar{background:rgba(255,255,255,.16)} body.zn #znD2 .zsky-card .znd-bar i{background:#FFD23F}
+body.zn #znD2 .zsky-meta{margin:6px 0 0;font:600 13px/1.35 'Plus Jakarta Sans',sans-serif;opacity:.78}
+body.zn #znD2 .zsky-prep{margin-top:14px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.08)}
+body.zn #znD2 .zsky-preph{border:0;padding:0;background:none;color:#FFE27A;font:700 11px 'Plus Jakarta Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+body.zn #znD2 .zsky-preph:hover{text-decoration:underline}
+body.zn #znD2 .zsky-prep ul{margin:6px 0 0;padding-left:18px;font:500 13px/1.4 'Plus Jakarta Sans',sans-serif}
+body.zn #znD2 .zsky-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+body.zn #znD2 .zsky-go,body.zn #znD2 .zsky-gh{border:0;border-radius:999px;min-height:36px;padding:0 14px;font:700 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+body.zn #znD2 .zsky-go{background:#FFE27A;color:#1F2340} body.zn #znD2 .zsky-gh{background:rgba(255,255,255,.12);color:#F7F3FF}
+body.zn #znD2 .zsky-go:hover,body.zn #znD2 .zsky-gh:hover{filter:brightness(1.08)} body.zn #znD2 .zsky-gh:disabled{opacity:.5;cursor:default}
+body.zn #znD2 .zsky-then{margin:14px 0 0;font:500 13px/1.4 'Plus Jakarta Sans',sans-serif;opacity:.72}
+body.zn #znD2 .zsky{position:relative;margin-top:12px;padding:16px 14px 18px 8px;border-radius:26px;box-shadow:0 10px 28px rgba(90,140,200,.2),inset 0 0 0 1px rgba(255,255,255,.35)}
+body.zn #znD2 .zsky-col{position:relative;margin-left:48px}
+body.zn #znD2 .zsky-hr{position:absolute;left:-48px;width:42px;text-align:right;transform:translateY(-50%);font:700 11px 'Plus Jakarta Sans',sans-serif;color:#2E4F73;white-space:nowrap}
+body.zn #znD2 .zsky-hr-dk{color:#E6DEFF}
+body.zn #znD2 .zsky-ln{position:absolute;left:0;right:0;height:0;border-top:1px dashed rgba(46,79,115,.14);pointer-events:none}
+body.zn #znD2 .zsky-ev{position:absolute;display:flex;align-items:flex-start;gap:7px;box-sizing:border-box;padding:5px 10px;border:0;border-radius:14px;overflow:hidden;text-align:left;color:#1F2340;font:500 12.5px/1.3 'Plus Jakarta Sans',sans-serif;background:rgba(255,255,255,.74);box-shadow:0 6px 16px rgba(46,79,115,.16),inset 0 0 0 1px rgba(255,255,255,.9);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:pointer;z-index:1;transition:transform .12s ease}
+body.zn #znD2 .zsky-ev:hover{transform:translateY(-1px);box-shadow:0 10px 20px rgba(46,79,115,.22),inset 0 0 0 1px #fff}
+body.zn #znD2 .zsky-ev.zsky-thin{align-items:center;padding-top:0;padding-bottom:0}
+body.zn #znD2 .zsky-ic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;color:#fff}
+body.zn #znD2 .zsky-tx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.zn #znD2 .zsky-ev:not(.zsky-thin) .zsky-tx{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+body.zn #znD2 .zsky-tx b{font-weight:700} body.zn #znD2 .zsky-tx span{color:#4A4664}
+body.zn #znD2 .zsky-ev.zsky-now{box-shadow:0 0 0 2px #FFB23A,0 8px 20px rgba(255,170,0,.28)}
+body.zn #znD2 .zsky-ev.zsky-past{opacity:.5}
+body.zn #znD2 .zsky-ev.zsky-done b{text-decoration:line-through}
+body.zn #znD2 .zsky-ev.zsky-over .zsky-tx span{color:#C2410C;font-weight:700}
+body.zn #znD2 .zsky-open{position:absolute;left:6px;right:6px;display:flex;align-items:center;gap:6px;box-sizing:border-box;padding:0 6px 0 10px;border:1.5px dashed rgba(46,79,115,.35);border-radius:14px;color:#2E4F73;font:500 12px 'Plus Jakarta Sans',sans-serif;background:rgba(255,255,255,.18)}
+body.zn #znD2 .zsky-open b{font-weight:700;white-space:nowrap}
+body.zn #znD2 .zsky-place{margin-left:auto;border:0;border-radius:999px;padding:4px 10px;background:#fff;color:#2E4F73;font:800 11.5px 'Plus Jakarta Sans',sans-serif;box-shadow:0 2px 6px rgba(46,79,115,.18);cursor:pointer;white-space:nowrap}
+body.zn #znD2 .zsky-place:hover{background:#FFF6C8}
+body.zn #znD2 .zsky-nowl{position:absolute;left:-6px;right:0;height:0;border-top:2px solid rgba(255,159,28,.9);pointer-events:none;z-index:0}
+body.zn #znD2 .zsky-sun{position:absolute;left:-10px;top:-9px;width:16px;height:16px;border-radius:50%;background:#FFD23F;box-shadow:0 0 0 4px rgba(255,210,63,.35),0 0 14px rgba(255,170,0,.7);animation:zskyGlow 3.2s ease-in-out infinite}
+@keyframes zskyGlow{50%{box-shadow:0 0 0 6px rgba(255,210,63,.28),0 0 22px rgba(255,170,0,.85)}}
+@media (prefers-reduced-motion:reduce){ body.zn #znD2 .zsky-sun{animation:none} body.zn #znD2 .zsky-ev{transition:none} }
+/* night: tomorrow's column in dusk colours, cards frosted dark */
+body.zn #znD2 .zsky.zsky-night{box-shadow:0 10px 28px rgba(10,10,40,.4),inset 0 0 0 1px rgba(255,255,255,.12)}
+body.zn #znD2 .zsky-night .zsky-hr{color:#E6DEFF}
+body.zn #znD2 .zsky-night .zsky-ln{border-top-color:rgba(255,255,255,.12)}
+body.zn #znD2 .zsky-night .zsky-ev{color:#F7F3FF;background:rgba(255,255,255,.14);box-shadow:0 6px 16px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.18)}
+body.zn #znD2 .zsky-night .zsky-tx span{color:#D9D0FF}
+body.zn #znD2 .zsky-night .zsky-open{color:#EDE7FF;border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.05)}
+body.zn #znD2 .zsky-night .zsky-place{background:rgba(255,255,255,.9);color:#2B2F6B}
 /* the strip: an overlap lane (day and night), and at night the blocks are coloured by what they are */
 body.zn #znD2 .znd-strip.znd-s3 .znd-lane{height:30px}
 body.zn #znD2 .znd-strip.znd-s3 .znd-llap{top:37px} body.zn #znD2 .znd-strip.znd-s3 .znd-ltask{top:74px}
@@ -5941,6 +5991,76 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     (o.gaps||[]).forEach(g=>{ const m=Math.round((g.b-g.a)*60); blk(tsk,{s:g.a,e:g.b},"znd-open",s3?znHM(m).replace(/\s+/g,""):`${znDur(m)} open`,"place one",`${znDur(m)} open · place a task here`,o.place?(t=>o.place(g.a,g.b,t)):null,s3?30:50); });
     if(n!=null&&n>=h0&&n<=h0+H){ const nl=el("div","znd-nowl"); nl.style.left=X(n)+"%"; nl.append(el("i",o.night?"znd-moon":"znd-sun")); wrap.append(nl); }
     return wrap; }
+  // ---- Dec 3 (round 3 C; Claire picked the Day column in the "Sky through the day" look, board R3C3 v2). The band's "Next 8 hours" is a
+  // vertical column painted as the sky at each hour (morning blue, noon pale, afternoon gold, evening rose, night violet). Events float on
+  // it as frosted cards with a little icon for what they are; open time is "open sky" with a Place button; now is a glowing sun on a line.
+  // Overlapping events sit side by side. Clicks do what the strip did: an event opens its meeting sheet, a placed task opens the task,
+  // Place opens the same task picker (znPlace / znPlaceOn). Day, weekend and night (tomorrow, from 8am) all use it.
+  const ZSKY_IC={people:"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75",screen:"M3 4h18v12H3zM8 20h8M12 16v4",food:"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7",chat:"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z",star:"M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z",heart:"M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z",walk:"M13 4a1.5 1.5 0 1 0 0-.1M10 21l2-6 3 3v3M7 12l3-3 3 1 2 3",bag:"M3 7h18v13H3zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2",moon:"M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z",cal:"M3 5h18v16H3zM16 3v4M8 3v4M3 10h18",bolt:"M13 2L3 14h9l-1 8 10-12h-9z"};
+  function zskyKind(x){ const n=String(x.name||"").toLowerCase();
+    if(x.k==="focus") return ["star","#F08A2A"];
+    if(/lunch|dinner|breakfast|brunch|coffee|\beat\b|meal/.test(n)) return ["food","#8FB01F"];
+    if(/close ?out|wind ?down|bed|sleep/.test(n)) return ["moon","#E0588F"];
+    if(x.k==="birdie"||/walk|birdie/.test(n)) return ["walk","#2FA37A"];
+    if(/gym|workout|run\b|yoga|pilates|swim|class/.test(n)) return ["bolt","#F2A900"];
+    if(x.k==="us") return ["heart","#E0588F"];
+    if(/1:1|one on one|catch ?up|sync|chat|call/.test(n)) return ["chat","#7B62E0"];
+    if(/review|demo|present|screen|training|webinar/.test(n)) return ["screen","#3D8FD9"];
+    if(/standup|stand-up|team|huddle|all hands|meeting/.test(n)) return ["people","#6C5BC9"];
+    if(x.k==="work") return ["bag","#3D8FD9"];
+    return ["cal","#5B4BB8"]; }
+  // the sky colour at an hour of the day, for the column's gradient
+  function zskySkyAt(h,night){ const D=[[0,"#2B2F6B"],[5,"#3A3F86"],[7,"#FFD9C7"],[8,"#BFE3FF"],[11,"#D4ECFF"],[13,"#E6F4FF"],[15,"#FFF4D6"],[17,"#FFE3B8"],[18.5,"#FFC9B0"],[20,"#E7B8E0"],[21.5,"#7F6FC8"],[24,"#2B2F6B"]];
+    const N=[[0,"#1C1F4A"],[6,"#2B2F6B"],[7.5,"#5A4C9E"],[9,"#7C6BC4"],[12,"#6A5FB8"],[16,"#4D4796"],[24,"#1C1F4A"]]; const L=night?N:D; h=((h%24)+24)%24;
+    for(let i=1;i<L.length;i++){ if(h<=L[i][0]){ const [a,ca]=L[i-1], [b,cb]=L[i]; const t=(h-a)/Math.max(.001,b-a); const p=c=>[1,3,5].map(j=>parseInt(c.slice(j,j+2),16)); const A=p(ca), B=p(cb); return "#"+A.map((v,j)=>Math.round(v+(B[j]-v)*t).toString(16).padStart(2,"0")).join(""); } } return L[0][1]; }
+  function znD2Sky(items,n,h0,o){ o=o||{}; const H=o.hours||8, PX=o.px||50, h1=h0+H; const night=!!o.night; const bare=t=>String(t).replace(/^💼\s*/,"");
+    const wrap=el("div","zsky"+(night?" zsky-night":"")); const stops=[]; for(let i=0;i<=H;i++) stops.push(`${zskySkyAt(h0+i,night)} ${(i/H*100).toFixed(1)}%`); wrap.style.background=`linear-gradient(180deg,${stops.join(",")})`;
+    const col=el("div","zsky-col"); col.style.height=(H*PX)+"px"; wrap.append(col); const Y=h=>(h-h0)*PX;
+    for(let i=0;i<=H;i++){ const h=h0+i; const sc=zskySkyAt(h,night), dk=[1,3,5].map(j=>parseInt(sc.slice(j,j+2),16)).reduce((a,v,j)=>a+v*[.299,.587,.114][j],0)<120; const t=el("span","zsky-hr"+(dk&&!night?" zsky-hr-dk":""),((h%24)===12?"noon":(znbT(h%24).replace(/:00$/,"")+((h%24)<12?"am":"pm")))); t.setAttribute("aria-hidden","true"); t.style.top=Y(h)+"px"; const ln=el("i","zsky-ln"); ln.style.top=Y(h)+"px"; col.append(ln,t); }
+    // lanes: an event that overlaps another goes beside it
+    const vis=items.filter(x=>x.e>h0&&x.s<h1).slice().sort((a,b)=>a.s-b.s||b.e-a.e); const groups=[]; let g=null, gEnd=-1;
+    vis.forEach(x=>{ if(!g||x.s>=gEnd-1e-6){ g=[]; groups.push(g); gEnd=x.e; } else gEnd=Math.max(gEnd,x.e); g.push(x); });
+    groups.forEach(G=>{ const ends=[]; G.forEach(x=>{ let L=ends.findIndex(e=>e<=x.s+1e-6); if(L<0){ L=ends.length; ends.push(0); } ends[L]=x.e; x.__lane=L; }); G.forEach(x=>x.__lanes=ends.length); });
+    const block=(x)=>{ const a=Math.max(x.s,h0), b=Math.min(x.e,h1); const top=Y(a), ht=Math.max(22,Y(b)-Y(a)-3); const nm=x.k==="focus"?x.name:bare(x.name); const now=n!=null&&x.s<=n&&x.e>n; const past=n!=null&&x.e<=n; const done=x.k==="focus"&&o.isDone&&o.isDone(x.name);
+      const [ic,dot]=zskyKind(x); const t=el("button","zsky-ev"+(now?" zsky-now":"")+(past?" zsky-past":"")+(done?" zsky-done":"")+(x.over?" zsky-over":"")+(ht<34?" zsky-thin":"")); t.type="button";
+      const L=x.__lanes||1, li=x.__lane||0; t.style.top=top+"px"; t.style.height=ht+"px"; t.style.left=`calc(${(li/L*100).toFixed(2)}% + 6px)`; t.style.width=`calc(${(100/L).toFixed(2)}% - 12px)`;
+      const when=x.k==="focus"&&x.over?"overdue":done?"done":hRange(x.s,x.e); t.setAttribute("aria-label",`${nm}, ${hRange(x.s,x.e)}${x.k==="focus"?", task":x.k==="work"?", work":""}${done?", done":""}`); t.title=`${nm} · ${hRange(x.s,x.e)}`;
+      t.innerHTML=`<span class="zsky-ic" style="background:${dot}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ZSKY_IC[ic]}"/></svg></span><span class="zsky-tx"><b>${znEsc(nm)}</b> <span>${znEsc(when)}</span></span>`;
+      t.addEventListener("click",()=>{ if(x.k==="focus"){ if(x.it) openListItem(x.it,t); else if(o.openPick) o.openPick(x.name,t); return; } try{ zmOpen(zmEvOf(o.date||TODAY(),x.name,x.s,x.e,x.k),t); }catch(e){ console.error("sky open",e); } });
+      col.append(t); };
+    vis.forEach(block);
+    (o.gaps||[]).forEach(gp=>{ const a=Math.max(gp.a,h0,n!=null?n:-1), b=Math.min(gp.b,h1); if(b-a<.5) return; const m=Math.round((b-a)*60); const d=el("div","zsky-open"); d.style.top=(Y(a)+2)+"px"; d.style.height=Math.max(22,Y(b)-Y(a)-5)+"px";
+      d.innerHTML=`<svg width="14" height="14" viewBox="0 0 24 24" fill="#FFC94A" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg><b>${znEsc(znHM(m))} open sky</b>`;
+      if(o.place){ const p=el("button","zsky-place","+ task"); p.type="button"; p.setAttribute("aria-label",`Place a task in the ${znHM(m)} open from ${hToLabel(a)}`); p.addEventListener("click",()=>o.place(a,b,p)); d.append(p); } col.append(d); });
+    if(n!=null&&n>=h0&&n<=h1){ const nl=el("div","zsky-nowl"); nl.style.top=Y(n)+"px"; nl.setAttribute("aria-hidden","true"); nl.append(el("i","zsky-sun")); col.append(nl); }
+    return wrap; }
+  // the open minutes in the column's window, for its header
+  function zskyFree(gaps,a,b){ return Math.round(gaps.reduce((t,g)=>t+Math.max(0,Math.min(g.b,b)-Math.max(g.a,a)),0)*60); }
+  // The Now card (round 3 C, board R3C): the thing you are in, or the next thing coming, with what helps right then. An event gets its prep
+  // (when Alice wrote one), Open, Record and, for a work meeting, I'm not attending (the meeting sheet's own step; the calendar is never
+  // touched). A placed task opens its task. "Then" says what follows.
+  function znD2NowCard(items,n,o){ o=o||{}; const shortN=s=>String(s||"").replace(/^💼\s*/,""); const T=TODAY();
+    const cur=items.filter(x=>x.s<=n&&x.e>n).sort((a,b)=>(a.k==="focus")-(b.k==="focus")||a.e-b.e)[0]; const nx=items.filter(x=>x.s>n).sort((a,b)=>a.s-b.s)[0];
+    const it=cur||(nx&&nx.s-n<=3?nx:null); const c=el("div","znd-now zsky-card");
+    const top=el("div","znd-nowtop"); const dd=el("span","znd-date"); dd.innerHTML=o.dateHTML||""; top.append(dd); c.append(top); if(o.wx) c.append(o.wx);
+    if(!it){ const part=n<12?"morning":n<17?"afternoon":"evening"; c.append(el("p","znd-k",`Now · open ${part}`)); c.append(el("h2","znd-title",nx?`${shortName(shortN(nx.name))} at ${hToLabel(nx.s)}`:"Nothing else on the clock"));
+      c.append(el("p","zsky-meta",nx?`${znDur(Math.round((nx.s-n)*60))} of open time first`:"the rest of the day is yours")); if(o.tally) c.append(el("p","zsky-then",o.tally)); return c; }
+    const isNow=it===cur; const mins=Math.max(1,Math.round(((isNow?it.e:it.s)-n)*60));
+    c.append(el("p","znd-k",isNow?`Now · ${znDur(mins)} left`:`Next · in ${znDur(mins)}`));
+    const nm=shortN(it.name); const h=el("button","znd-title",nm); h.type="button"; const ev=it.k==="focus"?null:zmEvOf(T,it.name,it.s,it.e,it.k);
+    const openIt=b=>{ if(it.k==="focus") znOpenPick(it.name,b); else zmOpen(ev,b); }; h.addEventListener("click",()=>openIt(h)); c.append(h);
+    c.append(el("p","zsky-meta",[hRange(it.s,it.e),it.k==="focus"?"task":ev&&ev.work?"work":it.k==="us"?"together":it.k==="birdie"?"Birdie":"personal"].join(" · ")));
+    if(isNow){ const p=Math.round((n-it.s)/Math.max(.01,it.e-it.s)*100); const bar=el("div","znd-bar"); bar.setAttribute("role","progressbar"); bar.setAttribute("aria-valuenow",String(p)); bar.setAttribute("aria-valuemin","0"); bar.setAttribute("aria-valuemax","100"); bar.setAttribute("aria-label","Time through this block"); const fi=el("i"); fi.style.width=Math.max(2,Math.min(100,p))+"%"; bar.append(fi); c.append(bar); }
+    if(ev&&!ev.task){ let pr=null; try{ pr=znPrepFor(T,nm); }catch(e){} const P=pr&&pr.prep||null; const pts=P?[...(P.bring||[]),...(P.ask||[])].slice(0,2):[];
+      if(pts.length||(P&&P.summary)){ const pb=el("div","zsky-prep"); const ph=el("button","zsky-preph","Alice’s prep"); ph.type="button"; ph.addEventListener("click",()=>znPrepSheet(pr,ph,hRange(it.s,it.e))); pb.append(ph); const ul=el("ul"); (pts.length?pts:[P.summary]).forEach(t=>ul.append(el("li",null,t))); pb.append(ul); c.append(pb); }
+      const acts=el("div","zsky-acts"); const go=el("button","zsky-go","Open"); go.type="button"; go.addEventListener("click",()=>openIt(go)); acts.append(go);
+      const rec=el("button","zsky-gh","Record"); rec.type="button"; rec.disabled=!LIVE; rec.addEventListener("click",async()=>{ rec.disabled=true; let msg=""; const ok=await zmStart(ev,t=>{ msg=t; }); rec.disabled=false; if(!ok){ if(msg) toast(msg); return; } zmOpen(ev,rec); }); acts.append(rec);
+      if(ev.work&&(ZB_DESK||(typeof APP!=="undefined"&&APP.sb))){ const na=el("button","zsky-gh","I’m not attending"); na.type="button"; na.addEventListener("click",()=>{ let close=null; close=openSheet({kicker:"Not attending",title:nm,body:[zskCard(ev,()=>{ try{ close&&close(); }catch(e){} })],from:na}); }); acts.append(na); }
+      c.append(acts); }
+    else if(it.k==="focus"){ const acts=el("div","zsky-acts"); const go=el("button","zsky-go","Open task"); go.type="button"; go.addEventListener("click",()=>openIt(go)); acts.append(go); c.append(acts); }
+    const after=items.filter(x=>x!==it&&x.s>=it.e-1e-6).sort((a,b)=>a.s-b.s)[0]; let then="";
+    if(after&&after.s-it.e>=.5) then=`Then: open ${hRange(it.e,after.s)} · ${shortN(after.name)} ${hToLabel(after.s)}`; else if(after) then=`Then: ${shortN(after.name)} ${hToLabel(after.s)}`; else then=`Then: open from ${hToLabel(it.e)}`;
+    c.append(el("p","zsky-then",then+(o.tally?` · ${o.tally}`:""))); return c; }
   // the whole band for a weekday
   function znD2BandDay(){ const T=TODAY(), dt=new Date(T+"T12:00:00Z"), n=nowH(); let items=[]; try{ items=risoItems(); }catch(e){} const PK=window.__znPicks||{picks:[],done3:new Set()}; const done3=PK.done3||new Set();
     const isD=t=>done3.has(String(t||"").toLowerCase()); items=items.map(x=>{ if(x.k!=="focus") return x; const it=znPickTask(x.name); const st=it&&!isD(x.name)?znState(it,{slot:{s:x.s,e:x.e}}):null; return {...x,over:!!(st&&st.k==="over")}; });
@@ -5952,19 +6072,14 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     if(cur){ big=znDur(Math.max(1,Math.round((cur.e-n)*60))); small="left"; } else if(nx){ big=znDur(Math.round((nx.s-n)*60)); small=`to ${shortName(shortN(nx.name)).toLowerCase()}`; } else { big=hToLabel(n).replace(/\s*(am|pm)$/i,""); small="all clear"; }
     const band=el("section","znd-bandcard"); band.setAttribute("aria-label","Now and your day");
     band.innerHTML=znD2Dial(items,n,{big,small,gaps:gaps.filter(g=>g.b>n),label:`Today as a 24-hour dial. Now ${hToLabel(n)}. ${items.filter(x=>x.e>n).map(x=>shortN(x.name)+" at "+hToLabel(x.s)).slice(0,6).join(", ")}`});
-    const nc=el("div","znd-now"); const top=el("div","znd-nowtop"); top.append(el("span","znd-date")); top.firstChild.innerHTML=`${DN} <i>the ${ord}</i>`;
-    nc.append(top);
-    if(t!=null){ const lo=num(ROW.Low); const rn=w&&String(w.rain||"").trim(); const uvx=w&&(w.uvMax!=null?w.uvMax:w.uvNow);
-      nc.append(znD2WxRibbon(`${t}°`,[hi!=null?`high ${Math.round(hi)}`:"",lo!=null?`low ${Math.round(lo)}`:"",uvx!=null?`UV ${Math.round(uvx)}`:"",rn?(rn.length>18?rn.slice(0,17)+"…":rn):""],!!rn,b=>{ let body; try{ body=znWxBody(); }catch(e){ body=el("div","rs-wxsheet"); } openSheet({kicker:"Weather",title:`${t}°`,body,from:b}); })); }
-    const pk=PK.picks||[]; const dn=pk.filter(p=>isD(p.title)).length; const tally=pk.length?`${pk.length} picked · ${dn} done`:"nothing picked";
-    if(cur){ const p=Math.round((n-cur.s)/Math.max(.01,cur.e-cur.s)*100); nc.append(el("p","znd-k",`Now · until ${hToLabel(cur.e)}`)); const h=el(cur.k==="focus"?"button":"h2","znd-title",shortN(cur.name)); if(cur.k==="focus"){ h.type="button"; h.addEventListener("click",()=>znOpenPick(cur.name,h)); } nc.append(h);
-      const bar=el("div","znd-bar"); bar.setAttribute("role","progressbar"); bar.setAttribute("aria-valuenow",String(p)); bar.setAttribute("aria-valuemin","0"); bar.setAttribute("aria-valuemax","100"); bar.setAttribute("aria-label","Time through this block"); const fi=el("i"); fi.style.width=Math.max(2,Math.min(100,p))+"%"; bar.append(fi); nc.append(bar);
-      const r=el("div","znd-nowr"); r.append(el("b",null,`${znDur(Math.max(1,Math.round((cur.e-n)*60)))} left`),el("span",null,tally)); nc.append(r); }
-    else { const part=n<12?"morning":n<17?"afternoon":"evening"; nc.append(el("p","znd-k",`Now · open ${part}`)); nc.append(el("h2","znd-title",nx?`${shortName(shortN(nx.name))} in ${znDur(Math.round((nx.s-n)*60))}`:"Nothing else on the clock"));
-      const r=el("div","znd-nowr"); r.append(el("b",null,nx?`${hToLabel(nx.s)} · ${shortN(nx.name)}`:"the evening is yours"),el("span",null,tally)); nc.append(r); }
-    band.append(nc);
-    const sw=el("div","znd-next"); const hd=el("div","znd-nexth"); hd.append(el("span","znd-nextt","Next 8 hours")); { const zp=zskPill(T); hd.append(zp||el("span","znd-nexts","the dial shows the whole day")); } sw.append(hd);
-    const h0=Math.floor(n); sw.append(znD2Strip(items,n,h0,{width:Math.max(380,Math.min(innerWidth,1412)-64-(innerWidth<1360?600:690)),gaps:gaps,isDone:isD,openPick:(nm,b)=>znOpenPick(nm,b),place:calOK()?(a,b,t)=>znPlace(a,b,t):null,eveLabel:items.some(x=>x.s>=18&&x.s<h0+8)?"Evening":"Evening · free"})); band.append(sw);
+    // Dec 3 (round 3 C): the Now card and the sky column replace the Now box and the horizontal strip
+    let wxEl=null; if(t!=null){ const lo=num(ROW.Low); const rn=w&&String(w.rain||"").trim(); const uvx=w&&(w.uvMax!=null?w.uvMax:w.uvNow);
+      wxEl=znD2WxRibbon(`${t}°`,[hi!=null?`high ${Math.round(hi)}`:"",lo!=null?`low ${Math.round(lo)}`:"",uvx!=null?`UV ${Math.round(uvx)}`:"",rn?(rn.length>18?rn.slice(0,17)+"…":rn):""],!!rn,b=>{ let body; try{ body=znWxBody(); }catch(e){ body=el("div","rs-wxsheet"); } openSheet({kicker:"Weather",title:`${t}°`,body,from:b}); }); }
+    const pk=PK.picks||[]; const dn=pk.filter(p=>isD(p.title)).length; const tally=pk.length?`${pk.length} picked · ${dn} done`:"";
+    band.classList.add("zsky-band"); band.append(znD2NowCard(items,n,{dateHTML:`${DN} <i>the ${ord}</i>`,wx:wxEl,tally}));
+    const h0=Math.floor(n); const free=zskyFree(gaps,n,h0+8);
+    const sw=el("div","znd-next"); const hd=el("div","znd-nexth"); hd.append(el("span","znd-nextt","Next 8 hours"),el("span","znd-nexts",free>=30?`${znHM(free)} open sky`:"no open time")); { const zp=zskPill(T); if(zp) hd.append(zp); } sw.append(hd);
+    sw.append(znD2Sky(items,n,h0,{gaps:gaps,isDone:isD,openPick:(nm,b)=>znOpenPick(nm,b),place:calOK()?(a,b,t)=>znPlace(a,b,t):null})); band.append(sw);
     return band; }
   // Nov 16 (follow-ups, W3): the weather as a sky ribbon under the date, by day today's and at night tomorrow's
   function znD2WxRibbon(big,chips,rainy,onClick){ const r=el(onClick?"button":"div","znd-wxr"); if(onClick){ r.type="button"; r.setAttribute("aria-label",`Weather: ${big}, ${chips.filter(Boolean).join(", ")}`); r.addEventListener("click",()=>onClick(r)); }
@@ -6051,7 +6166,8 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     P.clashes.forEach(({p,m})=>bits.push(`${p.name} runs into ${znTopic(m.name)}.`));
     nc.append(el("p","znd-line",bits.join(" "))); band.append(nc);
     const sw=el("div","znd-next"); const hd=el("div","znd-nexth"); hd.append(el("span","znd-nextt",`Tomorrow · ${D1.slice(0,3)} ${d1.getUTCDate()}`),el("span","znd-nexts",bk?`${bn} ${hRange(bk.s,bk.e)} · planned around`:"from your calendars")); { const zp=zskPill(T1,"zsk-night"); if(zp){ if(!bk) hd.lastChild.replaceWith(zp); else hd.append(zp); } } sw.append(hd);
-    sw.append(znD2Strip(P.all,null,8,{night:true,width:Math.max(380,Math.min(innerWidth,1412)-64-(innerWidth<1360?600:690)),backs:S.backs,gaps:znD2Gaps(P.all,8,16),date:T1,place:calOK()&&LIVE?(a,b,t)=>znPlaceOn(T1,a,b,t):null,openPick:(nm,b)=>znOpenPick(nm,b,T1)})); band.append(sw); return band; }
+    band.classList.add("zsky-band"); /* Dec 3 (round 3 C): tomorrow as the sky column, 8am to 4pm, in night colours */
+    sw.append(znD2Sky(P.all,null,8,{night:true,gaps:znD2Gaps(P.all,8,16),date:T1,place:calOK()&&LIVE?(a,b,t)=>znPlaceOn(T1,a,b,t):null,openPick:(nm,b)=>znOpenPick(nm,b,T1)})); band.append(sw); return band; }
   // Close out today: each unfinished pick, with Tomorrow (the task sheet's own addToTomorrow) and Done
   function znD2CloseOut(){ const P=znD2PicksNow(); const left=P.picks.filter(t=>!P.done3.has(String(t).toLowerCase())); const c=znD2Card("violet","Close out today",P.picks.length?`${P.picks.length-left.length} of ${P.picks.length} done`:""); const b=c.querySelector(".znd-b");
     if(!left.length){ b.append(el("p","znd-empty",P.picks.length?"Every pick is done. Nothing to carry.":"Nothing was picked today.")); return c; }
