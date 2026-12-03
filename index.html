@@ -3188,6 +3188,28 @@ body.zn.zn-night #znPlan .zn-prowpj .zn-pjwho i.c{ background:#0A0A1C; color:#D6
  body.zn #znD2.znd-night .zbs-b.zbs-b-pick{background:#AFD6F2;color:#1F2340}
  body.zn #znD2.znd-night .zbs-b.zbs-b-chat{background:#B9A6F5;color:#1F2340}
  body.zn #znD2.znd-night .zbs-b.zbs-b-review{background:#FFC2A1;color:#1F2340}
+ body.zn #znD2 .zbs-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font:700 12.5px 'Plus Jakarta Sans',sans-serif;white-space:nowrap}
+ body.zn #znD2 .zbs-dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+ body.zn #znD2 .zbs-chip-on{background:rgba(166,222,197,.8);color:#1D5C43}
+ body.zn #znD2 .zbs-chip-off{background:rgba(31,35,64,.10);color:#1F2340}
+ body.zn #znD2 .zbs-chip-warn{background:rgba(255,142,112,.32);color:#8A2F18}
+ body.zn #znD2 .zbs-b.zbs-b-live{background:#1D5C43;color:#FFFFFF}
+ body.zn #znD2 .zbs-b.zbs-b-stop{background:rgba(255,142,112,.35);color:#8A2F18}
+ body.zn #znD2 .zbs-c.zbs-c-live{background:rgba(166,222,197,.32)}
+ body.zn #znD2 .zbs-c.zbs-c-stop{background:rgba(255,142,112,.14)}
+ body.zn #znD2 .zbs-opts{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+ body.zn #znD2 .zbs-opts .zbs-opt{display:inline-flex;align-items:center;min-height:36px;border:0;border-radius:999px;padding:0 14px;font:700 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer;text-align:left}
+ body.zn #znD2 .zbs-opts .zbs-opt.on{background:#1F2340;color:#FFE27A}
+ body.zn #znD2 .zbs-in{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;padding:8px 10px;border:1px solid rgba(31,35,64,.2);border-radius:12px;background:rgba(255,255,255,.9);color:#1F2340;font:500 13.5px/1.4 'Plus Jakarta Sans',sans-serif;resize:vertical}
+ body.zn #znD2.znd-night .zbs-chip-on{background:#A6DEC5;color:#1F2340}
+ body.zn #znD2.znd-night .zbs-chip-off{background:rgba(255,255,255,.16);color:#F3EEFF}
+ body.zn #znD2.znd-night .zbs-chip-warn{background:#FFB4A1;color:#1F2340}
+ body.zn #znD2.znd-night .zbs-b.zbs-b-live{background:#A6DEC5;color:#1F2340}
+ body.zn #znD2.znd-night .zbs-b.zbs-b-stop{background:#FFB4A1;color:#1F2340}
+ body.zn #znD2.znd-night .zbs-c.zbs-c-live{background:rgba(166,222,197,.14)}
+ body.zn #znD2.znd-night .zbs-c.zbs-c-stop{background:rgba(255,142,112,.12)}
+ body.zn #znD2.znd-night .zbs-opts .zbs-opt.on{background:#F3EEFF;color:#1F2340}
+ body.zn #znD2.znd-night .zbs-in{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#F3EEFF}
 }
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
@@ -5702,10 +5724,42 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const type=((pl.match(/Type:\s*(check|pick)/i)||[])[1]||"").toLowerCase(); const od=((pl.match(/On Done:\s*([^\n]*)/i)||[])[1]||"").trim();
     const nIdx=pl.search(/^#+\s*Notes\b/im); const notes=nIdx>=0?pl.slice(nIdx).replace(/^#+\s*Notes[^\n]*\n?/i,"").trim():"";
     const run=((notes.match(/^\s*Run:\s*([^\n]+)/im)||[])[1]||"").trim(); const closed=/Closed by chat:/i.test(notes);
-    return { has:!!c.trim(), type, step:!!od&&!/^nothing\b/i.test(od), notes, run, closed, text:pl }; }
+    const pre=nIdx>=0?pl.slice(0,nIdx):pl; const opts=[]; pre.split("\n").forEach(l=>{ const m=l.match(/^\s*(?:[-*]\s+)?(?:\*\*)?(?:Option\s+)?([A-F])(?:\*\*)?\s*[.):\u2014\u2013-]\s*(?:\*\*)?\s*(.+?)\s*$/); if(m&&m[1].charCodeAt(0)-65===opts.length) opts.push({k:m[1],t:m[2].replace(/\*\*/g,"").replace(/\[([^\]]+)\]\([^)]*\)/g,"$1")}); });
+    return { has:!!c.trim(), type, step:!!od&&!/^nothing\b/i.test(od), notes, run, closed, text:pl, opts:opts.length>=2?opts:[] }; }
   function zbWord(it){ return ((String(it.name||"").match(/\(([a-z0-9-]{3,})\)\s*$/i)||[])[1]||"").toLowerCase(); }
   // an open task that names this one's word (a run that stopped writes one) means the approval was used up, not waiting
   function zbStall(it,open){ const w=zbWord(it); if(!w) return null; return open.find(o=>o.id!==it.id&&(String(o.name).toLowerCase().includes(w)||String((ZB_BODY[o.id]||{}).text||"").toLowerCase().includes(w)))||null; }
+  // ---- Dec 3 (phase 2, Claire picked A): what the autopilot is really doing, read-only. Desktop app only: one SQL read through the
+  // Supabase connector (the switch, the queue entry, the run lock and the watcher's last check). The app never changes any of them.
+  var ZB_STATUS={at:0,data:null,err:0,sig:""}, ZB_UI={};
+  const ZB_DESK=!!(window.claude&&typeof window.claude.use==="function");
+  const ZB_SQL="select json_build_object('auto',(select value from zone_config where key='build_auto'),'lock',(select data from zone_roadmap where key='build_lock'),'tick_at',(select at from zone_roadmap where key='build_watch'),'fired',(select data->'fired' from zone_roadmap where key='build_watch'),'entry',(select (data->'entry')-'pointer' from zone_roadmap where key='build_queue'),'now',now())::text as zb";
+  function zbPayloadText(p){ if(p==null) return ""; if(typeof p==="string") return p; if(typeof p.text==="string") return p.text; if(typeof p.result==="string") return p.result; if(Array.isArray(p.content)) return p.content.map(x=>x&&x.text||"").join("\n"); return JSON.stringify(p); }
+  function zbStatusParse(p){ let t=zbPayloadText(p); const m=t.match(/\[\s*\{[\s\S]*\}\s*\]/); if(!m) throw new Error("no rows"); const rows=JSON.parse(m[0]); const z=rows&&rows[0]&&rows[0].zb; const d=typeof z==="string"?JSON.parse(z):z; if(!d||typeof d!=="object") throw new Error("bad status"); return d; }
+  function zbStatusLoad(force){ if(!ZB_DESK||!mcp||!zbOn()) return; const now=Date.now(); if(zbStatusLoad.busy) return; if(!force&&now-ZB_STATUS.at<150000) return; if(ZB_STATUS.err>=3&&now-ZB_STATUS.at<600000) return;
+    zbStatusLoad.busy=true; ZB_STATUS.at=now;
+    mcp.callTool("Supabase","execute_sql",{project_id:"mzofmpbkmwnpabtwhytk",query:ZB_SQL}).then(r=>{ const d=zbStatusParse(r&&r.payload!==undefined?r.payload:r); const sig=JSON.stringify(d.entry||null)+JSON.stringify(d.lock||null)+d.auto+String(d.tick_at||"").slice(0,15);
+        ZB_STATUS={at:Date.now(),data:d,err:0,sig}; return sig; })
+      .catch(e=>{ ZB_STATUS.err=(ZB_STATUS.err||0)+1; console.warn("zone build status",e&&(e.code||e.message)); return null; })
+      .then(sig=>{ zbStatusLoad.busy=false; if(sig!==zbStatusLoad.lastSig){ zbStatusLoad.lastSig=sig; zbRefresh(); } else { const s=document.querySelector("#znD2 .zbs-s"); if(s&&ZB_STATUS.data) zbRefresh(); } }); }
+  setInterval(()=>{ try{ if(document.querySelector("#znD2 .zbs")&&!document.hidden) zbStatusLoad(); }catch(e){} },60000);
+  const zbTime=iso=>{ if(!iso) return ""; const d=new Date(iso); if(isNaN(d)) return ""; const day=d.toLocaleDateString("en-CA",{timeZone:TZ}); const t=d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:TZ}).replace(" ","").toLowerCase(); return day===TODAY()?t:`${d.toLocaleDateString("en-US",{weekday:"short",timeZone:TZ})} ${t}`; };
+  const zbMins=iso=>{ const d=Date.parse(iso||""); return isNaN(d)?null:Math.max(0,Math.round((Date.now()-d)/60000)); };
+  const zbDay=d=>!d?"":d===TODAY()?"today":new Date(d+"T12:00:00Z").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",timeZone:"UTC"});
+  const zbId=x=>String(x||"").replace(/-/g,"").toLowerCase();
+  // the header chip: on, off, paused, or the watcher has gone quiet
+  function zbChip(){ const d=ZB_STATUS.data; if(!d) return null; const lk=d.lock||{}; const q=zbMins(d.tick_at);
+    if(lk.paused&&typeof lk.paused==="object") return { cls:"warn", text:"Autopilot paused", sub:"Approvals wait until a chat resumes it" };
+    if(String(d.auto||"").trim()!=="on") return { cls:"off", text:"Autopilot off", sub:"Approvals wait until it's on" };
+    if(q!=null&&q>20) return { cls:"warn", text:`Watcher quiet ${q<120?q+" min":Math.round(q/60)+" h"}`, sub:"Worth asking a chat about" };
+    return { cls:"on", text:"Autopilot on", sub:q!=null?`watcher checked ${q<=1?"just now":q+" min ago"}`:"" }; }
+  // write a pick or a note under Notes on the task (desktop app only; the phone's Zone API can't write page text)
+  async function zbNote(it,label,text,tick){ if(!mcp||!ZB_DESK) return false; const stamp=new Date().toLocaleString("en-US",{weekday:"short",hour:"numeric",minute:"2-digit",timeZone:TZ});
+    try{ await mcp.callTool(SERVER,"notion-update-page",{page_id:it.id,command:"insert_content",content:`**${label}** (from the Zone app, ${stamp}): ${String(text).trim()}`}); }
+    catch(e){ toast(writeErr(e)); return false; }
+    delete ZB_BODY[it.id]; delete ZB_UI[it.id];
+    if(tick){ const ok=await listUpdate(it,{Status:"Done","date:Done On:start":TODAY()},{status:"Done",doneOn:TODAY()},`${label} saved under Notes and ticked.`,{Status:"Open","date:Done On:start":null},{status:"Open",doneOn:""}); zbRefresh(); return ok; }
+    toast(`${label} saved under Notes. The chat reads it there.`); zbRefresh(); return true; }
   function zbLoad(list){ if(!mcp) return; list.forEach(it=>{ const b=ZB_BODY[it.id]; if(ZB_LOADING.has(it.id)||(b&&b.st===it.status&&Date.now()-b.at<600000)) return; ZB_LOADING.add(it.id);
       mcp.callTool(SERVER,"notion-fetch",{id:it.id}).then(pg=>{ ZB_BODY[it.id]={...zbParse(pg&&pg.payload&&pg.payload.text),at:Date.now(),st:it.status}; }).catch(()=>{ ZB_BODY[it.id]={has:false,at:Date.now(),st:it.status}; }).finally(()=>{ ZB_LOADING.delete(it.id); clearTimeout(zbLoad.t); zbLoad.t=setTimeout(zbRefresh,250); }); }); }
   // what kind of ask it is, and what ticking it does
@@ -5720,36 +5774,72 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function zbAge(it){ const ref=String(it.created||"").slice(0,10)||it.due; if(!ref) return ""; const d=Math.round((Date.parse(TODAY())-Date.parse(ref))/864e5); return d<=0?"Today":d===1?"Since yesterday":`Waiting ${d} days`; }
   function zbFoldKey(){ return "zone:zbfold:"+znD2Mode(); }
   function zbFolded(mode,busy){ let v=null; try{ v=localStorage.getItem(zbFoldKey()); }catch(e){} if(v==="1") return true; if(v==="0") return false; return mode!=="day"||!busy; }
-  function znD2Build(){ if(!zbOn()) return null; const mode=znD2Mode(); const all=zbTasks(); zbLoad(all);
+  function znD2Build(){ if(!zbOn()) return null; const mode=znD2Mode(); const all=zbTasks(); zbLoad(all); zbStatusLoad();
     const open=all.filter(it=>it.status==="Open"); const review=open.filter(it=>zbKind(it).k==="review"); const yours=open.filter(it=>zbKind(it).k!=="review");
-    const done=all.filter(it=>it.status==="Done"); const T=TODAY();
-    const queued=done.filter(it=>{ const b=ZB_BODY[it.id]; return b&&b.step&&!b.run&&!b.closed&&!(b.notes&&b.notes.trim()); });
-    const running=done.filter(it=>{ const b=ZB_BODY[it.id]; return b&&b.run&&it.doneOn>=new Date(Date.now()-864e5).toLocaleDateString("en-CA",{timeZone:TZ})&&!review.some(r=>String(r.created||"").slice(0,10)>=it.doneOn); });
+    const done=all.filter(it=>it.status==="Done"); const T=TODAY(); const S=ZB_STATUS.data; const chip=zbChip();
+    const E=S&&S.entry&&S.entry.task?S.entry:null; const L=S&&S.lock||{};
+    const taskOf=e=>all.find(t=>zbId(t.id)===zbId(e.task))||{ id:e.task, url:"https://www.notion.so/"+zbId(e.task), name:e.name||e.step||"Approved step", status:"Done", doneOn:"" };
+    // Queued: the real queue entry when it is waiting, plus approved run steps the watcher hasn't queued yet
+    const queued=[]; const running=[];
+    if(E&&!E.taken_at){ const t=taskOf(E); const auto=chip&&chip.cls==="on"; queued.push([t,`In the queue since ${zbTime(E.queued_at)}. ${auto?`The ${zbNext()} run takes it.`:"Autopilot isn't on, so it waits here."}`]); }
+    done.forEach(it=>{ const b=ZB_BODY[it.id]; if(!(b&&b.step&&!b.run&&!b.closed&&!(b.notes&&b.notes.trim()))) return; if(E&&zbId(E.task)===zbId(it.id)) return;
+      const fired=S&&S.fired&&(S.fired[zbId(it.id)]||S.fired[it.id]); const st=zbStall(it,open);
+      if(fired){ if(st&&zbMins(fired.at)<3*24*60) running.push([it,`A run took this (${zbTime(fired.at)}) and stopped before changing anything. What to do is in “${st.name}” under Your turn.`,"stop"]); return; } // already queued once and used up
+      if(S){ queued.push([it,`Approved ${zbDay(it.doneOn)}. The watcher checks every 5 minutes and puts it in the queue.`]); return; }
+      queued.push([it,st?`A run took this and stopped before changing anything. What to do is in “${st.name}” under Your turn.`:`Approved ${zbDay(it.doneOn)}. Waiting for the next run (${zbNext()}).`]); });
+    // Running: the run lock when it is held; otherwise what happened to the last taken entry (within a day and a half)
+    if(S){ if(L.held){ const t=E?taskOf(E):{ id:"lock", name:L.step||"A Zone build step", status:"Done" }; running.unshift([t,`Taken at ${zbTime(L.at)} by ${/^autopilot/i.test(L.run||"")?"the hourly run":L.run||"a run"}. It stops by itself and leaves you a Review task.`,"live"]); }
+      else if(E&&E.taken_at&&zbMins(E.taken_at)<36*60){ const t=taskOf(E); const st=zbStall(t,open); const fin=L.last&&L.last.released&&Date.parse(L.last.released)>Date.parse(E.taken_at);
+        if(fin) running.push([t,`Finished ${zbTime(L.last.released)}: ${L.last.outcome||"done"}.`,"done"]);
+        else if(st) running.push([t,`Taken ${zbTime(E.taken_at)}. Stopped before changing anything. What to do is in “${st.name}” under Your turn.`,"stop"]);
+        else if(!review.length) running.push([t,`Taken ${zbTime(E.taken_at)} by the hourly run.`,""]); } }
+    else done.forEach(it=>{ const b=ZB_BODY[it.id]; if(b&&b.run&&it.doneOn>=new Date(Date.now()-864e5).toLocaleDateString("en-CA",{timeZone:TZ})&&!review.some(r=>String(r.created||"").slice(0,10)>=it.doneOn)) running.push([it,`Taken by ${b.run}. It stops by itself when the step is done.`,""]); });
     const busy=yours.length+review.length+queued.length+running.length;
     const wrap=el("section","zbs"); wrap.setAttribute("aria-label","Zone build");
     const folded=zbFolded(mode,busy);
     const hd=el("button","zbs-h"); hd.type="button"; hd.setAttribute("aria-expanded",String(!folded));
     const mine=yours.length+review.length;
     hd.append(el("span","zbs-t","Zone build"), el("span","zbs-n"+(mine?"":" zbs-clear"), mine?`${mine} for you`:"Nothing for you"));
-    const sub=mode==="night"?`Last run of the day 8:10pm${mine?" · they'll keep until morning":""}`:mode==="wk"?`Next run ${zbNext()}${mine?" · it'll keep till Monday if you'd rather":""}`:`Next run ${zbNext()} · runs at 10 past, 8am to 2pm and 8pm`;
+    if(chip){ const c=el("span","zbs-chip zbs-chip-"+chip.cls); c.append(el("i","zbs-dot"),document.createTextNode(chip.text)); hd.append(c); }
+    const when=mode==="night"?"Last run of the day 8:10pm":`Next run ${zbNext()}`;
+    const sub=chip&&chip.cls!=="on"?chip.sub:[when, chip&&chip.sub, !chip&&mine?(mode==="night"?"they'll keep until morning":mode==="wk"?"it'll keep till Monday if you'd rather":""):"", !chip&&mode==="day"?"runs at 10 past, 8am to 2pm and 8pm":""].filter(Boolean).join(" · ");
     hd.append(el("span","zbs-s",sub), el("span","zbs-tg",folded?"Open":"Fold up"));
     hd.addEventListener("click",()=>{ try{ localStorage.setItem(zbFoldKey(),folded?"0":"1"); }catch(e){} zbRefresh(); });
     wrap.append(hd); if(folded) return wrap;
-    const lanes=el("div","zbs-lanes"); const lane=(cls,k,items,empty,card)=>{ const l=el("div","zbs-lane "+cls); l.append(el("p","zbs-k",k)); if(!items.length) l.append(el("p","zbs-e",empty)); else items.forEach(it=>l.append(card(it))); lanes.append(l); };
-    const card=(it,extra)=>{ const kd=zbKind(it); const c=el("div","zbs-c"); const m=el("div","zbs-cm"); m.append(el("span","zbs-b zbs-b-"+kd.k,kd.label)); const ag=it.status==="Open"?zbAge(it):""; if(ag) m.append(el("span","zbs-age",ag)); c.append(m, el("p","zbs-ct",it.name));
-      c.append(el("p","zbs-cx",extra||kd.effect)); const a=el("div","zbs-ca");
+    const lanes=el("div","zbs-lanes"); const lane=(cls,k,items,empty,card)=>{ const l=el("div","zbs-lane "+cls); l.append(el("p","zbs-k",k)); if(!items.length) l.append(el("p","zbs-e",empty)); else items.forEach(x=>l.append(card(x))); lanes.append(l); };
+    const card=(it,extra,state)=>{ const kd=zbKind(it); const c=el("div","zbs-c"+(state?" zbs-c-"+state:"")); const m=el("div","zbs-cm");
+      if(state==="live") m.append(el("span","zbs-b zbs-b-live","Running now")); else if(state==="stop") m.append(el("span","zbs-b zbs-b-stop","Stopped")); else if(state==="done") m.append(el("span","zbs-b zbs-b-check","Finished")); else m.append(el("span","zbs-b zbs-b-"+kd.k,kd.label));
+      const ag=it.status==="Open"?zbAge(it):""; if(ag) m.append(el("span","zbs-age",ag)); c.append(m, el("p","zbs-ct",it.name));
+      const canWrite=ZB_DESK&&it.status==="Open"&&mcp; const ui=ZB_UI[it.id]||(ZB_UI[it.id]={});
+      c.append(el("p","zbs-cx",extra||(kd.k==="pick"&&canWrite?"Choose one. It goes under Notes and the task is ticked. Nothing runs.":kd.effect)));
+      // a pick: the choices from the task (A, B, C…) or your own words, saved under Notes, then ticked
+      if(canWrite&&kd.k==="pick"){ const opts=(ZB_BODY[it.id]||{}).opts||[]; const row=el("div","zbs-opts");
+        const choose=v=>{ ui.pick=v; zbRefresh(); };
+        opts.forEach(o=>{ const b=el("button","zbs-ghost zbs-opt"+(ui.pick===o.k?" on":""),`${o.k} · ${o.t.length>48?o.t.slice(0,46)+"…":o.t}`); b.type="button"; b.title=o.t; b.setAttribute("aria-pressed",String(ui.pick===o.k)); b.addEventListener("click",()=>choose(o.k)); row.append(b); });
+        const ob=el("button","zbs-ghost zbs-opt"+(ui.pick==="other"?" on":""),opts.length?"Something else…":"Type my pick"); ob.type="button"; ob.setAttribute("aria-pressed",String(ui.pick==="other")); ob.addEventListener("click",()=>choose("other")); row.append(ob); c.append(row);
+        if(ui.pick==="other"){ const inp=el("input","zbs-in"); inp.type="text"; inp.placeholder="Your pick"; inp.setAttribute("aria-label","Your pick"); inp.value=ui.other||""; inp.addEventListener("input",()=>{ ui.other=inp.value; }); c.append(inp); }
+        const sv=el("button","zbs-go","Save my pick"); sv.type="button"; sv.addEventListener("click",async()=>{ const o=opts.find(x=>x.k===ui.pick); const v=ui.pick==="other"?String(ui.other||"").trim():o?`${o.k} (${o.t})`:""; if(!v){ toast("Choose one first"); return; } sv.disabled=true; await zbNote(it,"Pick",v,true); sv.disabled=false; });
+        const a=el("div","zbs-ca"); a.append(sv); c.append(a); }
+      // a note for the chat, on any open task
+      if(canWrite&&ui.note){ const ta=el("textarea","zbs-in"); ta.rows=2; ta.placeholder=kd.k==="run"?"A note means the autopilot won't take this; a chat reads it instead.":"Anything to change? This goes under Notes."; ta.setAttribute("aria-label","Note for the chat"); ta.value=ui.text||""; ta.addEventListener("input",()=>{ ui.text=ta.value; }); c.append(ta);
+        const a=el("div","zbs-ca"); const sv=el("button","zbs-go","Save note"); sv.type="button"; sv.addEventListener("click",async()=>{ if(!String(ui.text||"").trim()){ toast("Type a note first"); return; } sv.disabled=true; await zbNote(it,"Note from Claire",ui.text,false); sv.disabled=false; });
+        const cx=el("button","zbs-ghost","Cancel"); cx.type="button"; cx.addEventListener("click",()=>{ ui.note=false; zbRefresh(); }); a.append(sv,cx); c.append(a); return c; }
+      const a=el("div","zbs-ca");
       if(it.status==="Open"&&kd.btn){ const b=el("button","zbs-go",kd.btn); b.type="button"; b.addEventListener("click",async()=>{ b.disabled=true;
-          const msg=kd.k==="run"?`Approved. The next run (${zbNext()}) picks it up.`:kd.k==="review"?"Marked reviewed.":"Marked checked. Nothing runs from this one.";
+          const msg=kd.k==="run"?`Approved. The watcher queues it within 5 minutes and the next run (${zbNext()}) takes it.`:kd.k==="review"?"Marked reviewed.":"Marked checked. Nothing runs from this one.";
           const ok=await listUpdate(it,{Status:"Done","date:Done On:start":TODAY()},{status:"Done",doneOn:TODAY()},msg,{Status:"Open","date:Done On:start":null},{status:"Open",doneOn:""});
           b.disabled=false; if(ok){ delete ZB_BODY[it.id]; zbRefresh(); } }); a.append(b); }
-      const lk=el("a","zbs-ghost",it.status==="Open"&&!kd.btn?(kd.k==="pick"?"Open to pick":"Open the details"):"Details"); lk.href=it.url||("https://www.notion.so/"+it.id); lk.target="_blank"; lk.rel="noopener"; a.append(lk);
+      if(canWrite&&kd.k!=="pick"){ const nb=el("button","zbs-ghost","Add a note"); nb.type="button"; nb.addEventListener("click",()=>{ ui.note=true; zbRefresh(); setTimeout(()=>{ const t=document.querySelector("#znD2 .zbs textarea"); if(t) t.focus(); },30); }); a.append(nb); }
+      if(it.url||it.id!=="lock"){ const lk=el("a","zbs-ghost",it.status==="Open"&&!kd.btn&&!canWrite?(kd.k==="pick"?"Open to pick":"Open the details"):"Details"); lk.href=it.url||("https://www.notion.so/"+zbId(it.id)); lk.target="_blank"; lk.rel="noopener"; a.append(lk); }
       c.append(a); return c; };
     lane("zbs-you",`1 · Your turn · ${yours.length}`,yours,"Nothing waiting on you.",it=>card(it));
-    lane("",`2 · Queued`,queued,"Nothing queued. An approved run waits here until the next hourly run takes it.",it=>{ const st=zbStall(it,open); return card(it,st?`A run took this and stopped before changing anything. What to do is in “${st.name}” under Your turn.`:`Approved ${it.doneOn===T?"today":dueLabel(it.doneOn)}. Waiting for the next run (${zbNext()}).`); });
-    lane("",`3 · Running`,running,"Nothing running.",it=>card(it,`Taken by ${ZB_BODY[it.id].run}. It stops by itself when the step is done.`));
+    lane("",`2 · Queued`,queued,"Nothing queued. An approved run waits here until the next hourly run takes it.",x=>card(x[0],x[1]));
+    lane("",`3 · Running`,running,"Nothing running.",x=>card(x[0],x[1],x[2]));
     lane("",`4 · Your review`,review,"Nothing to review. A finished run lands here for you to try before it ships.",it=>card(it));
     wrap.append(lanes); return wrap; }
-  function zbRefresh(){ try{ const s=document.querySelector('#znD2 .znd-slot[data-slot="zbuild"]'); if(!s) return; ZN_D2_BUSY=true; try{ const n=znD2Build(); s.replaceChildren(); if(n) s.append(n); }finally{ ZN_D2_BUSY=false; } }catch(e){ console.error("desk zbuild",e); } }
+  function zbRefresh(){ try{ const s=document.querySelector('#znD2 .znd-slot[data-slot="zbuild"]'); if(!s) return;
+      const ae=document.activeElement; if(ae&&s.contains(ae)&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)){ clearTimeout(zbRefresh.t); zbRefresh.t=setTimeout(zbRefresh,4000); return; } // don't wipe what she's typing
+      ZN_D2_BUSY=true; try{ const n=znD2Build(); s.replaceChildren(); if(n) s.append(n); }finally{ ZN_D2_BUSY=false; } }catch(e){ console.error("desk zbuild",e); } }
   // Top 3: the picks with one label each; an overdue or slipped pick gets Place it. Checking one off writes Top 3 Done, same as the day spine.
   function znD2Top3(){ const PK=window.__znPicks||{picks:[],done3:new Set()}; const picks=(PK.picks||[]).slice(0,5); const done3=PK.done3||new Set(); const dn=picks.filter(p=>done3.has(String(p.title).toLowerCase())).length;
     const c=znD2Card("lime","Top 3",picks.length?`${dn} of ${picks.length} done`:"nothing picked yet"); const b=c.querySelector(".znd-b");
