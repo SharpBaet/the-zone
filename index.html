@@ -3211,6 +3211,29 @@ body.zn.zn-night #znPlan .zn-prowpj .zn-pjwho i.c{ background:#0A0A1C; color:#D6
  body.zn #znD2.znd-night .zbs-opts .zbs-opt.on{background:#F3EEFF;color:#1F2340}
  body.zn #znD2.znd-night .zbs-in{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#F3EEFF}
 }
+
+/* Dec 3: not attending (Mark A, Look 3) */
+.zsk-card{gap:8px}
+.zsk-go{width:100%;min-height:48px;padding:0 20px;border:2px solid #1F2340;border-radius:999px;background:#fff;color:#1F2340;font:700 15px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer}
+.zsk-go:hover{background:#F3F0F9}
+.zsk-note{margin:0;font:500 13px/1.45 'Plus Jakarta Sans',system-ui,sans-serif;color:#5F5B78}
+.zsk-q{margin:0;font:700 16px/1.35 'Plus Jakarta Sans',system-ui,sans-serif;color:#1F2340}
+.zsk-row{display:flex;gap:10px;flex-wrap:wrap}
+.zsk-row button{flex:1 1 120px;min-height:48px;border-radius:999px;font:700 15px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer}
+.zsk-pri{background:#1F2340;color:#FFE27A;border:0}.zsk-sec{background:#fff;color:#1F2340;border:2px solid #1F2340}
+.zsk-link{align-self:center;background:none;border:0;padding:6px 10px;color:#5F5B78;font:600 13px 'Plus Jakarta Sans',system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+.zsk-pill{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;border:1.5px solid currentColor;background:rgba(255,255,255,.55);color:inherit;font:700 13px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;white-space:nowrap;flex:none}
+.zsk-pill:hover{background:rgba(255,255,255,.85)}
+.zsk-pill.zsk-night{background:rgba(255,255,255,.12)}.zsk-pill.zsk-night:hover{background:rgba(255,255,255,.22)}
+.zsk-pill.zsk-bd{height:22px;padding:0 8px;font-size:11px;border-width:1.5px;margin:2px auto 0;background:#fff;color:#1F2340}
+.zsk-pill.zsk-ph{height:28px;font-size:12px;margin-left:auto}
+.zn-h:has(.zsk-ph){display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.zsk-pop{position:fixed;z-index:9000;background:#fff;color:#1F2340;border-radius:20px;padding:14px 16px;box-shadow:0 12px 40px rgba(31,35,64,.28);display:flex;flex-direction:column;gap:4px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;max-height:60vh;overflow:auto}
+.zsk-pop h4{margin:0 0 4px;font:700 14px 'Plus Jakarta Sans',sans-serif}
+.zsk-pi{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 0;border-top:1px solid #EEEAF5}
+.zsk-pi>div{min-width:0}.zsk-pi b{display:block;font-size:14px;overflow-wrap:anywhere}.zsk-pi span{font-size:12px;color:#5F5B78}
+.zsk-pi button{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid #1F2340;background:#fff;color:#1F2340;font:700 12px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.zsk-pill:focus-visible,.zsk-go:focus-visible,.zsk-pi button:focus-visible,.zsk-row button:focus-visible{outline:3px solid #6E6BC0;outline-offset:2px}
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
@@ -5469,6 +5492,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       if(other){ c.append(el("p","zm-warn",`You already have a recording going (${(other.ev&&other.ev.n)||"another meeting"}). Finish that one first.`)); }
       else { const go=zmBtn("zm-go",'<i class="zm-godot" aria-hidden="true"></i><span>Start recording</span>',async b=>{ if(busy) return; busy=true; b.disabled=true; b.querySelector("span").textContent="Starting…"; msg=""; const ok=await zmStart(ev,t2=>{ msg=t2; }); busy=false; if(!ok) draw(); }); c.append(go); if(msg){ const w=el("p","zm-warn",msg); w.setAttribute("role","alert"); c.append(w); } }
       c.append(el("p","zm-fine",ZM_LINE.card)); box.append(c);
+      if(ev.cal==="work"&&!o.id&&ev.s!=null&&!ev.task&&(ZB_DESK||(typeof APP!=="undefined"&&APP.sb))) box.append(zskCard(ev,()=>{ try{ ui.close&&ui.close(); }catch(e){} })); /* Dec 3: Mark A */
       const rows=el("div","zm-rows"); rows.append(row("Notes","None yet")); let p=null; try{ p=znPrepFor(ev.d,ev.n); }catch(e){} rows.append(p?row("Prep","Ready",r=>znPrepSheet(p,r,kick)):row("Prep","None")); rows.append(row("Linked tasks","0")); box.append(rows); }
     function discardLink(){ const w=el("div","zm-disc"); const a=zmBtn("zm-link","Discard recording",()=>{ w.replaceChildren(el("span",null,"Delete this recording? It can’t be brought back."),zmBtn("zm-mini zm-danger","Delete",b=>{ b.disabled=true; zmDiscard(); }),zmBtn("zm-mini","Keep",()=>{ w.replaceChildren(a); })); }); w.append(a); return w; }
     // --- 2: recording ---
@@ -5939,7 +5963,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     else { const part=n<12?"morning":n<17?"afternoon":"evening"; nc.append(el("p","znd-k",`Now · open ${part}`)); nc.append(el("h2","znd-title",nx?`${shortName(shortN(nx.name))} in ${znDur(Math.round((nx.s-n)*60))}`:"Nothing else on the clock"));
       const r=el("div","znd-nowr"); r.append(el("b",null,nx?`${hToLabel(nx.s)} · ${shortN(nx.name)}`:"the evening is yours"),el("span",null,tally)); nc.append(r); }
     band.append(nc);
-    const sw=el("div","znd-next"); const hd=el("div","znd-nexth"); hd.append(el("span","znd-nextt","Next 8 hours"),el("span","znd-nexts","the dial shows the whole day")); sw.append(hd);
+    const sw=el("div","znd-next"); const hd=el("div","znd-nexth"); hd.append(el("span","znd-nextt","Next 8 hours")); { const zp=zskPill(T); hd.append(zp||el("span","znd-nexts","the dial shows the whole day")); } sw.append(hd);
     const h0=Math.floor(n); sw.append(znD2Strip(items,n,h0,{width:Math.max(380,Math.min(innerWidth,1412)-64-(innerWidth<1360?600:690)),gaps:gaps,isDone:isD,openPick:(nm,b)=>znOpenPick(nm,b),place:calOK()?(a,b,t)=>znPlace(a,b,t):null,eveLabel:items.some(x=>x.s>=18&&x.s<h0+8)?"Evening":"Evening · free"})); band.append(sw);
     return band; }
   // Nov 16 (follow-ups, W3): the weather as a sky ribbon under the date, by day today's and at night tomorrow's
@@ -6026,7 +6050,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     bits.push((S.n?`${S.n} meeting${S.n===1?"":"s"}${bkT?` with ${bkT} behind them`:""}`:(bkT?`No meetings, with ${bkT} in the background`:"No meetings"))+(openH>=.5?`, about ${openH} hour${openH===1?"":"s"} open.`:", no open time."));
     P.clashes.forEach(({p,m})=>bits.push(`${p.name} runs into ${znTopic(m.name)}.`));
     nc.append(el("p","znd-line",bits.join(" "))); band.append(nc);
-    const sw=el("div","znd-next"); const hd=el("div","znd-nexth"); hd.append(el("span","znd-nextt",`Tomorrow · ${D1.slice(0,3)} ${d1.getUTCDate()}`),el("span","znd-nexts",bk?`${bn} ${hRange(bk.s,bk.e)} · planned around`:"from your calendars")); sw.append(hd);
+    const sw=el("div","znd-next"); const hd=el("div","znd-nexth"); hd.append(el("span","znd-nextt",`Tomorrow · ${D1.slice(0,3)} ${d1.getUTCDate()}`),el("span","znd-nexts",bk?`${bn} ${hRange(bk.s,bk.e)} · planned around`:"from your calendars")); { const zp=zskPill(T1,"zsk-night"); if(zp){ if(!bk) hd.lastChild.replaceWith(zp); else hd.append(zp); } } sw.append(hd);
     sw.append(znD2Strip(P.all,null,8,{night:true,width:Math.max(380,Math.min(innerWidth,1412)-64-(innerWidth<1360?600:690)),backs:S.backs,gaps:znD2Gaps(P.all,8,16),date:T1,place:calOK()&&LIVE?(a,b,t)=>znPlaceOn(T1,a,b,t):null,openPick:(nm,b)=>znOpenPick(nm,b,T1)})); band.append(sw); return band; }
   // Close out today: each unfinished pick, with Tomorrow (the task sheet's own addToTomorrow) and Done
   function znD2CloseOut(){ const P=znD2PicksNow(); const left=P.picks.filter(t=>!P.done3.has(String(t).toLowerCase())); const c=znD2Card("violet","Close out today",P.picks.length?`${P.picks.length-left.length} of ${P.picks.length} done`:""); const b=c.querySelector(".znd-b");
@@ -6224,7 +6248,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const DAY=znbDayData(days,T,slipped);
     const cols=[]; days.forEach(d=>{ const dd=new Date(d+"T12:00:00Z"), wd=dd.getUTCDay(), wk=wd===0||wd===6; const hd=el("div","zn-bdday"+(d===T?" today":"")+(wk?" wkend":"")); hd.dataset.d=d; const openH=wk?0:DAY[d].open;
       let picks=0; try{ picks=d===T&&window.__znPicks?window.__znPicks.picks.length:LIST.filter(it=>it.status==="Open"&&it.focus===d).length; }catch(e){}
-      const oh=DAY[d].backs[0]; hd.innerHTML=`<small>${d===T?"TODAY":DAYS_LONG[wd].slice(0,3).toUpperCase()}</small><b>${dd.getUTCDate()}</b><span>${wk?"weekend":openH>=.25?(Math.round(openH*2)/2)+"h open":"full"}</span><span class="zn-bddots">${[0,1,2].map(i=>`<i class="${i<Math.min(3,picks)?"on":""}"></i>`).join("")}</span>${oh?`<em class="znb-bdoh" title="${znEsc(String(oh.n).replace(/^💼\s*/,""))} ${hLabel(oh.s)}–${hLabel(oh.e)}">${znEsc(String(oh.n).replace(/^💼\s*/,""))} ${hLabel(oh.s)}–${hLabel(oh.e)}</em>`:""}`;
+      const oh=DAY[d].backs[0]; hd.innerHTML=`<small>${d===T?"TODAY":DAYS_LONG[wd].slice(0,3).toUpperCase()}</small><b>${dd.getUTCDate()}</b><span>${wk?"weekend":openH>=.25?(Math.round(openH*2)/2)+"h open":"full"}</span><span class="zn-bddots">${[0,1,2].map(i=>`<i class="${i<Math.min(3,picks)?"on":""}"></i>`).join("")}</span>${oh?`<em class="znb-bdoh" title="${znEsc(String(oh.n).replace(/^💼\s*/,""))} ${hLabel(oh.s)}–${hLabel(oh.e)}">${znEsc(String(oh.n).replace(/^💼\s*/,""))} ${hLabel(oh.s)}–${hLabel(oh.e)}</em>`:""}`; { const zp=zskPill(d,"zsk-bd"); if(zp) hd.querySelector(".zn-bddots").before(zp); } /* Dec 3: not attending */
       hd.setAttribute("aria-label",`${DAYS_LONG[wd]} ${dd.getUTCDate()}: ${wk?"weekend":(Math.round(openH*2)/2)+" hours open"}, ${picks} picked. Drop a task here to pick it for this day.`);
       hd.addEventListener("dragover",e=>{ if(!ZN_DRAG) return; e.preventDefault(); hd.classList.add("over"); }); hd.addEventListener("dragleave",()=>hd.classList.remove("over")); hd.addEventListener("drop",e=>{ e.preventDefault(); hd.classList.remove("over"); const it=ZN_DRAG; ZN_DRAG=null; if(it&&it.ev){ toast("Drop it on a time to move it."); return; } if(it) znBoardPick(it,d); }); grid.append(hd); cols.push({d,wk}); });
     const hrs=el("div","zn-bdhrs"); for(let h=H0;h<=H1;h++){ const sp=el("span",h>=EV?"znb-eve":null,h===12?"12pm":h<12?h+"am":(h-12)+"pm"); sp.style.top=yOf(h)+"px"; hrs.append(sp); } grid.append(hrs);
@@ -6946,7 +6970,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const ahead=items.filter(x=>x.e>n).sort((a,b)=>a.s-b.s); let openMin=0; { let cur2=Math.max(n,8); ahead.forEach(x=>{ if(x.s>cur2) openMin+=Math.round((Math.min(x.s,21)-cur2)*60); cur2=Math.max(cur2,x.e); }); if(cur2<21) openMin+=Math.round((21-cur2)*60); }
     const SP=true; /* Nov 11: weekend parity */ const PK=(window.__znPicks||{picks:[],done3:new Set()}); const isDone3=t=>PK.done3.has(String(t||"").toLowerCase());
     const nMeet=items.filter(x=>x.k==="work").length; const openTxt=openMin>=60?`${Math.round(openMin/30)/2}h open`:openMin?`${openMin}m open`:"no open time";
-    const day=znCard("zn-day"+(SP?" zn-spine":""),"",SP?"Your day":"The day"); day.innerHTML=znH(SP?"Your day":"The day",SP?[PK.picks.length?`${PK.picks.length} picked`:"nothing picked",nMeet?`${nMeet} meeting${nMeet===1?"":"s"}`:"",openTxt].filter(Boolean).join(" · "):(openMin>=60?`${Math.round(openMin/30)/2} open hours`:openMin?`${openMin} min open`:"no open time"))+`<div class="zn-strip">${strip}</div>`+(ZN_BACKS.length?`<p class="zn-allday"><b>All day</b> ${ZN_BACKS.map(x=>`${znEsc(String(x.name).replace(/^💼\s*/,""))} · ${hRange(x.s,x.e)}`).join(" · ")}<span> · planned around, not counted as busy</span></p>`:"");
+    const day=znCard("zn-day"+(SP?" zn-spine":""),"",SP?"Your day":"The day"); day.innerHTML=znH(SP?"Your day":"The day",SP?[PK.picks.length?`${PK.picks.length} picked`:"nothing picked",nMeet?`${nMeet} meeting${nMeet===1?"":"s"}`:"",openTxt].filter(Boolean).join(" · "):(openMin>=60?`${Math.round(openMin/30)/2} open hours`:openMin?`${openMin} min open`:"no open time"))+`<div class="zn-strip">${strip}</div>`+(ZN_BACKS.length?`<p class="zn-allday"><b>All day</b> ${ZN_BACKS.map(x=>`${znEsc(String(x.name).replace(/^💼\s*/,""))} · ${hRange(x.s,x.e)}`).join(" · ")}<span> · planned around, not counted as busy</span></p>`:""); { const zp=zskPill(TODAY(),"zsk-ph"); const zh=day.querySelector(".zn-h"); if(zp&&zh) zh.append(zp); } /* Dec 3: not attending (Look 3, phone) */
     const toggle3=async(title,isD,cb)=>{ cb.disabled=true; if(!isD) cb.textContent="✓"; try{ await setInList("Top 3 Done",title,!isD,"\n"); syncListDone(title,!isD); renderWeekday(); znRender(); }catch(e){ toast(writeErr(e)); cb.disabled=false; } };
     const taskBits=(title)=>{ const isD=isDone3(title); const cb=el("button","zn-cb",isD?"✓":""); cb.type="button"; cb.disabled=!mcp; cb.setAttribute("aria-pressed",String(isD)); cb.setAttribute("aria-label",(isD?"Undo: ":"Done: ")+title); cb.addEventListener("click",e=>{ e.stopPropagation(); toggle3(title,isD,cb); }); const it=znPickTask(title); return {isD,cb,it}; };
     const riv=el("div","zn-riv"); const eveCut=n<15?17:99; let prev=n;
@@ -7217,7 +7241,8 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     // Nov 2: the brief masks a Private pick as "a private task"; the app shows the real name from the List (Private items picked for today, in order)
     try{ const priv=LIST.filter(it=>it.priv&&isTask(it)&&(it.focus===TODAY()||it.status==="Open")).sort((a,b)=>(a.focus===TODAY()?0:1)-(b.focus===TODAY()?0:1)); let k=0; const un=t=>/^a private task$/i.test(String(t||"").trim())&&priv[k]?priv[k++].name:t;
       tasks.forEach(t=>{ t.title=un(t.title); }); untimed.forEach(u=>{ u.title=un(u.title); }); for(let i=0;i<unplaced.length;i++) unplaced[i]=un(unplaced[i]); items.forEach(x=>{ if(/a private task/i.test(x.text)&&priv[k]) x.text=x.text.replace(/a private task/i,priv[k++].name); }); }catch(e){}
-    return {head,items,allday,tasks,unplaced,untimed,birdie};
+    const skipped=[]; try{ const dd=ROW&&ROW["date:Date:start"]; if(dd&&ZSK.list.length) for(let i=items.length-1;i>=0;i--){ const x=items[i]; if((/^\u{1F4BC}/u.test(x.text)||x.kind==="work")&&zskHit(dd,x.start,x.text)){ skipped.unshift(x); items.splice(i,1); } } }catch(e){} /* Dec 3: not attending */
+    return {head,items,allday,tasks,unplaced,untimed,birdie,skipped};
   }
   
   const H0=5, H1=22, SPAN=H1-H0; 
@@ -7689,8 +7714,68 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   const hLabel=h=>{ const hh=Math.floor(h)%24, mm=Math.round((h-Math.floor(h))*60); return `${((hh+11)%12)+1}${mm?":"+String(mm).padStart(2,"0"):""}${hh<12?"am":"pm"}`; };
   const ctOf=iso=>{ const p=new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date(iso)); const g=k=>(p.find(x=>x.type===k)||{}).value; return {d:`${g("year")}-${g("month")}-${g("day")}`,h:Number(g("hour"))+Number(g("minute"))/60}; };
   // Oct 23: her Procore meetings for the week, named, written by the morning engine ("YYYY-MM-DD|HH:MM|HH:MM|Title")
-  function workWeek(){ const t=clean(ROW&&ROW["Work Week"]); if(workWeek.k===t) return workWeek.v; const hh=x=>{ const [a,b]=String(x||"").split(":").map(Number); return a+(b||0)/60; };
-    const v=t.split(/\n+/).map(l=>l.trim().split("|")).filter(f=>f.length>=4&&/^\d{4}-\d{2}-\d{2}$/.test(f[0])).map(f=>({d:f[0],s:hh(f[1]),e:Math.max(hh(f[2]),hh(f[1])+.25),n:f.slice(3).join("|").trim()})); workWeek.k=t; workWeek.v=v; return v; }
+  // ---- Dec 3 ("not attending", dashboard half; Claire's picks Mark A and Look 3 on Nov 20, desktop mockups approved Dec 3). A work meeting
+  // she marks "I'm not attending" leaves her day everywhere in the app: Today (dial, band, Next up, Your day), the night band and Prep for
+  // tomorrow, Plan and both boards, and every open-hours count. The calendar is never touched. Marks live in zone_skips (zone-skip 1):
+  // the signed-in app calls zone-skip; the claude.ai desktop app reads and writes the same rows through the Supabase connector (execute_sql).
+  // Match (zone-skip's rule): same title (lower case, single spaces, a leading 💼 dropped; here "|" also counts as a space, because Work Week
+  // writes "A | B" as "A   B"), and for a one-time mark also the same day and a start within 5 minutes. The brief, radio, reminders and prep
+  // are written by the engine and do not read the marks yet.
+  var ZSK={list:[],at:0,busy:false,v:0,sig:""};
+  const zskNorm=t=>String(t||"").replace(/^\s*\u{1F4BC}\s*/u,"").replace(/\|/g," ").toLowerCase().replace(/\s+/g," ").trim().slice(0,120);
+  try{ const j=JSON.parse(localStorage.getItem("zone:skips")||"null"); if(j&&Array.isArray(j.list)) ZSK.list=j.list.filter(k=>k&&k.title_norm); }catch(e){}
+  function zskSave(){ ZSK.v++; try{ localStorage.setItem("zone:skips",JSON.stringify({at:Date.now(),list:ZSK.list})); }catch(e){} }
+  const zskCT=iso=>{ const p=new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date(iso)); const g=k=>(p.find(x=>x.type===k)||{}).value; return {d:`${g("year")}-${g("month")}-${g("day")}`,h:Number(g("hour"))+Number(g("minute"))/60}; };
+  function zskIso(d,h){ const hh=Math.floor(h), mm=Math.round((h-hh)*60); let t=Date.parse(`${d}T${String(hh).padStart(2,"0")}:${String(mm).padStart(2,"0")}:00Z`); for(let i=0;i<2;i++){ const c=zskCT(new Date(t).toISOString()); const off=((Date.parse(`${c.d}T00:00:00Z`)-Date.parse(`${d}T00:00:00Z`))/36e5+c.h)-h; t-=off*36e5; } return new Date(t).toISOString(); }
+  function zskHit(d,s,name){ const tn=zskNorm(name); if(!tn) return null; return ZSK.list.find(k=>zskNorm(k.title_norm)===tn&&(k.scope==="series"||(k.date===d&&(!k.start_at||s==null||Math.abs(zskCT(k.start_at).h-s)<=5/60+1e-6))))||null; }
+  // the skipped meetings on a day, from the same sources the day is built from
+  function zskOn(d){ const out=[]; if(!ZSK.list.length) return out; try{ workWeek(); (workWeek.gone||[]).filter(x=>x.d===d).forEach(x=>out.push({n:x.n,s:x.s,e:x.e,k:x.k})); }catch(e){}
+    if(d===TODAY()&&ROW&&ROW["date:Date:start"]===d){ try{ (parseDay().skipped||[]).forEach(x=>{ const n=x.text.replace(/^\u{1F4BC}\s*/u,""); if(!out.some(o=>zskNorm(o.n)===zskNorm(n)&&Math.abs(o.s-x.start)<.09)) out.push({n,s:x.start,e:x.end,k:x.k}); }); }catch(e){} }
+    return out.sort((a,b)=>a.s-b.s); }
+  const zskPerson=()=>String((typeof PERSON!=="undefined"&&PERSON.person)||"claire").toLowerCase().replace(/[^a-z0-9_-]/g,"");
+  const zskQ=v=>v==null?"null":"'"+String(v).replace(/'/g,"''")+"'";
+  function zskRows(r){ const t=zbPayloadText(r&&r.payload!==undefined?r.payload:r); const m=t.match(/\[\s*\{[\s\S]*\}\s*\]/); if(!m) throw new Error("no rows"); const rows=JSON.parse(m[0]); const z=rows&&rows[0]&&rows[0].zs; return typeof z==="string"?JSON.parse(z):z; }
+  async function zskCall(part,body){
+    if(typeof APP!=="undefined"&&APP.sb){ const tk=await zmTok(); if(!tk) throw new Error("Sign in first."); const r=await fetch(APP.url+"/functions/v1/zone-skip?part="+part,{method:"POST",headers:{"Content-Type":"application/json",Authorization:`Bearer ${tk}`},body:JSON.stringify(body||{})}); const j=await r.json().catch(()=>null); if(!r.ok||!j||j.ok===false) throw new Error((j&&j.error)||("zone-skip "+r.status)); return j; }
+    if(ZB_DESK&&mcp){ const who=zskPerson(); let q="";
+      if(part==="list") q=`select coalesce((select json_agg(json_build_object('id',id,'scope',scope,'title',title,'title_norm',title_norm,'date',date,'start_at',start_at) order by at) from zone_skips where person=${zskQ(who)} and active and (scope='series' or date>=(now() at time zone 'America/Chicago')::date-1)),'[]'::json)::text as zs`;
+      else if(part==="set"){ const tn=String(body.title||"").replace(/^\s*\u{1F4BC}\s*/u,"").toLowerCase().replace(/\s+/g," ").trim().slice(0,120); q=`insert into zone_skips(person,scope,title,title_norm,date,start_at,source) values(${zskQ(who)},${zskQ(body.scope)},${zskQ(String(body.title).slice(0,200))},${zskQ(tn)},${body.date?zskQ(body.date)+"::date":"null"},${body.scope==="event"&&body.start?zskQ(body.start)+"::timestamptz":"null"},'app') returning json_build_object('id',id,'scope',scope,'title',title,'title_norm',title_norm,'date',date,'start_at',start_at)::text as zs`; }
+      else if(part==="clear") q=`with c as (update zone_skips set active=false, cleared_at=now() where person=${zskQ(who)} and id=${zskQ(body.id)}::uuid and active returning id) select json_build_object('cleared',(select count(*) from c))::text as zs`;
+      const r=await mcp.callTool("Supabase","execute_sql",{project_id:"mzofmpbkmwnpabtwhytk",query:q}); const d=zskRows(r);
+      return part==="list"?{ok:true,skips:d||[]}:part==="set"?{ok:true,skip:d}:{ok:true,...(d||{})}; }
+    throw new Error("Not connected"); }
+  function zskRedraw(){ try{ znSoon(); }catch(e){} try{ if(!$("#view-plan")||!$("#view-plan").hidden) znPlanRender(); }catch(e){} }
+  async function zskLoad(force){ if(ZSK.busy) return; if(!force&&Date.now()-ZSK.at<120000) return; if(!(typeof APP!=="undefined"&&APP.sb)&&!(ZB_DESK&&mcp)) return; ZSK.busy=true; ZSK.at=Date.now();
+    try{ const j=await zskCall("list",{}); const list=(j.skips||[]).filter(k=>k&&k.id&&k.title_norm); const sig=list.map(k=>k.id).join(","); ZSK.list=list.concat(ZSK.list.filter(k=>/^tmp/.test(k.id))); zskSave(); if(sig!==ZSK.sig){ ZSK.sig=sig; zskRedraw(); } }
+    catch(e){ console.warn("skips",e&&(e.message||e)); } ZSK.busy=false; }
+  setInterval(()=>{ try{ if(!document.hidden) zskLoad(); }catch(e){} },60000);
+  async function zskSet(ev,scope){ const title=String(ev.n).replace(/^\s*\u{1F4BC}\s*/u,"").replace(/\s*\|\s*/g," | ").replace(/\s{2,}/g," ").trim(); const start=ev.s!=null?zskIso(ev.d,ev.s):null;
+    const tmp={id:"tmp"+Date.now(),scope,title,title_norm:zskNorm(title),date:ev.d,start_at:scope==="event"?start:null}; ZSK.list.push(tmp); zskSave(); zskRedraw();
+    try{ const j=await zskCall("set",{scope,title,date:ev.d,start,source:"app"}); const k=j.skip; ZSK.list=ZSK.list.filter(x=>x!==tmp); if(k&&k.id&&!ZSK.list.some(x=>x.id===k.id)) ZSK.list.push(k); zskSave(); zskRedraw();
+      toast(`Skipped · ${title}`,()=>{ if(k&&k.id) zskClear(k); }); }
+    catch(e){ ZSK.list=ZSK.list.filter(x=>x!==tmp); zskSave(); zskRedraw(); toast("Couldn’t mark it. "+((e&&e.message)||"Try again.")); } }
+  async function zskClear(k){ const was=ZSK.list.slice(); ZSK.list=ZSK.list.filter(x=>x.id!==k.id); zskSave(); zskRedraw();
+    if(/^tmp/.test(k.id)) return; try{ await zskCall("clear",{id:k.id}); toast(`Back on · ${k.title}`); }catch(e){ ZSK.list=was; zskSave(); zskRedraw(); toast("Couldn’t turn it back on. "+((e&&e.message)||"Try again.")); } }
+  // Look 3: "N skipped" opens a short list; each can be turned back on
+  function zskPill(d,cls){ const L=zskOn(d); if(!L.length) return null; const b=el("button","zsk-pill"+(cls?" "+cls:""),`${L.length} skipped`); b.type="button"; b.setAttribute("aria-haspopup","dialog");
+    ["pointerdown","mousedown","dragstart"].forEach(t=>b.addEventListener(t,e=>e.stopPropagation())); b.addEventListener("click",e=>{ e.stopPropagation(); e.preventDefault(); zskPop(b,d); }); return b; }
+  function zskPop(anchor,d){ document.querySelector(".zsk-pop")?.remove(); const L=zskOn(d); if(!L.length) return; const p=el("div","zsk-pop"); p.setAttribute("role","dialog"); p.setAttribute("aria-label","Skipped meetings");
+    p.append(el("h4",null,"Skipped")); L.forEach(x=>{ const k=zskHit(d,x.s,x.n); const r=el("div","zsk-pi"); const t=el("div"); t.append(el("b",null,x.n),el("span",null,`${d===TODAY()?"":DAYS_LONG[new Date(d+"T12:00:00Z").getUTCDay()].slice(0,3)+" "}${hRange(x.s,x.e)}${k?(k.scope==="series"?" · every time":" · just this one"):""}`));
+      const bt=el("button",null,"Turn back on"); bt.type="button"; bt.addEventListener("click",()=>{ p.remove(); if(k) zskClear(k); }); r.append(t,bt); p.append(r); });
+    document.body.append(p); const a=anchor.getBoundingClientRect(), w=Math.min(340,innerWidth-24); p.style.width=w+"px"; p.style.left=Math.max(12,Math.min(innerWidth-w-12,a.right-w))+"px"; p.style.top=(a.bottom+8)+"px";
+    const off=e=>{ if(!p.contains(e.target)&&e.target!==anchor){ p.remove(); document.removeEventListener("pointerdown",off,true); document.removeEventListener("keydown",esc,true); } }; const esc=e=>{ if(e.key==="Escape"){ p.remove(); document.removeEventListener("pointerdown",off,true); document.removeEventListener("keydown",esc,true); try{ anchor.focus(); }catch(e2){} } };
+    setTimeout(()=>{ document.addEventListener("pointerdown",off,true); document.addEventListener("keydown",esc,true); },0); const f=p.querySelector("button"); if(f) f.focus({preventScroll:true}); }
+  // Mark A: the button in a work meeting's sheet (desktop panel or phone sheet), and the repeating-meeting step
+  function zskCard(ev,done){ const c=el("div","zm-card zsk-card"); const draw=()=>{ c.replaceChildren(); const b=el("button","zsk-go","I’m not attending"); b.type="button";
+      b.addEventListener("click",()=>{ let rep=false; try{ rep=(workWeek.raw||[]).some(x=>x.d!==ev.d&&zskNorm(x.n)===zskNorm(ev.n)); }catch(e){} if(!rep){ done(); zskSet(ev,"event"); return; } ask(); });
+      c.append(b,el("p","zsk-note","Takes it out of your day, the board and the open hours, here and on your phone. Your work calendar is not changed.")); };
+    const ask=()=>{ c.replaceChildren(); c.append(el("p","zsk-q","This meeting repeats. Skip just today’s, or every time?".replace("today’s",ev.d===TODAY()?"today’s":"this one"))); const row=el("div","zsk-row");
+      const a=el("button","zsk-sec",ev.d===TODAY()?"Just today’s":"Just this one"); a.type="button"; a.addEventListener("click",()=>{ done(); zskSet(ev,"event"); });
+      const b=el("button","zsk-pri","Every time"); b.type="button"; b.addEventListener("click",()=>{ done(); zskSet(ev,"series"); }); row.append(a,b);
+      const n=el("button","zsk-link","Never mind"); n.type="button"; n.addEventListener("click",draw); c.append(row,el("p","zsk-note","Every time also hides future ones with the same name. You can turn either back on."),n); a.focus(); };
+    draw(); return c; }
+  function workWeek(){ const t=clean(ROW&&ROW["Work Week"]); const key=t+"#"+ZSK.v; if(workWeek.k===key) return workWeek.v; const hh=x=>{ const [a,b]=String(x||"").split(":").map(Number); return a+(b||0)/60; };
+    const v=t.split(/\n+/).map(l=>l.trim().split("|")).filter(f=>f.length>=4&&/^\d{4}-\d{2}-\d{2}$/.test(f[0])).map(f=>({d:f[0],s:hh(f[1]),e:Math.max(hh(f[2]),hh(f[1])+.25),n:f.slice(3).join("|").trim()})); workWeek.raw=v; workWeek.gone=v.filter(x=>zskHit(x.d,x.s,x.n)); workWeek.k=key; workWeek.v=v.filter(x=>!workWeek.gone.includes(x)); return workWeek.v; }
   // Nov 12 (Claire: yes, everywhere): a work-calendar event of four hours or more — all-day office hours, a hold — is a backdrop, not a
   // meeting. busyOn() still returns it, flagged back:true, for the conflict warning when adding an event; everything that plans (open
   // hours, gaps, slot suggestions, the week's load, plan tomorrow, the board) uses busyReal(), which leaves it out. Today's own item list
@@ -8450,7 +8535,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     { const bm=$("#briefMiss"); if(bm) bm.hidden=LIVE||nowH()<6; } // never let a missing brief pass quietly as yesterday's
     if(storedAt) SYNCED=new Date(storedAt).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:TZ}).replace(" ","").toLowerCase();
     document.body.classList.remove("loading");
-     znDayMode(); try{ znMindState(); }catch(e){} 
+     znDayMode(); try{ znMindState(); }catch(e){}  try{ zskLoad(); }catch(e){} /* Dec 3: not attending marks */ 
     // Oct 30: the pre-rebuild screens no longer render under the new layout (identical new screens in every mode, ~8x faster render). They still run if the old layout is ever switched back on.
     /* Nov 1: old-layer branch removed */
     
