@@ -6190,7 +6190,8 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       if(!box.querySelector(":scope > .zn-zbm")){ const zb=znZbMini(); if(zb) box.append(zb); }
       let bar=box.querySelector(":scope > .zn-ztabs"); if(!bar){ bar=el("div","zn-ztabs"); bar.setAttribute("role","tablist"); bar.setAttribute("aria-label","Today");
         [["day","Day"],["todo","To do"],["forme","For me"]].forEach(([k,l])=>{ const b=el("button","zn-ztab"); b.type="button"; b.dataset.k=k; b.setAttribute("role","tab"); b.append(el("span",null,l)); b.addEventListener("click",()=>{ ZN_TAB=k; znTodayTabs(); try{ window.scrollTo({top:0}); }catch(e){} }); bar.append(b); });
-        const hero=box.querySelector(":scope > .zn-hero"); (hero||box.querySelector(":scope > .zn-mast")||box.firstChild)?.after?.(bar); }
+      }
+      { const anc=box.querySelector(":scope > .zn-hero")||box.querySelector(":scope > .zn-mast"); if(anc&&anc.nextElementSibling!==bar) anc.after(bar); else if(!anc&&box.firstElementChild!==bar) box.prepend(bar); } /* the tabs sit right under the Now card, even when a card is moved in later */
       const cnt=znTabCounts(); bar.querySelectorAll(".zn-ztab").forEach(b=>{ const k=b.dataset.k, sel=k===ZN_TAB; b.setAttribute("aria-selected",String(sel)); b.classList.toggle("on",sel); let i=b.querySelector("i"); const n=k==="todo"?cnt.todo:0; if(n){ if(!i){ i=el("i"); b.append(i); } i.textContent=String(n); } else if(i) i.remove(); });
       ["day","todo","forme"].forEach(k=>box.classList.toggle("zt-"+k,k===ZN_TAB));
       [...box.children].forEach(c=>{ c.classList.remove("zn-tfold-hide"); const p=znTabPane(c); if(p) c.dataset.zt=p; else delete c.dataset.zt;
