@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-03.3"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
+<meta name="zone-build" content="2026-12-03.4"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&display=swap" rel="stylesheet">
@@ -2907,7 +2907,7 @@ body.zn #znD2 .zn-pgame .zn-plist span:nth-child(even){text-align:right;white-sp
 .zm-ev{cursor:pointer}
 .zm-chip{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;height:28px;padding:0 10px;margin-top:6px;border-radius:999px;background:#1F2340;color:#fff;font:700 12px 'Plus Jakarta Sans',system-ui,sans-serif;white-space:nowrap;max-width:100%;overflow:hidden}
 .zm-chip,.zm-chip span{color:#fff !important;opacity:1 !important;font:700 12px 'Plus Jakarta Sans',system-ui,sans-serif !important}.zm-chip.zm-tag,.zm-chip.zm-tag span{font-size:11px !important}.zm-chip svg{flex:none}.zm-chip.zm-tag{height:auto;padding:3px 9px;border-radius:8px;font-size:11px;margin-top:4px}.zm-chip.zm-live{background:#D9482B}
-.zm-dot{box-shadow:inset 0 -3px 0 #1F2340}
+.zm-dot{box-shadow:inset 0 -3px 0 #1F2340}/* Dec 3: the board column is narrow; the Notes tag fits inside its event */.znb-bdcol .zm-chip{max-width:100%;box-sizing:border-box;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:2px 7px;margin-top:3px}.znb-bdcol .zm-chip span{overflow:hidden;text-overflow:ellipsis}
 .zm-from{display:inline-block;margin-left:6px;font:600 12px 'Plus Jakarta Sans',system-ui,sans-serif;color:#4A3CA8;text-decoration:underline;cursor:pointer}
 button.zm-fromb{align-self:flex-start;margin:0;min-height:32px;border:0;background:none;padding:0}
 body.zn-night .znb-row .zm-from{color:#D9CBFF}
@@ -5397,7 +5397,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     if(elm.tagName!=="BUTTON"){ elm.setAttribute("role","button"); elm.tabIndex=0; elm.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&e.target===elm){ e.preventDefault(); zmOpen(ev,elm); } }); }
     elm.classList.add("zm-ev"); elm.addEventListener("click",e=>{ if(e.target.closest&&e.target.closest("button,[role=button],a,input")!==elm&&e.target.closest("button,[role=button],a,input")) return; zmOpen(ev,elm); });
     const rec=ZM.rec&&ZM.rec.key===zmKey(ev.d,ev.n);
-    if(o.chip||o.tag){ let room=true; if(o.chip==="auto"){ const h=parseInt(elm.style.height,10); room=!(h<46); } const c=rec?(()=>{ const r=el("span","zm-chip zm-tag zm-live","Recording"); return r; })():zmChip(ev,!!o.tag||!room); if(c){ if(room||o.tag) elm.append(c); else elm.classList.add("zm-dot"); } } }
+    if(o.chip||o.tag){ let room=true; if(o.chip==="auto"){ const h=parseInt(elm.style.height,10); room=!(h<56); /* Dec 3: a two-line title and the tag need 56px; a shorter block gets the underline mark */ } const c=rec?(()=>{ const r=el("span","zm-chip zm-tag zm-live","Recording"); return r; })():zmChip(ev,!!o.tag||!room||o.chip==="auto"); if(c){ if(room||o.tag) elm.append(c); else elm.classList.add("zm-dot"); } } }
 
   // ----- chunks on the device -----
   function zmDb(){ if(zmDb.p) return zmDb.p; zmDb.p=new Promise(res=>{ try{ const r=indexedDB.open("zone-meet",1); r.onupgradeneeded=()=>{ const st=r.result.createObjectStore("chunks",{keyPath:["mid","i"]}); st.createIndex("mid","mid"); }; r.onsuccess=()=>res(r.result); r.onerror=()=>res(null); r.onblocked=()=>res(null); }catch(e){ res(null); } }); return zmDb.p; }
@@ -5882,8 +5882,8 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const c=znD2Card("plain znd-week","This week · open hours",lk); const cap=el("div","zn-wcap zn-wcap7 znd-wstrip");
     [...Array(7)].map((_,i)=>addDays(T,i)).forEach(d=>{ const wd=new Date(d+"T12:00:00Z").getUTCDay(); const we=wd===0||wd===6; const t=el("button",(we?"zn-we":"")+(d===T?" znd-today":"")); t.type="button"; t.addEventListener("click",go); const lab=new Date(d+"T12:00:00Z").toLocaleDateString("en-US",{weekday:"short",timeZone:"UTC"})+" "+Number(d.slice(8,10));
       if(we){ let n=0; try{ n=busyOn(d).length; }catch(e){} t.innerHTML=`<small>${lab}</small><b>${n?n+(n===1?" plan":" plans"):"free"}</b>`; }
-      else { const o=znWorkOpen(d); const off=offFor(d); t.innerHTML=`<small>${lab}</small><b>${off?"off":(o%1?o.toFixed(1):o)+"h open"}</b>`; }
-      t.setAttribute("aria-label",`${lab}: ${t.querySelector("b").textContent}. Open the board`); cap.append(t); });
+      else { const o=znWorkOpen(d); const off=offFor(d); t.innerHTML=`<small>${lab}</small><b>${off?"off":(o%1?o.toFixed(1):o)+"h"}</b>`; t.dataset.h=off?"off":(o%1?o.toFixed(1):o)+" hours open"; } /* Dec 3: "3.1h open" was cut off at 1440px; the card title already says open hours */
+      t.setAttribute("aria-label",`${lab}: ${t.dataset.h||t.querySelector("b").textContent}. Open the board`); cap.append(t); });
     c.querySelector(".znd-b").append(cap); return c; }
   // Plan, one line: Overdue · Someday · Done this week; opens Plan
   function znD2PlanLine(){ const T=TODAY(); const base=(LIST||[]).filter(it=>forClaire(it)); const open=base.filter(it=>it.status==="Open"&&!(it.snooze&&it.snooze>T)&&isTask(it));
