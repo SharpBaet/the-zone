@@ -5790,7 +5790,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function zbKind(it){ const b=ZB_BODY[it.id]||{}; const n=it.name;
     if(/^review\b/i.test(n)) return { k:"review", label:"Review", effect:"A run finished. Try what it made, then tick it. Ticking starts nothing.", btn:"Mark reviewed" };
     if(/^open a chat\b|\ba chat\b.*\bwith you\b/i.test(n)) return { k:"chat", label:"Needs a chat", effect:"Only a chat with you can settle this. Ticking it starts nothing.", btn:null };
-    if(b.type==="pick"||(!b.has&&/^pick\b/i.test(n))) return { k:"pick", label:"Pick", effect:"Open it and write your pick under Notes, then tick it. Nothing runs.", btn:null };
+    if(b.type==="pick"||(!b.has&&/^pick\b/i.test(n))) return { k:"pick", label:"Pick", effect:"Open it and write your pick under Notes, then tick it. Nothing runs.", btn:"Mark picked" };
     if(b.step||(!b.has&&/^approve\b.*\brun\b/i.test(n))) return { k:"run", label:"Approve run", effect:`Ticking approves one step. The next run (${zbNext()}) picks it up and stops before anything goes live.`, btn:"Approve run" };
     return { k:"check", label:"Check", effect:"Try it, then tick it. Ticking only tells the chat you checked. No run starts.", btn:"Mark checked" }; }
   // the hourly run: 10 past, 8am to 2pm and 8pm (Central), every day
@@ -5849,8 +5849,8 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
         const a=el("div","zbs-ca"); const sv=el("button","zbs-go","Save note"); sv.type="button"; sv.addEventListener("click",async()=>{ if(!String(ui.text||"").trim()){ toast("Type a note first"); return; } sv.disabled=true; await zbNote(it,"Note from Claire",ui.text,false); sv.disabled=false; });
         const cx=el("button","zbs-ghost","Cancel"); cx.type="button"; cx.addEventListener("click",()=>{ ui.note=false; zbRefresh(); }); a.append(sv,cx); c.append(a); return c; }
       const a=el("div","zbs-ca");
-      if(it.status==="Open"&&kd.btn){ const b=el("button","zbs-go",kd.btn); b.type="button"; b.addEventListener("click",async()=>{ b.disabled=true;
-          const msg=kd.k==="run"?`Approved. The watcher queues it within 5 minutes and the next run (${zbNext()}) takes it.`:kd.k==="review"?"Marked reviewed.":"Marked checked. Nothing runs from this one.";
+      if(it.status==="Open"&&kd.btn){ /* Dec 3: a pick done elsewhere (Notion, a chat) can be ticked here too */ const b=el("button",kd.k==="pick"&&canWrite?"zbs-ghost":"zbs-go",kd.btn); b.type="button"; b.addEventListener("click",async()=>{ b.disabled=true;
+          const msg=kd.k==="run"?`Approved. The watcher queues it within 5 minutes and the next run (${zbNext()}) takes it.`:kd.k==="review"?"Marked reviewed.":kd.k==="pick"?"Marked picked. Nothing runs from this one.":"Marked checked. Nothing runs from this one.";
           const ok=await listUpdate(it,{Status:"Done","date:Done On:start":TODAY()},{status:"Done",doneOn:TODAY()},msg,{Status:"Open","date:Done On:start":null},{status:"Open",doneOn:""});
           b.disabled=false; if(ok){ delete ZB_BODY[it.id]; zbRefresh(); } }); a.append(b); }
       if(canWrite&&kd.k!=="pick"){ const nb=el("button","zbs-ghost","Add a note"); nb.type="button"; nb.addEventListener("click",()=>{ ui.note=true; zbRefresh(); setTimeout(()=>{ const t=document.querySelector("#znD2 .zbs textarea"); if(t) t.focus(); },30); }); a.append(nb); }
