@@ -3144,8 +3144,8 @@ body.zn.zn-night #znPlan .zn-prowpj .zn-pjrc{ background:rgba(255,255,255,.14); 
 body.zn.zn-night #znPlan .zn-prowpj .zn-pjwho i.c{ background:#0A0A1C; color:#D6EC63; } body.zn.zn-night #znPlan .zn-prowpj .zn-pjwho i.v{ color:#0A0A1C; } body.zn.zn-night .zn-prowpj .zn-pjwho i+i{ border-color:#1B1E3A; }
 /* Dec 3: Zone build strip on desktop Today (direction A, Claire picked it from the desktop home mockups). Claire's Zone only. */
 @media (min-width:1200px){
- body.zn #znD2 .znd-strip{margin:0 0 24px}
- body.zn #znD2 .znd-strip:empty{display:none}
+ body.zn #znD2 .znd-zbrow{margin:0 0 24px}
+ body.zn #znD2 .znd-zbrow:empty{display:none}
  body.zn #znD2 .zbs{background:var(--znd-card);border-radius:24px;overflow:hidden;box-shadow:0 12px 32px rgba(130,100,220,.16)}
  body.zn #znD2 .zbs-h{display:flex;align-items:center;gap:12px;width:100%;border:0;padding:12px 18px;min-height:52px;background:rgba(185,166,245,.38);color:#3D2F8C;text-align:left;font:inherit;cursor:pointer}
  body.zn #znD2 .zbs-t{font:400 22px/1.2 'Fraunces',Georgia,serif}
@@ -5658,7 +5658,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     if(!on){ if(root) root.hidden=true; if(pn&&pn.parentElement!==v) v.append(pn); return; }
     const mode=znD2Mode(); const L=ZN_D2_LAYOUT[mode]||ZN_D2_LAYOUT.day;
     if(!root){ root=el("div","znd"); root.id="znD2"; v.append(root); }
-    if(root.dataset.mode!==mode){ root.dataset.mode=mode; root.replaceChildren(); const band=el("div","znd-band"); const strip=el("div","znd-strip"); const cols=el("div","znd-cols"); root.append(band,strip,cols); full=true;
+    if(root.dataset.mode!==mode){ root.dataset.mode=mode; root.replaceChildren(); const band=el("div","znd-band"); const strip=el("div","znd-zbrow"); const cols=el("div","znd-cols"); root.append(band,strip,cols); full=true;
       const slot=(host,k)=>{ const s=el("div","znd-slot"); s.dataset.slot=k; host.append(s); };
       L.band.forEach(k=>slot(band,k)); (L.strip||[]).forEach(k=>slot(strip,k)); ["c1","c2","c3"].forEach(ck=>{ const c=el("div","znd-col"); c.dataset.col=ck; L[ck].forEach(k=>slot(c,k)); cols.append(c); }); }
     root.hidden=false; root.classList.toggle("znd-night",mode==="night"); root.classList.toggle("znd-wk",mode==="wk");
