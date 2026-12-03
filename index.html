@@ -8174,6 +8174,97 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   $("#main").classList.toggle("wide",view==="today"&&$("#view-today").classList.contains("spread"));  if(view==="us"){ try{ renderUs(); }catch(e){ console.error("us",e); } } for(const v of VIEWS){ const on=v===view; const n=$("#view-"+v); n.hidden=!on; n.style.display=on?"flex":"none"; $("#tab-"+v).setAttribute("aria-selected",String(on)); } if(view==="today"){ try{ if(typeof znDeskSync==="function") znDeskSync(); }catch(e){} } window.scrollTo({top:0}); }
   document.querySelectorAll(".tab[data-view]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.view)));
   document.addEventListener("click",e=>{ const g=e.target.closest("[data-goto]"); if(g) show(g.dataset.goto); });
+  // ----- Dec 3 (round 3, Claire picked A): keyboard shortcuts and the command bar, computer only, both Zones. Keys never fire while typing in a box
+  // or while a sheet is open; ⌘K (Ctrl+K) opens the bar from anywhere. Adds and ticks reuse the same writes as the capture sheet and the tick circle.
+  var ZNK={open:null};
+  const znkDesk=()=>{ try{ return !!(window.matchMedia&&window.matchMedia("(min-width:900px) and (hover:hover)").matches); }catch(e){ return false; } };
+  const znkTyping=t=>!!(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)));
+  const znkSheetOpen=()=>!!(window.__SHEETS||document.querySelector("#layer .ov"));
+  const znkFab=()=>document.querySelector(".zn-fab")||document.activeElement||document.body;
+  const znkAlice=()=>!(PERSON&&PERSON.features&&PERSON.features.alice===false);
+  function znkTabs(){ return [...document.querySelectorAll(".tab[data-view]")].filter(b=>b.offsetParent!==null&&getComputedStyle(b).display!=="none"); }
+  function znkTabName(b){ return (b.textContent||"").replace(/\s+/g," ").trim()||b.dataset.view; }
+  function znkAdd(text){ const b=$("#logBtn"); if(!b) return; b.click(); if(!text) return; setTimeout(()=>{ const ta=document.querySelector("#layer .zn-cta, #znDeskPanel .zn-cta"); if(ta){ ta.value=text; ta.dispatchEvent(new Event("input",{bubbles:true})); ta.focus(); } },120); }
+  function znkAsk(text){ if(!znkAlice()) return; try{ znAskSheet(znkFab(),text?{ask:text}:undefined); }catch(e){ console.error("ask",e); } }
+  function znkRecord(){ try{ if(LIVE) zmAdhoc(znkFab()); else toast("Recording needs the Zone to finish loading."); }catch(e){ console.error("record",e); } }
+  function znkEvent(){ try{ openAddEvent(znkFab()); }catch(e){ console.error("event",e); } }
+  function znkTasks(){ const T=TODAY(); return (LIST||[]).filter(it=>it&&it.name&&it.status==="Open"&&isTask(it)&&it.owner!=="Alice"&&it.area!=="Zone build"&&!(it.snooze&&it.snooze>T)); }
+  function znkTick(it){ setDone(it,true).then(ok=>{ if(ok===false) return; try{ znPlanRender(); }catch(e){} try{ znRender(); }catch(e){} toast(`Done: ${it.name}`,async()=>{ try{ await setDone(it,false); try{ znPlanRender(); }catch(e){} try{ znRender(); }catch(e){} }catch(e){ toast(writeErr(e)); } }); }).catch(e=>toast(writeErr(e))); }
+  function znkBuild(){ show("today"); setTimeout(()=>{ const s=document.querySelector("#znD2 .znd-zbrow"); if(s&&s.firstChild){ const h=s.querySelector("button"); if(h&&s.querySelector('[aria-expanded="false"]')) s.querySelector('[aria-expanded="false"]').click(); s.scrollIntoView({behavior:"smooth",block:"start"}); } },80); }
+  function znkHelp(from){ const rows=[["Get around",[["1 … "+Math.max(1,znkTabs().length),"Switch tabs: "+znkTabs().map(znkTabName).join(", ")],["⌘ K","Command bar: jump, add, tick or ask"],["t","Back to Today"]]],["Do things",[["n","Add a task"],["e","New event on your own calendar"],["r","Record something"]].concat(znkAlice()?[["a","Ask Alice"]]:[])],["On a task row",[["j  k","Next or previous task"],["x","Tick the task you're on (with undo)"],["↵","Open it"],["esc","Close a panel or sheet"]]]];
+    const box=el("div","znk-help"); rows.forEach(([h,list])=>{ box.append(el("p","znk-hk",h)); list.forEach(([k,t])=>{ const r=el("div","znk-hrow"); const kk=el("span","znk-keys"); k.split(/\s+/).filter(Boolean).forEach(x=>kk.append(x==="…"?document.createTextNode(" … "):el("kbd","znk-kbd",x))); r.append(kk,el("span",null,t)); box.append(r); }); });
+    box.append(el("p","znk-hnote","Keys never fire while you're typing in a box. Zone build runs are still approved with a click on their card."));
+    openSheet({kicker:"Shortcuts",title:"Keyboard shortcuts",body:[box],from}); }
+  function znkBar(){ if(ZNK.open){ ZNK.open.inp.focus(); return; } const from=document.activeElement; const ov=el("div","ov znk-ov"); const bar=el("div","znk-bar"); bar.setAttribute("role","dialog"); bar.setAttribute("aria-modal","true"); bar.setAttribute("aria-label","Command bar");
+    const top=el("div","znk-top"); const inp=el("input","znk-inp"); inp.type="text"; inp.setAttribute("autocomplete","off"); inp.setAttribute("spellcheck","false"); inp.placeholder=znkAlice()?"Jump, add, tick or ask…":"Jump, add or tick…"; inp.setAttribute("aria-label",inp.placeholder); inp.setAttribute("role","combobox"); inp.setAttribute("aria-expanded","true"); inp.setAttribute("aria-controls","znkList");
+    const esc=el("kbd","znk-kbd","esc"); top.append(inp,esc); const head=el("p","znk-hk"); const list=el("div","znk-list"); list.id="znkList"; list.setAttribute("role","listbox"); list.setAttribute("aria-label","Results");
+    const foot=el("div","znk-foot"); foot.innerHTML=`<span><kbd class="znk-kbd">↑</kbd> <kbd class="znk-kbd">↓</kbd> move</span><span><kbd class="znk-kbd">↵</kbd> do it</span><span>Start with <b>+</b> to add, <b>x</b> to tick${znkAlice()?", <b>?</b> to ask Alice":""}</span>`;
+    bar.append(top,head,list,foot); ov.append(bar); ($("#layer")||document.body).append(ov); let sel=0, items=[];
+    const close=(back=true)=>{ ov.remove(); ZNK.open=null; if(back&&from&&from.isConnected) try{ from.focus({preventScroll:true}); }catch(e){} };
+    const go=(fn)=>{ close(false); setTimeout(()=>{ try{ fn(); }catch(e){ console.error("bar",e); } },30); };
+    const R=(kind,text,hint,fn)=>({kind,text,hint,fn});
+    const pages=()=>{ const out=znkTabs().map((b,i)=>R("jump",znkTabName(b),String(i+1),()=>show(b.dataset.view))); if(typeof ZN_PLAN!=="undefined"){ out.push(R("jump","Plan · this week","board",()=>{ ZN_PLAN.seg="week"; show("ahead"); }),R("jump","Plan · all tasks","list",()=>{ ZN_PLAN.seg="list"; show("ahead"); })); if(znkAlice()) out.push(R("jump","Plan · with Alice","",()=>show("alice"))); } return out; };
+    const acts=()=>[R("add","Add a task…","n",()=>znkAdd("")),R("add","New event on your own calendar…","e",znkEvent),R("add","Record something…","r",znkRecord)].concat(znkAlice()?[R("ask","Ask Alice…","a",()=>znkAsk(""))]:[]).concat([R("jump","Keyboard shortcuts","?",()=>znkHelp(from))]);
+    const build=()=>{ try{ return zbOn()?zbTasks().filter(it=>it.status==="Open").map(it=>R("build",it.name,"Zone build",znkBuild)):[]; }catch(e){ return []; } };
+    const draw=()=>{ const q=inp.value; const s=q.trim(); let h;
+      if(!s){ h="Suggested"; const pk=((window.__znPicks||{}).picks||[]).map(p=>String(p.title||"").toLowerCase()); const done3=(window.__znPicks||{}).done3||new Set(); const top3=znkTasks().filter(it=>pk.includes(String(it.name).toLowerCase())&&!done3.has(String(it.name).toLowerCase())).slice(0,3).map(it=>R("tick",it.name,"Top 3 · tick",()=>znkTick(it)));
+        items=top3.concat(build().slice(0,2),acts()); }
+      else if(s[0]==="+"){ const t=s.slice(1).trim(); h="Add"; items=[R("add",t?`Add “${t}”`:"Add a task…","capture",()=>znkAdd(t))]; }
+      else if(s[0]==="?"&&znkAlice()){ const t=s.slice(1).trim(); h="Ask Alice"; items=[R("ask",t?`Ask Alice: ${t}`:"Ask Alice…","↵",()=>znkAsk(t))]; }
+      else { const tick=/^x(\s|$)/i.test(s); const w=(tick?s.replace(/^x\s*/i,""):s).toLowerCase(); const hit=x=>!w||String(x).toLowerCase().includes(w);
+        const tasks=znkTasks().filter(it=>hit(it.name)).slice(0,tick?8:5).map(it=>tick?R("tick",it.name,"tick",()=>znkTick(it)):R("task",it.name,it.due?znbDay(it.due):"open",()=>{ const a=znkFab(); try{ openListItem(it,a); }catch(e){ console.error(e); } }));
+        items=tick?tasks:pages().filter(r=>hit(r.text)).concat(acts().filter(r=>hit(r.text)),build().filter(r=>hit(r.text)),tasks); h=items.length?"Matches":"No match";
+        if(!tick){ if(znkAlice()) items.push(R("ask",`Ask Alice: ${s}`,"",()=>znkAsk(s))); items.push(R("add",`Add “${s}” as a task`,"",()=>znkAdd(s))); } }
+      head.textContent=h; sel=Math.min(sel,Math.max(0,items.length-1)); list.replaceChildren();
+      items.forEach((r,i)=>{ const b=el("button","znk-res"+(i===sel?" on":"")); b.type="button"; b.id="znkR"+i; b.setAttribute("role","option"); b.setAttribute("aria-selected",String(i===sel)); b.tabIndex=-1;
+        const tg=el("span","znk-tag znk-"+r.kind,{jump:"Go",add:"Add",ask:"Ask",tick:"Tick",task:"Task",build:"Build"}[r.kind]||r.kind); b.append(tg,el("span","znk-tx",r.text),el("span","znk-hint",r.hint||""));
+        b.addEventListener("click",()=>go(r.fn)); b.addEventListener("mousemove",()=>{ if(sel!==i){ sel=i; mark(); } }); list.append(b); });
+      mark(); };
+    const mark=()=>{ [...list.children].forEach((b,i)=>{ b.classList.toggle("on",i===sel); b.setAttribute("aria-selected",String(i===sel)); }); const cur=list.children[sel]; if(cur){ inp.setAttribute("aria-activedescendant",cur.id); cur.scrollIntoView({block:"nearest"}); } };
+    inp.addEventListener("input",()=>{ sel=0; draw(); });
+    inp.addEventListener("keydown",e=>{ if(e.key==="ArrowDown"){ e.preventDefault(); if(items.length){ sel=(sel+1)%items.length; mark(); } } else if(e.key==="ArrowUp"){ e.preventDefault(); if(items.length){ sel=(sel-1+items.length)%items.length; mark(); } } else if(e.key==="Enter"){ e.preventDefault(); const r=items[sel]; if(r) go(r.fn); } else if(e.key==="Escape"){ e.preventDefault(); e.stopPropagation(); close(); } });
+    ov.addEventListener("click",e=>{ if(e.target===ov) close(); });
+    ZNK.open={inp,close}; draw(); inp.focus(); }
+  function znkRows(){ const scope=document.querySelector(".view:not([hidden])")||document; return [...scope.querySelectorAll(".znb-row:not(.on) .znb-tx, .znb-row:not(.on) .zn-ttx")].filter((b,i,a)=>b.offsetParent!==null&&a.indexOf(b)===i&&!b.closest("#layer")); }
+  document.addEventListener("keydown",e=>{ try{
+    if((e.metaKey||e.ctrlKey)&&!e.altKey&&!e.shiftKey&&(e.key==="k"||e.key==="K")){ if(!znkDesk()) return; e.preventDefault(); if(ZNK.open) ZNK.open.close(); else if(!znkSheetOpen()) znkBar(); return; }
+    if(e.metaKey||e.ctrlKey||e.altKey||e.defaultPrevented||!znkDesk()||znkTyping(e.target)||znkSheetOpen()) return;
+    const k=e.key; let hit=true;
+    if(/^[1-9]$/.test(k)){ const b=znkTabs()[Number(k)-1]; if(b) b.click(); else hit=false; }
+    else if(k==="t") show("today");
+    else if(k==="n") znkAdd("");
+    else if(k==="e") znkEvent();
+    else if(k==="r") znkRecord();
+    else if(k==="a"&&znkAlice()) znkAsk("");
+    else if(k==="?") znkHelp(document.activeElement);
+    else if(k==="j"||k==="k"){ const rows=znkRows(); if(!rows.length){ hit=false; } else { const i=rows.indexOf(document.activeElement); const n=i<0?(k==="j"?0:rows.length-1):(i+(k==="j"?1:-1)+rows.length)%rows.length; document.documentElement.classList.add("kbd"); rows[n].focus(); rows[n].scrollIntoView({block:"nearest"}); } }
+    else if(k==="x"){ const row=document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".znb-row"); const c=row&&row.querySelector(".znb-chk:not(.on):not(:disabled)"); if(c){ const rows=znkRows(); const i=rows.indexOf(document.activeElement); c.click(); setTimeout(()=>{ const r2=znkRows(); const nx=r2[Math.min(Math.max(i,0),r2.length-1)]; if(nx) nx.focus(); },400); } else hit=false; }
+    else hit=false;
+    if(hit) e.preventDefault();
+  }catch(err){ console.error("shortcut",err); } });
+  { const st=document.createElement("style"); st.textContent=`
+    .znk-ov{align-items:flex-start !important;justify-content:center !important;padding-top:12vh;display:flex;position:fixed;inset:0;background:rgba(23,27,54,.32);z-index:200}
+    .znk-bar{width:min(640px,92vw);background:#fff;color:#1F2340;border-radius:24px;box-shadow:0 30px 80px rgba(31,35,64,.30),0 0 0 1px rgba(31,35,64,.08);overflow:hidden;font-family:var(--zb-sans,system-ui,sans-serif)}
+    .znk-top{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid rgba(31,35,64,.08)}
+    .znk-inp{flex:1;border:0;outline:none;background:transparent;font:500 18px/1.3 var(--zb-sans,system-ui,sans-serif);color:inherit;min-width:0}
+    .znk-bar .znk-hk,.znk-help .znk-hk{margin:10px 18px 4px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5F5B78}
+    .znk-list{padding:0 8px 8px;max-height:52vh;overflow:auto}
+    .znk-res{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;text-align:left;padding:10px 12px;border-radius:14px;color:inherit;font:inherit;cursor:pointer}
+    .znk-res.on{background:rgba(255,226,122,.5)}
+    .znk-tx{flex:1;font-size:14.5px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .znk-hint{font-size:12px;color:#5F5B78;white-space:nowrap}
+    .znk-tag{flex:none;padding:2px 8px;border-radius:8px;font-size:11.5px;font-weight:700;min-width:38px;text-align:center}
+    .znk-jump{background:rgba(175,214,242,.7);color:#174A70}.znk-add{background:rgba(214,236,99,.6);color:#3F4A0B}.znk-tick{background:rgba(166,222,197,.75);color:#1D5C43}.znk-task{background:rgba(31,35,64,.08);color:#1F2340}.znk-ask{background:rgba(185,166,245,.45);color:#3D2F8C}.znk-build{background:#1F2340;color:#FFE27A}
+    .znk-foot{display:flex;flex-wrap:wrap;gap:16px;padding:10px 18px;background:rgba(31,35,64,.04);font-size:12px;color:#5F5B78}
+    .znk-kbd{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:7px;background:#fff;box-shadow:inset 0 -2px 0 rgba(31,35,64,.18),0 0 0 1px rgba(31,35,64,.14);font:700 11.5px/1 var(--zb-sans,system-ui,sans-serif);color:#1F2340}
+    .znk-help .znk-hk{margin:14px 0 4px}
+    .znk-hrow{display:flex;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid rgba(31,35,64,.08);font-size:14px}
+    .znk-keys{display:inline-flex;gap:4px;align-items:center;min-width:92px}
+    .znk-hnote{margin:12px 0 0;font-size:12.5px;line-height:1.45;color:#5F5B78}
+    body.zn-night .znk-bar{background:#1E1A40;color:#F3EEFF;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(243,238,255,.12)}
+    body.zn-night .znk-top{border-color:rgba(243,238,255,.12)} body.zn-night .znk-hint,body.zn-night .znk-bar .znk-hk,body.zn-night .znk-foot{color:rgba(243,238,255,.7)}
+    body.zn-night .znk-res.on{background:rgba(255,226,122,.18)} body.zn-night .znk-foot{background:rgba(243,238,255,.05)} body.zn-night .znk-task{background:rgba(243,238,255,.12);color:#F3EEFF}
+    @media (max-width:899px),(hover:none){.znk-ov{display:none !important}}`; document.head.append(st); }
 
   // ---------- health strip ----------
   
