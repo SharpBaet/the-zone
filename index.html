@@ -7927,7 +7927,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function znHpFields(r){ const raw=r.__hp, used=String(r["date:Handoff Used:start"]||"").slice(0,10);
     if(typeof raw==="string"&&raw.length>1){ const t=znB64Text(raw); return {hp:t, hpOn:!!t, hpx:false, hu:used}; }
     if(raw) return {hp:"", hpOn:true, hpx:!!r.__hpx, hu:used};
-    const live=typeof r["Handoff Prompt"]==="string"?r["Handoff Prompt"]:""; return {hp:live, hpOn:!!live.trim(), hpx:false, hu:used}; }
+    const live=typeof r["Handoff Prompt"]==="string"?r["Handoff Prompt"].replace(/<br\s*\/?>/gi,"\n"):""; return {hp:live, hpOn:!!live.trim(), hpx:false, hu:used}; }
   const ZN_HP_IC=`<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>`;
   function znHpBadge(it){ if(!it||!it.hpOn) return ""; const u=!!it.hu; return `<span class="zn-hpb${u?" used":""}" title="${u?"Work Claude prompt, used":"Work Claude prompt waiting"}">${ZN_HP_IC}${u?"Prompt used":"Prompt"}</span>`; }
   function znHpEl(it){ const h=znHpBadge(it); if(!h) return null; const d=el("div","zn-hpw"); d.innerHTML=h; return d; }
