@@ -8406,7 +8406,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   async function znpLoadCal(from,to){ const k=from+"|"+to; if(ZNP.calBusy||ZNP.calKey===k) return; ZNP.calBusy=true;
     try{ const j=await znpCall("cal",{from,to}); ZNP.lo=j.lo||""; ZNP.hi=j.hi||""; for(let d=from;d<=to;d=addDays(d,1)) delete ZNP.cal[d];
       if(ZNP.lo&&ZNP.hi) for(let d=(from>ZNP.lo?from:ZNP.lo);d<=to&&d<=ZNP.hi;d=addDays(d,1)) ZNP.cal[d]=[];
-      (j.rows||[]).forEach(r=>{ if(!ZNP.cal[r.d]) ZNP.cal[r.d]=[]; const s=Number(r.s), e=Number(r.e); if(!(e>s)&&r.kind!=="allday") return; ZNP.cal[r.d].push({s,e:Math.max(e,s+.25),n:String(r.n||""),work:r.kind==="work",back:r.kind==="work"&&e-s>=4,cal:r.cal||undefined,id:r.id||undefined,ev:r.kind!=="work"}); });
+      (j.rows||[]).forEach(r=>{ if(!ZNP.cal[r.d]) ZNP.cal[r.d]=[]; const s=Number(r.s), e=Number(r.e); if(!(e>s)) return; ZNP.cal[r.d].push({s,e:Math.max(e,s+.25),n:String(r.n||""),work:r.kind==="work",back:r.kind==="work"&&e-s>=4,cal:r.cal||undefined,id:r.id||undefined,ev:r.kind!=="work"}); });
       ZNP.calKey=k; }
     catch(e){ ZNP.calKey=k; console.warn("plan cal",e&&(e.message||e)); }
     ZNP.calBusy=false; try{ if(!$("#view-ahead").hidden) znPlanRender(); }catch(e){} }
