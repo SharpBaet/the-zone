@@ -5905,7 +5905,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   var ZB_BODY={}, ZB_LOADING=new Set();
   function zbOn(){ return PERSON&&PERSON.person==="claire"; }
   function zbTasks(){ const T=TODAY(); const wk=new Date(Date.now()-7*864e5).toLocaleDateString("en-CA",{timeZone:TZ});
-    return (LIST||[]).filter(it=>it.area==="Zone build"&&(it.status==="Open"||(it.status==="Done"&&it.doneOn&&it.doneOn>=wk&&it.doneOn<=T))); }
+    return (LIST||[]).filter(it=>it.area==="Zone build"&&!(typeof ZB_GONE!=="undefined"&&ZB_GONE&&ZB_GONE.has(it.id))&&(it.status==="Open"||(it.status==="Done"&&it.doneOn&&it.doneOn>=wk&&it.doneOn<=T))); }
   function zbParse(text){ const c=(String(text||"").match(/<content>([\s\S]*?)<\/content>/)||[])[1]||""; const pl=c.replace(/\\_/g,"_");
     const type=((pl.match(/Type:\s*(check|pick)/i)||[])[1]||"").toLowerCase(); const od=((pl.match(/On Done:\s*([^\n]*)/i)||[])[1]||"").trim();
     const nIdx=pl.search(/^#+\s*Notes\b/im); const notes=nIdx>=0?pl.slice(nIdx).replace(/^#+\s*Notes[^\n]*\n?/i,"").trim():"";
@@ -5944,7 +5944,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     try{ await mcp.callTool(SERVER,"notion-update-page",{page_id:it.id,command:"insert_content",content:`**${label}** (from the Zone app, ${stamp}): ${String(text).trim()}`}); }
     catch(e){ toast(writeErr(e)); return false; }
     delete ZB_BODY[it.id]; delete ZB_UI[it.id];
-    if(tick){ const ok=await listUpdate(it,{Status:"Done","date:Done On:start":TODAY()},{status:"Done",doneOn:TODAY()},`${label} saved under Notes and ticked.`,{Status:"Open","date:Done On:start":null},{status:"Open",doneOn:""}); zbRefresh(); return ok; }
+    if(tick){ ZB_TICKED[it.id]=Date.now(); const ok=await listUpdate(it,{Status:"Done","date:Done On:start":TODAY()},{status:"Done",doneOn:TODAY()},`${label} saved under Notes and ticked.`,{Status:"Open","date:Done On:start":null},{status:"Open",doneOn:""}); zbRefresh(); return ok; }
     toast(`${label} saved under Notes. The chat reads it there.`); zbRefresh(); return true; }
   function zbLoad(list){ if(!mcp) return; list.forEach(it=>{ const b=ZB_BODY[it.id]; if(ZB_LOADING.has(it.id)||(b&&b.st===it.status&&Date.now()-b.at<600000)) return; ZB_LOADING.add(it.id);
       mcp.callTool(SERVER,"notion-fetch",{id:it.id}).then(pg=>{ ZB_BODY[it.id]={...zbParse(pg&&pg.payload&&pg.payload.text),at:Date.now(),st:it.status}; }).catch(()=>{ ZB_BODY[it.id]={has:false,at:Date.now(),st:it.status}; }).finally(()=>{ ZB_LOADING.delete(it.id); clearTimeout(zbLoad.t); zbLoad.t=setTimeout(zbRefresh,250); }); }); }
@@ -5960,7 +5960,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function zbAge(it){ const ref=String(it.created||"").slice(0,10)||it.due; if(!ref) return ""; const d=Math.round((Date.parse(TODAY())-Date.parse(ref))/864e5); return d<=0?"Today":d===1?"Since yesterday":`Waiting ${d} days`; }
   function zbFoldKey(){ return "zone:zbfold:"+znD2Mode(); }
   function zbFolded(mode,busy){ let v=null; try{ v=localStorage.getItem(zbFoldKey()); }catch(e){} if(v==="1") return true; if(v==="0") return false; return mode!=="day"||!busy; }
-  function znD2Build(){ if(!zbOn()) return null; const mode=znD2Mode(); const all=zbTasks(); zbLoad(all); zbStatusLoad();
+  function znD2Build(){ if(!zbOn()) return null; const mode=znD2Mode(); const all=zbTasks(); zbLoad(all); zbStatusLoad(); zbListLoad();
     const open=all.filter(it=>it.status==="Open"); const review=open.filter(it=>zbKind(it).k==="review"); const yours=open.filter(it=>zbKind(it).k!=="review");
     const done=all.filter(it=>it.status==="Done"); const T=TODAY(); const S=ZB_STATUS.data; const chip=zbChip();
     const E=S&&S.entry&&S.entry.task?S.entry:null; const L=S&&S.lock||{};
@@ -6013,7 +6013,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       const a=el("div","zbs-ca");
       if(it.status==="Open"&&kd.btn){ /* Dec 3: a pick done elsewhere (Notion, a chat) can be ticked here too */ const b=el("button",kd.k==="pick"&&canWrite?"zbs-ghost":"zbs-go",kd.btn); b.type="button"; b.addEventListener("click",async()=>{ b.disabled=true;
           const msg=kd.k==="run"?`Approved. The watcher queues it within 5 minutes and the next run (${zbNext()}) takes it.`:kd.k==="review"?"Marked reviewed.":kd.k==="pick"?"Marked picked. Nothing runs from this one.":"Marked checked. Nothing runs from this one.";
-          const ok=await listUpdate(it,{Status:"Done","date:Done On:start":TODAY()},{status:"Done",doneOn:TODAY()},msg,{Status:"Open","date:Done On:start":null},{status:"Open",doneOn:""});
+          ZB_TICKED[it.id]=Date.now(); const ok=await listUpdate(it,{Status:"Done","date:Done On:start":TODAY()},{status:"Done",doneOn:TODAY()},msg,{Status:"Open","date:Done On:start":null},{status:"Open",doneOn:""});
           b.disabled=false; if(ok){ delete ZB_BODY[it.id]; zbRefresh(); } }); a.append(b); }
       if(canWrite&&kd.k!=="pick"){ const nb=el("button","zbs-ghost","Add a note"); nb.type="button"; nb.addEventListener("click",()=>{ ui.note=true; zbRefresh(); setTimeout(()=>{ const t=document.querySelector("#znD2 .zbs textarea"); if(t) t.focus(); },30); }); a.append(nb); }
       if(it.url||it.id!=="lock"){ const lk=el("a","zbs-ghost",it.status==="Open"&&!kd.btn&&!canWrite?(kd.k==="pick"?"Open to pick":"Open the details"):"Details"); lk.href=it.url||("https://www.notion.so/"+zbId(it.id)); lk.target="_blank"; lk.rel="noopener"; a.append(lk); }
@@ -6023,6 +6023,23 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     lane("",`3 · Running`,running,"Nothing running.",x=>card(x[0],x[1],x[2]));
     lane("",`4 · Your review`,review,"Nothing to review. A finished run lands here for you to try before it ships.",it=>card(it));
     wrap.append(lanes); return wrap; }
+  // Dec 4: the strip read Zone build tasks only from the hourly Zone Index, so a task a chat had just raised took up to an hour to show
+  // (Claire hit this). On the desktop app it now also asks the Zone List directly (rows query, Area "Zone build", open or done this week)
+  // at most once a minute, and merges the answer into LIST. The index stays the source for everything else.
+  var ZB_GONE=new Set(), ZB_TICKED={}; // ids the direct query says are no longer open (dropped, moved, or done earlier)
+  function zbListLoad(force){ if(!ZB_DESK||!mcp||!zbOn()) return; const now=Date.now(); if(zbListLoad.busy) return; if(!force&&now-(zbListLoad.at||0)<60000) return; if((zbListLoad.err||0)>=3&&now-(zbListLoad.at||0)<600000) return;
+    zbListLoad.busy=true; zbListLoad.at=now; const sel=(p,v)=>({type:"property",property:p,propertyType:"select",operator:"enum_is",value:{type:"exact",value:v}});
+    const q={data:{mode:"rows",data_source_url:"collection://20ce7447-d822-41e7-9f8d-b05ec181ee7f",filter:{type:"group",operator:"and",filters:[sel("Area","Zone build"),{type:"group",operator:"or",filters:[sel("Status","Open"),{type:"property",property:"Done On",propertyType:"date",operator:"date_is_on_or_after",value:{type:"relative",value:"one_week_ago"}}]}]},filter_properties:["Name","Status","Area","Kind","Due","Done On","Created","Private","Source"],limit:100}};
+    mcp.callTool(SERVER,"notion-query-data-sources",q).then(r=>{ const p=r&&r.payload!==undefined?r.payload:r; let d=p&&Array.isArray(p.results)?p:null; if(!d){ const t=zbPayloadText(p); const m=t.match(/\{[\s\S]*\}/); d=m?JSON.parse(m[0]):null; }
+        if(!d||!Array.isArray(d.results)) throw new Error("no rows"); zbListLoad.err=0;
+        const got=d.results.map(x=>listItem(x)).filter(it=>it.id&&it.name&&it.area==="Zone build"); const ids=new Set(got.map(x=>x.id)); let changed=false;
+        got.forEach(n=>{ ZB_GONE.delete(n.id); if(ZB_TICKED[n.id]&&ZB_TICKED[n.id]>now-120000) return; const o=LIST.find(x=>x.id===n.id);
+          if(!o){ LIST.unshift(n); changed=true; return; } for(const k of ["name","status","doneOn","due","kind","created"]) if(n[k]!==o[k]){ o[k]=n[k]; changed=true; } });
+        LIST.forEach(o=>{ if(o.area==="Zone build"&&o.status==="Open"&&!ids.has(o.id)&&!(ZB_TICKED[o.id]&&ZB_TICKED[o.id]>now-120000)&&!ZB_GONE.has(o.id)){ ZB_GONE.add(o.id); changed=true; } });
+        return changed; })
+      .catch(e=>{ zbListLoad.err=(zbListLoad.err||0)+1; console.warn("zone build list",e&&(e.code||e.message)); return false; })
+      .then(ch=>{ zbListLoad.busy=false; if(ch) zbRefresh(); }); }
+  setInterval(()=>{ try{ if(document.visibilityState==="visible"&&document.querySelector('#znD2 .znd-slot[data-slot="zbuild"]')) zbListLoad(); }catch(e){} },65000);
   function zbRefresh(){ try{ const s=document.querySelector('#znD2 .znd-slot[data-slot="zbuild"]'); if(!s) return;
       const ae=document.activeElement; if(ae&&s.contains(ae)&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)){ clearTimeout(zbRefresh.t); zbRefresh.t=setTimeout(zbRefresh,4000); return; } // don't wipe what she's typing
       ZN_D2_BUSY=true; try{ const n=znD2Build(); s.replaceChildren(); if(n) s.append(n); }finally{ ZN_D2_BUSY=false; } }catch(e){ console.error("desk zbuild",e); } }
