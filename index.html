@@ -3808,6 +3808,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   let ZN_EVE_OPEN=false;
   // Dec 4 (phone round two, from the option C mockups): an untitled work block reads "Work meeting"; meetings that share time fold into one row
   const ZN_LAP_OPEN=new Set();
+  function znLapNames(list){ const m=new Map(); list.forEach(x=>{ const t=znMeetName(x); m.set(t,(m.get(t)||0)+1); }); return [...m].map(([t,c])=>(t.length>28?t.slice(0,26)+"…":t)+(c>1?` ×${c}`:"")); }
   function znMeetName(x){ const nm=String(x&&x.name||""); return (x&&(x.k==="work"||x.kind==="work")&&/^\s*(💼\s*)?meeting\s*$/i.test(nm))?"Work meeting":nm; }
   // ======================= Oct 24: the rebuild, phase 3b — Me, Us, Triage =======================
   // ======================= Oct 24: Me v2 — the week, readings, the shelf, projects, your words, body, records =======================
@@ -5280,7 +5281,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
         const one=x=>{ let prep=null; if(x.kind==="work"){ try{ prep=znPrepFor(T1,x.name); }catch(e){} } const sub=[x.kind==="task"?"placed":"",x.e-x.s>=1.5?`until ${hToLabel(x.e)}`:znDur(Math.round((x.e-x.s)*60)),x.clash?"runs into a meeting":""].filter(Boolean).join(" · ");
           const go=x.it?(b=>openListItem(x.it,b)):prep?(b=>znPrepSheet(prep,b,`${DAY} ${hToLabel(x.s)}`)):null; const r=lrow(hToLabel(x.s),(prep?"✨ ":"")+znMeetName(x),sub,go,"zn-pt-"+x.kind+(x.clash?" zn-pclash":"")); if(!go&&x.kind!=="task"){ try{ zmWire(r,zmEvOf(T1,x.name,x.s,x.e,x.kind==="work"?"work":""),{}); }catch(e){} } };
         runs.forEach(g2=>{ if(g2.length<2){ one(g2[0]); return; } const key=T1+"@"+g2[0].s.toFixed(2), open=ZN_LAP_OPEN.has(key), e2=Math.max(...g2.map(x=>x.e)); const allW=g2.every(x=>x.kind==="work");
-          const names=[...new Set(g2.map(znMeetName))]; const hr=lrow(hToLabel(g2[0].s),`${g2.length} ${allW?"meetings":"things"} · ${hRange(g2[0].s,e2)}`,(open?"Hide · ":"")+names.map(t=>t.length>28?t.slice(0,26)+"…":t).join(" · "),()=>{ if(open) ZN_LAP_OPEN.delete(key); else ZN_LAP_OPEN.add(key); znRender(); },"zn-pt-lap"); hr.setAttribute("aria-expanded",String(open)); if(open) g2.forEach(one); });
+          const names=znLapNames(g2); const hr=lrow(hToLabel(g2[0].s),`${g2.length} ${allW?"meetings":"things"} · ${hRange(g2[0].s,e2)}`,(open?"Hide · ":"")+names.join(" · "),()=>{ if(open) ZN_LAP_OPEN.delete(key); else ZN_LAP_OPEN.add(key); znRender(); },"zn-pt-lap"); hr.setAttribute("aria-expanded",String(open)); if(open) g2.forEach(one); });
         { let cur=Math.max(8,H0); const gaps=[]; items.forEach(x=>{ if(x.s-cur>=0.5-1e-6) gaps.push([cur,x.s]); cur=Math.max(cur,x.e); }); if(Math.min(H1,21)-cur>=0.5-1e-6) gaps.push([cur,Math.min(H1,21)]);
           const tot=gaps.reduce((a,[x,z])=>a+Math.round((z-x)*60),0); if(tot>=30){ const big=gaps.slice().sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]))[0]; const r=lrow("open",`${znHM(tot)} open across the day`,`longest ${hRange(big[0],big[1])} · place one`,(calOK()&&LIVE)?(b=>znPlaceOn(T1,big[0],big[1],b)):null,"zn-pt-open"); r.setAttribute("aria-label",`${znHM(tot)} open across ${DAY}. Longest stretch ${hRange(big[0],big[1])}. Place a task there.`); } }
         c.append(lst); }
@@ -7209,7 +7210,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       if(!ZN_DESK()) LAPS.forEach(g2=>{ if(g2.length<2||g2.some(x=>x.k==="focus"||(x.s<=n&&x.e>n))) return; const L={items:g2,s:g2[0].s,e:Math.max(...g2.map(x=>x.e)),key:TODAY()+"@"+g2[0].s.toFixed(2)}; g2.forEach((x,i)=>{ x.__lap=L; x.__lapFirst=i===0; }); }); }
     const lapRow=L=>{ const open=ZN_LAP_OPEN.has(L.key); const rw=el("div","zn-rr zn-lap"); const ln=el("span","zn-rl"); const di=el("i"); di.style.background=znCol("work"); ln.append(di);
       const b=el("button","zn-rc zn-rcflat zn-lapc"); b.type="button"; b.setAttribute("aria-expanded",String(open)); const nm=L.items.filter(x=>x.k==="work").length===L.items.length?"meetings":"things";
-      const names=[...new Set(L.items.map(znMeetName))]; b.append(el("b",null,`${L.items.length} ${nm} · ${hRange(L.s,L.e)}`),el("span",null,(open?"Hide · ":"")+names.map(t=>t.length>28?t.slice(0,26)+"…":t).join(" · ")));
+      const names=znLapNames(L.items); b.append(el("b",null,`${L.items.length} ${nm} · ${hRange(L.s,L.e)}`),el("span",null,(open?"Hide · ":"")+names.join(" · ")));
       b.addEventListener("click",()=>{ if(open) ZN_LAP_OPEN.delete(L.key); else ZN_LAP_OPEN.add(L.key); znRender(); }); rw.append(el("span","zn-rt",fmtH(L.s)),ln,b); riv.append(rw); };
     const later=[]; ahead.forEach(x=>{ if(x.s>=eveCut&&!ZN_EVE_OPEN){ later.push(x); return; } if(x.__lap&&x.__lapFirst){ if(x.s>prev) gapRow(Math.max(prev,8),x.s); lapRow(x.__lap); if(!ZN_LAP_OPEN.has(x.__lap.key)){ prev=Math.max(prev,x.__lap.e); return; } prev=Math.max(prev,x.s); } else if(x.__lap&&!ZN_LAP_OPEN.has(x.__lap.key)) return;
       if(x.s>prev) gapRow(Math.max(prev,8),x.s); const isNow=x.s<=n&&x.e>n;
