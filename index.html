@@ -3331,6 +3331,12 @@ body.zn .zn-ptx2 span{font:500 12px/1.35 'Plus Jakarta Sans',sans-serif;color:rg
 body.zn .zn-ptt{color:rgba(243,238,255,.8) !important}
 body.zn .zn-ptrow.zn-pt-open b{color:#FFE9A8;font-size:13.5px}
 body.zn .zn-ptrow.zn-pclash b{color:#FFB3A3}
+body.zn .zn-zbr{flex-direction:row !important;align-items:center !important;gap:10px !important;cursor:default}
+body.zn .zn-zbl{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;color:#1F2340;text-decoration:none}
+body.zn .zn-zbl b{font:700 14.5px/1.3 'Plus Jakarta Sans',sans-serif;color:#1F2340}
+body.zn .zn-zbl span{font:600 12px/1.3 'Plus Jakarta Sans',sans-serif;color:#5F5B78}
+body.zn .zn-zbtick{flex:none;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:#1F2340;color:#FFE27A;font:700 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+body.zn .zn-zbtick:disabled{opacity:.5}
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
@@ -6325,7 +6331,13 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   // To do (Claire's Zone): the open Zone build tasks, read-only; each opens in Notion, where it is ticked or answered
   function znZbMini(){ if(typeof zbOn!=="function"||!zbOn()) return null; const open=zbTasks().filter(it=>it.status==="Open"); if(!open.length) return null;
     const c=znCard("zn-zbm","","Zone build"); c.innerHTML=znH("Zone build",`${open.length} need${open.length===1?"s":""} you`); const lst=el("div","zn-t3l");
-    open.slice(0,4).forEach(it=>{ const k=zbKind(it); const a=el("a","zn-t3r"); a.href=it.url||"#"; a.target="_blank"; a.rel="noopener"; a.append(el("b",null,it.name),el("span",null,`${k.label} · open in Notion`)); lst.append(a); });
+    try{ zbLoad(open.slice(0,4)); }catch(e){}
+    open.slice(0,4).forEach(it=>{ const k=zbKind(it); const r=el("div","zn-t3r zn-zbr"); const a=el("a","zn-zbl"); a.href=it.url||"#"; a.target="_blank"; a.rel="noopener"; a.append(el("b",null,it.name),el("span",null,`${k.label} · open in Notion`)); r.append(a);
+      /* Dec 4 fix: tick it from the phone, the same way the desktop strip does (Claire couldn't tick a build task on mobile) */
+      const b=el("button","zn-zbtick",k.btn||"Done"); b.type="button"; b.disabled=!mcp; b.setAttribute("aria-label",`${k.btn||"Done"}: ${it.name}`);
+      b.addEventListener("click",async()=>{ b.disabled=true; const msg=k.k==="run"?`Approved. The watcher queues it within 5 minutes and the next run (${zbNext()}) takes it.`:k.k==="review"?"Marked reviewed.":k.k==="pick"?"Marked picked. Nothing runs from this one.":"Marked checked. Nothing runs from this one.";
+        const ok=await listUpdate(it,{Status:"Done","date:Done On:start":TODAY()},{status:"Done",doneOn:TODAY()},msg,{Status:"Open","date:Done On:start":null},{status:"Open",doneOn:""});
+        b.disabled=false; if(ok){ try{ delete ZB_BODY[it.id]; }catch(e){} const zc=$("#znToday > .zn-zbm"); if(zc) zc.remove(); znRender(); } }); r.append(b); lst.append(r); });
     c.append(lst); return c; }
   function znTodayTabs(){ const box=$("#znToday"); if(!box) return; const on=znTabsOn()&&!box.hidden; box.classList.toggle("zn-tabs",on);
     const mid=$("#znMid"), end=$("#znEnd"); if(!on&&!ZN_DESK()&&window.MutationObserver&&(!ZN_TAB_OBS||ZN_TAB_OBS.box!==box)){ ZN_TAB_OBS&&ZN_TAB_OBS.disconnect(); let t=null; ZN_TAB_OBS=new MutationObserver(()=>{ clearTimeout(t); t=setTimeout(()=>{ try{ znTodayTabs(); }catch(e){} },30); }); ZN_TAB_OBS.box=box; ZN_TAB_OBS.observe(box,{childList:true}); }
