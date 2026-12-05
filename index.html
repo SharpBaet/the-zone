@@ -2756,6 +2756,31 @@ body.zn #znD2.znd-night .znd-bandnight .znd-nexts{opacity:.8}
 /* Dec 3 (round 3 C, board R3C3 v2 "Sky through the day"): the Now card and the sky column in the band */
 body.zn #znD2 .znd-bandcard.zsky-band{grid-template-columns:252px minmax(300px,1fr) minmax(320px,1fr);align-items:stretch}
 @media (max-width:1359px){ body.zn #znD2 .znd-bandcard.zsky-band{grid-template-columns:220px minmax(260px,1fr) minmax(300px,1fr)} }
+/* Dec 5 (Zone build "narrower", Claire's pick "B, centered", both Zones, weekday, weekend and evening): a bigger dial (330px, 290px
+   under 1360px wide), the Now card capped at 300px, the three cards centered on one line with the Now card and the sky column sharing a
+   top and bottom edge, no "Next 8 hours" / "Tomorrow" label row (the skipped pill keeps its row when there is one), tighter band padding. */
+@media (min-width:1200px){
+ body.zn #znD2 .znd-bandcard.zsky-band{grid-template-columns:330px minmax(240px,300px) minmax(300px,1fr);align-items:stretch;min-height:0;padding-top:14px;padding-bottom:14px}
+ body.zn #znD2 .zsky-band .znd-dial{align-self:center;width:330px;height:330px;transform:none}
+ body.zn #znD2 .zsky-band .znd-dial svg{width:100%;height:100%}
+ body.zn #znD2 .zsky-band .znd-dc{padding:0 82px}
+ body.zn #znD2 .zsky-band .znd-dc b{font-size:39px}
+ body.zn #znD2 .zsky-band .znd-dc span{font-size:13px}
+ body.zn #znD2 .zsky-band > .zsky-card,body.zn #znD2 .zsky-band > .znd-now{align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+ body.zn #znD2 .zsky-band .zsky-card .znd-title{font-size:28px}
+ body.zn #znD2 .zsky-band > .znd-next{display:flex;flex-direction:column;padding-top:0}
+ body.zn #znD2 .zsky-band .znd-nextt,body.zn #znD2 .zsky-band .znd-nexts{display:none}
+ body.zn #znD2 .zsky-band .znd-nexth{justify-content:flex-end;margin-bottom:8px}
+ body.zn #znD2 .zsky-band .znd-nexth:not(:has(.zsk-pill)){display:none}
+ body.zn #znD2 .zsky-band .zsky{margin-top:0;flex:1}
+}
+@media (min-width:1200px) and (max-width:1359px){
+ body.zn #znD2 .znd-bandcard.zsky-band{grid-template-columns:290px minmax(230px,270px) minmax(280px,1fr)}
+ body.zn #znD2 .zsky-band .znd-dial{width:290px;height:290px}
+ body.zn #znD2 .zsky-band .znd-dc{padding:0 72px}
+ body.zn #znD2 .zsky-band .znd-dc b{font-size:35px}
+ body.zn #znD2 .zsky-band .zsky-card .znd-title{font-size:26px}
+}
 body.zn #znD2 .zsky-card{padding:18px 20px 16px;border-radius:22px;background:#1F2340;color:#F7F3FF;box-shadow:0 12px 28px rgba(31,35,64,.28);display:flex;flex-direction:column;align-self:start}
 body.zn #znD2 .zsky-card .znd-k{margin-top:16px;opacity:.75;color:#FFE27A}
 body.zn #znD2 .zsky-card .znd-wxr + .znd-k{margin-top:14px}
