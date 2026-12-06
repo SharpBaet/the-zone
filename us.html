@@ -7,24 +7,33 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="robots" content="noindex">
-<meta name="zone-build" content="2026-12-06.4">
+<meta name="zone-build" content="2026-12-06.7">
 <title>Us</title>
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Kalam:wght@700&display=swap" rel="stylesheet">
 <!-- The Us screen (Dec 6, 2026): an always-on page for the TV, cast from the iPad. Layout "A+B 3" (Claire's pick): a sky panel,
      the two of you today in lanes, a rotating spotlight and three small tiles. It reads zone-ambient with this screen's device key
      (?k=...). Nothing on this page writes anywhere. The stage is 16:9 (1920x1080) scaled to fit: on the iPad it shows bars top and
      bottom, mirrored to the TV it fills the screen. Night: dims after 10pm, clock only 11pm to 6am. Guest mode (tap the clock 3
-     times, or ?guest=1) hides Between us notes. ?demo=1 shows sample data; ?at=HH:MM fakes the time (testing). -->
+     times, or ?guest=1) hides Between us notes. ?demo=1 shows sample data; ?at=HH:MM fakes the time (testing).
+     Comic art (build 2026-12-06.7): the sky panel shows one of four comic scenes of Claire, Victoria and Birdie (art/us/*.jpg,
+     from the Zone art kit), by part of day: morning to 11am, midday, golden hour from 90 minutes before sunset to 45 after, then
+     night until the night screen. The clock, date and weather sit in a cream comic box under the art.
+     Full comic look (Claire, Dec 6 3:36pm): halftone paper ground, comic panels with numbered tags, an illustrated background for
+     each spotlight kind (art/us/spot/*.jpg: date idea, together next, game, note, Birdie), small art cameos on the tiles, and an
+     illustrated night screen (10 to 11pm; clock only after 11pm stays plain and dim). -->
 <style>
 html,body{margin:0;height:100%;background:#000;overflow:hidden;-webkit-user-select:none;user-select:none;cursor:none}
 #fit{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 #stage{width:1920px;height:1080px;flex:none;position:relative;overflow:hidden;transform-origin:center center;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1f2340;background:radial-gradient(50% 60% at 100% 0%,#ffd3bc 0%,transparent 70%),radial-gradient(50% 60% at 60% 100%,#ffd0e6 0%,transparent 70%),#f5f1fa;transition:filter 2s}
 #day{position:absolute;inset:0;padding:36px;box-sizing:border-box;display:flex;gap:28px;transition:transform 3s ease}
-.sky{width:640px;flex:none;border-radius:44px;position:relative;overflow:hidden;transition:background 60s linear}
-.sky svg{position:absolute;inset:0}
-.sky .top{position:absolute;left:48px;right:48px;top:44px}
+.sky{width:640px;flex:none;box-sizing:border-box;border:5px solid #c99a2e;border-radius:8px;box-shadow:8px 8px 0 #1f2340;background:#fbf6ec;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.sky .art{height:570px;flex:none;position:relative;background:#1f2340;border-bottom:4px solid #1f2340;overflow:hidden}
+.sky .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 2s}
+.sky .top{flex:1;padding:0 40px 6px;color:#1f2340;display:flex;flex-direction:column;justify-content:center}
+.sky .pill{background:#e6dcff;color:#1f2340;border:3px solid #1f2340;border-radius:4px;padding:6px 16px 4px;font:700 26px/1.2 Kalam,'Plus Jakarta Sans',sans-serif;text-transform:uppercase}
+
 .clock{font:600 176px/1 'Fraunces',Georgia,serif;letter-spacing:-0.035em;font-variant-numeric:tabular-nums}
 .date{font:400 40px/1.2 'Fraunces',Georgia,serif;margin-top:6px}
 .pills{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
@@ -64,13 +73,59 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;-webkit-user-sele
 #msg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;font:600 34px/1.5 'Plus Jakarta Sans';color:#1f2340;padding:200px;box-sizing:border-box}
 #stage.nokey #day,#stage.nokey #night{display:none}#stage.nokey #msg{display:flex}
 .guest-hide{}
+/* ---- full comic look (Dec 6) ---- */
+#stage{background:radial-gradient(rgba(31,35,64,.075) 1.3px,transparent 1.8px) 0 0/16px 16px,#f1e9da}
+.tag{position:absolute;left:-3px;top:-3px;z-index:2;background:#fff;color:#1f2340;border:3px solid #1f2340;padding:7px 16px 6px;font:800 19px 'Plus Jakarta Sans';letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.card{background:#fbf6ec;border:3px solid #1f2340;border-radius:8px;box-shadow:8px 8px 0 #1f2340;position:relative}
+.lanes{padding:66px 36px 28px}
+.lhd{position:absolute;right:30px;top:16px}.lhd b{display:none}
+#lsub{font:700 24px Kalam,'Plus Jakarta Sans',sans-serif!important;text-transform:uppercase;color:#3f6b10!important}
+.track{background:#fff;box-shadow:inset 0 0 0 2px #1f2340}
+.blk{box-shadow:inset 0 0 0 2px #1f2340}
+.now{background:#e2462f;width:5px}
+.spot{border:3px solid #1f2340;border-radius:8px;box-shadow:8px 8px 0 #1f2340;padding:70px 52px 40px}
+.spot .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;z-index:0}
+.spot .scrim{position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(14,17,38,.9) 0%,rgba(14,17,38,.75) 40%,rgba(14,17,38,0) 60%)}
+.spot .tx{position:static;flex:none;width:48%;text-shadow:0 2px 0 rgba(14,17,38,.6)}
+.spot .tx>*{position:relative;z-index:1}
+.spot .tx .k{position:absolute;z-index:2;left:-3px;top:-3px;background:#ffe27a;color:#1f2340;border:3px solid #1f2340;padding:7px 16px 6px;font:800 19px 'Plus Jakarta Sans';letter-spacing:.1em;text-shadow:none}
+.spot .t{margin-top:0}
+.spot .s{color:rgba(251,246,236,.92)}
+.tile{border:3px solid #1f2340;border-radius:8px;box-shadow:7px 7px 0 #1f2340;position:relative;overflow:visible;padding-right:124px}
+.tile .k{display:inline-block;max-width:100%;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#fff;border:3px solid #1f2340;padding:4px 10px 3px;margin:-6px 0 4px -6px;font-size:16px}
+.tile .big{white-space:nowrap;font-size:52px}
+.tile .cam{position:absolute;right:14px;top:50%;width:100px;height:100px;margin-top:-50px;border-radius:50%;border:3px solid #1f2340;background-size:auto 100%;background-repeat:no-repeat;box-shadow:4px 4px 0 #1f2340}
+#night{background:#0e1126 url(art/us/spot/nightscreen.jpg) center bottom/cover no-repeat}
+#night>svg{display:none}
+#night .clock{text-shadow:0 4px 24px rgba(14,17,38,.8)}
+#night .np span{background:rgba(14,17,38,.82);border:2px solid rgba(255,226,122,.5);border-radius:6px;font-family:Kalam,'Plus Jakarta Sans',sans-serif;text-transform:uppercase}
+#stage.late #night{background:#0e1126}
+/* Us today with the cast (Dec 6): Claire picked B, a comic strip grid with one panel per two hours */
+.lane>span{width:206px;display:flex;align-items:center;gap:12px}
+.lane>span em{font-style:normal}
+.axis{margin-left:226px}
+.hd{width:52px;height:52px;flex:none;border-radius:50%;border:3px solid #1f2340;background:#fff center/cover no-repeat;display:block;box-sizing:border-box}
+.hd.two{position:relative;border:0;background:none;width:70px}
+.hd.two i{position:absolute;top:4px;width:44px;height:44px;border-radius:50%;border:3px solid #1f2340;background:#fff center/cover no-repeat;box-sizing:border-box}
+.hd.two i:first-child{left:0}.hd.two i:last-child{left:26px}
+.lane>span:has(.two){gap:4px}
+/* B: comic strip grid, one panel per two hours */
+#stage .lanes{gap:0}
+#stage .lane{gap:20px}
+#stage .track{height:62px;border-radius:0;box-shadow:none;border:3px solid #1f2340;border-top-width:0;background:repeating-linear-gradient(90deg,transparent 0 calc(14.2857% - 3px),#1f2340 calc(14.2857% - 3px) 14.2857%),radial-gradient(rgba(31,35,64,.13) 1.2px,transparent 1.7px) 0 0/10px 10px,#fff}
+#stage .lane:nth-of-type(1) .track{border-top-width:3px}
+#stage .lane:nth-of-type(2) .track{background-color:#fff4ec}
+#stage .blk{top:9px;bottom:9px;border-radius:6px;line-height:38px;box-shadow:inset 0 0 0 2px #1f2340,3px 3px 0 #1f2340}
+#stage .now{top:0;bottom:0}
+#stage .lane>span em{font:700 26px Kalam,'Plus Jakarta Sans',sans-serif;text-transform:uppercase}
+#stage .axis{font:700 22px Kalam,'Plus Jakarta Sans',sans-serif;text-transform:uppercase;color:#1f2340}
 </style>
 </head>
 <body>
 <div id="fit"><div id="stage">
   <div id="day">
     <div class="sky" id="sky">
-      <svg id="skysvg" viewBox="0 0 640 1008" width="640" height="1008" aria-hidden="true"></svg>
+      <div class="art"><img id="artA" alt=""><img id="artB" alt="" style="opacity:0"></div>
       <div class="top">
         <div class="clock" id="clock">--:--</div>
         <div class="date" id="date"></div>
@@ -79,17 +134,18 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;-webkit-user-sele
     </div>
     <div class="right">
       <div class="card lanes">
+        <span class="tag">01 Us today</span>
         <div class="lhd"><b>Us today</b><span id="lsub" style="font:700 20px 'Plus Jakarta Sans';color:#5f5b78"></span></div>
         <div class="axis" id="axis"></div>
-        <div class="lane"><span style="color:#6c5bc9">Claire</span><div class="track" id="lc"></div></div>
-        <div class="lane"><span style="color:#a63a20">Victoria</span><div class="track" id="lv"></div></div>
-        <div class="lane"><span style="color:#b0244f">Together</span><div class="track" id="lt"></div></div>
+        <div class="lane"><span style="color:#6c5bc9"><i class="hd" style="background-image:url(art/us/cast/claire.jpg)"></i><em>Claire</em></span><div class="track" id="lc"></div></div>
+        <div class="lane"><span style="color:#a63a20"><i class="hd" style="background-image:url(art/us/cast/victoria.jpg)"></i><em>Victoria</em></span><div class="track" id="lv"></div></div>
+        <div class="lane"><span style="color:#b0244f"><i class="hd two"><i style="background-image:url(art/us/cast/claire.jpg)"></i><i style="background-image:url(art/us/cast/victoria.jpg)"></i></i><em>Together</em></span><div class="track" id="lt"></div></div>
       </div>
       <div class="spot" id="spot"></div>
       <div class="tiles">
-        <div class="tile" style="background:#ff6fae;color:#3b0a22" id="tNext"></div>
-        <div class="tile" style="background:#a6dec5;color:#123d2c" id="tBirdie"></div>
-        <div class="tile" style="background:#ffc27a;color:#3d2304" id="tGame"></div>
+        <div class="tile" style="background:#ff6fae;color:#3b0a22"><div id="tNext"></div><i class="cam" style="background-image:url(art/us/spot/next.jpg);background-size:auto 160%;background-position:100% 60%"></i></div>
+        <div class="tile" style="background:#a6dec5;color:#123d2c"><div id="tBirdie"></div><i class="cam" style="background-image:url(art/us/spot/birdie.jpg);background-size:auto 160%;background-position:87% 63%"></i></div>
+        <div class="tile" style="background:#ffc27a;color:#3d2304"><div id="tGame"></div><i class="cam" style="background-image:url(art/us/spot/game.jpg);background-size:auto 160%;background-position:93% 24%"></i></div>
       </div>
     </div>
   </div>
@@ -124,26 +180,20 @@ const dur=n=>{ n=Math.max(0,Math.round(n)); const h=Math.floor(n/60), m=n%60; re
 const dayDiff=(a,b)=>Math.round((Date.parse(a+"T12:00:00Z")-Date.parse(b+"T12:00:00Z"))/86400000);
 const shortDate=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-US",{timeZone:"UTC",weekday:"short",month:"short",day:"numeric"});
 
-// ---------- sky ----------
-const PHASE={
-  night:{g:["#18204a","#2a2f63","#463b78","#6a4a86"],ink:"#f3eeff",pill:"rgba(255,255,255,.16)",hill1:"#2c4a5a",hill2:"#1c3240",sun:"#f3eeff"},
-  dawn:{g:["#6f7fc9","#c3a7d9","#ffc2a1","#ffb38a"],ink:"#1c1d45",pill:"rgba(28,29,69,.82)",hill1:"#7fbf9f",hill2:"#3f7a63",sun:"#ffd04d"},
-  day:{g:["#5b8fd9","#9cc8f0","#cfe6f8","#ffe1c8"],ink:"#10284a",pill:"rgba(16,40,74,.85)",hill1:"#4db38a",hill2:"#1d5c43",sun:"#ffd04d"},
-  dusk:{g:["#4a5aa8","#b07bb8","#ff9f7a","#ffb35c"],ink:"#1c1435",pill:"rgba(28,20,53,.82)",hill1:"#5f9a7d",hill2:"#2b5444",sun:"#ffb35c"}};
-function phase(m,rise,set){ if(rise==null||set==null){rise=420;set=1050;} if(m<rise-30||m>set+40) return "night"; if(m<rise+60) return "dawn"; if(m>set-70) return "dusk"; return "day"; }
-function drawSky(m){ const rise=D&&D.sun&&D.sun.rise, set=D&&D.sun&&D.sun.set; const ph=phase(m,rise,set), P=PHASE[ph]; const sky=$("sky");
-  sky.style.background=`linear-gradient(180deg,${P.g[0]} 0%,${P.g[1]} 40%,${P.g[2]} 78%,${P.g[3]} 100%)`; sky.style.color=P.ink;
-  const r=rise??420, s=set??1050; const f=Math.max(0,Math.min(1,(m-r)/(s-r)));
-  // the sun on its arc: a quadratic from (-30,800) through the top (320,~380) to (670,800)
-  const x=(1-f)*(1-f)*-30+2*(1-f)*f*320+f*f*670, y=(1-f)*(1-f)*800+2*(1-f)*f*240+f*f*800; const up=m>=r&&m<=s;
-  $("skysvg").innerHTML=`<path d="M-30 800 Q320 240 670 800" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-dasharray="4 14" stroke-linecap="round"/>`+
-   (up?`<circle cx="${x}" cy="${y}" r="120" fill="${P.sun}" fill-opacity=".3"/><circle cx="${x}" cy="${y}" r="62" fill="${P.sun}"/>`:`<circle cx="470" cy="560" r="44" fill="#f3eeff" fill-opacity=".9"/><circle cx="488" cy="548" r="40" fill="${P.g[1]}"/>`)+
-   `<g fill="#fff" fill-opacity="${ph==="night"?0.08:0.85}"><ellipse cx="${150+(m%240)}" cy="560" rx="84" ry="26"/><ellipse cx="${190+(m%240)}" cy="542" rx="52" ry="32"/><ellipse cx="${520-(m%180)}" cy="660" rx="70" ry="22"/><ellipse cx="${550-(m%180)}" cy="644" rx="42" ry="26"/></g>`+
-   `<path d="M0 840 C120 800 230 850 360 820 C460 798 560 812 640 802 L640 1008 L0 1008Z" fill="${P.hill1}"/><path d="M0 900 C160 872 330 912 640 880 L640 1008 L0 1008Z" fill="${P.hill2}"/>`+
-   `<g fill="#3d2304" transform="translate(410 838)"><ellipse cx="0" cy="12" rx="26" ry="14"/><circle cx="28" cy="0" r="11"/><path d="M33 -8 l9 -8 l2 12z"/><rect x="-18" y="20" width="5" height="14" rx="2.5"/><rect x="12" y="20" width="5" height="14" rx="2.5"/><path d="M-24 6 q-14 -10 -10 -22" stroke="#3d2304" stroke-width="4" fill="none" stroke-linecap="round"/></g>`;
+// ---------- the art panel (was the drawn sky) ----------
+// Four comic scenes from the Zone art kit, by part of day. Each has its own hand-lettered caption in the art.
+const ART={morning:"art/us/morning.jpg",midday:"art/us/midday.jpg",golden:"art/us/golden.jpg",night:"art/us/night.jpg"};
+const ALT={morning:"Claire, Victoria and Birdie with coffee on the front steps",midday:"Claire throws a frisbee for Birdie in the park while Victoria cheers",golden:"Claire, Victoria and Birdie on their walk at golden hour",night:"Claire and Victoria under a blanket on the steps, Birdie asleep, full moon"};
+Object.values(ART).forEach(u=>{ const i=new Image(); i.src=u; }); // warm the cache so a swap never flashes
+function scene(m,rise,set){ const s=set??1050; if(m<11*60) return "morning"; if(m<s-90) return "midday"; if(m<s+45) return "golden"; return "night"; }
+let shown="", front="artA";
+function drawSky(m){ const rise=D&&D.sun&&D.sun.rise, set=D&&D.sun&&D.sun.set; const sc=(Q.get("scene")&&ART[Q.get("scene")])?Q.get("scene"):scene(m,rise,set);
+  if(sc!==shown){ const back=front==="artA"?"artB":"artA"; const b=$(back), f=$(front);
+    if(!shown){ f.src=ART[sc]; f.alt=ALT[sc]; } else { b.onload=()=>{ b.style.opacity=1; f.style.opacity=0; front=back; }; b.src=ART[sc]; b.alt=ALT[sc]; }
+    shown=sc; }
   const pills=[]; const w=D&&D.wx; if(w&&w.t!=null) pills.push(`${w.t}°${w.desc?" "+esc(String(w.desc).toLowerCase()):""}`); if(w&&w.hi!=null) pills.push(`High ${w.hi}`);
   if(set!=null&&m<set) pills.push(`Sunset ${hmL(set)}`); else if(rise!=null&&m<rise) pills.push(`Sunrise ${hmL(rise)}`);
-  $("pills").innerHTML=pills.map(p=>`<span class="pill" style="background:${P.pill};color:${ph==="night"?"#f3eeff":"#fff"}">${p}</span>`).join(""); }
+  $("pills").innerHTML=pills.map(p=>`<span class="pill">${p}</span>`).join(""); }
 
 // ---------- lanes ----------
 const A0=8*60, A1=22*60; const pos=m=>Math.max(0,Math.min(100,(m-A0)/(A1-A0)*100));
@@ -172,9 +222,11 @@ function spots(m){ const out=[]; if(!D) return out; const T=D.today;
   if(!GUEST) (D.notes||[]).slice(0,2).forEach(n=>out.push({kind:"note",k:"Between us · "+(n.from==="victoria"?"Victoria":"Claire"),t:`“${n.text}”`,s:new Date(n.t).toLocaleTimeString("en-US",{timeZone:TZ,hour:"numeric",minute:"2-digit"}).toLowerCase()}));
   const b=D.birdie||{}; if((b.walks||[]).length) { const w=b.walks[b.walks.length-1]; out.push({kind:"birdie",k:"Birdie",t:`Walked at ${w.t}`,s:[w.spot,w.who?"with "+(w.who==="victoria"?"Victoria":"Claire"):"" ].filter(Boolean).join(" · ")}); }
   return out; }
-function drawSpot(m,advance){ const S=spots(m); const el=$("spot"); if(!S.length){ el.innerHTML=`<div><div class="k">The Zone</div><div class="t">A quiet day so far</div></div>`; return; }
+const SPOT={idea:"art/us/spot/idea.jpg",next:"art/us/spot/next.jpg",game:"art/us/spot/game.jpg",note:"art/us/spot/note.jpg",birdie:"art/us/spot/birdie.jpg"};
+Object.values(SPOT).forEach(u=>{ const i=new Image(); i.src=u; });
+function drawSpot(m,advance){ const S=spots(m); const el=$("spot"); if(!S.length){ el.innerHTML=`<img class="bg" src="${SPOT.note}" alt=""><i class="scrim"></i><div class="tx"><div class="k">The Zone</div><div class="t">A quiet day so far</div></div>`; return; }
   if(advance) spotI=(spotI+1)%S.length; if(spotI>=S.length) spotI=0; const x=S[spotI];
-  el.style.opacity=0; setTimeout(()=>{ el.innerHTML=`<div style="flex:1;min-width:0"><div class="k">${esc(x.k)}</div><div class="t">${esc(x.t)}</div><div class="s">${esc(x.s.trim())}</div>${x.why?`<div class="s" style="font-weight:500">${esc(x.why)}</div>`:""}<div class="dots">${S.map((_,i)=>`<i class="${i===spotI?"on":""}"></i>`).join("")}</div></div><div class="orb" style="background:${ORB[x.kind]}">${ICON[x.kind]}</div>`; el.style.opacity=1; }, advance?700:0); }
+  el.style.opacity=0; setTimeout(()=>{ el.innerHTML=`<img class="bg" src="${SPOT[x.kind]}" alt=""><i class="scrim"></i><div class="tx"><div class="k">${esc(x.k)}</div><div class="t">${esc(x.t)}</div><div class="s">${esc(x.s.trim())}</div>${x.why?`<div class="s" style="font-weight:500">${esc(x.why)}</div>`:""}<div class="dots">${S.map((_,i)=>`<i class="${i===spotI?"on":""}"></i>`).join("")}</div></div>`; el.style.opacity=1; }, advance?700:0); }
 function drawTiles(m){ const T=D&&D.today; const n=D&&D.next;
   if(n){ const dd=dayDiff(n.date,T); const big=dd===0&&n.s>=0?(n.s>m?dur(n.s-m):"Now"):dd===1?"Tomorrow":`${dd} days`; $("tNext").innerHTML=`<div class="k">${esc(n.title).slice(0,28)}${dd===0?" in":""}</div><div class="big">${big}</div>`; }
   else $("tNext").innerHTML=`<div class="k">Together next</div><div class="ln" style="margin-top:12px">Nothing planned this week</div>`;
