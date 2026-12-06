@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-06.4"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
+<meta name="zone-build" content="2026-12-06.5"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&display=swap" rel="stylesheet">
@@ -3040,6 +3040,21 @@ body.zn-night .zm-bar{background:#F3EEFF;color:#1F2340;box-shadow:0 10px 30px rg
 .zm-adhoct b{font:700 15px 'Plus Jakarta Sans',system-ui,sans-serif;color:#FFE27A}.zm-adhoct span{font:500 12.5px/1.35 'Plus Jakarta Sans',system-ui,sans-serif;color:rgba(255,255,255,.82)}
 .zm-nlab{display:flex;flex-direction:column;gap:6px}.zm-ninp{flex:none;width:100%;min-height:48px;box-sizing:border-box;border-color:rgba(31,35,64,.2)}.zm-ninp:focus{border-color:#7B63E0;outline:none}
 .zm-warn[hidden]{display:none}
+/* Dec 6, associate-3: Link to a meeting, in the New recording sheet (mockups option A; Claire picked B, whose extra part is a later stop) */
+.zm-lnk{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;box-sizing:border-box;padding:0 14px;border-radius:14px;border:1.5px dashed rgba(31,35,64,.25);background:none;font:600 14.5px 'Plus Jakarta Sans',system-ui,sans-serif;color:#1F2340;text-align:left;cursor:pointer}
+.zm-lnk svg{flex:none}.zm-lnk .zm-lnkt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.zm-lnk .zm-lnkx{margin-left:auto;flex:none;font:600 13px 'Plus Jakarta Sans',system-ui,sans-serif;color:#5F5B78;text-decoration:underline}
+.zm-lnk.on{border:0;background:#EDE7FB;cursor:default}.zm-lnk.on .zm-lnkx{border:0;background:none;padding:6px 0 6px 8px;min-height:40px;cursor:pointer}
+.zm-lnk:focus-visible,.zm-lnkx:focus-visible,.zm-lnkd button:focus-visible,.zm-lnki:focus-visible{outline:3px solid #7B63E0;outline-offset:2px}
+.zm-lnkn{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#FFE27A;font:800 10.5px 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.04em;vertical-align:2px}
+.zm-lnkp{display:flex;flex-direction:column;gap:8px}.zm-lnkp[hidden]{display:none}
+.zm-lnkd{display:flex;align-items:center;gap:6px}.zm-lnkd button{min-height:36px;padding:0 12px;border:0;border-radius:999px;background:rgba(31,35,64,.07);color:#1F2340;font:700 12.5px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer}.zm-lnkd button[disabled]{opacity:.35;cursor:default}.zm-lnkd b{font:700 12.5px 'Plus Jakarta Sans',system-ui,sans-serif;padding:0 6px;color:#1F2340}
+.zm-lnkl{display:flex;flex-direction:column;padding:0 14px;border-radius:18px;background:#fff;box-shadow:0 2px 10px rgba(31,35,64,.06);border:1px solid rgba(31,35,64,.08)}
+.zm-lnki{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:0;border:0;border-top:1px solid rgba(31,35,64,.10);background:none;color:#1F2340;text-align:left;cursor:pointer}.zm-lnki:first-child{border-top:0}
+.zm-lnki .zm-lnkh{flex:none;width:64px;font:700 12.5px 'Plus Jakarta Sans',system-ui,sans-serif;color:#5F5B78;white-space:nowrap}.zm-lnki .zm-lnkm{flex:1;min-width:0;font:600 15px 'Plus Jakarta Sans',system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zm-lnki .zm-lnkg{flex:none;font:700 11.5px 'Plus Jakarta Sans',system-ui,sans-serif;padding:3px 9px;border-radius:999px;background:rgba(31,35,64,.07);color:#5F5B78;white-space:nowrap}.zm-lnki[disabled]{opacity:.5;cursor:default}
+.zm-lnke{margin:0;padding:14px 0;font:500 13.5px 'Plus Jakarta Sans',system-ui,sans-serif;color:#5F5B78}
+.zm-ninp.zm-fill{background:#F4F1FA}
+.zm-mvp{margin-top:4px}
 /* Nov 20: Us projects, step 1 (the Us card, board 1A and weekend board 10; the project page, board 2A). Reading only. */
 .zn-pjwrap{ display:flex; flex-direction:column; gap:12px; } .zn-pjwrap[hidden]{ display:none; }
 .zn-pjhead{ display:flex; justify-content:space-between; align-items:center; padding:2px 4px 0; } .zn-pjhead h2{ margin:0; font:400 22px 'Fraunces',Georgia,serif; color:#1F2340; } body.zn.zn-night .zn-pjhead h2{ color:#F3EEFF; }
@@ -5805,18 +5820,30 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       if(U.state==="uploading"){ c.append(lab("Sending the recording"),(()=>{ const p=el("div","zm-prog"); p.append(el("i")); p.firstChild.style.width=U.pct+"%"; return p; })(),el("p","zm-progt",`${U.pct}% sent`),el("p","zm-fine","Keep the Zone open until this finishes.")); }
       else { c.append(lab("Not sent yet"),(()=>{ const w=el("p","zm-warn",U.err||"The upload didn’t finish."); w.setAttribute("role","alert"); return w; })()); if(!U.empty) c.append(zmBtn("zm-go","<span>Try again</span>",b=>{ b.disabled=true; zmFinish(U.P); })); c.append(discardLink()); }
       box.append(c); }
+    /* Dec 6, associate-4: a finished recording that is not on a calendar can be moved onto one of her events (zone-meet 8, part move) */
+    let mvOpen=false; const mvSt={day:null};
+    function moveRow(){ return row("Move to a meeting",mvOpen?"Close":"Pick an event",()=>{ mvOpen=!mvOpen; draw(); }); }
+    function moveBox(full){ const w=el("div","zm-lnkp zm-mvp"); const T=TODAY(); if(!mvSt.day) mvSt.day=full.date>=zmLnkAdd(T,-7)&&full.date<=T?full.date:T;
+      zmLnkPick(w,mvSt,async ev=>{ if(busy) return; busy=true; w.querySelectorAll("button").forEach(x=>{ x.disabled=true; });
+        const cal=ev.cal==="fam"?"fam":ev.cal==="work"?"work":"me";
+        const j=await zmCall("move",{id:full.id,date:ev.d,title:ev.n,cal,event_id:ev.id||undefined}); busy=false;
+        if(!j||!j.ok){ toast((j&&j.error)||"Couldn’t move it right now."); draw(); return; }
+        const M=j.meeting||{}; const upd={date:M.date||ev.d,key:M.key||zmKey(ev.d,ev.n),title:M.title||ev.n,cal:M.cal||cal,event_id:M.event_id||ev.id||null};
+        const lm=ZM.list.find(x=>x.id===full.id); if(lm) Object.assign(lm,upd); if(ZM.full[full.id]) Object.assign(ZM.full[full.id],upd); ZM.sig="";
+        const nev={...ev}; try{ ui.close&&ui.close(); }catch(e){} toast(`Moved to ${ev.n}`); setTimeout(()=>{ zmOpen(nev,from,{id:full.id}); try{ zmRedraw(); }catch(e){} ZM.at=0; zmLoad(true); },260); },full.id);
+      return w; }
     // --- 4A: the review ---
     function drawRev(m){ const id=m.id; const full=ZM.full[id]&&ZM.full[id].status===m.status&&(ZM.full[id].at===m.at||!m.at)?ZM.full[id]:null; const stt=(full||m).status;
       const fetchIt=async()=>{ const f=await zmGet(id); if(!box.isConnected) return; if(!f){ const lm=ZM.list.find(x=>x.id===id); if(!lm&&!o.id){ draw(); return; } poll=setTimeout(fetchIt,5000); return; } const lm=ZM.list.find(x=>x.id===id); if(lm){ lm.status=f.status; lm.at=f.at; lm.actions=(f.actions||[]).length; lm.tasks=(f.actions||[]).filter(a=>a.page_id).length; } else if(o.id){ ZM.list.unshift({id:f.id,date:f.date,key:f.key,title:f.title,cal:f.cal,event_id:f.event_id,status:f.status,seconds:f.seconds,actions:(f.actions||[]).length,tasks:0,at:f.at}); } if(f.status==="ready"||f.status==="failed"){ ZM.at=0; zmLoad(true); } draw(); };
       if(stt==="uploaded"||stt==="transcribing"||stt==="writing"){ box.append(head()); const c=card("zm-state"); c.append(lab(stt==="writing"?"Writing notes":"Transcribing"),(()=>{ const p=el("div","zm-prog zm-run"); p.append(el("i")); return p; })(),el("p","zm-fine",stt==="writing"?"The transcript is in. Notes and action items are being written; this usually takes under a minute.":"Your recording was sent. Turning it into text usually takes about a minute, a little longer for a long meeting. You can close this; a notification comes when the notes are ready.")); box.append(c); poll=setTimeout(fetchIt,3000); return; }
       if(!full){ box.append(head(),el("p","zm-fine zm-wait","Opening your notes…")); fetchIt(); return; }
       if(stt==="failed"){ box.append(head()); const c=card("zm-state"); const w=el("p","zm-warn",`This recording didn’t finish: ${String(full.error||"something went wrong").replace(/^(notes|transcription):\s*/,"")}.`); w.setAttribute("role","alert"); c.append(lab("Didn’t finish"),w);
-        const hasTr=Array.isArray(full.transcript)&&full.transcript.length>0; c.append(zmBtn("zm-go","<span>Try again</span>",async b=>{ b.disabled=true; const j=await zmCall(hasTr?"notes":"done",hasTr?{id}:{id,seconds:full.seconds||0}); if(j&&j.ok){ const lm=ZM.list.find(x=>x.id===id); if(lm) lm.status=j.status||"transcribing"; delete ZM.full[id]; draw(); } else { toast((j&&j.error)||"Couldn’t try again right now."); b.disabled=false; } })); box.append(c); if(hasTr) box.append((()=>{ const rs=el("div","zm-rows"); rs.append(row("Transcript",zmMin(full.seconds),r=>trSheet(full,r))); return rs; })()); box.append(more(full)); return; }
+        const hasTr=Array.isArray(full.transcript)&&full.transcript.length>0; c.append(zmBtn("zm-go","<span>Try again</span>",async b=>{ b.disabled=true; const j=await zmCall(hasTr?"notes":"done",hasTr?{id}:{id,seconds:full.seconds||0}); if(j&&j.ok){ const lm=ZM.list.find(x=>x.id===id); if(lm) lm.status=j.status||"transcribing"; delete ZM.full[id]; draw(); } else { toast((j&&j.error)||"Couldn’t try again right now."); b.disabled=false; } })); box.append(c); if(hasTr) box.append((()=>{ const rs=el("div","zm-rows"); rs.append(row("Transcript",zmMin(full.seconds),r=>trSheet(full,r))); return rs; })()); if(full.cal==="none"){ const rs=el("div","zm-rows"); rs.append(moveRow()); box.append(rs); if(mvOpen) box.append(moveBox(full)); } box.append(more(full)); return; }
       // ready
       setPill(pill("zm-ok",ZM_IC.check+`<span>Notes ready · ${zmMin(full.seconds)} recorded</span>`)); const N=full.notes||{}; const wide=!!box.closest(".sheet")&&innerWidth>=1100; box.classList.toggle("zm-wide",wide); const sh=box.closest(".sheet"); if(sh) sh.classList.toggle("zm-widesheet",wide);
       const L=el("div","zm-colL"); L.append(head()); const s=card("zm-short"); s.append(lab("In short"),el("p",null,N.short||"No summary was written.")); L.append(s);
       const pair=el("div","zm-pair"); const nc=card("zm-notes"); nc.append(lab("Notes")); const ul=el("ul"); (N.notes||[]).forEach(x=>ul.append(el("li",null,x))); if(!(N.notes||[]).length) nc.append(el("p","zm-fine","No notes were written.")); else nc.append(ul); pair.append(nc,actCard(full)); L.append(pair); /* Nov 22 (Us projects, step 4a) */ try{ if(!ZN_PJ.list&&!ZN_PJ.busy&&!o._pj){ o._pj=1; znPjLoad().then(ok=>{ if(ok&&box.isConnected) draw(); }).catch(()=>{}); } const pv=znPjReview(ev,full,()=>draw()); if(pv) L.append(pv); }catch(e){ console.error("pj review",e); }
-      const rows=el("div","zm-rows"); if(!wide) rows.append(row("Transcript",zmMin(full.seconds),r=>trSheet(full,r))); const nt=(full.actions||[]).filter(a=>a.page_id).length; const lt=row("Linked tasks",nt?String(nt):"None yet",nt?(()=>{ openTr=!openTr; draw(); }):null); rows.append(lt); try{ const pp=znPrepFor(ev.d,ev.n); if(pp) rows.append(row("Prep","Ready",r=>znPrepSheet(pp,r,kick))); }catch(e){} L.append(rows); if(openTr&&nt) L.append(taskRows(full));
+      const rows=el("div","zm-rows"); if(!wide) rows.append(row("Transcript",zmMin(full.seconds),r=>trSheet(full,r))); const nt=(full.actions||[]).filter(a=>a.page_id).length; const lt=row("Linked tasks",nt?String(nt):"None yet",nt?(()=>{ openTr=!openTr; draw(); }):null); rows.append(lt); if(full.cal==="none") rows.append(moveRow()); try{ const pp=znPrepFor(ev.d,ev.n); if(pp) rows.append(row("Prep","Ready",r=>znPrepSheet(pp,r,kick))); }catch(e){} L.append(rows); if(mvOpen&&full.cal==="none") L.append(moveBox(full)); if(openTr&&nt) L.append(taskRows(full));
       if(Array.isArray(full.transcript)&&full.transcript.length){ const f=el("p","zm-foot"); const i=el("span"); i.innerHTML=ZM_IC.lock; f.append(i,el("span",null,"Audio was deleted after transcription. Only you can see these notes.")); L.append(f); }
       L.append(more(full)); if(wide){ const cols=el("div","zm-cols"); cols.append(L,zmTr(full,()=>draw(),()=>rewrite(full))); box.append(cols); } else box.append(...L.childNodes); }
     async function rewrite(full){ const j=await zmCall("notes",{id:full.id}); if(j&&j.ok){ const lm=ZM.list.find(x=>x.id===full.id); if(lm) lm.status="writing"; delete ZM.full[full.id]; draw(); } else toast((j&&j.error)||"Couldn’t rewrite the notes right now."); }
@@ -5880,17 +5907,55 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   addEventListener("hashchange",()=>{ try{ znPjHash(); }catch(e){} });
   try{ if("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message",e=>{ const d=e.data||{}; if(d.zone==="open"&&d.url) znPjOpenHash(String(d.url).split("#")[1]||""); }); }catch(e){}
   // ----- Nov 20 (mockup 7B, picked by Claire): "Record something" inside the + button, for a recording that is not on a calendar (cal "none") -----
-  function zmAdhocBtn(shut){ const b=zmBtn("zm-adhoc",`<span class="zm-adhoci">${ZM_IC.mic}</span><span class="zm-adhoct"><b>Record something</b><span>A transcript, notes and action items. Not tied to an event.</span></span>`,()=>{ const anchor=document.querySelector(".zn-fab"); try{ shut&&shut(); }catch(e){} setTimeout(()=>zmAdhoc(anchor),260); }); return b; }
+  function zmAdhocBtn(shut){ const b=zmBtn("zm-adhoc",`<span class="zm-adhoci">${ZM_IC.mic}</span><span class="zm-adhoct"><b>Record something</b><span>A transcript, notes and action items. Link it to a meeting, or not.</span></span>`,()=>{ const anchor=document.querySelector(".zn-fab"); try{ shut&&shut(); }catch(e){} setTimeout(()=>zmAdhoc(anchor),260); }); return b; }
+  /* Dec 6, associate-3 and -4: the "Link to a meeting" list, shared by New recording and a finished recording's Move to a meeting */
+  const zmLnkAdd=(d,n)=>{ const t=new Date(d+"T12:00:00Z"); t.setUTCDate(t.getUTCDate()+n); return t.toISOString().slice(0,10); };
+  const zmLnkDay=d=>{ const T=TODAY(); return d===T?"Today":d===zmLnkAdd(T,-1)?"Yesterday":new Date(d+"T12:00:00Z").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",timeZone:"UTC"}).replace(",",""); };
+  /* the day's events from her own calendar, as the board draws them; a placed task's own block is not a meeting */
+  function zmLnkEvs(d){ const seen=new Set(), out=[]; let src=[]; try{ src=busyOn(d)||[]; }catch(e){}
+    src.forEach(x=>{ if(!x||!x.n||x.s==null) return; const ev=zmEvOf(d,x.n,x.s,x.e,x.work?"work":""); if(!ev||ev.task||!ev.n) return; const k=zmKey(d,ev.n)+"|"+Math.round(ev.s*100); if(seen.has(k)) return; seen.add(k); out.push(ev); });
+    return out.sort((p,q)=>p.s-q.s); }
+  /* fills pick with ‹ day › and the list; st.day is the day shown (today back to 7 days ago); onPick(ev); self is the recording being moved, which never blocks its own event */
+  function zmLnkPick(pick,st,onPick,self,onDay){ const T=TODAY(); pick.textContent=""; const nav=el("div","zm-lnkd"); const back=el("button",null,"‹"); back.type="button"; back.setAttribute("aria-label","Earlier day"); back.disabled=st.day<=zmLnkAdd(T,-7);
+    const fwd=el("button",null,"›"); fwd.type="button"; fwd.setAttribute("aria-label","Later day"); fwd.disabled=st.day>=T;
+    const go=n=>{ st.day=zmLnkAdd(st.day,n); try{ onDay&&onDay(); }catch(e){} zmLnkPick(pick,st,onPick,self,onDay); };
+    back.addEventListener("click",()=>go(-1)); fwd.addEventListener("click",()=>go(1));
+    nav.append(back,el("b",null,zmLnkDay(st.day)),fwd); pick.append(nav);
+    const evs=zmLnkEvs(st.day); const list=el("div","zm-lnkl"); list.setAttribute("role","list"); const calTag=ev=>ev.cal==="work"?"work":ev.cal==="fam"?"fam":"";
+    if(!evs.length) list.append(el("p","zm-lnke",st.day===T?"Nothing on your calendar today.":"Nothing on your calendar that day."));
+    evs.forEach(ev=>{ const done=(()=>{ try{ const m=zmFor(ev.d,ev.n); return !!m&&m.id!==self; }catch(e){ return false; } })(); const going=ZM.rec&&ZM.rec.key===zmKey(ev.d,ev.n);
+      const b=el("button","zm-lnki"); b.type="button"; b.setAttribute("role","listitem"); b.append(el("span","zm-lnkh",hLabel(ev.s)),el("span","zm-lnkm",ev.n));
+      const tg=done?"Recorded":going?"Recording":calTag(ev); if(tg) b.append(el("span","zm-lnkg",tg));
+      if(done||going){ b.disabled=true; b.setAttribute("aria-label",`${ev.n}, ${hLabel(ev.s)}, already recorded`); } else b.addEventListener("click",()=>onPick(ev));
+      list.append(b); });
+    pick.append(list,el("p","zm-fine","Only events on your own calendar. One already recorded can’t take a second recording.")); }
   function zmAdhoc(from){ const cur=ZM.rec||ZM.up||ZM.lost; if(cur&&cur.ev){ zmOpen(cur.ev,from); return; } /* one recording at a time: show the one that is going */
+    try{ zmLoad(); }catch(e){}
     const T=TODAY(), t0=Date.now(); const stamp=`${new Date(T+"T12:00:00Z").toLocaleDateString("en-US",{weekday:"short",timeZone:"UTC"})} ${zmAt(t0)}`; const box=el("div","zm zm-main"); let busy=false;
-    const chips=el("div","zm-chips"); chips.append(el("span","zm-len","Not on a calendar")); const c=el("div","zm-card zm-reccard");
+    let linked=null, day=T; /* Dec 6, associate-3: the event this recording is linked to (null: not on a calendar), and the day the list shows */
+    const chips=el("div","zm-chips"); const c=el("div","zm-card zm-reccard");
     const lb=el("label","zm-nlab"); const inp=el("input","zm-aedit zm-ninp"); inp.type="text"; inp.maxLength=120; inp.placeholder=`Recording, ${stamp}`; inp.setAttribute("autocomplete","off"); lb.append(el("span","zm-lab","What is it?"),inp);
+    const CHAIN='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B4AA0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
+    const addDay=zmLnkAdd, dayName=zmLnkDay; const st={day:T};
+    const lnk=el("div","zm-lnk-wrap"); const pick=el("div","zm-lnkp"); pick.hidden=true;
+    const fine=el("p","zm-fine");
+    const drawPick=()=>{ st.day=day; zmLnkPick(pick,st,setLink,null,()=>{ day=st.day; }); };
+    function draw(){ chips.textContent=""; lnk.textContent="";
+      if(linked){ chips.append(el("span","zm-cal"+(linked.cal==="fam"?" fam":linked.cal==="work"?" work":""),`${linked.cal==="work"?"💼 Work":linked.cal==="fam"?"Fam calendar":"Personal calendar"}${linked.s!=null&&linked.e!=null?` · ${zmRange(linked.s,linked.e)}`:""}`));
+        const r=el("div","zm-lnk on"); r.insertAdjacentHTML("afterbegin",CHAIN); const t=el("span","zm-lnkt"); t.append("Linked to ",el("b",null,linked.n),`, ${linked.d===T?"":dayName(linked.d)+" "}${hLabel(linked.s)}`); const x=el("button","zm-lnkx","Unlink"); x.type="button"; x.addEventListener("click",()=>setLink(null)); r.append(t,x); lnk.append(r);
+        fine.textContent=`Its notes will show on ${linked.n}, on Plan and in Past meetings.`; }
+      else { chips.append(el("span","zm-len","Not on a calendar"));
+        const r=el("button","zm-lnk"); r.type="button"; r.setAttribute("aria-expanded",pick.hidden?"false":"true"); r.insertAdjacentHTML("afterbegin",CHAIN); const t=el("span","zm-lnkt"); t.append("Link to a meeting"); t.append(el("span","zm-lnkn","NEW")); r.append(t,el("span","zm-lnkx",pick.hidden?dayName(day):"Close"));
+        r.addEventListener("click",()=>{ pick.hidden=!pick.hidden; if(!pick.hidden) drawPick(); draw(); if(!pick.hidden){ const f=pick.querySelector(".zm-lnki:not([disabled])"); if(f) try{ f.focus({preventScroll:true}); }catch(e){} } }); lnk.append(r);
+        fine.textContent=`Leave the name blank and it is called “Recording, ${stamp}”. Afterwards its notes show on Plan under that day.`; } }
+    function setLink(ev){ linked=ev; pick.hidden=true; if(ev){ inp.value=ev.n; inp.readOnly=true; inp.classList.add("zm-fill"); } else { inp.value=""; inp.readOnly=false; inp.classList.remove("zm-fill"); } warn.hidden=true; draw(); const f=lnk.querySelector("button"); if(f) try{ f.focus({preventScroll:true}); }catch(e){} }
     const warn=el("p","zm-warn"); warn.setAttribute("role","alert"); warn.hidden=true;
     const go=zmBtn("zm-go",'<i class="zm-godot" aria-hidden="true"></i><span>Start recording</span>',async b=>{ if(busy) return; busy=true; b.disabled=true; b.querySelector("span").textContent="Starting…"; warn.hidden=true; const name=inp.value.replace(/\s+/g," ").trim()||`Recording, ${stamp}`;
-      const ev={d:T,n:name,s:null,e:null,cal:"none",id:"",work:false,task:false}; const ok=await zmStart(ev,m=>{ warn.textContent=m; warn.hidden=false; }); busy=false;
+      const ev=linked?{...linked}:{d:T,n:name,s:null,e:null,cal:"none",id:"",work:false,task:false}; /* a linked event goes to zone-meet start with its own date, calendar and id, the same as starting it from the event */
+      const ok=await zmStart(ev,m=>{ warn.textContent=m; warn.hidden=false; }); busy=false;
       if(ok){ try{ close(); }catch(e){} setTimeout(()=>zmOpen(ev,from),260); } else { b.disabled=false; b.querySelector("span").textContent="Start recording"; } });
     inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); go.click(); } });
-    c.append(lb,go,warn,el("p","zm-fine",ZM_LINE.card)); box.append(chips,c,el("p","zm-fine",`Leave the name blank and it is called “Recording, ${stamp}”. Afterwards its notes show on Plan under that day.`));
+    draw(); c.append(lb,lnk,pick,go,warn,el("p","zm-fine",ZM_LINE.card)); box.append(chips,c,fine);
     const close=openSheet({kicker:`${zmDayLbl(T)} · ${zmAt(t0)}`,title:"New recording",body:[box],from,panel:true}); }
   // a recording that is not on a calendar gets its own row on that day (Plan's day on a phone, and Today's Your day)
   function zmLooseRows(d,riv){ try{ zmLoad(); }catch(e){} ZM.list.filter(m=>m.date===d&&m.cal==="none"&&m.status!=="recording").slice().reverse().forEach(m=>{ const rw=el("div","zn-rr zm-loose"); const ln=el("span","zn-rl"); const di=el("i"); di.style.background="#1F2340"; ln.append(di);
