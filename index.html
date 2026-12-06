@@ -3569,6 +3569,7 @@ body.zn-art #znD2 .znd-empty{display:flex;align-items:center;gap:12px}
 body.zn-art #znD2 .znd-empty > .zn-art-empty{height:78px;flex:none}
 body.zn-art #znD2 .zn-art-ok{height:30px;flex:none}
 body.zn-art #znD2 .znd-dc > .zn-art-moon{height:74px;margin-bottom:2px}
+body.zn-art #znD2 .znd-dc.zn-art-star > b{display:none}
 body.zn-art .zn-timer > .zn-art-tim{position:absolute;right:6px;bottom:-6px;height:94px;z-index:1}
 @media (max-width:767px){ body.zn.zn-art .zn-daysky{background-position:100% 0 !important;background-size:auto 118% !important} }
 </style>
@@ -8920,7 +8921,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     document.querySelectorAll("#znD2 .znd-tt.znd-tmint").forEach(t=>znArtPut(t,"zn-art-bd","birdie-leash"));
     document.querySelectorAll("#znD2 .znd-empty").forEach(p=>znArtPut(p,"zn-art-empty","birdie-sleep",true));
     document.querySelectorAll("#znD2 .zbs-n.zbs-clear").forEach(n=>{ const p=n.previousElementSibling; if(!(p&&p.classList.contains("zn-art-ok"))) n.before(znArtImg("zn-art-ok","g-check")); });
-    document.querySelectorAll("#znD2.znd-night .znd-dc").forEach(d=>znArtPut(d,"zn-art-moon","g-moon",true)); }
+    document.querySelectorAll("#znD2.znd-night .znd-dc").forEach(d=>{ znArtPut(d,"zn-art-moon","g-moon",true); const bb=d.querySelector(":scope > b"); d.classList.toggle("zn-art-star",!!bb&&bb.textContent.trim()==="✦"); }); }
   let znArtQ=0; function znArtSoon(){ if(znArtQ) return; znArtQ=requestAnimationFrame(()=>{ znArtQ=0; try{ znArtPaint(); }catch(e){} }); }
   try{ new MutationObserver(ms=>{ for(const m of ms) for(const n of m.addedNodes) if(n.nodeType===1&&!n.classList.contains("zn-art")){ znArtSoon(); return; } }).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
   znArtSoon();
