@@ -1,6 +1,6 @@
 // The Zone app shell (Oct 29: served from Supabase Storage, so every path is relative to this file). Caches only the site's own files
 // (the page, manifest, icons) so the app opens offline. It never caches Zone data: Supabase, Notion and every other site go to the network.
-const SHELL_CACHE = "zone-shell-2026-12-06.3"; // Nov 21: bumped for the new ensō icons (Nov 16: manifest that allows landscape)
+const SHELL_CACHE = "zone-shell-2026-12-06.4"; // Nov 21: bumped for the new ensō icons (Nov 16: manifest that allows landscape)
 const BASE = new URL("./", self.location).pathname;
 const PAGE = BASE + "index.html";
 const SHELL = [PAGE, BASE + "manifest.webmanifest", BASE + "icons/icon-192.png", BASE + "icons/icon-512.png", BASE + "icons/icon-maskable-512.png", BASE + "icons/apple-touch-icon.png"];
@@ -9,6 +9,7 @@ self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(keys => 
 self.addEventListener("fetch", e => {
   const req = e.request; if (req.method !== "GET") return; const url = new URL(req.url);
   if (url.origin !== self.location.origin || !url.pathname.startsWith(BASE)) return;
+  if (req.mode === "navigate" && url.pathname !== BASE && url.pathname !== PAGE) return; // Dec 6: other pages (us.html, the TV screen) go straight to the network and are never saved as the app page
   if (req.mode === "navigate") { e.respondWith(fetch(req).then(res => { if (res.ok) { const copy = res.clone(); caches.open(SHELL_CACHE).then(c => c.put(PAGE, copy)); } return res; }).catch(() => caches.match(PAGE))); return; }
   if (SHELL.includes(url.pathname)) e.respondWith(caches.match(req).then(hit => hit || fetch(req)));
 });

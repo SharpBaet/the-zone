@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex">
+<meta name="zone-build" content="2026-12-06.4">
+<title>Us</title>
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<!-- The Us screen (Dec 6, 2026): an always-on page for the TV, cast from the iPad. Layout "A+B 3" (Claire's pick): a sky panel,
+     the two of you today in lanes, a rotating spotlight and three small tiles. It reads zone-ambient with this screen's device key
+     (?k=...). Nothing on this page writes anywhere. The stage is 16:9 (1920x1080) scaled to fit: on the iPad it shows bars top and
+     bottom, mirrored to the TV it fills the screen. Night: dims after 10pm, clock only 11pm to 6am. Guest mode (tap the clock 3
+     times, or ?guest=1) hides Between us notes. ?demo=1 shows sample data; ?at=HH:MM fakes the time (testing). -->
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;-webkit-user-select:none;user-select:none;cursor:none}
+#fit{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1920px;height:1080px;flex:none;position:relative;overflow:hidden;transform-origin:center center;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1f2340;background:radial-gradient(50% 60% at 100% 0%,#ffd3bc 0%,transparent 70%),radial-gradient(50% 60% at 60% 100%,#ffd0e6 0%,transparent 70%),#f5f1fa;transition:filter 2s}
+#day{position:absolute;inset:0;padding:36px;box-sizing:border-box;display:flex;gap:28px;transition:transform 3s ease}
+.sky{width:640px;flex:none;border-radius:44px;position:relative;overflow:hidden;transition:background 60s linear}
+.sky svg{position:absolute;inset:0}
+.sky .top{position:absolute;left:48px;right:48px;top:44px}
+.clock{font:600 176px/1 'Fraunces',Georgia,serif;letter-spacing:-0.035em;font-variant-numeric:tabular-nums}
+.date{font:400 40px/1.2 'Fraunces',Georgia,serif;margin-top:6px}
+.pills{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.pill{border-radius:999px;padding:12px 22px;font:700 22px 'Plus Jakarta Sans'}
+.right{flex:1;min-width:0;display:flex;flex-direction:column;gap:24px}
+.card{background:#fff;border-radius:36px;box-shadow:0 10px 28px rgba(31,35,64,.08)}
+.lanes{padding:30px 36px;display:flex;flex-direction:column;gap:16px}
+.lhd{display:flex;justify-content:space-between;align-items:baseline}
+.lhd b{font:400 38px 'Fraunces',Georgia,serif}
+.axis{position:relative;height:22px;margin-left:136px;font:700 18px 'Plus Jakarta Sans';color:#5f5b78}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.lane{display:flex;align-items:center;gap:20px}
+.lane>span{width:116px;flex:none;font:800 21px 'Plus Jakarta Sans'}
+.track{flex:1;height:46px;border-radius:999px;background:rgba(31,35,64,.06);position:relative;overflow:hidden}
+.blk{position:absolute;top:0;bottom:0;border-radius:999px;font:700 18px/46px 'Plus Jakarta Sans';padding:0 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;min-width:14px}
+.now{position:absolute;top:-6px;bottom:-6px;width:4px;border-radius:4px;background:#1f2340}
+.spot{flex:1;min-height:0;border-radius:44px;background:#1f2340;color:#f3eeff;padding:44px 52px;display:flex;gap:40px;align-items:center;position:relative;overflow:hidden;transition:opacity .8s}
+.spot .k{font:800 18px 'Plus Jakarta Sans';letter-spacing:.12em;text-transform:uppercase;color:#ffe27a}
+.spot .t{font:400 64px/1.06 'Fraunces',Georgia,serif;letter-spacing:-0.01em;margin-top:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.spot .s{font:600 25px/1.4 'Plus Jakarta Sans';color:rgba(243,238,255,.82);margin-top:16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dots{display:flex;gap:10px;margin-top:24px}.dots i{width:10px;height:10px;border-radius:999px;background:rgba(255,255,255,.3)}.dots i.on{width:36px;background:#ffe27a}
+.orb{width:230px;height:230px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.tile{border-radius:34px;padding:24px 28px;min-height:150px;box-sizing:border-box}
+.tile .k{font:800 17px 'Plus Jakarta Sans';letter-spacing:.12em;text-transform:uppercase}
+.tile .big{font:600 56px/1.1 'Fraunces',Georgia,serif;margin-top:6px}
+.tile .ln{font:700 23px/1.4 'Plus Jakarta Sans';margin-top:8px}
+#night{position:absolute;inset:0;display:none;background:radial-gradient(50% 60% at 10% 0%,rgba(91,75,181,.45) 0%,transparent 70%),radial-gradient(45% 55% at 100% 100%,rgba(122,62,110,.35) 0%,transparent 70%),#0e1126;color:#f3eeff}
+#night .c{position:absolute;left:0;right:0;top:330px;text-align:center;transition:transform 3s ease}
+#night .clock{font-size:230px;font-weight:300;color:rgba(243,238,255,.86)}
+#night .sub{font:500 30px 'Plus Jakarta Sans';color:rgba(243,238,255,.74);margin-top:12px}
+#night .np{position:absolute;left:0;right:0;bottom:110px;display:flex;justify-content:center;gap:20px}
+#night .np span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:16px 30px;font:600 24px 'Plus Jakarta Sans';color:rgba(243,238,255,.8)}
+#stage.late #night .np,#stage.late #night .sub,#stage.late #night svg{display:none}
+#stage.late{filter:brightness(.55)}
+#stage.night #day{display:none}#stage.night #night{display:block}
+#msg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;font:600 34px/1.5 'Plus Jakarta Sans';color:#1f2340;padding:200px;box-sizing:border-box}
+#stage.nokey #day,#stage.nokey #night{display:none}#stage.nokey #msg{display:flex}
+.guest-hide{}
+</style>
+</head>
+<body>
+<div id="fit"><div id="stage">
+  <div id="day">
+    <div class="sky" id="sky">
+      <svg id="skysvg" viewBox="0 0 640 1008" width="640" height="1008" aria-hidden="true"></svg>
+      <div class="top">
+        <div class="clock" id="clock">--:--</div>
+        <div class="date" id="date"></div>
+        <div class="pills" id="pills"></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card lanes">
+        <div class="lhd"><b>Us today</b><span id="lsub" style="font:700 20px 'Plus Jakarta Sans';color:#5f5b78"></span></div>
+        <div class="axis" id="axis"></div>
+        <div class="lane"><span style="color:#6c5bc9">Claire</span><div class="track" id="lc"></div></div>
+        <div class="lane"><span style="color:#a63a20">Victoria</span><div class="track" id="lv"></div></div>
+        <div class="lane"><span style="color:#b0244f">Together</span><div class="track" id="lt"></div></div>
+      </div>
+      <div class="spot" id="spot"></div>
+      <div class="tiles">
+        <div class="tile" style="background:#ff6fae;color:#3b0a22" id="tNext"></div>
+        <div class="tile" style="background:#a6dec5;color:#123d2c" id="tBirdie"></div>
+        <div class="tile" style="background:#ffc27a;color:#3d2304" id="tGame"></div>
+      </div>
+    </div>
+  </div>
+  <div id="night">
+    <svg width="1920" height="1080" aria-hidden="true"><g fill="#fff"><circle cx="220" cy="160" r="2" fill-opacity=".5"/><circle cx="520" cy="280" r="1.6" fill-opacity=".4"/><circle cx="1400" cy="120" r="2" fill-opacity=".5"/><circle cx="1700" cy="340" r="1.6" fill-opacity=".35"/><circle cx="1080" cy="220" r="1.4" fill-opacity=".4"/><circle cx="820" cy="120" r="1.4" fill-opacity=".4"/></g><circle cx="1600" cy="200" r="44" fill="#f3eeff" fill-opacity=".85"/><circle cx="1618" cy="188" r="40" fill="#0e1126"/></svg>
+    <div class="c"><div class="clock" id="nclock">--:--</div><div class="sub" id="nsub"></div></div>
+    <div class="np" id="npills"></div>
+  </div>
+  <div id="msg">This screen's link is missing its key.<br>Open the link from the Zone chat on this iPad again.</div>
+</div></div>
+<script>
+(function(){
+"use strict";
+const API="https://mzofmpbkmwnpabtwhytk.supabase.co/functions/v1/zone-ambient";
+const TZ="America/Chicago";
+const Q=new URLSearchParams(location.search);
+const KEY=Q.get("k")||(()=>{try{return localStorage.getItem("us-k")||"";}catch(e){return "";}})();
+try{ if(Q.get("k")) localStorage.setItem("us-k",Q.get("k")); }catch(e){}
+const DEMO=Q.get("demo")==="1";
+let GUEST=Q.get("guest")==="1"||(()=>{try{return localStorage.getItem("us-guest")==="1";}catch(e){return false;}})();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let D=null, spotI=0, lastOk=0;
+
+// time, in Central (or the faked ?at=HH:MM)
+function nowCT(){ const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hourCycle:"h23",weekday:"long",month:"long",day:"numeric",year:"numeric"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  let m=Number(p.hour)*60+Number(p.minute); const f=(Q.get("at")||"").match(/^(\d{1,2}):(\d{2})$/); if(f) m=Number(f[1])*60+Number(f[2]);
+  return {m,wd:p.weekday,mo:p.month,day:p.day}; }
+const hm=m=>{ m=((m%1440)+1440)%1440; const h=Math.floor(m/60), mm=m%60; return `${h%12||12}:${String(mm).padStart(2,"0")}`; };
+const hmL=m=>{ if(m==null||m<0) return ""; const h=Math.floor(m/60), mm=m%60; return `${h%12||12}${mm?":"+String(mm).padStart(2,"0"):""}${h<12?"am":"pm"}`; };
+const dur=n=>{ n=Math.max(0,Math.round(n)); const h=Math.floor(n/60), m=n%60; return h?`${h}h ${String(m).padStart(2,"0")}m`:`${m}m`; };
+const dayDiff=(a,b)=>Math.round((Date.parse(a+"T12:00:00Z")-Date.parse(b+"T12:00:00Z"))/86400000);
+const shortDate=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-US",{timeZone:"UTC",weekday:"short",month:"short",day:"numeric"});
+
+// ---------- sky ----------
+const PHASE={
+  night:{g:["#18204a","#2a2f63","#463b78","#6a4a86"],ink:"#f3eeff",pill:"rgba(255,255,255,.16)",hill1:"#2c4a5a",hill2:"#1c3240",sun:"#f3eeff"},
+  dawn:{g:["#6f7fc9","#c3a7d9","#ffc2a1","#ffb38a"],ink:"#1c1d45",pill:"rgba(28,29,69,.82)",hill1:"#7fbf9f",hill2:"#3f7a63",sun:"#ffd04d"},
+  day:{g:["#5b8fd9","#9cc8f0","#cfe6f8","#ffe1c8"],ink:"#10284a",pill:"rgba(16,40,74,.85)",hill1:"#4db38a",hill2:"#1d5c43",sun:"#ffd04d"},
+  dusk:{g:["#4a5aa8","#b07bb8","#ff9f7a","#ffb35c"],ink:"#1c1435",pill:"rgba(28,20,53,.82)",hill1:"#5f9a7d",hill2:"#2b5444",sun:"#ffb35c"}};
+function phase(m,rise,set){ if(rise==null||set==null){rise=420;set=1050;} if(m<rise-30||m>set+40) return "night"; if(m<rise+60) return "dawn"; if(m>set-70) return "dusk"; return "day"; }
+function drawSky(m){ const rise=D&&D.sun&&D.sun.rise, set=D&&D.sun&&D.sun.set; const ph=phase(m,rise,set), P=PHASE[ph]; const sky=$("sky");
+  sky.style.background=`linear-gradient(180deg,${P.g[0]} 0%,${P.g[1]} 40%,${P.g[2]} 78%,${P.g[3]} 100%)`; sky.style.color=P.ink;
+  const r=rise??420, s=set??1050; const f=Math.max(0,Math.min(1,(m-r)/(s-r)));
+  // the sun on its arc: a quadratic from (-30,800) through the top (320,~380) to (670,800)
+  const x=(1-f)*(1-f)*-30+2*(1-f)*f*320+f*f*670, y=(1-f)*(1-f)*800+2*(1-f)*f*240+f*f*800; const up=m>=r&&m<=s;
+  $("skysvg").innerHTML=`<path d="M-30 800 Q320 240 670 800" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-dasharray="4 14" stroke-linecap="round"/>`+
+   (up?`<circle cx="${x}" cy="${y}" r="120" fill="${P.sun}" fill-opacity=".3"/><circle cx="${x}" cy="${y}" r="62" fill="${P.sun}"/>`:`<circle cx="470" cy="560" r="44" fill="#f3eeff" fill-opacity=".9"/><circle cx="488" cy="548" r="40" fill="${P.g[1]}"/>`)+
+   `<g fill="#fff" fill-opacity="${ph==="night"?0.08:0.85}"><ellipse cx="${150+(m%240)}" cy="560" rx="84" ry="26"/><ellipse cx="${190+(m%240)}" cy="542" rx="52" ry="32"/><ellipse cx="${520-(m%180)}" cy="660" rx="70" ry="22"/><ellipse cx="${550-(m%180)}" cy="644" rx="42" ry="26"/></g>`+
+   `<path d="M0 840 C120 800 230 850 360 820 C460 798 560 812 640 802 L640 1008 L0 1008Z" fill="${P.hill1}"/><path d="M0 900 C160 872 330 912 640 880 L640 1008 L0 1008Z" fill="${P.hill2}"/>`+
+   `<g fill="#3d2304" transform="translate(410 838)"><ellipse cx="0" cy="12" rx="26" ry="14"/><circle cx="28" cy="0" r="11"/><path d="M33 -8 l9 -8 l2 12z"/><rect x="-18" y="20" width="5" height="14" rx="2.5"/><rect x="12" y="20" width="5" height="14" rx="2.5"/><path d="M-24 6 q-14 -10 -10 -22" stroke="#3d2304" stroke-width="4" fill="none" stroke-linecap="round"/></g>`;
+  const pills=[]; const w=D&&D.wx; if(w&&w.t!=null) pills.push(`${w.t}°${w.desc?" "+esc(String(w.desc).toLowerCase()):""}`); if(w&&w.hi!=null) pills.push(`High ${w.hi}`);
+  if(set!=null&&m<set) pills.push(`Sunset ${hmL(set)}`); else if(rise!=null&&m<rise) pills.push(`Sunrise ${hmL(rise)}`);
+  $("pills").innerHTML=pills.map(p=>`<span class="pill" style="background:${P.pill};color:${ph==="night"?"#f3eeff":"#fff"}">${p}</span>`).join(""); }
+
+// ---------- lanes ----------
+const A0=8*60, A1=22*60; const pos=m=>Math.max(0,Math.min(100,(m-A0)/(A1-A0)*100));
+function track(id,xs,bg,ink,named){ $(id).innerHTML=(xs||[]).filter(x=>x.e>A0&&x.s<A1).map(x=>{ const l=pos(x.s), w=Math.max(1.2,pos(x.e)-l); return `<span class="blk" style="left:${l}%;width:${w}%;background:${bg};color:${ink}">${named&&x.title&&w>7?esc(x.title):""}</span>`; }).join(""); }
+function free(L){ const busy=[...(L.claire||[]),...(L.victoria||[]),...(L.shared||[])].map(x=>[Math.max(A0,x.s),Math.min(A1,x.e)]).filter(x=>x[1]>x[0]).sort((a,b)=>a[0]-b[0]); const out=[]; let c=A0;
+  for(const [s,e] of busy){ if(s-c>=90) out.push({s:c,e:s}); c=Math.max(c,e); } if(A1-c>=90) out.push({s:c,e:A1}); return out; }
+function drawLanes(m){ $("axis").innerHTML=[8,10,12,14,16,18,20,22].map(h=>`<span style="left:${pos(h*60)}%">${h%12||12}${h<12?"am":"pm"}</span>`).join("");
+  const L=D&&D.lanes; if(!L){ ["lc","lv","lt"].forEach(i=>$(i).innerHTML=""); $("lsub").textContent=D?"Today's plans haven't landed yet":""; return; }
+  track("lc",L.claire,"#b9a6f5","#241a5c",false); track("lv",L.victoria,"#ffc2a1","#5a1f0e",false);
+  const fr=free(L).filter(x=>x.e>m).map(x=>({s:Math.max(x.s,m),e:x.e,title:"Both free"})).filter(x=>x.e-x.s>=60);
+  track("lt",fr,"#d6ec63","#2c3406",true); const keep=$("lt").innerHTML; track("lt",L.shared,"#ff6fae","#3b0a22",true); $("lt").innerHTML=keep+$("lt").innerHTML; /* free stretches in lime, shared plans in pink on top */
+  if(m>=A0&&m<=A1) ["lc","lv","lt"].forEach(i=>$(i).insertAdjacentHTML("beforeend",`<span class="now" style="left:calc(${pos(m)}% - 2px)"></span>`));
+  const f0=fr[0]; $("lsub").textContent=f0?`Both free ${hmL(f0.s)} to ${hmL(f0.e)}`:""; }
+
+// ---------- spotlight + tiles ----------
+const ORB={idea:"radial-gradient(circle at 50% 45%,#ffe27a 0%,#ffb35c 45%,#ff6fae 100%)",next:"radial-gradient(circle at 50% 45%,#ffd0e6 0%,#ff6fae 70%)",game:"radial-gradient(circle at 50% 45%,#ffe1c8 0%,#ffc27a 70%)",note:"radial-gradient(circle at 50% 45%,#e8e0ff 0%,#b9a6f5 70%)",birdie:"radial-gradient(circle at 50% 45%,#e4f5a0 0%,#a6dec5 70%)"};
+const ICON={idea:`<svg width="120" height="120" viewBox="0 0 56 56"><rect x="16" y="22" width="9" height="26" rx="2" fill="#1f2340"/><path d="M20.5 10 q6 7 0 12 q-6 -5 0 -12z" fill="#fff"/><rect x="31" y="28" width="9" height="20" rx="2" fill="#1f2340"/><path d="M35.5 16 q6 7 0 12 q-6 -5 0 -12z" fill="#fff"/></svg>`,
+  next:`<svg width="120" height="120" viewBox="0 0 56 56" fill="none" stroke="#3b0a22" stroke-width="3.2" stroke-linecap="round"><path d="M28 46 C10 34 8 22 16 16 C21 12 26 15 28 19 C30 15 35 12 40 16 C48 22 46 34 28 46Z"/></svg>`,
+  game:`<svg width="120" height="120" viewBox="0 0 56 56" fill="none" stroke="#3d2304" stroke-width="3.2" stroke-linecap="round"><rect x="8" y="14" width="40" height="26" rx="4"/><path d="M20 46h16M28 40v6"/></svg>`,
+  note:`<svg width="120" height="120" viewBox="0 0 56 56" fill="none" stroke="#241a5c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14h36v22H24l-10 8v-8h-4z"/></svg>`,
+  birdie:`<svg width="120" height="120" viewBox="0 0 56 56" fill="#123d2c"><ellipse cx="22" cy="32" rx="12" ry="7"/><circle cx="36" cy="25" r="6"/><path d="M39 20 l5 -5 l1 7z"/><rect x="13" y="37" width="3" height="8" rx="1.5"/><rect x="27" y="37" width="3" height="8" rx="1.5"/></svg>`};
+function spots(m){ const out=[]; if(!D) return out; const T=D.today;
+  (D.ideas||[]).slice().sort((a,b)=>((dayDiff(a.date,T)<=14&&!a.ahead?0:1)-(dayDiff(b.date,T)<=14&&!b.ahead?0:1))||a.date.localeCompare(b.date)).filter(x=>!(x.date===T&&!x.ahead&&m>20*60)).slice(0,4).forEach(x=>{ const bits=[shortDate(x.date)+(x.time?" · "+x.time:""), x.where].filter(Boolean); if(x.bookBy) bits.push("book by "+shortDate(x.bookBy).replace(/,.*/,"")); out.push({kind:"idea",k:x.ahead?"Worth booking now":"A date idea for you two",t:x.title,s:bits.join(" · ")+(x.why?"\n":""),why:x.why}); });
+  if(D.next){ const dd=dayDiff(D.next.date,T); out.push({kind:"next",k:"Together next",t:D.next.title,s:dd===0?`Today at ${hmL(D.next.s)}`:dd===1?`Tomorrow${D.next.s>=0?" at "+hmL(D.next.s):""}`:`${shortDate(D.next.date)}${D.next.s>=0?" at "+hmL(D.next.s):""}`}); }
+  (D.games||[]).slice(0,2).forEach(g=>{ const who=g.mc&&g.mv?"You both follow this one":g.mc?"Claire's team":"Victoria's team"; out.push({kind:"game",k:g.state==="in"?"On now":g.state==="post"?"Played today":"Game today",t:g.name,s:[g.s!=null?hmL(g.s):"",g.tv,who].filter(Boolean).join(" · ")}); });
+  if(!GUEST) (D.notes||[]).slice(0,2).forEach(n=>out.push({kind:"note",k:"Between us · "+(n.from==="victoria"?"Victoria":"Claire"),t:`“${n.text}”`,s:new Date(n.t).toLocaleTimeString("en-US",{timeZone:TZ,hour:"numeric",minute:"2-digit"}).toLowerCase()}));
+  const b=D.birdie||{}; if((b.walks||[]).length) { const w=b.walks[b.walks.length-1]; out.push({kind:"birdie",k:"Birdie",t:`Walked at ${w.t}`,s:[w.spot,w.who?"with "+(w.who==="victoria"?"Victoria":"Claire"):"" ].filter(Boolean).join(" · ")}); }
+  return out; }
+function drawSpot(m,advance){ const S=spots(m); const el=$("spot"); if(!S.length){ el.innerHTML=`<div><div class="k">The Zone</div><div class="t">A quiet day so far</div></div>`; return; }
+  if(advance) spotI=(spotI+1)%S.length; if(spotI>=S.length) spotI=0; const x=S[spotI];
+  el.style.opacity=0; setTimeout(()=>{ el.innerHTML=`<div style="flex:1;min-width:0"><div class="k">${esc(x.k)}</div><div class="t">${esc(x.t)}</div><div class="s">${esc(x.s.trim())}</div>${x.why?`<div class="s" style="font-weight:500">${esc(x.why)}</div>`:""}<div class="dots">${S.map((_,i)=>`<i class="${i===spotI?"on":""}"></i>`).join("")}</div></div><div class="orb" style="background:${ORB[x.kind]}">${ICON[x.kind]}</div>`; el.style.opacity=1; }, advance?700:0); }
+function drawTiles(m){ const T=D&&D.today; const n=D&&D.next;
+  if(n){ const dd=dayDiff(n.date,T); const big=dd===0&&n.s>=0?(n.s>m?dur(n.s-m):"Now"):dd===1?"Tomorrow":`${dd} days`; $("tNext").innerHTML=`<div class="k">${esc(n.title).slice(0,28)}${dd===0?" in":""}</div><div class="big">${big}</div>`; }
+  else $("tNext").innerHTML=`<div class="k">Together next</div><div class="ln" style="margin-top:12px">Nothing planned this week</div>`;
+  const b=(D&&D.birdie)||{walks:[],meals:[]}; const w=b.walks||[], ml=b.meals||[]; const lw=w[w.length-1];
+  $("tBirdie").innerHTML=`<div class="k">Birdie</div><div class="ln">${lw?`Walked ${esc(lw.t)}`:"No walk logged yet"}${w.length>1?` · ${w.length} walks`:""}</div><div class="ln" style="font-weight:600">${ml.length?ml.map(x=>`${x.k==="dinner"?"Dinner":"Breakfast"} ${esc(x.t)}`).join(" · "):"No meals logged yet"}</div>`;
+  const g=(D&&D.games||[])[0]; $("tGame").innerHTML=g?`<div class="k">${g.state==="in"?"On now":"Today"}</div><div class="ln">${esc(g.name)}</div><div class="ln" style="font-weight:600">${[g.s!=null?hmL(g.s):"",g.tv].filter(Boolean).map(esc).join(" · ")}</div>`:`<div class="k">Tonight</div><div class="ln">No games of yours today</div>`; }
+
+// ---------- night ----------
+function drawNight(m){ $("nclock").textContent=hm(m); const w=D&&D.wx; $("nsub").textContent=[nowCT().wd,w&&w.t!=null?`${w.t}°`:""].filter(Boolean).join(" · ");
+  const b=(D&&D.birdie)||{walks:[]}; const lw=(b.walks||[]).slice(-1)[0]; const p=[]; if(lw) p.push(`Birdie's last walk · ${esc(lw.t)}`); if(D&&D.next){ const dd=dayDiff(D.next.date,D.today); if(dd===1||(dd===0&&D.next.s>m)) p.push(`${dd===0?"Later":"Tomorrow"}: ${esc(D.next.title)}`); }
+  $("npills").innerHTML=p.map(x=>`<span>${x}</span>`).join(""); }
+
+// ---------- the loop ----------
+function render(advance){ const t=nowCT(), m=t.m; const st=$("stage");
+  if(!KEY&&!DEMO){ st.classList.add("nokey"); return; }
+  const night=m>=22*60||m<6*60, late=m>=23*60||m<6*60; st.classList.toggle("night",night); st.classList.toggle("late",late);
+  if(night){ drawNight(m); return; }
+  $("clock").textContent=hm(m); $("date").innerHTML=`<i>${esc(t.wd)},</i> ${esc(t.mo)} ${esc(t.day)}`;
+  drawSky(m); drawLanes(m); drawTiles(m); drawSpot(m,advance); }
+async function load(){ if(DEMO){ D=demo(); return; } if(!KEY) return;
+  try{ const r=await fetch(`${API}?k=${encodeURIComponent(KEY)}`,{cache:"no-store"}); if(r.status===401){ $("stage").classList.add("nokey"); return; } const j=await r.json(); if(!j.error){ D=j; lastOk=Date.now(); } }catch(e){ /* keep the last good data */ } }
+function fit(){ const s=Math.min(innerWidth/1920,innerHeight/1080); $("stage").style.transform=`scale(${s})`; }
+// keep the screen awake (Guided Access's Display Auto-Lock is the backstop)
+let lock=null; async function wake(){ try{ if("wakeLock" in navigator&&document.visibilityState==="visible") lock=await navigator.wakeLock.request("screen"); }catch(e){} }
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"){ wake(); load().then(()=>render(false)); } });
+// burn-in care: everything drifts a few pixels every 10 minutes
+function drift(){ const i=Math.floor(Date.now()/600000)%8, d=[[0,0],[6,3],[3,7],[-4,5],[-7,0],[-3,-6],[4,-5],[7,-2]][i]; $("day").style.transform=`translate(${d[0]}px,${d[1]}px)`; document.querySelector("#night .c").style.transform=`translate(${d[0]*3}px,${d[1]*3}px)`; }
+// guest mode: three taps on the clock
+let taps=[]; document.addEventListener("click",e=>{ if(!e.target.closest(".clock")) return; const n=Date.now(); taps=taps.filter(t=>n-t<1500); taps.push(n); if(taps.length>=3){ taps=[]; GUEST=!GUEST; try{ localStorage.setItem("us-guest",GUEST?"1":"0"); }catch(_){} spotI=0; render(false); } });
+function demo(){ const T=new Date().toLocaleDateString("en-CA",{timeZone:TZ}); const add=n=>{ const d=new Date(T+"T12:00:00Z"); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); };
+  return {today:T,sun:{rise:432,set:1052},wx:{t:48,hi:61,lo:44,desc:"Clear"},lanes:{claire:[{s:600,e:690},{s:1020,e:1080}],victoria:[{s:720,e:780}],shared:[{s:720,e:900,title:"Saints vs Packers"}]},next:{date:T,s:1110,title:"Dinner at Lula"},
+    games:[{lg:"NFL",name:"Packers at Saints",s:720,tv:"Fox",state:"pre",mc:true,mv:true}],birdie:{walks:[{t:"7:10am",spot:"park loop",who:"victoria"}],meals:[{k:"breakfast",t:"7:30am"}]},
+    ideas:[{date:add(12),kind:"event",ahead:true,bookBy:add(3),title:"Candlelight jazz at the old library",where:"Central Library",time:"8pm",why:"A string trio plays standards by candlelight. It sells out most weeks."}],notes:[{from:"victoria",t:new Date().toISOString(),kind:"note",text:"Left you the last of the good coffee."}]}; }
+fit(); addEventListener("resize",fit); drift(); wake();
+load().then(()=>render(false));
+setInterval(()=>render(false),20000);            // the clock, the sun, the now line
+setInterval(()=>{ const t=nowCT().m; if(!(t>=22*60||t<6*60)) drawSpot(t,true); },45000); // the spotlight turns
+setInterval(()=>{ load().then(()=>render(false)); },5*60000); // fresh data every 5 minutes
+setInterval(drift,60000);
+setInterval(()=>{ const t=nowCT().m; if(t===180&&Date.now()-performance.timeOrigin>3600000) location.reload(); },60000); // 3am: reload to pick up a new build
+})();
+</script>
+</body>
+</html>
