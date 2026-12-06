@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-06.2"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
+<meta name="zone-build" content="2026-12-06.3"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&display=swap" rel="stylesheet">
@@ -2305,6 +2305,7 @@ body.zn .znb-mi.on,body.zn .znb-mi:hover{background:rgba(31,35,64,.06)}
 body.zn.zn-night .znb-mi.on,body.zn.zn-night .znb-mi:hover{background:rgba(255,255,255,.10)}
 body.zn .znb-ctl{display:flex;flex-direction:column;gap:var(--zb-s2);margin:var(--zb-s2) 0 0}
 body.zn .znb-ctl.znb-ctl2{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center}
+#znDeskPlan .znb-ctl.znb-ctl2{grid-template-columns:minmax(0,1fr) auto}#znDeskPlan .znb-ctl.znb-ctl2>.znb-seg{grid-column:1/-1} /* Dec 6: at 1280px the Plan column cut "Projects" and "Waiting" */
 body.zn .znb-seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:var(--zb-rp);background:var(--zb-tile)}
 body.zn .znb-segb{height:36px;border:0;border-radius:var(--zb-rp);background:none;color:var(--zb-muted);font:600 var(--zb-t2) var(--zb-sans);cursor:pointer;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.zn .znb-segb.on{background:rgba(255,255,255,.92);color:#1F2340;box-shadow:0 2px 8px rgba(31,35,64,.10)}
@@ -3430,6 +3431,68 @@ body.zn .zn-hpc .zn-hpcopy.on{background:#6C5BC9 !important;color:#fff !importan
 body.zn .zn-hpc .zn-hpmore{height:40px;padding:0 14px;border:0;border-radius:999px;background:rgba(31,35,64,.08) !important;color:#1F2340 !important;font:600 14px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer}
 body.zn .zn-hpc .zn-hpused{height:40px;padding:0 6px;border:0;background:none !important;color:#5F5B78 !important;font:600 13px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer}
 body.zn .zn-hpc button:focus-visible,body.zn .zn-hpc a:focus-visible{outline:2px solid #6C5BC9;outline-offset:2px}
+/* ===== Dec 6 calm colour (Claire picked A, Quiet cards): one neutral card style; colour stays only for meaning (overdue, due today, slipped, done) and as a small area dot ===== */
+body.zn #znD2 .znd-card > .znd-h{background:transparent !important;color:#1F2340 !important;border-bottom:1px solid rgba(31,35,64,.08)}
+body.zn #znD2 .znd-card > .znd-h .znd-ht{display:inline-flex;align-items:center;gap:8px}
+body.zn #znD2 .znd-card > .znd-h .znd-ht::before{content:"";width:8px;height:8px;border-radius:99px;flex:none;background:var(--zcd,transparent)}
+body.zn #znD2 .znd-card.znd-plain > .znd-h .znd-ht::before{display:none}
+body.zn #znD2 .znd-lime{--zcd:#8AA61C} body.zn #znD2 .znd-sky{--zcd:#5E9FD6} body.zn #znD2 .znd-peach{--zcd:#E58F5E} body.zn #znD2 .znd-mint{--zcd:#3FA47A}
+body.zn #znD2 .znd-pink{--zcd:#E86FA6} body.zn #znD2 .znd-rainbow{--zcd:#8C7AE6} body.zn #znD2 .znd-violet{--zcd:#8C7AE6} body.zn #znD2 .znd-lilac{--zcd:#8C7AE6}
+body.zn #znD2 .znd-amber{--zcd:#D9922E} body.zn #znD2 .znd-magenta{--zcd:#B45BD6} body.zn #znD2 .znd-coral{--zcd:#D4593A}
+body.zn #znD2 .znd-card.znd-rainbow{box-shadow:0 6px 18px rgba(31,35,64,.06)}
+body.zn #znD2 .zbs .zbs-h{background:transparent !important;color:#1F2340 !important}
+body.zn #znD2 .znd-trk .znd-tt{background:rgba(31,35,64,.045) !important}
+body.zn #znD2 .znd-trk .znd-ttc{display:flex;align-items:center;justify-content:flex-start;gap:6px}
+body.zn #znD2 .znd-trk .znd-ttc .znd-ttfix{margin-left:auto}
+body.zn #znD2 .znd-trk .znd-ttc::before{content:"";width:7px;height:7px;border-radius:99px;flex:none;background:var(--ztd,#8C7AE6)}
+body.zn #znD2 .znd-tsky{--ztd:#5E9FD6} body.zn #znD2 .znd-tmint{--ztd:#3FA47A} body.zn #znD2 .znd-tlil{--ztd:#8C7AE6} body.zn #znD2 .znd-tpeach{--ztd:#E58F5E}
+body.zn #znD2 .znd-trk .znd-ttgo{background:#fff !important}
+body.zn:not(.zn-night) .zn-rx{background:rgba(31,35,64,.045) !important}
+body.zn:not(.zn-night) .zn-readnow{background:rgba(255,255,255,.86) !important;box-shadow:0 6px 18px rgba(31,35,64,.06) !important}
+body.zn:not(.zn-night) #znToday .zn-water{background:rgba(255,255,255,.86) !important}
+body.zn #znD2.znd-night .znd-card > .znd-h{color:#F3EEFF !important;border-bottom-color:rgba(255,255,255,.10)}
+body.zn #znD2.znd-night .znd-card.znd-pink,body.zn #znD2.znd-night .znd-card.znd-amber,body.zn #znD2.znd-night .znd-card.znd-violet,body.zn #znD2.znd-night .znd-card.znd-magenta{background:rgba(255,255,255,.07) !important;border:1px solid rgba(255,255,255,.13) !important}
+body.zn #znD2.znd-night .zbs .zbs-h{color:#F3EEFF !important}
+body.zn #znD2.znd-night .znd-trk .znd-tt{background:rgba(255,255,255,.06) !important;color:#F3EEFF !important}
+body.zn #znD2.znd-night .znd-slot > .zn-card.zn-pgame{background:rgba(255,255,255,.07) !important;border:1px solid rgba(255,255,255,.13) !important}
+body.zn #znD2 .znd-slot > .zn-card.zn-pgame > .zn-phd{background:transparent !important;border-bottom:1px solid rgba(255,255,255,.10)}
+body.zn #znD2 .znd-slot > .zn-card.zn-pgame > .zn-phd *{color:inherit !important}
+body.zn #znD2 .znd-slot > .zn-card.zn-pgame > .zn-phd .zn-phk::before{content:"";display:inline-block;width:8px;height:8px;border-radius:99px;margin-right:8px;background:#D9922E;vertical-align:1px}
+body.zn #znD2 .znd-slot > .zn-card.zn-pgame .zn-phbtn{background:rgba(255,255,255,.12) !important}
+body.zn #znD2 .znd-slot > .zn-bd2 > .zn-h{background:transparent !important;border-bottom:1px solid rgba(31,35,64,.08)}
+body.zn #znD2.znd-night .znd-trk .znd-ttgo{background:rgba(255,255,255,.12) !important;color:#F3EEFF !important}
+/* ===== Dec 6 phone header B (Claire picked B, plum and peach): no big "Today" title, a slim date line, and the Now block as one plum strip ===== */
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-mast{display:none !important}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero{background:none !important;background-image:none !important;border:0 !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;padding:2px 2px 0 !important;overflow:visible}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-hrow{align-items:center}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-date{font-size:26px;line-height:1.1}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-hrow .zn-pill{background:none !important;box-shadow:none !important;border:0 !important;padding:0 !important;min-height:0 !important;font:600 12.5px 'Plus Jakarta Sans',sans-serif !important;color:#5F5B78 !important}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-timer{grid-template-columns:44px minmax(0,1fr);gap:12px;margin:12px 0 0;padding:12px 14px;border-radius:22px;background:#3D2B56;color:#fff;box-shadow:0 8px 22px rgba(61,43,86,.22)}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-tring{zoom:.33;color:#fff;--ring:conic-gradient(#FFC9A8,#FFC9A8)}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-ttrack{background:transparent;box-shadow:inset 0 0 0 11px rgba(255,255,255,.18)}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-tcap,body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-tknob,body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-tc small{display:none}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-tc b{font:800 38px/1 'Plus Jakarta Sans',sans-serif}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-ttext{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-ttext > *{grid-column:1}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-ttext .zn-tk{color:rgba(255,255,255,.72);opacity:1;margin:0 0 2px}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-ttext .zn-tt{font:700 15.5px/1.25 'Plus Jakarta Sans',sans-serif;color:#fff;margin:0;padding:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-ttext .zn-ts{color:rgba(255,255,255,.72);margin:2px 0 0}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-ttext .zn-tacts{grid-column:2;grid-row:1 / span 4;margin:0;flex-wrap:nowrap}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-ttext .zn-tacts .zn-pill{min-height:40px;padding:0 14px;border:0 !important;background:#FFC9A8 !important;color:#3D2B56 !important;font:700 13px 'Plus Jakarta Sans',sans-serif !important}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-ttext .zn-tacts .zn-pill + .zn-pill{background:rgba(255,255,255,.14) !important;color:#fff !important}
+/* ===== Dec 6 gentle motion (item 5): page and tab switches fade in, buttons give a small press. Off when the phone asks for reduced motion ===== */
+@keyframes znFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes znRiseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.zn-viewin{animation:znFadeIn .22s ease-out both}
+#znToday.zn-tabin > :not(.zn-hero):not(.zn-mast):not(.zn-ztabs){animation:znRiseIn .32s cubic-bezier(.2,.7,.2,1) both}
+#znToday.zn-tabin > :nth-child(5){animation-delay:.04s} #znToday.zn-tabin > :nth-child(6){animation-delay:.08s} #znToday.zn-tabin > :nth-child(n+7){animation-delay:.12s}
+body.zn .zn-ztab{transition:background-color .2s ease,color .2s ease,box-shadow .2s ease}
+body.zn :is(.zn-pill,.zn-btn,.zn-ztab,.zn-chip,.znd-ttgo,.zsky-go,.zsky-gh,.zn-dchip,.tab):not(:disabled){transition:transform .12s ease,background-color .2s ease,color .2s ease}
+body.zn :is(.zn-pill,.zn-btn,.zn-ztab,.zn-chip,.znd-ttgo,.zsky-go,.zsky-gh,.zn-dchip,.tab):not(:disabled):active{transform:scale(.96)}
+@media (prefers-reduced-motion: reduce){ .zn-viewin,#znToday.zn-tabin > *{animation:none !important} body.zn :is(.zn-pill,.zn-btn,.zn-ztab,.zn-chip,.znd-ttgo,.zsky-go,.zsky-gh,.zn-dchip,.tab):active{transform:none} }
+/* ===== Dec 6 line icons (Claire picked A): emoji drawn as thin line icons ===== */
+svg.zn-ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:var(--ic,currentColor);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+body.zn-night svg.zn-ic{stroke:color-mix(in srgb,var(--ic,currentColor) 60%,#fff)}
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
@@ -4753,7 +4816,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     let i=0; const wrap=el("div","zn-triage"); const prog=el("div","zn-tprog"); const stage=el("div","zn-tstage"); const dirs=el("div","zn-tdirs"); wrap.append(prog,stage,dirs);
     const COLS=[ZC.sky,ZC.lim,ZC.lil,ZC.mint,ZC.peach];
     const draw=()=>{ prog.innerHTML=items.map((_,k)=>`<i class="${k<i?"done":k===i?"now":""}"></i>`).join(""); stage.replaceChildren(); dirs.replaceChildren(); if(i>=items.length){ stage.append(el("div","zn-tdone","Inbox landed. Nothing else needs you.")); const ok=el("button","zn-btn","Done"); ok.type="button"; ok.addEventListener("click",()=>{ close&&close(); znRender(); }); dirs.append(ok); return; }
-      const l=items[i]; const title=inboxTitle(l); const who=title.split(/[:·]/)[0].replace(/^(Reply to |Pay )/,"").trim(); const subj=title.slice(title.indexOf(who)+who.length).replace(/^[\s:·]+/,"")||title; const p=parts(iconOf(l)[1]); const extra=p.filter(x=>/calendar|draft|waiting|reply ready|due/i.test(x)).join(" · ");
+      const l=items[i]; const title=inboxTitle(l); let who=title.split(/[:·]/)[0].replace(/^(Reply to |Pay )/,"").trim(); let subj=title.slice(title.indexOf(who)+who.length).replace(/^[\s:·]+/,"")||title; [who,subj]=znWho(who,subj); const p=parts(iconOf(l)[1]); const extra=p.filter(x=>/calendar|draft|waiting|reply ready|due/i.test(x)).join(" · ");
       const card=el("div","zn-tcard"); card.innerHTML=`<div class="zn-thead"><span class="zn-av" style="background:${COLS[i%COLS.length]}">${znEsc(who.split(/\s+/).slice(0,2).map(w=>w[0]||"").join("").toUpperCase())}</span><div><b>${znEsc(who)}</b><span>${znEsc(iconOf(l)[0]||"")} inbox</span></div></div><div class="zn-tsubj">${znEsc(subj)}</div>${extra?`<p class="zn-textra">${znEsc(extra)}</p>`:""}`;
       if(INBOX_MAIL[l]){ const o=el("button","zn-pill zn-dark","Open in Gmail"); o.type="button"; o.addEventListener("click",()=>mailAct(l,"open")); card.append(o); }
       stage.append(card); const mail=!!INBOX_MAIL[l]; const act=async(kind)=>{ try{ if(kind==="done"){ if(mail) mailAct(l,"read"); else clearInbox(l,true); } else if(mail) mailAct(l,kind); else clearInbox(l,true); }catch(e){} i++; draw(); };
@@ -5246,11 +5309,13 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     box.append(c); }
   // the writers (brief, radio) read this row: one game per line, date|name; "date|all" keeps every score quiet that day
   async function znSpoilSave(key,on){ if(!mcp) return; try{ const T=TODAY(); const lines=String(SET.Spoilers&&SET.Spoilers.value||"").split(/\n+/).map(x=>x.trim()).filter(l=>l&&l.slice(0,10)>=addDays(T,-7)); const i=lines.indexOf(key); if(on&&i<0) lines.push(key); if(!on&&i>=0) lines.splice(i,1); await saveSetting("Spoilers",lines); }catch(e){ console.warn("spoilers",e); } }
+  /* Dec 6: a Needs you sender that is only an email address (often a calendar invite) showed the raw address as the name */
+  function znWho(who,subj){ if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(who)) return [who,subj]; const ci=String(subj).match(/^(calendar )?invit(e|ation)\s*[:·-]\s*/i); if(ci) return ["Calendar invite",subj.slice(ci[0].length)||subj]; return [who.split("@")[0].replace(/[._-]+/g," ").replace(/\b\w/g,c=>c.toUpperCase()),subj]; }
   function znNeedsList(inboxLeft,lateL,alL,limit,full){ const lst=el("div","zn-list"); const T=TODAY();
     const ini=t=>String(t).replace(/^[^A-Za-z]+/,"").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("")||"•"; const COLS=[ZC.sky,ZC.lim,ZC.lil,ZC.mint,ZC.peach];
     const mrow=(av,c,who,subj,due,onOpen)=>{ const b=el("button","zn-mrow"); b.type="button"; b.innerHTML=`<span class="zn-av" style="background:${c}">${znEsc(av)}</span><span class="zn-mt2"><b>${znEsc(who)}</b><span>${znEsc(subj)}</span></span>${due?`<span class="zn-due">${znEsc(due)}</span>`:""}`; b.addEventListener("click",onOpen); lst.append(b); return b; };
     const tagFor=t=>{ const m=String(t).toLowerCase().match(/\b(today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/); return m?(m[1]==="today"?"Today":m[1]==="tomorrow"?"Tmrw":m[1].slice(0,3).replace(/^./,c=>c.toUpperCase())):""; };
-    inboxLeft.slice(0,limit).forEach((l,i)=>{ const title=inboxTitle(l); const who=title.split(/[:·]/)[0].replace(/^(Reply to |Pay )/,"").trim(); const subj=title.slice(title.indexOf(who)+who.length).replace(/^[\s:·]+/,"")||title;
+    inboxLeft.slice(0,limit).forEach((l,i)=>{ const title=inboxTitle(l); let who=title.split(/[:·]/)[0].replace(/^(Reply to |Pay )/,"").trim(); let subj=title.slice(title.indexOf(who)+who.length).replace(/^[\s:·]+/,"")||title; [who,subj]=znWho(who,subj);
       const r=mrow(ini(who),COLS[i%COLS.length],who,subj,tagFor(l),()=>{ const body=el("div","schd"); body.append(el("p",null,title)); if(INBOX_MAIL[l]){ const acts=mailRow(l); acts.querySelectorAll("[hidden]").forEach(x=>x.hidden=false); acts.querySelector(".more")?.remove(); body.append(acts); } else { const c2=el("button","btn","Mark handled"); c2.type="button"; c2.addEventListener("click",()=>{ clearInbox(l,true); setTimeout(znRender,300); }); body.append(c2); } openSheet({kicker:"Inbox",title:who,body,from:r}); });
       if(INBOX_MAIL[l]&&mcp) swipeify(r,{right:()=>{ mailAct(l,"read"); setTimeout(znRender,400); },left:()=>r.click()}); });
     lateL.slice(0,full?lateL.length:2).forEach(it=>{ const r=mrow("✓",ZC.cor,it.name,it.due<T?"overdue":"due today",it.due<T?"Late":"Today",()=>openListItem(it,r)); });
@@ -5871,7 +5936,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     pc.replaceChildren(); const T=TODAY(); const head=znCard("zn-mast zn-deskhead",""); head.innerHTML=`<span class="zn-mt">Plan</span>`; pc.append(head);
     try{ /* Nov 12 (desktop pass): all seven days, weekends tinted and counted in plans, to match the planning board */ const wk=[...Array(7)].map((_,i)=>addDays(T,i)); const c=znCard("zn-work zn-deskcap",""); const cap=el("div","zn-wcap zn-wcap7"); wk.forEach(d=>{ const wd=new Date(d+"T12:00:00Z").getUTCDay(); const we=wd===0||wd===6; const t=el("div",we?"zn-we":""); const lab=new Date(d+"T12:00:00Z").toLocaleDateString("en-US",{weekday:"short",timeZone:"UTC"});
       if(we){ let n=0; try{ n=busyOn(d).length; }catch(e){} t.innerHTML=`<small>${lab}</small><b>${n?n+(n===1?" plan":" plans"):"free"}</b><i></i>`; }
-      else { const o=znWorkOpen(d); const off=offFor(d); const used=Math.max(0,(WORK_H.to-WORK_H.from)-o); t.innerHTML=`<small>${lab}</small><b>${off?"off":(o%1?o.toFixed(1):o)+"h open"}</b><i><em style="width:${Math.min(100,Math.round(used/Math.max(1,WORK_H.to-WORK_H.from)*100))}%"></em></i>`; }
+      else { const o=znWorkOpen(d); const off=offFor(d); const used=Math.max(0,(WORK_H.to-WORK_H.from)-o); t.innerHTML=`<small>${lab}</small><b>${off?"off":(o%1?o.toFixed(1):o)+"h"}</b><i><em style="width:${Math.min(100,Math.round(used/Math.max(1,WORK_H.to-WORK_H.from)*100))}%"></em></i>`; t.title=off?"off":(o%1?o.toFixed(1):o)+" hours open"; t.setAttribute("aria-label",`${lab}: ${t.title}`); } /* Dec 6: "4.5h open" ran out of its chip at 1280px */
       cap.append(t); }); c.append(cap); pc.append(c); }catch(e){}
     const saveSeg=ZN_PLAN.seg; try{ const view=znTasksView(pc); pc.append(view); }catch(e){ console.error("desk tasks",e); } ZN_PLAN.seg=saveSeg; pc.scrollTop=st; if(keep){ const i=pc.querySelector(".zn-tsearch input"); if(i){ i.focus(); try{ i.setSelectionRange(i.value.length,i.value.length); }catch(e){} } } }
   // Nov 12 (Claire chose A + C from the mockups): when nothing is selected, the side panel isn't blank. Top: "Up next", the next task
@@ -6483,7 +6548,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       if(!box.querySelector(":scope > .zn-zbm")){ const zb=znZbMini(); if(zb) box.append(zb); }
       box.querySelectorAll(":scope > .zn-tgrid, :scope > .zn-tgridk").forEach(x=>x.remove()); /* the Also today tiles are replaced by the tabs */
       let bar=box.querySelector(":scope > .zn-ztabs"); if(!bar){ bar=el("div","zn-ztabs"); bar.setAttribute("role","tablist"); bar.setAttribute("aria-label","Today");
-        [["day","Day"],["todo","To do"],["forme","For me"]].forEach(([k,l])=>{ const b=el("button","zn-ztab"); b.type="button"; b.dataset.k=k; b.setAttribute("role","tab"); b.append(el("span",null,l)); b.addEventListener("click",()=>{ ZN_TAB=k; znTodayTabs(); try{ window.scrollTo({top:0}); }catch(e){} }); bar.append(b); });
+        [["day","Day"],["todo","To do"],["forme","For me"]].forEach(([k,l])=>{ const b=el("button","zn-ztab"); b.type="button"; b.dataset.k=k; b.setAttribute("role","tab"); b.append(el("span",null,l)); b.addEventListener("click",()=>{ const ch=ZN_TAB!==k; ZN_TAB=k; znTodayTabs(); if(ch) znMotion(document.getElementById("znToday"),"zn-tabin"); try{ window.scrollTo({top:0}); }catch(e){} }); bar.append(b); });
       }
       { const anc=box.querySelector(":scope > .zn-hero")||box.querySelector(":scope > .zn-mast"); if(anc&&anc.nextElementSibling!==bar) anc.after(bar); else if(!anc&&box.firstElementChild!==bar) box.prepend(bar); } /* the tabs sit right under the Now card, even when a card is moved in later */
       const cnt=znTabCounts(); bar.querySelectorAll(".zn-ztab").forEach(b=>{ const k=b.dataset.k, sel=k===ZN_TAB; b.setAttribute("aria-selected",String(sel)); b.classList.toggle("on",sel); let i=b.querySelector("i"); const n=k==="todo"?cnt.todo:0; if(n){ if(!i){ i=el("i"); b.append(i); } i.textContent=String(n); } else if(i) i.remove(); });
@@ -7445,7 +7510,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       const COLS=[ZC.sky,ZC.lim,ZC.lil,ZC.mint,ZC.peach];
       const mrow=(av,c,who,subj,due,onOpen)=>{ const b=el("button","zn-mrow"); b.type="button"; b.innerHTML=`<span class="zn-av" style="background:${c}">${znEsc(av)}</span><span class="zn-mt2"><b>${znEsc(who)}</b><span>${znEsc(subj)}</span></span>${due?`<span class="zn-due">${znEsc(due)}</span>`:""}`; b.addEventListener("click",onOpen); lst.append(b); return b; };
       const tagFor=t=>{ const m=String(t).toLowerCase().match(/\b(today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/); return m?(m[1]==="today"?"Today":m[1]==="tomorrow"?"Tmrw":m[1].slice(0,3).replace(/^./,c=>c.toUpperCase())):""; };
-      inboxLeft.slice(0,3).forEach((l,i)=>{ const title=inboxTitle(l); const who=title.split(/[:·]/)[0].replace(/^(Reply to |Pay )/,"").trim(); const subj=title.slice(title.indexOf(who)+who.length).replace(/^[\s:·]+/,"")||title;
+      inboxLeft.slice(0,3).forEach((l,i)=>{ const title=inboxTitle(l); let who=title.split(/[:·]/)[0].replace(/^(Reply to |Pay )/,"").trim(); let subj=title.slice(title.indexOf(who)+who.length).replace(/^[\s:·]+/,"")||title; [who,subj]=znWho(who,subj);
         const r=mrow(ini(who),COLS[i%COLS.length],who,subj,tagFor(l),()=>{ const body=el("div","schd"); body.append(el("p",null,title)); if(INBOX_MAIL[l]){ const acts=mailRow(l); acts.querySelectorAll("[hidden]").forEach(x=>x.hidden=false); acts.querySelector(".more")?.remove(); body.append(acts); } else { const c2=el("button","btn","Mark handled"); c2.type="button"; c2.addEventListener("click",()=>{ clearInbox(l,true); setTimeout(znRender,300); }); body.append(c2); } openSheet({kicker:"Inbox",title:who,body,from:r}); });
         if(INBOX_MAIL[l]&&mcp) swipeify(r,{right:()=>{ mailAct(l,"read"); setTimeout(znRender,400); },left:()=>r.click()}); });
       lateL.slice(0,2).forEach(it=>{ const r=mrow("✓",ZC.cor,it.name,it.due<T?"overdue":"due today",it.due<T?"Late":"Today",()=>openListItem(it,r)); });
@@ -8636,8 +8701,11 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   const VIEWS=["today","ahead","list","us","alice","you"];
   // Oct 18: Alice's desk lives at the bottom of List (tab bar: Today, Ahead, List, You; Us comes next). Set to false to give her a tab again.
   
+  /* Dec 6 gentle motion (item 5): a short fade when a page or a Today tab changes. Only the switch animates, never a repaint. */
+  function znMotion(n,cls){ if(!n) return; try{ if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches) return; n.classList.remove(cls); void n.offsetWidth; n.classList.add(cls); clearTimeout(n["_"+cls]); n["_"+cls]=setTimeout(()=>n.classList.remove(cls),600); }catch(e){} }
+  window.znMotion=znMotion;
   function show(view){ if(view!=="ahead"&&view!=="alice"&&view!=="list"&&ZNP) ZNP.wk=0; /* Dec 4: leaving Plan puts it back on this week */ if(view==="alice"||view==="list"){ ZN_PLAN.seg=view==="alice"?"waiting":"list"; view="ahead"; } /* Nov 1 (3e): the old List and Alice pages are retired; their homes are Plan → With Alice / All tasks */ if((view==="you"||view==="us")&&typeof znMe==="function"){ setTimeout(()=>{ try{ if(view==="you"){ znMe(); } else { znUs(); znOurShelf(); } }catch(e){ console.error("shelf",e); } },0); } if(view==="ahead"&&typeof znPlanRender==="function"){ setTimeout(()=>{ try{ znPlanRender(); }catch(e){ console.error("plan",e); } },0); }
-  $("#main").classList.toggle("wide",view==="today"&&$("#view-today").classList.contains("spread"));  if(view==="us"){ try{ renderUs(); }catch(e){ console.error("us",e); } } for(const v of VIEWS){ const on=v===view; const n=$("#view-"+v); n.hidden=!on; n.style.display=on?"flex":"none"; $("#tab-"+v).setAttribute("aria-selected",String(on)); } if(view==="today"){ try{ if(typeof znDeskSync==="function") znDeskSync(); }catch(e){} } window.scrollTo({top:0}); }
+  $("#main").classList.toggle("wide",view==="today"&&$("#view-today").classList.contains("spread"));  if(view==="us"){ try{ renderUs(); }catch(e){ console.error("us",e); } } for(const v of VIEWS){ const on=v===view; const n=$("#view-"+v); const was=!n.hidden; n.hidden=!on; n.style.display=on?"flex":"none"; $("#tab-"+v).setAttribute("aria-selected",String(on)); if(on&&!was) znMotion(n,"zn-viewin"); } if(view==="today"){ try{ if(typeof znDeskSync==="function") znDeskSync(); }catch(e){} } window.scrollTo({top:0}); }
   document.querySelectorAll(".tab[data-view]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.view)));
   document.addEventListener("click",e=>{ const g=e.target.closest("[data-goto]"); if(g) show(g.dataset.goto); });
   // ----- Dec 4 (Claire picked A for paging, then Both for past meetings): Plan week paging and past meetings. Both Zones. The wide Plan board
@@ -9395,6 +9463,21 @@ function appSigninSection(c,sb){
 }
 function hideSignin(){ const ov=document.getElementById("signin"); if(ov) ov.hidden=true; }
 
+
+  /* Dec 6 one icon set (Claire picked A, line icons): emoji in the app's text are drawn as thin line icons in their area colour.
+     Applied as the page renders, so every card gets it without touching each one. Sport balls and arrows stay as they are. */
+  (function(){ const IC={"alice": "<path d=\"M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z\"/><path d=\"M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z\"/>", "bell": "<path d=\"M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/>", "birdie": "<circle cx=\"7\" cy=\"9\" r=\"1.6\"/><circle cx=\"12\" cy=\"6.5\" r=\"1.6\"/><circle cx=\"17\" cy=\"9\" r=\"1.6\"/><path d=\"M8 16c0-2.5 1.8-4.5 4-4.5s4 2 4 4.5c0 1.6-1.6 2.5-4 2.5s-4-.9-4-2.5z\"/>", "cal": "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"3\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/>", "chat": "<path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-5 4v-4.5A2.5 2.5 0 0 1 4 13.5z\"/>", "check": "<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 8v4l3 2\"/>", "focus": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"12\" cy=\"12\" r=\".8\"/>", "head": "<path d=\"M4 15v-3a8 8 0 0 1 16 0v3\"/><rect x=\"3\" y=\"14\" width=\"4\" height=\"6\" rx=\"1.5\"/><rect x=\"17\" y=\"14\" width=\"4\" height=\"6\" rx=\"1.5\"/>", "home": "<path d=\"M4 11l8-7 8 7v8.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5z\"/><path d=\"M10 21v-6h4v6\"/>", "idea": "<path d=\"M9 18h6M10 21h4\"/><path d=\"M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z\"/>", "leaf": "<path d=\"M5 19c0-8 5-13 14-14-1 9-6 14-14 14z\"/><path d=\"M5 19l7-7\"/>", "lock": "<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2.5\"/><path d=\"M8 10.5V8a4 4 0 0 1 8 0v2.5\"/>", "mail": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"/><path d=\"M4 7l8 6 8-6\"/>", "meds": "<rect x=\"3\" y=\"9\" width=\"18\" height=\"7\" rx=\"3.5\" transform=\"rotate(-35 12 12.5)\"/><path d=\"M9.6 9.2l4.6 6.6\"/>", "mic": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M6 11a6 6 0 0 0 12 0M12 17v4\"/>", "moon": "<path d=\"M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z\"/>", "move": "<circle cx=\"12\" cy=\"4.5\" r=\"1.8\"/><path d=\"M5 9l7 1.5L19 9M12 10.5v4l-4 6M12 14.5l4 6\"/>", "note": "<path d=\"M6 3h9l4 4v14H6z\"/><path d=\"M15 3v4h4M9 12h7M9 16h5\"/>", "pin": "<path d=\"M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.2\"/>", "plus": "<path d=\"M12 5v14M5 12h14\"/>", "proj": "<path d=\"M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2h6.5A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z\"/>", "radio": "<rect x=\"3\" y=\"8\" width=\"18\" height=\"12\" rx=\"3\"/><path d=\"M7 8l9-5\"/><circle cx=\"15.5\" cy=\"14\" r=\"2.5\"/>", "read": "<path d=\"M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1v13c-3-1-6-1-9 1-3-2-6-2-9-1z\"/><path d=\"M12 6.5v13\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M16 16l4.5 4.5\"/>", "sit": "<circle cx=\"12\" cy=\"5.5\" r=\"2\"/><path d=\"M12 8.5v4M5 18c2-1 4.5-1.5 7-1.5s5 .5 7 1.5M8 13l4-1 4 1\"/>", "star": "<path d=\"M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/>", "us": "<path d=\"M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z\"/>", "warn": "<path d=\"M12 4l9 16H3z\"/><path d=\"M12 10v4M12 17h.01\"/>", "water": "<path d=\"M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z\"/>", "work": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"3\"/><path d=\"M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18\"/>", "write": "<path d=\"M4 20l1-4L16 5l3 3L8 19z\"/><path d=\"M14 7l3 3\"/>"}, COL={"alice": "#8c7ae6", "bell": "#c9a21a", "birdie": "#c08a55", "cal": "#5e9fd6", "chat": "#8c7ae6", "check": "#3fa47a", "clock": "#5f5b78", "focus": "#8aa61c", "head": "#e58f5e", "home": "#e58f5e", "idea": "#c9a21a", "leaf": "#4db38a", "lock": "#5f5b78", "mail": "#5e9fd6", "meds": "#4db38a", "mic": "#e58f5e", "moon": "#6c5bc9", "move": "#e58f5e", "note": "#8c7ae6", "pin": "#e58f5e", "plus": "#5f5b78", "proj": "#e58f5e", "radio": "#e58f5e", "read": "#c08a55", "search": "#5f5b78", "sit": "#e58f5e", "star": "#c9a21a", "sun": "#c9a21a", "us": "#e86fa6", "warn": "#a63a20", "water": "#5e9fd6", "work": "#5e9fd6", "write": "#8c7ae6"}, EM={"💼": "work", "✨": "alice", "🤝": "alice", "🐕": "birdie", "🐶": "birdie", "🐾": "birdie", "🦮": "birdie", "🔒": "lock", "📅": "cal", "🗓": "cal", "📆": "cal", "🌙": "moon", "💕": "us", "💛": "us", "❤": "us", "💜": "us", "💧": "water", "📖": "read", "📚": "read", "🧘": "sit", "📝": "note", "🗒": "note", "🎯": "focus", "💡": "idea", "💊": "meds", "🌿": "leaf", "🌱": "leaf", "🍃": "leaf", "🤲": "leaf", "🚶": "move", "🏃": "move", "✍": "write", "✏": "write", "📁": "proj", "🗂": "proj", "⚠": "warn", "🏠": "home", "🏡": "home", "✅": "check", "✔": "check", "📻": "radio", "➕": "plus", "💭": "chat", "💬": "chat", "🔍": "search", "🔎": "search", "🎧": "head", "🔔": "bell", "⭐": "star", "🌟": "star", "✉": "mail", "📧": "mail", "📨": "mail", "🎙": "mic", "☀": "sun", "🌤": "sun", "⏰": "clock", "⏱": "clock", "🕐": "clock", "📍": "pin", "📌": "pin"};
+    const keys=Object.keys(EM).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
+    const RE=new RegExp("(?:"+keys.join("|")+")\uFE0F?","gu"), TEST=new RegExp("(?:"+keys.join("|")+")","u");
+    const SKIP="script,style,textarea,input,select,option,svg,[contenteditable],#signin,.zn-noic,title";
+    const svg=(k)=>{ const s=document.createElementNS("http://www.w3.org/2000/svg","svg"); s.setAttribute("viewBox","0 0 24 24"); s.setAttribute("aria-hidden","true"); s.setAttribute("class","zn-ic zn-ic-"+k); s.style.setProperty("--ic",COL[k]||"currentColor"); s.innerHTML=IC[k]; return s; };
+    function swap(t){ const v=t.nodeValue; if(!v||!TEST.test(v)) return; const p=t.parentElement; if(!p||p.closest(SKIP)) return; const f=document.createDocumentFragment(); let last=0; v.replace(RE,(m,off)=>{ if(off>last) f.append(v.slice(last,off)); const ch=m.replace(/\uFE0F/g,""); f.append(svg(EM[ch]||EM[m])); last=off+m.length; return m; }); if(last<v.length) f.append(v.slice(last)); t.replaceWith(f); }
+    function scan(root){ if(!root) return; if(root.nodeType===3){ swap(root); return; } if(root.nodeType!==1||root.closest&&root.closest(SKIP)) return; const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>TEST.test(n.nodeValue)?1:3}); const list=[]; let n; while((n=w.nextNode())) list.push(n); list.forEach(swap); }
+    let q=new Set(), raf=0; const flush=()=>{ raf=0; const a=[...q]; q.clear(); a.forEach(n=>{ if(n.isConnected) scan(n); }); };
+    const push=n=>{ q.add(n); if(!raf) raf=requestAnimationFrame(flush); };
+    const start=()=>{ scan(document.body); new MutationObserver(ms=>{ for(const m of ms){ if(m.type==="characterData") push(m.target); else m.addedNodes.forEach(push); } }).observe(document.body,{subtree:true,childList:true,characterData:true}); };
+    if(document.body) start(); else document.addEventListener("DOMContentLoaded",start);
+    window.znIconScan=scan; })();
 </script>
 <script>
 // app package (Netlify): offline shell. The service worker only caches this page and its icons, never Zone data.
