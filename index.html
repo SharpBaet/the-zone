@@ -3562,7 +3562,9 @@ body.zn.zn-art .zn-daysky > *, body.zn.zn-art .zn-sky > *{display:none !importan
 body.zn.zn-art #znD2:not(.znd-night) .znd-card, body.zn.zn-art #znD2:not(.znd-night) .zbs{background-color:rgba(255,253,250,.94) !important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 body.zn-art img.zn-art{pointer-events:none;user-select:none;-webkit-user-select:none;width:auto;max-width:none;display:block}
 body.zn-art .znd-now, body.zn-art .zn-timer, body.zn-art #znD2 .znd-tt.znd-tmint{position:relative}
-body.zn-art #znD2 .znd-now > .zn-art-now{position:absolute;right:2px;bottom:70px;height:128px;z-index:1}
+body.zn-art #znD2 .znd-now > .zn-art-now{position:absolute;right:4px;bottom:8px;height:122px;z-index:1}
+body.zn-art #znD2 .znd-now:has(> .zn-art-now) > :is(.zsky-then,.zsky-prep){padding-right:128px}
+body.zn-art #znD2 .znd-now:has(> .zn-art-now) > .znd-bar{margin-right:128px}
 body.zn-art #znD2.znd-night .znd-now > .zn-art-now{right:0;bottom:-6px;height:118px}
 body.zn-art #znD2 .znd-tt.znd-tmint > .zn-art-bd{position:absolute;right:4px;bottom:2px;height:120px}
 body.zn-art #znD2 .znd-empty{display:flex;align-items:center;gap:12px}
