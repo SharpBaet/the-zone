@@ -7,24 +7,31 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="robots" content="noindex">
-<meta name="zone-build" content="2026-12-06.4">
+<meta name="zone-build" content="2026-12-06.5">
 <title>Us</title>
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Kalam:wght@700&display=swap" rel="stylesheet">
 <!-- The Us screen (Dec 6, 2026): an always-on page for the TV, cast from the iPad. Layout "A+B 3" (Claire's pick): a sky panel,
      the two of you today in lanes, a rotating spotlight and three small tiles. It reads zone-ambient with this screen's device key
      (?k=...). Nothing on this page writes anywhere. The stage is 16:9 (1920x1080) scaled to fit: on the iPad it shows bars top and
      bottom, mirrored to the TV it fills the screen. Night: dims after 10pm, clock only 11pm to 6am. Guest mode (tap the clock 3
-     times, or ?guest=1) hides Between us notes. ?demo=1 shows sample data; ?at=HH:MM fakes the time (testing). -->
+     times, or ?guest=1) hides Between us notes. ?demo=1 shows sample data; ?at=HH:MM fakes the time (testing).
+     Comic art (build 2026-12-06.5): the sky panel shows one of four comic scenes of Claire, Victoria and Birdie (art/us/*.jpg,
+     from the Zone art kit), by part of day: morning to 11am, midday, golden hour from 90 minutes before sunset to 45 after, then
+     night until the night screen. The clock, date and weather sit in a cream comic box under the art. ?look=b adds comic outlines
+     to the cards on the right. -->
 <style>
 html,body{margin:0;height:100%;background:#000;overflow:hidden;-webkit-user-select:none;user-select:none;cursor:none}
 #fit{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 #stage{width:1920px;height:1080px;flex:none;position:relative;overflow:hidden;transform-origin:center center;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1f2340;background:radial-gradient(50% 60% at 100% 0%,#ffd3bc 0%,transparent 70%),radial-gradient(50% 60% at 60% 100%,#ffd0e6 0%,transparent 70%),#f5f1fa;transition:filter 2s}
 #day{position:absolute;inset:0;padding:36px;box-sizing:border-box;display:flex;gap:28px;transition:transform 3s ease}
-.sky{width:640px;flex:none;border-radius:44px;position:relative;overflow:hidden;transition:background 60s linear}
-.sky svg{position:absolute;inset:0}
-.sky .top{position:absolute;left:48px;right:48px;top:44px}
+.sky{width:640px;flex:none;box-sizing:border-box;border:5px solid #c99a2e;border-radius:8px;box-shadow:8px 8px 0 #1f2340;background:#fbf6ec;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.sky .art{height:570px;flex:none;position:relative;background:#1f2340;border-bottom:4px solid #1f2340;overflow:hidden}
+.sky .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 2s}
+.sky .top{flex:1;padding:0 40px 6px;color:#1f2340;display:flex;flex-direction:column;justify-content:center}
+.sky .pill{background:#e6dcff;color:#1f2340;border:3px solid #1f2340;border-radius:4px;padding:6px 16px 4px;font:700 26px/1.2 Kalam,'Plus Jakarta Sans',sans-serif;text-transform:uppercase}
+#stage.comic .card,#stage.comic .spot,#stage.comic .tile{border:3px solid #1f2340;box-shadow:6px 6px 0 #1f2340}
 .clock{font:600 176px/1 'Fraunces',Georgia,serif;letter-spacing:-0.035em;font-variant-numeric:tabular-nums}
 .date{font:400 40px/1.2 'Fraunces',Georgia,serif;margin-top:6px}
 .pills{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
@@ -70,7 +77,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;-webkit-user-sele
 <div id="fit"><div id="stage">
   <div id="day">
     <div class="sky" id="sky">
-      <svg id="skysvg" viewBox="0 0 640 1008" width="640" height="1008" aria-hidden="true"></svg>
+      <div class="art"><img id="artA" alt=""><img id="artB" alt="" style="opacity:0"></div>
       <div class="top">
         <div class="clock" id="clock">--:--</div>
         <div class="date" id="date"></div>
@@ -113,6 +120,7 @@ let GUEST=Q.get("guest")==="1"||(()=>{try{return localStorage.getItem("us-guest"
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let D=null, spotI=0, lastOk=0;
+if(Q.get("look")==="b") document.getElementById("stage").classList.add("comic");
 
 // time, in Central (or the faked ?at=HH:MM)
 function nowCT(){ const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hourCycle:"h23",weekday:"long",month:"long",day:"numeric",year:"numeric"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
@@ -124,26 +132,20 @@ const dur=n=>{ n=Math.max(0,Math.round(n)); const h=Math.floor(n/60), m=n%60; re
 const dayDiff=(a,b)=>Math.round((Date.parse(a+"T12:00:00Z")-Date.parse(b+"T12:00:00Z"))/86400000);
 const shortDate=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-US",{timeZone:"UTC",weekday:"short",month:"short",day:"numeric"});
 
-// ---------- sky ----------
-const PHASE={
-  night:{g:["#18204a","#2a2f63","#463b78","#6a4a86"],ink:"#f3eeff",pill:"rgba(255,255,255,.16)",hill1:"#2c4a5a",hill2:"#1c3240",sun:"#f3eeff"},
-  dawn:{g:["#6f7fc9","#c3a7d9","#ffc2a1","#ffb38a"],ink:"#1c1d45",pill:"rgba(28,29,69,.82)",hill1:"#7fbf9f",hill2:"#3f7a63",sun:"#ffd04d"},
-  day:{g:["#5b8fd9","#9cc8f0","#cfe6f8","#ffe1c8"],ink:"#10284a",pill:"rgba(16,40,74,.85)",hill1:"#4db38a",hill2:"#1d5c43",sun:"#ffd04d"},
-  dusk:{g:["#4a5aa8","#b07bb8","#ff9f7a","#ffb35c"],ink:"#1c1435",pill:"rgba(28,20,53,.82)",hill1:"#5f9a7d",hill2:"#2b5444",sun:"#ffb35c"}};
-function phase(m,rise,set){ if(rise==null||set==null){rise=420;set=1050;} if(m<rise-30||m>set+40) return "night"; if(m<rise+60) return "dawn"; if(m>set-70) return "dusk"; return "day"; }
-function drawSky(m){ const rise=D&&D.sun&&D.sun.rise, set=D&&D.sun&&D.sun.set; const ph=phase(m,rise,set), P=PHASE[ph]; const sky=$("sky");
-  sky.style.background=`linear-gradient(180deg,${P.g[0]} 0%,${P.g[1]} 40%,${P.g[2]} 78%,${P.g[3]} 100%)`; sky.style.color=P.ink;
-  const r=rise??420, s=set??1050; const f=Math.max(0,Math.min(1,(m-r)/(s-r)));
-  // the sun on its arc: a quadratic from (-30,800) through the top (320,~380) to (670,800)
-  const x=(1-f)*(1-f)*-30+2*(1-f)*f*320+f*f*670, y=(1-f)*(1-f)*800+2*(1-f)*f*240+f*f*800; const up=m>=r&&m<=s;
-  $("skysvg").innerHTML=`<path d="M-30 800 Q320 240 670 800" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-dasharray="4 14" stroke-linecap="round"/>`+
-   (up?`<circle cx="${x}" cy="${y}" r="120" fill="${P.sun}" fill-opacity=".3"/><circle cx="${x}" cy="${y}" r="62" fill="${P.sun}"/>`:`<circle cx="470" cy="560" r="44" fill="#f3eeff" fill-opacity=".9"/><circle cx="488" cy="548" r="40" fill="${P.g[1]}"/>`)+
-   `<g fill="#fff" fill-opacity="${ph==="night"?0.08:0.85}"><ellipse cx="${150+(m%240)}" cy="560" rx="84" ry="26"/><ellipse cx="${190+(m%240)}" cy="542" rx="52" ry="32"/><ellipse cx="${520-(m%180)}" cy="660" rx="70" ry="22"/><ellipse cx="${550-(m%180)}" cy="644" rx="42" ry="26"/></g>`+
-   `<path d="M0 840 C120 800 230 850 360 820 C460 798 560 812 640 802 L640 1008 L0 1008Z" fill="${P.hill1}"/><path d="M0 900 C160 872 330 912 640 880 L640 1008 L0 1008Z" fill="${P.hill2}"/>`+
-   `<g fill="#3d2304" transform="translate(410 838)"><ellipse cx="0" cy="12" rx="26" ry="14"/><circle cx="28" cy="0" r="11"/><path d="M33 -8 l9 -8 l2 12z"/><rect x="-18" y="20" width="5" height="14" rx="2.5"/><rect x="12" y="20" width="5" height="14" rx="2.5"/><path d="M-24 6 q-14 -10 -10 -22" stroke="#3d2304" stroke-width="4" fill="none" stroke-linecap="round"/></g>`;
+// ---------- the art panel (was the drawn sky) ----------
+// Four comic scenes from the Zone art kit, by part of day. Each has its own hand-lettered caption in the art.
+const ART={morning:"art/us/morning.jpg",midday:"art/us/midday.jpg",golden:"art/us/golden.jpg",night:"art/us/night.jpg"};
+const ALT={morning:"Claire, Victoria and Birdie with coffee on the front steps",midday:"Claire throws a frisbee for Birdie in the park while Victoria cheers",golden:"Claire, Victoria and Birdie on their walk at golden hour",night:"Claire and Victoria under a blanket on the steps, Birdie asleep, full moon"};
+Object.values(ART).forEach(u=>{ const i=new Image(); i.src=u; }); // warm the cache so a swap never flashes
+function scene(m,rise,set){ const s=set??1050; if(m<11*60) return "morning"; if(m<s-90) return "midday"; if(m<s+45) return "golden"; return "night"; }
+let shown="", front="artA";
+function drawSky(m){ const rise=D&&D.sun&&D.sun.rise, set=D&&D.sun&&D.sun.set; const sc=(Q.get("scene")&&ART[Q.get("scene")])?Q.get("scene"):scene(m,rise,set);
+  if(sc!==shown){ const back=front==="artA"?"artB":"artA"; const b=$(back), f=$(front);
+    if(!shown){ f.src=ART[sc]; f.alt=ALT[sc]; } else { b.onload=()=>{ b.style.opacity=1; f.style.opacity=0; front=back; }; b.src=ART[sc]; b.alt=ALT[sc]; }
+    shown=sc; }
   const pills=[]; const w=D&&D.wx; if(w&&w.t!=null) pills.push(`${w.t}°${w.desc?" "+esc(String(w.desc).toLowerCase()):""}`); if(w&&w.hi!=null) pills.push(`High ${w.hi}`);
   if(set!=null&&m<set) pills.push(`Sunset ${hmL(set)}`); else if(rise!=null&&m<rise) pills.push(`Sunrise ${hmL(rise)}`);
-  $("pills").innerHTML=pills.map(p=>`<span class="pill" style="background:${P.pill};color:${ph==="night"?"#f3eeff":"#fff"}">${p}</span>`).join(""); }
+  $("pills").innerHTML=pills.map(p=>`<span class="pill">${p}</span>`).join(""); }
 
 // ---------- lanes ----------
 const A0=8*60, A1=22*60; const pos=m=>Math.max(0,Math.min(100,(m-A0)/(A1-A0)*100));
