@@ -3314,6 +3314,42 @@ body.zn.zn-night #znPlan .zn-prowpj .zn-pjwho i.c{ background:#0A0A1C; color:#D6
  body.zn #znD2.znd-night .zbs-b.zbs-b-pick{background:#AFD6F2;color:#1F2340}
  body.zn #znD2.znd-night .zbs-b.zbs-b-chat{background:#B9A6F5;color:#1F2340}
  body.zn #znD2.znd-night .zbs-b.zbs-b-review{background:#FFC2A1;color:#1F2340}
+ body.zn #znD2 .zbr{padding:14px 18px 12px;border-bottom:1px solid var(--znd-line)}
+ body.zn #znD2 .zbr-row{padding:10px 0;border-top:1px solid var(--znd-line)}
+ body.zn #znD2 .zbr .zbs-k+.zbr-row{border-top:0;padding-top:2px}
+ body.zn #znD2 .zbr-top{display:flex;align-items:baseline;gap:10px;min-width:0}
+ body.zn #znD2 .zbr-name{flex:1;min-width:0;font:700 14.5px/1.3 'Plus Jakarta Sans',sans-serif;color:inherit;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ body.zn #znD2 .zbr-name:hover{text-decoration:underline}
+ body.zn #znD2 .zbr-of{flex:none;font:600 12px 'Plus Jakarta Sans',sans-serif;opacity:.7}
+ body.zn #znD2 .zbr-steps{list-style:none;margin:8px 0 6px;padding:0;display:flex;gap:4px}
+ body.zn #znD2 .zbr-s{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
+ body.zn #znD2 .zbr-s::before{content:"";position:absolute;top:10px;left:-50%;right:50%;height:2px;background:rgba(31,35,64,.14);z-index:0}
+ body.zn #znD2 .zbr-s:first-child::before{display:none}
+ body.zn #znD2 .zbr-s.done::before,body.zn #znD2 .zbr-s.cur::before{background:#6C5BC9}
+ body.zn #znD2 .zbr-d{position:relative;z-index:1;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 11.5px/1 'Plus Jakarta Sans',sans-serif;font-style:normal;background:var(--znd-card);border:2px solid rgba(31,35,64,.22);color:#1F2340}
+ body.zn #znD2 .zbr-s.done .zbr-d{background:#6C5BC9;border-color:#6C5BC9;color:#fff}
+ body.zn #znD2 .zbr-s.cur .zbr-d{background:#FFE27A;border-color:#1F2340}
+ body.zn #znD2 .zbr-s.you:not(.done) .zbr-d{border-color:#E5774A}
+ body.zn #znD2 .zbr-s.you.cur .zbr-d{background:#E5774A;border-color:#E5774A;color:#fff}
+ body.zn #znD2 .zbr-l{font:600 11.5px/1.2 'Plus Jakarta Sans',sans-serif;opacity:.75;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ body.zn #znD2 .zbr-s.cur .zbr-l{opacity:1;font-weight:800}
+ body.zn #znD2 .zbr-next{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 10px;border-radius:12px;background:rgba(31,35,64,.05)}
+ body.zn #znD2 .zbr-nt{flex:1;min-width:200px;font:600 13px/1.35 'Plus Jakarta Sans',sans-serif}
+ body.zn #znD2 .zbr-acts{display:flex;gap:8px;flex-wrap:wrap}
+ body.zn #znD2 .zbr-acts button,body.zn #znD2 .zbr-acts a{display:inline-flex;align-items:center;min-height:32px;border:0;border-radius:999px;padding:0 12px;font:700 12.5px 'Plus Jakarta Sans',sans-serif;text-decoration:none;cursor:pointer}
+ body.zn #znD2 .zbr-you{background:rgba(175,214,242,.45)}
+ body.zn #znD2 .zbr-you-there{background:rgba(229,119,74,.16);box-shadow:inset 3px 0 0 #E5774A}
+ body.zn #znD2 .zbr-ap{background:rgba(185,166,245,.22)}
+ body.zn #znD2.znd-night .zbr-s::before{background:rgba(255,255,255,.18)}
+ body.zn #znD2.znd-night .zbr-s.done::before,body.zn #znD2.znd-night .zbr-s.cur::before{background:#B9A6F5}
+ body.zn #znD2.znd-night .zbr-d{border-color:rgba(255,255,255,.3);color:#F3EEFF}
+ body.zn #znD2.znd-night .zbr-s.done .zbr-d{background:#B9A6F5;border-color:#B9A6F5;color:#1F2340}
+ body.zn #znD2.znd-night .zbr-s.cur .zbr-d{background:#FFE27A;border-color:#FFE27A;color:#1F2340}
+ body.zn #znD2.znd-night .zbr-s.you.cur .zbr-d{background:#FF9A7A;border-color:#FF9A7A;color:#1F2340}
+ body.zn #znD2.znd-night .zbr-next{background:rgba(255,255,255,.07)}
+ body.zn #znD2.znd-night .zbr-you{background:rgba(175,214,242,.16)}
+ body.zn #znD2.znd-night .zbr-you-there{background:rgba(255,154,122,.16);box-shadow:inset 3px 0 0 #FF9A7A}
+ body.zn #znD2.znd-night .zbr-ap{background:rgba(185,166,245,.16)}
  body.zn #znD2 .zbs-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font:700 12.5px 'Plus Jakarta Sans',sans-serif;white-space:nowrap}
  body.zn #znD2 .zbs-dot{width:8px;height:8px;border-radius:50%;background:currentColor}
  body.zn #znD2 .zbs-chip-on{background:rgba(166,222,197,.8);color:#1D5C43}
@@ -6161,7 +6197,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function zbAge(it){ const ref=String(it.created||"").slice(0,10)||it.due; if(!ref) return ""; const d=Math.round((Date.parse(TODAY())-Date.parse(ref))/864e5); return d<=0?"Today":d===1?"Since yesterday":`Waiting ${d} days`; }
   function zbFoldKey(){ return "zone:zbfold:"+znD2Mode(); }
   function zbFolded(mode,busy){ let v=null; try{ v=localStorage.getItem(zbFoldKey()); }catch(e){} if(v==="1") return true; if(v==="0") return false; return mode!=="day"||!busy; }
-  function znD2Build(){ if(!zbOn()) return null; const mode=znD2Mode(); const all=zbTasks(); zbLoad(all); zbStatusLoad(); zbListLoad();
+  function znD2Build(){ if(!zbOn()) return null; const mode=znD2Mode(); const all=zbTasks(); zbLoad(all); zbStatusLoad(); zbListLoad(); zbReqLoad();
     const open=all.filter(it=>it.status==="Open"); const review=open.filter(it=>zbKind(it).k==="review"); const yours=open.filter(it=>zbKind(it).k!=="review");
     const done=all.filter(it=>it.status==="Done"); const T=TODAY(); const S=ZB_STATUS.data; const chip=zbChip();
     const E=S&&S.entry&&S.entry.task?S.entry:null; const L=S&&S.lock||{};
@@ -6193,6 +6229,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     hd.append(el("span","zbs-s",sub), el("span","zbs-tg",folded?"Open":"Fold up"));
     hd.addEventListener("click",()=>{ try{ localStorage.setItem(zbFoldKey(),folded?"0":"1"); }catch(e){} zbRefresh(); });
     wrap.append(hd); if(folded) return wrap;
+    { const rb=zbReqBlock(open); if(rb) wrap.append(rb); }
     const lanes=el("div","zbs-lanes"); const lane=(cls,k,items,empty,card)=>{ const l=el("div","zbs-lane "+cls); l.append(el("p","zbs-k",k)); if(!items.length) l.append(el("p","zbs-e",empty)); else items.forEach(x=>l.append(card(x))); lanes.append(l); };
     const card=(it,extra,state)=>{ const kd=zbKind(it); const c=el("div","zbs-c"+(state?" zbs-c-"+state:"")); const m=el("div","zbs-cm");
       if(state==="live") m.append(el("span","zbs-b zbs-b-live","Running now")); else if(state==="stop") m.append(el("span","zbs-b zbs-b-stop","Stopped")); else if(state==="done") m.append(el("span","zbs-b zbs-b-check","Finished")); else m.append(el("span","zbs-b zbs-b-"+kd.k,kd.label));
@@ -6241,6 +6278,56 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       .catch(e=>{ zbListLoad.err=(zbListLoad.err||0)+1; console.warn("zone build list",e&&(e.code||e.message)); return false; })
       .then(ch=>{ zbListLoad.busy=false; if(ch) zbRefresh(); }); }
   setInterval(()=>{ try{ if(document.visibilityState==="visible"&&document.querySelector('#znD2 .znd-slot[data-slot="zbuild"]')) zbListLoad(); }catch(e){} },65000);
+  /* Dec 6 (strip look A, picked Dec 3 in "Design the ring-to-tick autopilot loop"): one line per request from the Notion database
+     Zone builds, with its stops as a row of steps and what happens next. Desktop app only, read-only: one rows query a minute,
+     plus each active page once per 10 minutes for its stop names. Requests that are Shipped or Dropped are not shown. */
+  var ZB_REQ={rows:null,at:0,err:0,body:{}};
+  const ZB_REQ_DS="collection://42bef445-32cf-817e-beeb-000bb95470e1";
+  function zbReqLoad(force){ if(!ZB_DESK||!mcp||!zbOn()) return; const now=Date.now(); if(zbReqLoad.busy) return; if(!force&&now-ZB_REQ.at<60000) return; if(ZB_REQ.err>=3&&now-ZB_REQ.at<600000) return;
+    zbReqLoad.busy=true; ZB_REQ.at=now; const sel=v=>({type:"property",property:"Status",propertyType:"select",operator:"enum_is",value:{type:"exact",value:v}});
+    const q={data:{mode:"rows",data_source_url:ZB_REQ_DS,filter:{type:"group",operator:"or",filters:["To plan","Planning","Waiting on you","Running","Needs you there","Paused"].map(sel)},filter_properties:["Name","Request","Status","Stop","Word","Whose Zone"],limit:50}};
+    mcp.callTool(SERVER,"notion-query-data-sources",q).then(r=>{ const p=r&&r.payload!==undefined?r.payload:r; let d=p&&Array.isArray(p.results)?p:null; if(!d){ const t=zbPayloadText(p); const m=t.match(/\{[\s\S]*\}/); d=m?JSON.parse(m[0]):null; }
+        if(!d||!Array.isArray(d.results)) throw new Error("no rows"); ZB_REQ.err=0;
+        const rows=d.results.filter(x=>x&&x.url&&(!x["Whose Zone"]||/claire|both/i.test(x["Whose Zone"]))).map(x=>({ id:pageId(x.url), url:x.url, name:clean(x.Request||x.Name||"").trim(), status:x.Status||"", stop:String(x.Stop||""), word:String(x.Word||"").trim().toLowerCase() }));
+        const sig=JSON.stringify(rows); const ch=sig!==zbReqLoad.sig; zbReqLoad.sig=sig; ZB_REQ.rows=rows;
+        rows.forEach(rq=>{ const b=ZB_REQ.body[rq.id]; if(b&&(b.loading||Date.now()-b.at<600000)) return; ZB_REQ.body[rq.id]={...(b||{}),loading:true,at:Date.now()};
+          mcp.callTool(SERVER,"notion-fetch",{id:rq.id}).then(pg=>{ ZB_REQ.body[rq.id]={stops:zbReqStops(pg&&pg.payload&&pg.payload.text||zbPayloadText(pg)),at:Date.now()}; })
+            .catch(()=>{ ZB_REQ.body[rq.id]={stops:[],at:Date.now()}; }).finally(()=>{ clearTimeout(zbReqLoad.t); zbReqLoad.t=setTimeout(zbRefresh,250); }); });
+        return ch; })
+      .catch(e=>{ ZB_REQ.err=(ZB_REQ.err||0)+1; console.warn("zone build requests",e&&(e.code||e.message)); return false; })
+      .then(ch=>{ zbReqLoad.busy=false; if(ch) zbRefresh(); }); }
+  /* the numbered list under "## Stops": a short name for each step, and whether it needs her there */
+  function zbReqStops(text){ const c=(String(text||"").match(/<content>([\s\S]*?)<\/content>/)||[])[1]||String(text||""); const i=c.search(/^#+\s*Stops\b/im); if(i<0) return [];
+    const rest=c.slice(i).replace(/^#+\s*Stops[^\n]*\n/i,""); const end=rest.search(/^#+\s/m); const sec=end>=0?rest.slice(0,end):rest; const out=[];
+    sec.split("\n").forEach(l=>{ const m=l.match(/^(\d+)\.\s+(.+)$/); if(!m) return; const t=m[2].replace(/\*\*/g,"").replace(/\[([^\]]+)\]\([^)]*\)/g,"$1").replace(/\\(.)/g,"$1");
+      const lt=t.toLowerCase(); const you=/needs you/.test(lt);
+      const k=/^ship\b/.test(lt)?"Ship":/mockup/.test(lt)?"Mockups":/zone-[a-z]+|function|deploy|engine/.test(lt)?"Engine":/^(build|make|add|change|fix)\b/.test(lt)?"Build":/\bpick|choose|you (pick|choose|answer)/.test(lt)?"Pick":/check|review|try/.test(lt)?"Check":/^plan/.test(lt)?"Plan":(t.split(/[\s,:(]/)[0]||"Step");
+      out.push({k,t:t.replace(/\s+/g," ").trim(),you}); });
+    return out; }
+  /* the open Zone build task that names this request's word in brackets, e.g. "(associate)" */
+  function zbReqTask(rq,open){ if(!rq.word) return null; const w="("+rq.word+")"; return open.find(o=>String(o.name).toLowerCase().includes(w))||null; }
+  function zbReqPrompt(task){ const t=String((ZB_BODY[task.id]||{}).text||""); const m=t.match(/(Ship the [^\n"“”]*? request from Zone builds page[^\n"“”]*)/i); return m?m[1].replace(/\[([^\]]+)\]\(([^)]*)\)/g,"$1 $2").trim():""; }
+  function zbReqLine(rq,open){ const st=rq.status; const task=zbReqTask(rq,open);
+    if(st==="To plan") return {cls:"ap",text:`The autopilot plans this at ${zbNext()}.`};
+    if(st==="Planning") return {cls:"ap",text:"The autopilot is writing the plan now."};
+    if(st==="Running") return {cls:"ap",text:"A run is doing the next step now. It sends you a task when it stops."};
+    if(st==="Paused") return {cls:"",text:"Paused. Nothing runs until a chat picks it up again."};
+    if(st==="Needs you there") return {cls:"you-there",text:task?`Needs you there: ${task.name.replace(/\s*\([^)]*\)\s*$/,"")}`:"Needs you there: the next step happens in a chat with you.",task,prompt:task?zbReqPrompt(task):""};
+    if(st==="Waiting on you") return {cls:"you",text:task?`Your turn: ${task.name.replace(/\s*\([^)]*\)\s*$/,"")}`:"Your turn. The task is under Your turn below.",task};
+    return {cls:"",text:st}; }
+  function zbReqBlock(open){ const rows=ZB_REQ.rows; if(!rows||!rows.length) return null; const box=el("div","zbr"); box.append(el("p","zbs-k",`Your requests · ${rows.length}`));
+    rows.forEach(rq=>{ const m=rq.stop.match(/(\d+)\s*of\s*(\d+)/i); const done=m?+m[1]:0; const stops=(ZB_REQ.body[rq.id]||{}).stops||[]; const n=stops.length||(m?+m[2]:0);
+      const r=el("div","zbr-row"); const top=el("div","zbr-top"); const nm=el("a","zbr-name",rq.name.length>80?rq.name.slice(0,78)+"…":rq.name); nm.href=rq.url; nm.target="_blank"; nm.rel="noopener"; nm.title=rq.name; top.append(nm);
+      if(n&&rq.status!=="To plan"&&rq.status!=="Planning") top.append(el("span","zbr-of",`step ${Math.min(done+1,n)} of ${n}`)); r.append(top);
+      if(n){ const steps=el("ol","zbr-steps"); steps.setAttribute("aria-label",`${done} of ${n} steps done`);
+        for(let i=0;i<n;i++){ const s=stops[i]||{k:`Step ${i+1}`,t:"",you:false}; const cur=i===done&&rq.status!=="To plan"&&rq.status!=="Planning";
+          const li=el("li","zbr-s"+(i<done?" done":"")+(cur?" cur":"")+(s.you?" you":"")); li.title=s.t||s.k; li.append(el("i","zbr-d",i<done?"✓":cur?(rq.status==="Running"?"…":"!"):""),el("span","zbr-l",s.k)); steps.append(li); }
+        r.append(steps); }
+      const ln=zbReqLine(rq,open); const nx=el("div","zbr-next zbr-"+(ln.cls||"none")); nx.append(el("span","zbr-nt",ln.text)); const a=el("span","zbr-acts");
+      if(ln.prompt){ const cp=el("button","zbs-go","Copy the chat prompt"); cp.type="button"; cp.addEventListener("click",async()=>{ try{ await navigator.clipboard.writeText(ln.prompt); toast("Chat prompt copied. Paste it into a new chat."); }catch(e){ toast("Couldn't copy. Open the task to copy it."); } }); a.append(cp); }
+      if(ln.task){ const lk=el("a","zbs-ghost",ln.cls==="you"?"Open the task":"Details"); lk.href=ln.task.url||("https://www.notion.so/"+zbId(ln.task.id)); lk.target="_blank"; lk.rel="noopener"; a.append(lk); }
+      if(a.childNodes.length) nx.append(a); r.append(nx); box.append(r); });
+    return box; }
   function zbRefresh(){ try{ const s=document.querySelector('#znD2 .znd-slot[data-slot="zbuild"]'); if(!s) return;
       const ae=document.activeElement; if(ae&&s.contains(ae)&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)){ clearTimeout(zbRefresh.t); zbRefresh.t=setTimeout(zbRefresh,4000); return; } // don't wipe what she's typing
       ZN_D2_BUSY=true; try{ const n=znD2Build(); s.replaceChildren(); if(n) s.append(n); }finally{ ZN_D2_BUSY=false; } }catch(e){ console.error("desk zbuild",e); } }
