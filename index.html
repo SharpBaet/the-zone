@@ -3431,6 +3431,29 @@ body.zn .zn-hpc .zn-hpcopy.on{background:#6C5BC9 !important;color:#fff !importan
 body.zn .zn-hpc .zn-hpmore{height:40px;padding:0 14px;border:0;border-radius:999px;background:rgba(31,35,64,.08) !important;color:#1F2340 !important;font:600 14px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer}
 body.zn .zn-hpc .zn-hpused{height:40px;padding:0 6px;border:0;background:none !important;color:#5F5B78 !important;font:600 13px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer}
 body.zn .zn-hpc button:focus-visible,body.zn .zn-hpc a:focus-visible{outline:2px solid #6C5BC9;outline-offset:2px}
+/* ===== Dec 6 calm colour (Claire picked A, Quiet cards): one neutral card style; colour stays only for meaning (overdue, due today, slipped, done) and as a small area dot ===== */
+body.zn #znD2 .znd-card > .znd-h{background:transparent !important;color:#1F2340 !important;border-bottom:1px solid rgba(31,35,64,.08)}
+body.zn #znD2 .znd-card > .znd-h .znd-ht{display:inline-flex;align-items:center;gap:8px}
+body.zn #znD2 .znd-card > .znd-h .znd-ht::before{content:"";width:8px;height:8px;border-radius:99px;flex:none;background:var(--zcd,transparent)}
+body.zn #znD2 .znd-card.znd-plain > .znd-h .znd-ht::before{display:none}
+body.zn #znD2 .znd-lime{--zcd:#8AA61C} body.zn #znD2 .znd-sky{--zcd:#5E9FD6} body.zn #znD2 .znd-peach{--zcd:#E58F5E} body.zn #znD2 .znd-mint{--zcd:#3FA47A}
+body.zn #znD2 .znd-pink{--zcd:#E86FA6} body.zn #znD2 .znd-rainbow{--zcd:#8C7AE6} body.zn #znD2 .znd-violet{--zcd:#8C7AE6} body.zn #znD2 .znd-lilac{--zcd:#8C7AE6}
+body.zn #znD2 .znd-amber{--zcd:#D9922E} body.zn #znD2 .znd-magenta{--zcd:#B45BD6} body.zn #znD2 .znd-coral{--zcd:#D4593A}
+body.zn #znD2 .znd-card.znd-rainbow{box-shadow:0 6px 18px rgba(31,35,64,.06)}
+body.zn #znD2 .zbs .zbs-h{background:transparent !important;color:#1F2340 !important}
+body.zn #znD2 .znd-trk .znd-tt{background:rgba(31,35,64,.045) !important}
+body.zn #znD2 .znd-trk .znd-ttc{display:inline-flex;align-items:center;gap:6px}
+body.zn #znD2 .znd-trk .znd-ttc::before{content:"";width:7px;height:7px;border-radius:99px;flex:none;background:var(--ztd,#8C7AE6)}
+body.zn #znD2 .znd-tsky{--ztd:#5E9FD6} body.zn #znD2 .znd-tmint{--ztd:#3FA47A} body.zn #znD2 .znd-tlil{--ztd:#8C7AE6} body.zn #znD2 .znd-tpeach{--ztd:#E58F5E}
+body.zn #znD2 .znd-trk .znd-ttgo{background:#fff !important}
+body.zn:not(.zn-night) .zn-rx{background:rgba(31,35,64,.045) !important}
+body.zn:not(.zn-night) .zn-readnow{background:rgba(255,255,255,.86) !important;box-shadow:0 6px 18px rgba(31,35,64,.06) !important}
+body.zn:not(.zn-night) #znToday .zn-water{background:rgba(255,255,255,.86) !important}
+body.zn #znD2.znd-night .znd-card > .znd-h{color:#F3EEFF !important;border-bottom-color:rgba(255,255,255,.10)}
+body.zn #znD2.znd-night .znd-card.znd-pink,body.zn #znD2.znd-night .znd-card.znd-amber,body.zn #znD2.znd-night .znd-card.znd-violet,body.zn #znD2.znd-night .znd-card.znd-magenta{background:rgba(255,255,255,.07) !important;border:1px solid rgba(255,255,255,.13) !important}
+body.zn #znD2.znd-night .zbs .zbs-h{color:#F3EEFF !important}
+body.zn #znD2.znd-night .znd-trk .znd-tt{background:rgba(255,255,255,.06) !important;color:#F3EEFF !important}
+body.zn #znD2.znd-night .znd-trk .znd-ttgo{background:rgba(255,255,255,.12) !important;color:#F3EEFF !important}
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
