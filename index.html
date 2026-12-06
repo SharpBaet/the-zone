@@ -3469,11 +3469,21 @@ body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-tc b{font:800 38px/1 'Plu
 body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-ttext{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center}
 body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-ttext > *{grid-column:1}
 body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-ttext .zn-tk{color:rgba(255,255,255,.72);opacity:1;margin:0 0 2px}
-body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-ttext .zn-tt{font:700 15.5px/1.25 'Plus Jakarta Sans',sans-serif;color:#fff;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-ttext .zn-tt{font:700 15.5px/1.25 'Plus Jakarta Sans',sans-serif;color:#fff;margin:0;padding:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-ttext .zn-ts{color:rgba(255,255,255,.72);margin:2px 0 0}
 body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-ttext .zn-tacts{grid-column:2;grid-row:1 / span 4;margin:0;flex-wrap:nowrap}
 body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-ttext .zn-tacts .zn-pill{min-height:40px;padding:0 14px;border:0 !important;background:#FFC9A8 !important;color:#3D2B56 !important;font:700 13px 'Plus Jakarta Sans',sans-serif !important}
 body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-ttext .zn-tacts .zn-pill + .zn-pill{background:rgba(255,255,255,.14) !important;color:#fff !important}
+/* ===== Dec 6 gentle motion (item 5): page and tab switches fade in, buttons give a small press. Off when the phone asks for reduced motion ===== */
+@keyframes znFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes znRiseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.zn-viewin{animation:znFadeIn .22s ease-out both}
+#znToday.zn-tabin > :not(.zn-hero):not(.zn-mast):not(.zn-ztabs){animation:znRiseIn .32s cubic-bezier(.2,.7,.2,1) both}
+#znToday.zn-tabin > :nth-child(5){animation-delay:.04s} #znToday.zn-tabin > :nth-child(6){animation-delay:.08s} #znToday.zn-tabin > :nth-child(n+7){animation-delay:.12s}
+body.zn .zn-ztab{transition:background-color .2s ease,color .2s ease,box-shadow .2s ease}
+body.zn :is(.zn-pill,.zn-btn,.zn-ztab,.zn-chip,.znd-ttgo,.zsky-go,.zsky-gh,.zn-dchip,.tab):not(:disabled){transition:transform .12s ease,background-color .2s ease,color .2s ease}
+body.zn :is(.zn-pill,.zn-btn,.zn-ztab,.zn-chip,.znd-ttgo,.zsky-go,.zsky-gh,.zn-dchip,.tab):not(:disabled):active{transform:scale(.96)}
+@media (prefers-reduced-motion: reduce){ .zn-viewin,#znToday.zn-tabin > *{animation:none !important} body.zn :is(.zn-pill,.zn-btn,.zn-ztab,.zn-chip,.znd-ttgo,.zsky-go,.zsky-gh,.zn-dchip,.tab):active{transform:none} }
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
@@ -6529,7 +6539,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       if(!box.querySelector(":scope > .zn-zbm")){ const zb=znZbMini(); if(zb) box.append(zb); }
       box.querySelectorAll(":scope > .zn-tgrid, :scope > .zn-tgridk").forEach(x=>x.remove()); /* the Also today tiles are replaced by the tabs */
       let bar=box.querySelector(":scope > .zn-ztabs"); if(!bar){ bar=el("div","zn-ztabs"); bar.setAttribute("role","tablist"); bar.setAttribute("aria-label","Today");
-        [["day","Day"],["todo","To do"],["forme","For me"]].forEach(([k,l])=>{ const b=el("button","zn-ztab"); b.type="button"; b.dataset.k=k; b.setAttribute("role","tab"); b.append(el("span",null,l)); b.addEventListener("click",()=>{ ZN_TAB=k; znTodayTabs(); try{ window.scrollTo({top:0}); }catch(e){} }); bar.append(b); });
+        [["day","Day"],["todo","To do"],["forme","For me"]].forEach(([k,l])=>{ const b=el("button","zn-ztab"); b.type="button"; b.dataset.k=k; b.setAttribute("role","tab"); b.append(el("span",null,l)); b.addEventListener("click",()=>{ const ch=ZN_TAB!==k; ZN_TAB=k; znTodayTabs(); if(ch) znMotion(document.getElementById("znToday"),"zn-tabin"); try{ window.scrollTo({top:0}); }catch(e){} }); bar.append(b); });
       }
       { const anc=box.querySelector(":scope > .zn-hero")||box.querySelector(":scope > .zn-mast"); if(anc&&anc.nextElementSibling!==bar) anc.after(bar); else if(!anc&&box.firstElementChild!==bar) box.prepend(bar); } /* the tabs sit right under the Now card, even when a card is moved in later */
       const cnt=znTabCounts(); bar.querySelectorAll(".zn-ztab").forEach(b=>{ const k=b.dataset.k, sel=k===ZN_TAB; b.setAttribute("aria-selected",String(sel)); b.classList.toggle("on",sel); let i=b.querySelector("i"); const n=k==="todo"?cnt.todo:0; if(n){ if(!i){ i=el("i"); b.append(i); } i.textContent=String(n); } else if(i) i.remove(); });
@@ -8682,8 +8692,11 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   const VIEWS=["today","ahead","list","us","alice","you"];
   // Oct 18: Alice's desk lives at the bottom of List (tab bar: Today, Ahead, List, You; Us comes next). Set to false to give her a tab again.
   
+  /* Dec 6 gentle motion (item 5): a short fade when a page or a Today tab changes. Only the switch animates, never a repaint. */
+  function znMotion(n,cls){ if(!n) return; try{ if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches) return; n.classList.remove(cls); void n.offsetWidth; n.classList.add(cls); clearTimeout(n["_"+cls]); n["_"+cls]=setTimeout(()=>n.classList.remove(cls),600); }catch(e){} }
+  window.znMotion=znMotion;
   function show(view){ if(view!=="ahead"&&view!=="alice"&&view!=="list"&&ZNP) ZNP.wk=0; /* Dec 4: leaving Plan puts it back on this week */ if(view==="alice"||view==="list"){ ZN_PLAN.seg=view==="alice"?"waiting":"list"; view="ahead"; } /* Nov 1 (3e): the old List and Alice pages are retired; their homes are Plan → With Alice / All tasks */ if((view==="you"||view==="us")&&typeof znMe==="function"){ setTimeout(()=>{ try{ if(view==="you"){ znMe(); } else { znUs(); znOurShelf(); } }catch(e){ console.error("shelf",e); } },0); } if(view==="ahead"&&typeof znPlanRender==="function"){ setTimeout(()=>{ try{ znPlanRender(); }catch(e){ console.error("plan",e); } },0); }
-  $("#main").classList.toggle("wide",view==="today"&&$("#view-today").classList.contains("spread"));  if(view==="us"){ try{ renderUs(); }catch(e){ console.error("us",e); } } for(const v of VIEWS){ const on=v===view; const n=$("#view-"+v); n.hidden=!on; n.style.display=on?"flex":"none"; $("#tab-"+v).setAttribute("aria-selected",String(on)); } if(view==="today"){ try{ if(typeof znDeskSync==="function") znDeskSync(); }catch(e){} } window.scrollTo({top:0}); }
+  $("#main").classList.toggle("wide",view==="today"&&$("#view-today").classList.contains("spread"));  if(view==="us"){ try{ renderUs(); }catch(e){ console.error("us",e); } } for(const v of VIEWS){ const on=v===view; const n=$("#view-"+v); const was=!n.hidden; n.hidden=!on; n.style.display=on?"flex":"none"; $("#tab-"+v).setAttribute("aria-selected",String(on)); if(on&&!was) znMotion(n,"zn-viewin"); } if(view==="today"){ try{ if(typeof znDeskSync==="function") znDeskSync(); }catch(e){} } window.scrollTo({top:0}); }
   document.querySelectorAll(".tab[data-view]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.view)));
   document.addEventListener("click",e=>{ const g=e.target.closest("[data-goto]"); if(g) show(g.dataset.goto); });
   // ----- Dec 4 (Claire picked A for paging, then Both for past meetings): Plan week paging and past meetings. Both Zones. The wide Plan board
