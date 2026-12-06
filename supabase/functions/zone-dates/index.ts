@@ -3,6 +3,8 @@
 //     -> slots needing ideas (with how many and what to avoid), the idea lines to keep, and how many are needed in total.
 //        full=true (Tue/Thu) refreshes every slot but still keeps ideas she picked; otherwise only gaps get researched
 //        (a night that lost an idea to a thumbs-down, or a newly open evening).
+//     Dec 4 2026 (v8): plan-ahead ideas, 2 weeks to 3 months out. Their kind field is "ahead;<event|place|easy>;<book-by YYYY-MM-DD or ->;<short booking note>".
+//        Only when the caller sends ahead:true (the Make scout, from v8 on). Researched on Tuesdays (or any day none are left), topped up to 4, kept until passed or past, and never counted as a night's ideas.
 //   POST ?part=merge {keep, add} -> kept + new IDEA lines, deduped, split into three Notion-sized chunks
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { "Content-Type": "application/json" } });
 const str = (v: unknown) => (typeof v === "string" ? v : v == null ? "" : String(v));
@@ -40,6 +42,9 @@ async function slots(personal: any[], fam: any[], today: string) {
 }
 const ideaLines = (t: string) => str(t).split(/\n+/).map((l) => l.trim()).filter((l) => /^IDEA\|\d{4}-\d{2}-\d{2}\|/.test(l));
 const field = (l: string, i: number) => (l.split("|")[i] || "").trim();
+const isAhead = (l: string) => /^ahead;/i.test(field(l, 2));
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const AHEAD_N = 4;
 function history(t: string) { const m: Record<string, string> = {}; for (const l of str(t).split(/\n+/)) { const [, title, st] = l.split("|"); if (title && st) m[title.trim().toLowerCase()] = st.trim(); } return m; }
 
 Deno.serve(async (req) => {
@@ -50,7 +55,8 @@ Deno.serve(async (req) => {
     if (part === "scout") {
       const hist = history(body.history); const full = body.full === true || body.full === "true";
       const status = (l: string) => hist[field(l, 3).toLowerCase()] || "";
-      const live = ideaLines(body.ideas).filter((l) => field(l, 1) >= today && status(l) !== "passed");
+      const liveAll = ideaLines(body.ideas).filter((l) => field(l, 1) >= today && status(l) !== "passed");
+      const live = liveAll.filter((l) => !isAhead(l)); const aheadLive = liveAll.filter(isAhead);
       const S = await slots(body.personal, body.fam, today);
       const keep: string[] = []; const research: string[] = []; let need = 0;
       for (const s of S) {
@@ -66,7 +72,19 @@ Deno.serve(async (req) => {
       }
       // ideas for nights that are no longer slots (plans changed) quietly drop off; picked ones stay
       keep.push(...live.filter((l) => status(l) === "picked" && !S.some((s) => s.date === field(l, 1)) && !keep.includes(l)));
-      return json({ mode: full ? "full refresh" : "refill", need, research_text: research.join("\n") || "none", keep_text: keep.join("\n"), slots: S.length });
+      // plan-ahead ideas: every one not passed or past stays; on Tuesdays (or when none are left) top up to AHEAD_N
+      keep.push(...aheadLive);
+      const dow = new Date(today + "T12:00:00Z").getUTCDay(); let ahead = 0;
+      if ((dow === 2 || !aheadLive.length) && aheadLive.length < AHEAD_N && (body.ahead === true || body.ahead === "true")) {
+        ahead = AHEAD_N - aheadLive.length; need += ahead;
+        const from = addD(today, 14), to = addD(today, 90);
+        const covered = [...new Set(aheadLive.map((l) => MON[Number(field(l, 1).slice(5, 7)) - 1]))];
+        const passedA = ideaLines(body.ideas).filter((l) => isAhead(l) && status(l) === "passed").map((l) => field(l, 3));
+        const showingA = aheadLive.map((l) => `${field(l, 3)} (${field(l, 1)})`);
+        const months: string[] = []; { const d = new Date(from.slice(0, 8) + "01T12:00:00Z"); while (d.toISOString().slice(0, 10) <= to && months.length < 5) { months.push(MON[d.getUTCMonth()]); d.setUTCMonth(d.getUTCMonth() + 1); } }
+        research.push(`PLAN AHEAD · ${from} to ${to} · NEED ${ahead} plan-ahead idea${ahead === 1 ? "" : "s"} spread across ${months.join(", ")}${covered.length ? ` (${covered.join(", ")} already ${covered.length === 1 ? "has" : "have"} one, so favor the other months)` : ""}${showingA.length ? `; already showing ${showingA.join(", ")}` : ""}${passedA.length ? `; they passed on ${passedA.join(", ")}, so go a different direction` : ""}`);
+      }
+      return json({ mode: full ? "full refresh" : "refill", need, ahead, research_text: research.join("\n") || "none", keep_text: keep.join("\n"), slots: S.length });
     }
     if (part === "merge") {
       const add = ideaLines(body.add); const seen = new Set<string>(); const all: string[] = [];
