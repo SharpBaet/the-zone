@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-05.6"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
+<meta name="zone-build" content="2026-12-05.7"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&display=swap" rel="stylesheet">
@@ -6002,7 +6002,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     // Queued: the real queue entry when it is waiting, plus approved run steps the watcher hasn't queued yet
     const queued=[]; const running=[];
     if(E&&!E.taken_at){ const t=taskOf(E); const auto=chip&&chip.cls==="on"; queued.push([t,`In the queue since ${zbTime(E.queued_at)}. ${auto?`The ${zbNext()} run takes it.`:"Autopilot isn't on, so it waits here."}`]); }
-    done.forEach(it=>{ const b=ZB_BODY[it.id]; const hasN=!!(b&&b.notes&&b.notes.trim()); if(!(b&&b.step&&!b.run&&!b.closed&&(b.type==="pick"?hasN:!hasN))) return; // Dec 5: a ticked pick carries its answer under Notes, so it counts as approved (was hidden) if(E&&zbId(E.task)===zbId(it.id)) return;
+    done.forEach(it=>{ const b=ZB_BODY[it.id]; const hasN=!!(b&&b.notes&&b.notes.trim()); if(!(b&&b.step&&!b.run&&!b.closed&&(b.type==="pick"?hasN:!hasN))) return; /* Dec 5: a ticked pick carries its answer under Notes, so it counts as approved (was hidden) */ if(E&&zbId(E.task)===zbId(it.id)) return;
       const fired=S&&S.fired&&(S.fired[zbId(it.id)]||S.fired[it.id]); const st=zbStall(it,open);
       if(fired){ if(st&&zbMins(fired.at)<3*24*60) running.push([it,`A run took this (${zbTime(fired.at)}) and stopped before changing anything. What to do is in “${st.name}” under Your turn.`,"stop"]); return; } // already queued once and used up
       if(S){ queued.push([it,`Approved ${zbDay(it.doneOn)}. The watcher checks every 5 minutes and puts it in the queue.`]); return; }
