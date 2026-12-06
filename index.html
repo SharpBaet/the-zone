@@ -3442,7 +3442,8 @@ body.zn #znD2 .znd-amber{--zcd:#D9922E} body.zn #znD2 .znd-magenta{--zcd:#B45BD6
 body.zn #znD2 .znd-card.znd-rainbow{box-shadow:0 6px 18px rgba(31,35,64,.06)}
 body.zn #znD2 .zbs .zbs-h{background:transparent !important;color:#1F2340 !important}
 body.zn #znD2 .znd-trk .znd-tt{background:rgba(31,35,64,.045) !important}
-body.zn #znD2 .znd-trk .znd-ttc{display:inline-flex;align-items:center;gap:6px}
+body.zn #znD2 .znd-trk .znd-ttc{display:flex;align-items:center;justify-content:flex-start;gap:6px}
+body.zn #znD2 .znd-trk .znd-ttc .znd-ttfix{margin-left:auto}
 body.zn #znD2 .znd-trk .znd-ttc::before{content:"";width:7px;height:7px;border-radius:99px;flex:none;background:var(--ztd,#8C7AE6)}
 body.zn #znD2 .znd-tsky{--ztd:#5E9FD6} body.zn #znD2 .znd-tmint{--ztd:#3FA47A} body.zn #znD2 .znd-tlil{--ztd:#8C7AE6} body.zn #znD2 .znd-tpeach{--ztd:#E58F5E}
 body.zn #znD2 .znd-trk .znd-ttgo{background:#fff !important}
@@ -3454,6 +3455,25 @@ body.zn #znD2.znd-night .znd-card.znd-pink,body.zn #znD2.znd-night .znd-card.znd
 body.zn #znD2.znd-night .zbs .zbs-h{color:#F3EEFF !important}
 body.zn #znD2.znd-night .znd-trk .znd-tt{background:rgba(255,255,255,.06) !important;color:#F3EEFF !important}
 body.zn #znD2.znd-night .znd-trk .znd-ttgo{background:rgba(255,255,255,.12) !important;color:#F3EEFF !important}
+/* ===== Dec 6 phone header B (Claire picked B, plum and peach): no big "Today" title, a slim date line, and the Now block as one plum strip ===== */
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-mast{display:none !important}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero{background:none !important;background-image:none !important;border:0 !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;padding:2px 2px 0 !important;overflow:visible}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-hrow{align-items:center}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-date{font-size:26px;line-height:1.1}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-hrow .zn-pill{background:none !important;box-shadow:none !important;border:0 !important;padding:0 !important;min-height:0 !important;font:600 12.5px 'Plus Jakarta Sans',sans-serif !important;color:#5F5B78 !important}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-timer{grid-template-columns:44px minmax(0,1fr);gap:12px;margin:12px 0 0;padding:12px 14px;border-radius:22px;background:#3D2B56;color:#fff;box-shadow:0 8px 22px rgba(61,43,86,.22)}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-tring{zoom:.33;color:#fff;--ring:conic-gradient(#FFC9A8,#FFC9A8)}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-ttrack{background:transparent;box-shadow:inset 0 0 0 11px rgba(255,255,255,.18)}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-tcap,body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-tknob,body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-tc small{display:none}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-tc b{font:800 38px/1 'Plus Jakarta Sans',sans-serif}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-ttext{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-ttext > *{grid-column:1}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-ttext .zn-tk{color:rgba(255,255,255,.72);opacity:1;margin:0 0 2px}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-ttext .zn-tt{font:700 15.5px/1.25 'Plus Jakarta Sans',sans-serif;color:#fff;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-ttext .zn-ts{color:rgba(255,255,255,.72);margin:2px 0 0}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-ttext .zn-tacts{grid-column:2;grid-row:1 / span 4;margin:0;flex-wrap:nowrap}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-ttext .zn-tacts .zn-pill{min-height:40px;padding:0 14px;border:0 !important;background:#FFC9A8 !important;color:#3D2B56 !important;font:700 13px 'Plus Jakarta Sans',sans-serif !important}
+body.zn:not(.zn-night) #znToday.zn-tabs > .zn-hero .zn-ttext .zn-tacts .zn-pill + .zn-pill{background:rgba(255,255,255,.14) !important;color:#fff !important}
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
