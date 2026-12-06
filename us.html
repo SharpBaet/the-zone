@@ -100,6 +100,39 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;-webkit-user-sele
 #night .clock{text-shadow:0 4px 24px rgba(14,17,38,.8)}
 #night .np span{background:rgba(14,17,38,.82);border:2px solid rgba(255,226,122,.5);border-radius:6px;font-family:Kalam,'Plus Jakarta Sans',sans-serif;text-transform:uppercase}
 #stage.late #night{background:#0e1126}
+/* Us today with the cast (Dec 6). Variants for Claire's pick: ud-a navy panel, ud-b comic strip grid, ud-c caption boxes */
+.lane>span{width:206px;display:flex;align-items:center;gap:12px}
+.lane>span em{font-style:normal}
+.axis{margin-left:226px}
+.hd{width:52px;height:52px;flex:none;border-radius:50%;border:3px solid #1f2340;background:#fff center/cover no-repeat;display:block;box-sizing:border-box}
+.hd.two{position:relative;border:0;background:none;width:70px}
+.hd.two i{position:absolute;top:4px;width:44px;height:44px;border-radius:50%;border:3px solid #1f2340;background:#fff center/cover no-repeat;box-sizing:border-box}
+.hd.two i:first-child{left:0}.hd.two i:last-child{left:26px}
+.lane>span:has(.two){gap:4px}
+/* A: navy panel like the spotlight */
+#stage.ud-a .lanes{background:#1f2340;color:#fbf6ec}
+#stage.ud-a .axis{color:rgba(251,246,236,.75)}
+#stage.ud-a .lane>span em{color:#fbf6ec}
+#stage.ud-a .hd,#stage.ud-a .hd.two i{border-color:#ffe27a}
+#stage.ud-a .track{background:rgba(251,246,236,.1);box-shadow:inset 0 0 0 2px rgba(251,246,236,.25)}
+#stage.ud-a .blk{box-shadow:inset 0 0 0 2px #1f2340}
+#stage.ud-a .now{background:#ffe27a}
+#stage.ud-a #lsub{color:#d6ec63!important}
+/* B: comic strip grid, one panel per two hours */
+#stage.ud-b .lanes{gap:0}
+#stage.ud-b .lane{gap:20px}
+#stage.ud-b .track{height:62px;border-radius:0;box-shadow:none;border:3px solid #1f2340;border-top-width:0;background:repeating-linear-gradient(90deg,transparent 0 calc(14.2857% - 3px),#1f2340 calc(14.2857% - 3px) 14.2857%),radial-gradient(rgba(31,35,64,.13) 1.2px,transparent 1.7px) 0 0/10px 10px,#fff}
+#stage.ud-b .lane:nth-of-type(1) .track{border-top-width:3px}
+#stage.ud-b .lane:nth-of-type(2) .track{background-color:#fff4ec}
+#stage.ud-b .blk{top:9px;bottom:9px;border-radius:6px;line-height:38px;box-shadow:inset 0 0 0 2px #1f2340,3px 3px 0 #1f2340}
+#stage.ud-b .now{top:0;bottom:0}
+#stage.ud-b .lane>span em{font:700 26px Kalam,'Plus Jakarta Sans',sans-serif;text-transform:uppercase}
+#stage.ud-b .axis{font:700 22px Kalam,'Plus Jakarta Sans',sans-serif;text-transform:uppercase;color:#1f2340}
+/* C: caption boxes and halftone tracks */
+#stage.ud-c .lane>span em{background:#e6dcff;color:#1f2340;border:3px solid #1f2340;padding:3px 10px 1px;font:700 22px Kalam,'Plus Jakarta Sans',sans-serif;text-transform:uppercase}
+#stage.ud-c .track{background:radial-gradient(rgba(31,35,64,.2) 1.4px,transparent 1.9px) 0 0/11px 11px,#fff}
+#stage.ud-c .blk{font-family:Kalam,'Plus Jakarta Sans',sans-serif;text-transform:uppercase;font-size:20px;box-shadow:inset 0 0 0 2px #1f2340}
+#stage.ud-c .axis{font:700 21px Kalam,'Plus Jakarta Sans',sans-serif;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -118,9 +151,9 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;-webkit-user-sele
         <span class="tag">01 Us today</span>
         <div class="lhd"><b>Us today</b><span id="lsub" style="font:700 20px 'Plus Jakarta Sans';color:#5f5b78"></span></div>
         <div class="axis" id="axis"></div>
-        <div class="lane"><span style="color:#6c5bc9">Claire</span><div class="track" id="lc"></div></div>
-        <div class="lane"><span style="color:#a63a20">Victoria</span><div class="track" id="lv"></div></div>
-        <div class="lane"><span style="color:#b0244f">Together</span><div class="track" id="lt"></div></div>
+        <div class="lane"><span style="color:#6c5bc9"><i class="hd" style="background-image:url(art/us/cast/claire.jpg)"></i><em>Claire</em></span><div class="track" id="lc"></div></div>
+        <div class="lane"><span style="color:#a63a20"><i class="hd" style="background-image:url(art/us/cast/victoria.jpg)"></i><em>Victoria</em></span><div class="track" id="lv"></div></div>
+        <div class="lane"><span style="color:#b0244f"><i class="hd two"><i style="background-image:url(art/us/cast/claire.jpg)"></i><i style="background-image:url(art/us/cast/victoria.jpg)"></i></i><em>Together</em></span><div class="track" id="lt"></div></div>
       </div>
       <div class="spot" id="spot"></div>
       <div class="tiles">
@@ -150,6 +183,7 @@ let GUEST=Q.get("guest")==="1"||(()=>{try{return localStorage.getItem("us-guest"
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let D=null, spotI=0, lastOk=0;
+document.getElementById("stage").classList.add("ud-"+(/^[abc]$/.test(Q.get("ud")||"")?Q.get("ud"):"b"));
 
 // time, in Central (or the faked ?at=HH:MM)
 function nowCT(){ const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hourCycle:"h23",weekday:"long",month:"long",day:"numeric",year:"numeric"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
