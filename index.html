@@ -3674,6 +3674,16 @@ body.zn-ink.zn-night:not(#zn-x):not(#zn-y) :is(.zn-wsd,.znb-ico,.znb-pill){borde
 body.zn-ink.zn-night:not(#zn-x):not(#zn-y) .zn-wsd.today{background-color:#e6dcff !important;color:#1f2340 !important}
 body.zn-ink.zn-night:not(#zn-x):not(#zn-y) .znb-seg{background:transparent !important}
 body.zn-ink.zn-night:not(#zn-x):not(#zn-y) .znb-segb.on{background:#e6dcff !important;color:#1f2340 !important;border:2px solid #05060f !important}
+/* ===== Dec 7 captions A (both Zones, day and night): "Same ___" caption boxes on Plan/Us/Me headers, empty and late states; numbered tags on every tab ===== */
+body.zn-ink:not(#zn-x):not(#zn-y) main{counter-reset:znink}
+body.zn-ink:not(#zn-x):not(#zn-y) :is(.znd-card,.zn-card):not(:is(.znd-card,.zn-card) *):has(> :is(.znd-h,.zn-h) > :is(.znd-ht,.zn-ht)){counter-increment:znink}
+body.zn-ink:not(#zn-x):not(#zn-y) :is(.znd-card,.zn-card):not(:is(.znd-card,.zn-card) *) > :is(.znd-h,.zn-h) > :is(.znd-ht,.zn-ht)::before{content:counter(znink,decimal-leading-zero) !important;display:inline !important;width:auto !important;height:auto !important;background:none !important;border-radius:0 !important;color:#c99a2e;margin-right:7px}
+body.zn-ink .zn-cap{font:700 14px/1.25 'Kalam',cursive !important;text-transform:uppercase;letter-spacing:.03em;color:#1f2340 !important;background:#e6dcff;border:2.5px solid #1f2340;padding:2px 10px;box-shadow:3px 3px 0 #1f2340}
+body.zn-ink.zn-night .zn-cap{border-color:#05060f;box-shadow:3px 3px 0 #05060f}
+body.zn-ink:not(#zn-x):not(#zn-y) .zn-card.zn-mast.zn-capm{position:relative;margin-bottom:26px !important}
+body.zn-ink .zn-cap.zn-capm-b{position:absolute;left:16px;bottom:-16px;z-index:3;white-space:nowrap;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
+body.zn-ink .zn-cap.zn-cape{display:inline-block;margin:4px 0 6px}
+body:not(.zn-ink) .zn-cap{display:none}
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
@@ -9823,5 +9833,16 @@ if("serviceWorker" in navigator && !(window.claude&&typeof window.claude.use==="
   setInterval(()=>check(false),30*60*1000); setTimeout(()=>check(false),20000);
 })();
 </script>
+<script>/* Dec 7 captions A: "Same ___" caption boxes (both Zones). Adds a caption to the Plan, Us and Me headers, to empty states and to the late-brief header while the ink skin is on. */
+(function(){var MAST={Plan:"Same week, new shape.",Us:"Same us, new week.",Me:"Same me, one day at a time."},LATE="Same desk, late paper.";
+var EMP=[[/brief hasn.t landed/i,"Same porch, paper's late."],[/waiting on anyone/i,"Same inbox, nobody waiting."],[/ideas for the coming nights/i,"Same couch, open nights."],[/Nothing planned yet/i,"Same calendar, blank page."],[/Nothing (was )?picked/i,"Same desk, clear slate."],[/^No meetings on/i,"Same day, no meetings."],[/Every pick is done|^Done today/i,"Same list, all done."],[/Send the first thing/i,"Same mailbox, quiet day."],[/start a book/i,"Same shelf, next book."],[/^Nothing logged/i,"Same day, fresh page."],[/Nothing else on the clock/i,"Same sky, open evening."],[/^Nothing (here|captured|on this day|with a date)/i,"Same page, nothing yet."]];
+function cap(t,c){var s=document.createElement("span");s.className="zn-cap "+c;s.textContent=t;s.setAttribute("aria-hidden","true");return s;}
+function run(){if(!document.body.classList.contains("zn-ink"))return;
+document.querySelectorAll(".zn-mast").forEach(function(m){if(m.querySelector(".zn-cap"))return;var t=((m.querySelector(".zn-mt")||{}).textContent||"").trim();var c=MAST[t];if(!c)return;m.classList.add("zn-capm");m.append(cap(c,"zn-capm-b"));});
+document.querySelectorAll(".zn-empty,.znd-empty").forEach(function(e){var p=e.previousElementSibling;if(p&&p.classList.contains("zn-cap"))return;var x=e.textContent.trim();if(/^Zone build /.test(x))return;for(var i=0;i<EMP.length;i++){if(EMP[i][0].test(x)){e.before(cap(EMP[i][1],"zn-cape"));break;}}});
+document.querySelectorAll(".zn-evt,h1,h2,h3").forEach(function(h){if(!/brief is late/i.test(h.textContent))return;var n=h.nextElementSibling;if(n&&n.classList.contains("zn-cap"))return;h.after(cap(LATE,"zn-cape"));});}
+var tm;function soon(){clearTimeout(tm);tm=setTimeout(run,80);}
+function go(){run();new MutationObserver(soon).observe(document.body,{childList:true,subtree:true});}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script>
 </body>
 </html>
