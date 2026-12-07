@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-06.9"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
+<meta name="zone-build" content="2026-12-06.10"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&display=swap" rel="stylesheet">
@@ -8913,12 +8913,12 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   /* Dec 6 gentle motion (item 5): a short fade when a page or a Today tab changes. Only the switch animates, never a repaint. */
   function znMotion(n,cls){ if(!n) return; try{ if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches) return; n.classList.remove(cls); void n.offsetWidth; n.classList.add(cls); clearTimeout(n["_"+cls]); n["_"+cls]=setTimeout(()=>n.classList.remove(cls),600); }catch(e){} }
   window.znMotion=znMotion;
-  /* Dec 6 comic art (both Zones; Victoria gets Birdie where Claire's own character would be, until she has her own drawings). Same design, art added: the comic sky behind the page (day and night),
+  /* Dec 6 comic art (both Zones, each person's own drawings). Same design, art added: the comic sky behind the page (day and night),
      a character in the Now card and the phone Now strip that matches what is on (work, Birdie, together, open time, night), Birdie in her tile,
      Birdie asleep in empty cards, an ink check when Zone build is clear, an ink moon in the night dial. Images live in art/zone/. */
   const ZN_ART="art/zone/";
   const ZN_ART_PICKS={claire:{work:"claire-laptop",task:"claire-laptop",birdie:"birdie-leash",us:"highfive",me:"claire-cheer",meet:"claire-cheer",open:"claire-coffee",clear:"claire-cheer",night:"claire-asleep"},
-    victoria:{work:"birdie-tilt",task:"birdie-tilt",birdie:"birdie-leash",us:"highfive",me:"birdie-run",meet:"birdie-tilt",open:"birdie-run",clear:"birdie-run",night:"birdie-sleep"}};
+    victoria:{work:"victoria-laptop",task:"victoria-laptop",birdie:"birdie-leash",us:"highfive",me:"victoria-cheer",meet:"victoria-cheer",open:"victoria-coffee",clear:"victoria-cheer",night:"victoria-asleep"}};
   function znArtKey(k,work){ return k==="birdie"?"birdie":k==="us"?"us":(k==="focus"||k==="work"||work)?"work":"me"; }
   function znArtImg(cls,name){ const i=new Image(); i.className="zn-art "+cls; i.alt=""; i.setAttribute("aria-hidden","true"); i.decoding="async"; i.draggable=false; i.dataset.n=name; i.src=ZN_ART+name+".webp"; return i; }
   function znArtPut(host,cls,name,first){ if(!host) return; let i=host.querySelector(":scope > img."+cls); if(i&&i.dataset.n===name) return; if(i) i.remove(); i=znArtImg(cls,name); if(first) host.prepend(i); else host.append(i); }
