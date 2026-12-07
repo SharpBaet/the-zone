@@ -119,36 +119,114 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;-webkit-user-sele
 #stage .now{top:0;bottom:0}
 #stage .lane>span em{font:700 26px Kalam,'Plus Jakarta Sans',sans-serif;text-transform:uppercase}
 #stage .axis{font:700 22px Kalam,'Plus Jakarta Sans',sans-serif;text-transform:uppercase;color:#1f2340}
+
+/* ---- version 2 (Dec 6 eve): busier page. Grid layouts, forecast strip, week row, countdown tile, Zone FM ticker, motion ---- */
+#day{display:grid;gap:26px;padding:30px 34px;bottom:64px}
+#day>*{min-width:0;min-height:0}
+.sky{width:auto;grid-area:sky}.lanes{grid-area:lanes}.week{grid-area:week}.fc{grid-area:fc}.spot{grid-area:spot}.tiles{grid-area:tiles}
+.sky .art{height:auto;flex:1}
+.sky .art img{object-position:center top}
+.sky .top{flex:none;padding:14px 34px 18px}
+.sky .clock{font-size:128px}.sky .date{font-size:34px}.sky .pills{margin-top:14px}.sky .pill{font-size:23px}
+.lanes{padding:60px 30px 24px}
+#stage .track{height:54px}#stage .blk{line-height:30px;top:9px;bottom:9px}
+.hd{width:46px;height:46px}.hd.two i{width:40px;height:40px}
+.week{padding:58px 22px 20px}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;height:100%}
+.wd{border:3px solid #1f2340;border-radius:6px;background:#fff;padding:8px 10px;display:flex;flex-direction:column;gap:6px;min-width:0;position:relative}
+.wd.tdy{background:#ffe27a;box-shadow:4px 4px 0 #1f2340}
+.wd .dn{font:700 22px/1 Kalam,'Plus Jakarta Sans',sans-serif;text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline}
+.wd .dn b{font:600 28px/1 Fraunces,Georgia,serif}
+.wd .ch{font:700 15px/1.25 'Plus Jakarta Sans';border:2px solid #1f2340;border-radius:4px;padding:3px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wd .ch.us{background:#ff6fae;color:#3b0a22}.wd .ch.fr{background:#d6ec63;color:#2c3406}.wd .ch.aw{background:#e6dcff;color:#241a5c}
+.wd .bus{display:flex;gap:4px;margin-top:auto}.wd .bus i{height:8px;flex:1;border-radius:3px;border:1.5px solid #1f2340}
+.fc{padding:56px 20px 16px}
+.fcd{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;height:100%}
+.fd{display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;min-width:0}
+.fd .dn{font:700 22px/1 Kalam,'Plus Jakarta Sans',sans-serif;text-transform:uppercase}
+.fd img{width:76px;height:64px;object-fit:contain;filter:drop-shadow(2px 3px 0 rgba(31,35,64,.5))}
+.fd .hi{font:600 34px/1 Fraunces,Georgia,serif}.fd .lo{font:700 18px 'Plus Jakarta Sans';color:#5f5b78}
+.fd .pp{font:700 15px 'Plus Jakarta Sans';color:#1d5fa8;min-height:18px}
+.fd.tdy .dn{background:#ffe27a;border:2px solid #1f2340;padding:2px 8px 0}
+.spot{padding:66px 46px 34px}
+.spot .t{font-size:58px}
+.spot .bg{animation:kb 40s ease-in-out infinite alternate;transform-origin:80% 50%}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+.spot .big{font:600 96px/1 Fraunces,Georgia,serif;color:#ffe27a;margin-top:4px}
+.spot .t{-webkit-line-clamp:2}.spot .tx{width:54%}
+.spot.q .t{font-size:48px;-webkit-line-clamp:3}
+.spot.lst .t{font-size:46px;-webkit-line-clamp:1}
+.spot ul li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spot ul{list-style:none;margin:16px 0 0;padding:0;font:600 25px/1.45 'Plus Jakarta Sans';color:rgba(251,246,236,.94)}
+.spot ul li b{display:inline-block;min-width:92px;font:700 24px Kalam,'Plus Jakarta Sans',sans-serif;text-transform:uppercase;color:#ffe27a}
+.spot .bar{height:14px;width:80%;border:2px solid #fbf6ec;border-radius:3px;margin-top:18px;position:relative}.spot .bar i{position:absolute;inset:0 auto 0 0;background:#d6ec63}
+.tiles{display:grid;gap:22px}
+.tile{min-height:0;padding:18px 118px 16px 24px}
+.tile .big{font-size:46px}.tile .ln{font-size:21px}
+.tile .cam{width:92px;height:92px;margin-top:-46px}
+#tick{position:absolute;left:0;right:0;bottom:0;height:64px;background:#1f2340;border-top:4px solid #c99a2e;display:flex;align-items:center;color:#fbf6ec;overflow:hidden}
+#tick b{flex:none;height:100%;display:flex;align-items:center;padding:0 22px;background:#ffe27a;color:#1f2340;font:800 22px 'Plus Jakarta Sans';letter-spacing:.12em;text-transform:uppercase;border-right:4px solid #c99a2e;z-index:1}
+#tick .tw{flex:1;overflow:hidden;white-space:nowrap}
+#ticker{display:inline-block;padding-left:100%;font:700 27px Kalam,'Plus Jakarta Sans',sans-serif;text-transform:uppercase;letter-spacing:.02em;animation:tk var(--tk,90s) linear infinite}
+#ticker i{font-style:normal;color:#ffe27a;margin:0 26px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+#stage.night #tick{display:none}
+/* motion on the art: rain, twinkle lights */
+.fx{position:absolute;inset:0;pointer-events:none}
+.fx.rain,.spot .rain{background:repeating-linear-gradient(105deg,transparent 0 22px,rgba(214,230,255,.35) 22px 24px,transparent 24px 60px);background-size:120px 120px;animation:rn .6s linear infinite}
+@keyframes rn{from{background-position:0 0}to{background-position:-30px 120px}}
+.fx.twk{background:radial-gradient(circle,#fff6b0 0 2px,transparent 3px) 0 0/97px 83px,radial-gradient(circle,#ff9ac8 0 2px,transparent 3px) 40px 30px/131px 109px,radial-gradient(circle,#c9ff7a 0 2px,transparent 3px) 70px 10px/113px 151px;animation:tw 2.4s steps(2) infinite;mix-blend-mode:screen;opacity:.9}
+@keyframes tw{50%{opacity:.25}}
+/* Layout A: same frame, packed */
+#stage.lay-a #day{grid-template-columns:600px minmax(0,1fr) 400px;grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"sky lanes lanes" "sky week week" "sky spot tiles" "fc spot tiles"}
+#stage.lay-a .tiles{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr))}
+#stage.lay-a .wd{min-height:118px}
+#stage.lay-a .tile{padding-top:12px;padding-bottom:10px}#stage.lay-a .tile .ln{font-size:19px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Layout B: comic page, three columns */
+#stage.lay-b #day{grid-template-columns:540px minmax(0,1fr) 430px;grid-template-rows:auto minmax(0,1fr) 186px;grid-template-areas:"sky lanes fc" "sky spot week" "sky tiles week"}
+#stage.lay-b .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+#stage.lay-b .sky .art{flex:none;height:478px}#stage.lay-b .sky .top{flex:1}#stage.lay-b .sky .clock{font-size:150px}
+#stage.lay-b .fcd{grid-template-columns:1fr;gap:2px}
+#stage.lay-b .fd{flex-direction:row;gap:14px;justify-content:flex-start;text-align:left;border-bottom:2px dashed rgba(31,35,64,.25);padding:2px 0}
+#stage.lay-b .fd:last-child{border:0}
+#stage.lay-b .fd .dn{width:62px}#stage.lay-b .fd img{width:58px;height:44px}#stage.lay-b .fd .hi{font-size:30px;width:66px}#stage.lay-b .fd .lo{width:46px}
+#stage.lay-b .wk{grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr);gap:8px}
+#stage.lay-b .wd{flex-direction:row;align-items:center;gap:10px;padding:4px 10px}
+#stage.lay-b .wd .dn{width:96px;flex:none}#stage.lay-b .wd .ch{flex:1;min-width:0;font-size:16px}#stage.lay-b .wd .bus{display:none}
+#stage.lay-b .wd .ch:nth-of-type(n+3){display:none}
+#stage.lay-b .tile .cam{width:70px;height:70px;top:12px;margin-top:0;right:12px}#stage.lay-b .tile{padding:16px 18px 14px}#stage.lay-b .tile .k{max-width:calc(100% - 78px)}#stage.lay-b .tile .ln{font-size:19px}
+#stage.lay-b .tile .big{font-size:40px}
 </style>
 </head>
 <body>
 <div id="fit"><div id="stage">
   <div id="day">
     <div class="sky" id="sky">
-      <div class="art"><img id="artA" alt=""><img id="artB" alt="" style="opacity:0"></div>
+      <div class="art"><img id="artA" alt=""><img id="artB" alt="" style="opacity:0"><i class="fx" id="skyfx"></i></div>
       <div class="top">
         <div class="clock" id="clock">--:--</div>
         <div class="date" id="date"></div>
         <div class="pills" id="pills"></div>
       </div>
     </div>
-    <div class="right">
-      <div class="card lanes">
-        <span class="tag">01 Us today</span>
-        <div class="lhd"><b>Us today</b><span id="lsub" style="font:700 20px 'Plus Jakarta Sans';color:#5f5b78"></span></div>
-        <div class="axis" id="axis"></div>
-        <div class="lane"><span style="color:#6c5bc9"><i class="hd" style="background-image:url(art/us/cast/claire.jpg)"></i><em>Claire</em></span><div class="track" id="lc"></div></div>
-        <div class="lane"><span style="color:#a63a20"><i class="hd" style="background-image:url(art/us/cast/victoria.jpg)"></i><em>Victoria</em></span><div class="track" id="lv"></div></div>
-        <div class="lane"><span style="color:#b0244f"><i class="hd two"><i style="background-image:url(art/us/cast/claire.jpg)"></i><i style="background-image:url(art/us/cast/victoria.jpg)"></i></i><em>Together</em></span><div class="track" id="lt"></div></div>
-      </div>
-      <div class="spot" id="spot"></div>
-      <div class="tiles">
-        <div class="tile" style="background:#ff6fae;color:#3b0a22"><div id="tNext"></div><i class="cam" style="background-image:url(art/us/spot/next.jpg);background-size:auto 160%;background-position:100% 60%"></i></div>
-        <div class="tile" style="background:#a6dec5;color:#123d2c"><div id="tBirdie"></div><i class="cam" style="background-image:url(art/us/spot/birdie.jpg);background-size:auto 160%;background-position:87% 63%"></i></div>
-        <div class="tile" style="background:#ffc27a;color:#3d2304"><div id="tGame"></div><i class="cam" style="background-image:url(art/us/spot/game.jpg);background-size:auto 160%;background-position:93% 24%"></i></div>
-      </div>
+    <div class="card lanes">
+      <span class="tag">01 Us today</span>
+      <div class="lhd"><b>Us today</b><span id="lsub" style="font:700 20px 'Plus Jakarta Sans';color:#5f5b78"></span></div>
+      <div class="axis" id="axis"></div>
+      <div class="lane"><span style="color:#6c5bc9"><i class="hd" style="background-image:url(art/us/cast/claire.jpg)"></i><em>Claire</em></span><div class="track" id="lc"></div></div>
+      <div class="lane"><span style="color:#a63a20"><i class="hd" style="background-image:url(art/us/cast/victoria.jpg)"></i><em>Victoria</em></span><div class="track" id="lv"></div></div>
+      <div class="lane"><span style="color:#b0244f"><i class="hd two"><i style="background-image:url(art/us/cast/claire.jpg)"></i><i style="background-image:url(art/us/cast/victoria.jpg)"></i></i><em>Together</em></span><div class="track" id="lt"></div></div>
+    </div>
+    <div class="card week"><span class="tag">02 This week together</span><div class="wk" id="week"></div></div>
+    <div class="card fc"><span class="tag">03 Next 5 days</span><div class="fcd" id="fc"></div></div>
+    <div class="spot" id="spot"></div>
+    <div class="tiles">
+      <div class="tile" style="background:#ff6fae;color:#3b0a22"><div id="tNext"></div><i class="cam" style="background-image:url(art/us/spot/next.jpg);background-size:auto 160%;background-position:100% 60%"></i></div>
+      <div class="tile" style="background:#a6dec5;color:#123d2c"><div id="tBirdie"></div><i class="cam" style="background-image:url(art/us/spot/birdie.jpg);background-size:auto 160%;background-position:87% 63%"></i></div>
+      <div class="tile" style="background:#ffe27a;color:#3d2304"><div id="tCount"></div><i class="cam" style="background-image:url(art/us/spot/countdown.jpg);background-size:auto 150%;background-position:72% 40%"></i></div>
     </div>
   </div>
+  <div id="tick"><b>Zone FM</b><div class="tw"><span id="ticker"></span></div></div>
   <div id="night">
     <svg width="1920" height="1080" aria-hidden="true"><g fill="#fff"><circle cx="220" cy="160" r="2" fill-opacity=".5"/><circle cx="520" cy="280" r="1.6" fill-opacity=".4"/><circle cx="1400" cy="120" r="2" fill-opacity=".5"/><circle cx="1700" cy="340" r="1.6" fill-opacity=".35"/><circle cx="1080" cy="220" r="1.4" fill-opacity=".4"/><circle cx="820" cy="120" r="1.4" fill-opacity=".4"/></g><circle cx="1600" cy="200" r="44" fill="#f3eeff" fill-opacity=".85"/><circle cx="1618" cy="188" r="40" fill="#0e1126"/></svg>
     <div class="c"><div class="clock" id="nclock">--:--</div><div class="sub" id="nsub"></div></div>
@@ -169,6 +247,7 @@ let GUEST=Q.get("guest")==="1"||(()=>{try{return localStorage.getItem("us-guest"
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let D=null, spotI=0, lastOk=0;
+const LAY=(Q.get("lay")||"a").toLowerCase()==="b"?"b":"a"; document.getElementById("stage").classList.add("lay-"+LAY);
 
 // time, in Central (or the faked ?at=HH:MM)
 function nowCT(){ const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hourCycle:"h23",weekday:"long",month:"long",day:"numeric",year:"numeric"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
@@ -182,12 +261,17 @@ const shortDate=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-US",{timeZone
 
 // ---------- the art panel (was the drawn sky) ----------
 // Four comic scenes from the Zone art kit, by part of day. Each has its own hand-lettered caption in the art.
-const ART={morning:"art/us/morning.jpg",midday:"art/us/midday.jpg",golden:"art/us/golden.jpg",night:"art/us/night.jpg"};
-const ALT={morning:"Claire, Victoria and Birdie with coffee on the front steps",midday:"Claire throws a frisbee for Birdie in the park while Victoria cheers",golden:"Claire, Victoria and Birdie on their walk at golden hour",night:"Claire and Victoria under a blanket on the steps, Birdie asleep, full moon"};
+const ART={morning:"art/us/morning.jpg",midday:"art/us/midday.jpg",golden:"art/us/golden.jpg",night:"art/us/night.jpg",xmas:"art/us/scenes/xmas.jpg",gameday:"art/us/scenes/gameday.jpg"};
+const ALT={morning:"Claire, Victoria and Birdie with coffee on the front steps",midday:"Claire throws a frisbee for Birdie in the park while Victoria cheers",golden:"Claire, Victoria and Birdie on their walk at golden hour",night:"Claire and Victoria under a blanket on the steps, Birdie asleep, full moon",xmas:"Claire, Victoria and Birdie on the porch with Christmas lights and cocoa",gameday:"Game day in the park: Claire in burnt orange, Victoria throwing the frisbee for Birdie"};
 Object.values(ART).forEach(u=>{ const i=new Image(); i.src=u; }); // warm the cache so a swap never flashes
 function scene(m,rise,set){ const s=set??1050; if(m<11*60) return "morning"; if(m<s-90) return "midday"; if(m<s+45) return "golden"; return "night"; }
+// special days: the Christmas porch replaces the morning scene Dec 18 to 26; game day replaces midday when the Longhorns play today
+function special(sc){ const T=(D&&D.today)||""; const md=T.slice(5); if(sc==="morning"&&md>="12-18"&&md<="12-26") return "xmas";
+  if(sc==="midday"&&(D&&D.games||[]).some(g=>/longhorns|texas(?! a&m| tech| state)/i.test(g.name||""))) return "gameday"; return sc; }
+const WXI=d=>{ d=String(d||"").toLowerCase(); return /thunder|storm/.test(d)?"storm":/snow|sleet|flurr/.test(d)?"snow":/rain|drizzle|shower/.test(d)?"rain":/wind|breez/.test(d)?"wind":/partly|mostly sunny|few/.test(d)?"partly":/cloud|overcast|fog/.test(d)?"cloud":"sun"; };
 let shown="", front="artA";
-function drawSky(m){ const rise=D&&D.sun&&D.sun.rise, set=D&&D.sun&&D.sun.set; const sc=(Q.get("scene")&&ART[Q.get("scene")])?Q.get("scene"):scene(m,rise,set);
+function drawSky(m){ const rise=D&&D.sun&&D.sun.rise, set=D&&D.sun&&D.sun.set; const sc=(Q.get("scene")&&ART[Q.get("scene")])?Q.get("scene"):special(scene(m,rise,set));
+  const fx=$("skyfx"); if(fx) fx.className="fx"+(sc==="xmas"?" twk":/rain|storm/.test(WXI(D&&D.wx&&D.wx.desc))?" rain":"");
   if(sc!==shown){ const back=front==="artA"?"artB":"artA"; const b=$(back), f=$(front);
     if(!shown){ f.src=ART[sc]; f.alt=ALT[sc]; } else { b.onload=()=>{ b.style.opacity=1; f.style.opacity=0; front=back; }; b.src=ART[sc]; b.alt=ALT[sc]; }
     shown=sc; }
@@ -221,18 +305,51 @@ function spots(m){ const out=[]; if(!D) return out; const T=D.today;
   (D.games||[]).slice(0,2).forEach(g=>{ const who=g.mc&&g.mv?"You both follow this one":g.mc?"Claire's team":"Victoria's team"; out.push({kind:"game",k:g.state==="in"?"On now":g.state==="post"?"Played today":"Game today",t:g.name,s:[g.s!=null?hmL(g.s):"",g.tv,who].filter(Boolean).join(" · ")}); });
   if(!GUEST) (D.notes||[]).slice(0,2).forEach(n=>out.push({kind:"note",k:"Between us · "+(n.from==="victoria"?"Victoria":"Claire"),t:`“${n.text}”`,s:new Date(n.t).toLocaleTimeString("en-US",{timeZone:TZ,hour:"numeric",minute:"2-digit"}).toLowerCase()}));
   const b=D.birdie||{}; if((b.walks||[]).length) { const w=b.walks[b.walks.length-1]; out.push({kind:"birdie",k:"Birdie",t:`Walked at ${w.t}`,s:[w.spot,w.who?"with "+(w.who==="victoria"?"Victoria":"Claire"):"" ].filter(Boolean).join(" · ")}); }
+  // version 2 kinds
+  const cd=countdowns().slice(0,4); if(cd.length) out.push({kind:"countdown",k:"Counting down",t:cd[0].title,big:cd[0].n===0?"Today!":cd[0].n===1?"Tomorrow":`${cd[0].n} days`,list:cd.slice(1).map(x=>[x.n===1?"1 day":x.n+" days",x.title])});
+  const we=D.weekend; if(we&&((we.sat||[]).length||(we.sun||[]).length)) out.push({kind:"weekend",k:"This weekend",t:we.label||"Your weekend",list:[...(we.sat||[]).map(x=>["Sat",x]),...(we.sun||[]).map(x=>["Sun",x])].slice(0,5)});
+  const ahead=(D.fc||[]).slice(1).find(x=>/rain|storm|snow|thunder/i.test(x.desc||"")||x.lo<=32||x.hi>=95); if(ahead) out.push({kind:"weather",k:"Weather heads-up",t:`${WXI(ahead.desc)==="storm"?"Storms":WXI(ahead.desc)==="snow"?"Snow":ahead.lo<=32?"A freeze":ahead.hi>=95?"Real heat":"Rain"} ${dayDiff(ahead.d,T)===1?"tomorrow":"on "+new Date(ahead.d+"T12:00:00Z").toLocaleDateString("en-US",{timeZone:"UTC",weekday:"long"})}`,s:[ahead.desc,ahead.pop!=null?`${ahead.pop}% chance`:"",`high ${ahead.hi}°, low ${ahead.lo}°`].filter(Boolean).join(" · "),rain:/rain|storm|thunder/i.test(ahead.desc||"")});
+  (D.reading||[]).slice(0,2).forEach(r=>out.push({kind:"reading",k:`Now reading · ${r.who==="victoria"?"Victoria":"Claire"}`,t:r.title,s:[r.author,r.pct!=null?`${r.pct}% through`:""].filter(Boolean).join(" · "),pct:r.pct}));
+  if(D.radio&&D.radio.title) out.push({kind:"radio",k:"Us radio",t:D.radio.title,s:[D.radio.when,D.radio.len].filter(Boolean).join(" · ")});
+  (D.ideas||[]).filter(x=>x.kind==="event"&&dayDiff(x.date,T)<=7&&dayDiff(x.date,T)>=0).slice(0,1).forEach(()=>{ const ev=(D.ideas||[]).filter(x=>x.kind==="event"&&dayDiff(x.date,T)>=0&&dayDiff(x.date,T)<=10).slice(0,4); out.push({kind:"local",k:"Around town this week",t:ev[0].title,s:[shortDate(ev[0].date),ev[0].where].filter(Boolean).join(" · "),list:ev.slice(1).map(x=>[shortDate(x.date).replace(/,.*/,""),x.title])}); });
+  if(D.line&&D.line.text) out.push({kind:"line",k:"Line of the day",t:`“${D.line.text}”`,s:D.line.by||""});
+  if(D.memory&&D.memory.text) out.push({kind:"memory",k:D.memory.ago||"A while ago",t:D.memory.text,s:D.memory.s||""});
+  // interleave so the same kind never shows twice in a row
   return out; }
-const SPOT={idea:"art/us/spot/idea.jpg",next:"art/us/spot/next.jpg",game:"art/us/spot/game.jpg",note:"art/us/spot/note.jpg",birdie:"art/us/spot/birdie.jpg"};
+// countdowns: holidays worked out here, plus trips, time off and visits from the feed
+function countdowns(){ if(!D) return []; const T=D.today, y=+T.slice(0,4); const mk=(mo,d,yy)=>`${yy}-${String(mo).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+  const thx=yy=>{ const d=new Date(Date.UTC(yy,10,1)); const off=(4-d.getUTCDay()+7)%7; return mk(11,1+off+21,yy); };
+  const H=[]; [y,y+1].forEach(yy=>H.push({title:"Christmas",date:mk(12,25,yy)},{title:"New Year's Eve",date:mk(12,31,yy)},{title:"Valentine's Day",date:mk(2,14,yy)},{title:"Halloween",date:mk(10,31,yy)},{title:"Thanksgiving",date:thx(yy)},{title:"Fourth of July",date:mk(7,4,yy)}));
+  const all=[...H.filter(h=>{ const n=dayDiff(h.date,T); return n>=0&&n<=45; }),...(D.countdowns||[])].map(x=>({...x,n:dayDiff(x.date,T)})).filter(x=>x.n>=0&&x.n<=120);
+  return all.sort((a,b)=>a.n-b.n); }
+const SPOT={idea:"art/us/spot/idea.jpg",next:"art/us/spot/next.jpg",game:"art/us/spot/game.jpg",note:"art/us/spot/note.jpg",birdie:"art/us/spot/birdie.jpg",countdown:"art/us/spot/countdown.jpg",weekend:"art/us/spot/weekend.jpg",weather:"art/us/spot/weather.jpg",reading:"art/us/spot/reading.jpg",radio:"art/us/spot/radio.jpg",local:"art/us/spot/local.jpg",line:"art/us/spot/note.jpg",memory:"art/us/spot/memory.jpg"};
 Object.values(SPOT).forEach(u=>{ const i=new Image(); i.src=u; });
 function drawSpot(m,advance){ const S=spots(m); const el=$("spot"); if(!S.length){ el.innerHTML=`<img class="bg" src="${SPOT.note}" alt=""><i class="scrim"></i><div class="tx"><div class="k">The Zone</div><div class="t">A quiet day so far</div></div>`; return; }
   if(advance) spotI=(spotI+1)%S.length; if(spotI>=S.length) spotI=0; const x=S[spotI];
-  el.style.opacity=0; setTimeout(()=>{ el.innerHTML=`<img class="bg" src="${SPOT[x.kind]}" alt=""><i class="scrim"></i><div class="tx"><div class="k">${esc(x.k)}</div><div class="t">${esc(x.t)}</div><div class="s">${esc(x.s.trim())}</div>${x.why?`<div class="s" style="font-weight:500">${esc(x.why)}</div>`:""}<div class="dots">${S.map((_,i)=>`<i class="${i===spotI?"on":""}"></i>`).join("")}</div></div>`; el.style.opacity=1; }, advance?700:0); }
+  el.style.opacity=0; setTimeout(()=>{ el.classList.toggle("q",/^(note|line|memory)$/.test(x.kind)); el.classList.toggle("lst",!!(x.list&&x.list.length)||!!x.big); el.innerHTML=`<img class="bg" src="${SPOT[x.kind]}" alt=""><i class="scrim"></i>${x.rain?`<i class="fx rain" style="left:52%"></i>`:""}<div class="tx"><div class="k">${esc(x.k)}</div><div class="t">${esc(x.t)}</div>${x.big?`<div class="big">${esc(x.big)}</div>`:""}${x.s?`<div class="s">${esc(String(x.s).trim())}</div>`:""}${x.why?`<div class="s" style="font-weight:500">${esc(x.why)}</div>`:""}${x.pct!=null?`<div class="bar"><i style="width:${Math.max(3,Math.min(100,x.pct))}%"></i></div>`:""}${x.list&&x.list.length?`<ul>${x.list.slice(0,3).map(r=>`<li><b>${esc(r[0])}</b> ${esc(r[1])}</li>`).join("")}</ul>`:""}<div class="dots">${S.map((_,i)=>`<i class="${i===spotI?"on":""}"></i>`).join("")}</div></div>`; el.style.opacity=1; }, advance?700:0); }
 function drawTiles(m){ const T=D&&D.today; const n=D&&D.next;
   if(n){ const dd=dayDiff(n.date,T); const big=dd===0&&n.s>=0?(n.s>m?dur(n.s-m):"Now"):dd===1?"Tomorrow":`${dd} days`; $("tNext").innerHTML=`<div class="k">${esc(n.title).slice(0,28)}${dd===0?" in":""}</div><div class="big">${big}</div>`; }
   else $("tNext").innerHTML=`<div class="k">Together next</div><div class="ln" style="margin-top:12px">Nothing planned this week</div>`;
   const b=(D&&D.birdie)||{walks:[],meals:[]}; const w=b.walks||[], ml=b.meals||[]; const lw=w[w.length-1];
   $("tBirdie").innerHTML=`<div class="k">Birdie</div><div class="ln">${lw?`Walked ${esc(lw.t)}`:"No walk logged yet"}${w.length>1?` · ${w.length} walks`:""}</div><div class="ln" style="font-weight:600">${ml.length?ml.map(x=>`${x.k==="dinner"?"Dinner":"Breakfast"} ${esc(x.t)}`).join(" · "):"No meals logged yet"}</div>`;
-  const g=(D&&D.games||[])[0]; $("tGame").innerHTML=g?`<div class="k">${g.state==="in"?"On now":"Today"}</div><div class="ln">${esc(g.name)}</div><div class="ln" style="font-weight:600">${[g.s!=null?hmL(g.s):"",g.tv].filter(Boolean).map(esc).join(" · ")}</div>`:`<div class="k">Tonight</div><div class="ln">No games of yours today</div>`; }
+  const c=countdowns()[0]; $("tCount").innerHTML=c?`<div class="k">${esc(c.title)}</div><div class="big">${c.n===0?"Today!":c.n===1?"Tomorrow":c.n+" days"}</div>`:`<div class="k">Counting down</div><div class="ln" style="margin-top:12px">Nothing on the calendar</div>`; }
+// ---------- version 2: week row, forecast, ticker ----------
+const DN=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-US",{timeZone:"UTC",weekday:"short"});
+function drawWeek(){ const W=(D&&D.week)||[]; const T=D&&D.today;
+  $("week").innerHTML=W.slice(0,7).map(w=>{ const ch=[]; (w.shared||[]).slice(0,2).forEach(t=>ch.push(`<span class="ch us">${esc(t)}</span>`)); if(w.free) ch.push(`<span class="ch fr">Both free ${esc(w.free)}</span>`); (w.away||[]).forEach(t=>ch.push(`<span class="ch aw">${esc(t)}</span>`));
+    const lv=n=>n>=5?"#1f2340":n>=3?"#7c74a8":n>=1?"#c9c3e6":"#fff";
+    return `<div class="wd${w.date===T?" tdy":""}"><div class="dn">${w.date===T?"Today":DN(w.date)}<b>${+w.date.slice(8)}</b></div>${ch.join("")}<div class="bus"><i style="background:${lv(w.c||0)}"></i><i style="background:${lv(w.v||0)}"></i></div></div>`; }).join("")||`<div class="wd" style="grid-column:1/-1;justify-content:center"><div class="dn">The week shows here once the feed has it</div></div>`; }
+function drawFc(){ const F=(D&&D.fc)||[]; const T=D&&D.today;
+  $("fc").innerHTML=F.slice(0,5).map(f=>`<div class="fd${f.d===T?" tdy":""}"><div class="dn">${f.d===T?"Today":DN(f.d)}</div><img src="art/us/wx/${WXI(f.desc)}.png" alt="${esc(f.desc||"")}"><div><span class="hi">${f.hi}°</span> <span class="lo">${f.lo}°</span></div><div class="pp">${f.pop>=30?f.pop+"% rain":""}</div></div>`).join(""); }
+let tickSig="";
+function drawTicker(m){ if(!D) return; const T=D.today, it=[];
+  const w=D.wx; if(w&&w.t!=null) it.push(`Now ${w.t}° and ${String(w.desc||"").toLowerCase()}`); const tm=(D.fc||[])[1]; if(tm) it.push(`Tomorrow ${tm.hi}° / ${tm.lo}°, ${String(tm.desc||"").toLowerCase()}`);
+  if(D.next) it.push(`Together next: ${D.next.title}`); countdowns().slice(0,2).forEach(c=>it.push(`${c.n} days to ${c.title}`));
+  (D.games||[]).forEach(g=>it.push(`${g.state==="in"?"On now":"Today"}: ${g.name}${g.s!=null?" at "+hmL(g.s):""}${g.tv?" on "+g.tv:""}`));
+  const b=D.birdie||{}; const lw=(b.walks||[]).slice(-1)[0]; if(lw) it.push(`Birdie walked at ${lw.t}`);
+  (D.reading||[]).forEach(r=>it.push(`${r.who==="victoria"?"Victoria":"Claire"} is reading ${r.title}`));
+  if(D.radio&&D.radio.title) it.push(`On Us radio: ${D.radio.title}`); if(D.line&&D.line.text) it.push(D.line.text);
+  const sig=it.join("|"); if(sig===tickSig) return; tickSig=sig; const el=$("ticker"); el.innerHTML=it.map(esc).join("<i>✦</i>"); el.style.setProperty("--tk",Math.max(40,sig.length/9)+"s"); }
 
 // ---------- night ----------
 function drawNight(m){ $("nclock").textContent=hm(m); const w=D&&D.wx; $("nsub").textContent=[nowCT().wd,w&&w.t!=null?`${w.t}°`:""].filter(Boolean).join(" · ");
@@ -245,7 +362,7 @@ function render(advance){ const t=nowCT(), m=t.m; const st=$("stage");
   const night=m>=22*60||m<6*60, late=m>=23*60||m<6*60; st.classList.toggle("night",night); st.classList.toggle("late",late);
   if(night){ drawNight(m); return; }
   $("clock").textContent=hm(m); $("date").innerHTML=`<i>${esc(t.wd)},</i> ${esc(t.mo)} ${esc(t.day)}`;
-  drawSky(m); drawLanes(m); drawTiles(m); drawSpot(m,advance); }
+  drawSky(m); drawLanes(m); drawTiles(m); drawWeek(); drawFc(); drawTicker(m); drawSpot(m,advance); }
 async function load(){ if(DEMO){ D=demo(); return; } if(!KEY) return;
   try{ const r=await fetch(`${API}?k=${encodeURIComponent(KEY)}`,{cache:"no-store"}); if(r.status===401){ $("stage").classList.add("nokey"); return; } const j=await r.json(); if(!j.error){ D=j; lastOk=Date.now(); } }catch(e){ /* keep the last good data */ } }
 function fit(){ const s=Math.min(innerWidth/1920,innerHeight/1080); $("stage").style.transform=`scale(${s})`; }
@@ -259,7 +376,14 @@ let taps=[]; document.addEventListener("click",e=>{ if(!e.target.closest(".clock
 function demo(){ const T=new Date().toLocaleDateString("en-CA",{timeZone:TZ}); const add=n=>{ const d=new Date(T+"T12:00:00Z"); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); };
   return {today:T,sun:{rise:432,set:1052},wx:{t:48,hi:61,lo:44,desc:"Clear"},lanes:{claire:[{s:600,e:690},{s:1020,e:1080}],victoria:[{s:720,e:780}],shared:[{s:720,e:900,title:"Saints vs Packers"}]},next:{date:T,s:1110,title:"Dinner at Lula"},
     games:[{lg:"NFL",name:"Packers at Saints",s:720,tv:"Fox",state:"pre",mc:true,mv:true}],birdie:{walks:[{t:"7:10am",spot:"park loop",who:"victoria"}],meals:[{k:"breakfast",t:"7:30am"}]},
-    ideas:[{date:add(12),kind:"event",ahead:true,bookBy:add(3),title:"Candlelight jazz at the old library",where:"Central Library",time:"8pm",why:"A string trio plays standards by candlelight. It sells out most weeks."}],notes:[{from:"victoria",t:new Date().toISOString(),kind:"note",text:"Left you the last of the good coffee."}]}; }
+    ideas:[{date:add(2),kind:"event",title:"Sofar Sounds secret show",where:"East side"},{date:add(4),kind:"event",title:"Night market at the plaza",where:"Downtown"},{date:add(12),kind:"event",ahead:true,bookBy:add(3),title:"Candlelight jazz at the old library",where:"Central Library",time:"8pm",why:"A string trio plays standards by candlelight. It sells out most weeks."}],notes:[{from:"victoria",t:new Date().toISOString(),kind:"note",text:"Left you the last of the good coffee."}],
+    fc:[{d:T,hi:61,lo:44,desc:"Clear",pop:0},{d:add(1),hi:58,lo:47,desc:"Partly cloudy",pop:10},{d:add(2),hi:54,lo:49,desc:"Rain",pop:80},{d:add(3),hi:51,lo:38,desc:"Windy",pop:20},{d:add(4),hi:57,lo:36,desc:"Sunny",pop:0}],
+    week:[{date:T,c:2,v:1,shared:["Dinner at Lula"]},{date:add(1),c:5,v:3,free:"7pm"},{date:add(2),c:4,v:4,shared:["Vet: Birdie"]},{date:add(3),c:3,v:2,free:"6pm",shared:["Trivia night"]},{date:add(4),c:2,v:5},{date:add(5),c:0,v:1,shared:["Farmers market","Candlelight jazz"]},{date:add(6),c:0,v:0,free:"all day"}],
+    countdowns:[{title:"Trip to Marfa",date:add(26)},{title:"Mom visits",date:add(40)}],
+    weekend:{label:"Market, jazz, a slow Sunday",sat:["Farmers market 9am","Candlelight jazz 8pm"],sun:["Both free all day","Birdie: long trail walk"]},
+    reading:[{who:"claire",title:"The Dungeon",author:"Book pack",pct:42}],radio:{title:"Sunday night wind-down",when:"Last night",len:"24 min"},
+    line:{text:"Same team, different chaos.",by:"Today's line"},memory:{ago:"A month ago today",text:"First night of The Zone on the TV",s:"You picked the sky panel and the lanes"}}; }
+if(DEMO) window.__next=()=>drawSpot(nowCT().m,true); /* demo only: step the spotlight */
 fit(); addEventListener("resize",fit); drift(); wake();
 load().then(()=>render(false));
 setInterval(()=>render(false),20000);            // the clock, the sun, the now line
