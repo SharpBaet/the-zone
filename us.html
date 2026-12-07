@@ -177,25 +177,13 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;-webkit-user-sele
 @keyframes rn{from{background-position:0 0}to{background-position:-30px 120px}}
 .fx.twk{background:radial-gradient(circle,#fff6b0 0 2px,transparent 3px) 0 0/97px 83px,radial-gradient(circle,#ff9ac8 0 2px,transparent 3px) 40px 30px/131px 109px,radial-gradient(circle,#c9ff7a 0 2px,transparent 3px) 70px 10px/113px 151px;animation:tw 2.4s steps(2) infinite;mix-blend-mode:screen;opacity:.9}
 @keyframes tw{50%{opacity:.25}}
-/* Layout A: same frame, packed */
-#stage.lay-a #day{grid-template-columns:600px minmax(0,1fr) 400px;grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"sky lanes lanes" "sky week week" "sky spot tiles" "fc spot tiles"}
-#stage.lay-a .tiles{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr))}
-#stage.lay-a .wd{min-height:118px}
-#stage.lay-a .tile{padding-top:12px;padding-bottom:10px}#stage.lay-a .tile .ln{font-size:19px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* Layout B: comic page, three columns */
-#stage.lay-b #day{grid-template-columns:540px minmax(0,1fr) 430px;grid-template-rows:auto minmax(0,1fr) 186px;grid-template-areas:"sky lanes fc" "sky spot week" "sky tiles week"}
-#stage.lay-b .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
-#stage.lay-b .sky .art{flex:none;height:478px}#stage.lay-b .sky .top{flex:1}#stage.lay-b .sky .clock{font-size:150px}
-#stage.lay-b .fcd{grid-template-columns:1fr;gap:2px}
-#stage.lay-b .fd{flex-direction:row;gap:14px;justify-content:flex-start;text-align:left;border-bottom:2px dashed rgba(31,35,64,.25);padding:2px 0}
-#stage.lay-b .fd:last-child{border:0}
-#stage.lay-b .fd .dn{width:62px}#stage.lay-b .fd img{width:58px;height:44px}#stage.lay-b .fd .hi{font-size:30px;width:66px}#stage.lay-b .fd .lo{width:46px}
-#stage.lay-b .wk{grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr);gap:8px}
-#stage.lay-b .wd{flex-direction:row;align-items:center;gap:10px;padding:4px 10px}
-#stage.lay-b .wd .dn{width:96px;flex:none}#stage.lay-b .wd .ch{flex:1;min-width:0;font-size:16px}#stage.lay-b .wd .bus{display:none}
-#stage.lay-b .wd .ch:nth-of-type(n+3){display:none}
-#stage.lay-b .tile .cam{width:70px;height:70px;top:12px;margin-top:0;right:12px}#stage.lay-b .tile{padding:16px 18px 14px}#stage.lay-b .tile .k{max-width:calc(100% - 78px)}#stage.lay-b .tile .ln{font-size:19px}
-#stage.lay-b .tile .big{font-size:40px}
+/* Claire's pick (Dec 6, 7:12pm): layout B (art and clock down the left) with A's forecast strip, and the week row all the way across */
+#day{grid-template-columns:540px minmax(0,1fr) 440px;grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"sky lanes fc" "sky week week" "sky spot tiles"}
+.sky .art{flex:none;height:478px}.sky .top{flex:1}.sky .clock{font-size:150px}
+.fcd{gap:4px}.fd .hi{font-size:32px;display:block}.fd .lo{font-size:17px;display:block;margin-top:2px}.fd img{width:70px;height:60px}
+.wd{min-height:118px}
+.tiles{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr))}
+.tile{padding-top:12px;padding-bottom:10px}.tile .ln{font-size:19px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -247,7 +235,7 @@ let GUEST=Q.get("guest")==="1"||(()=>{try{return localStorage.getItem("us-guest"
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let D=null, spotI=0, lastOk=0;
-const LAY=(Q.get("lay")||"a").toLowerCase()==="b"?"b":"a"; document.getElementById("stage").classList.add("lay-"+LAY);
+
 
 // time, in Central (or the faked ?at=HH:MM)
 function nowCT(){ const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hourCycle:"h23",weekday:"long",month:"long",day:"numeric",year:"numeric"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
@@ -267,7 +255,7 @@ Object.values(ART).forEach(u=>{ const i=new Image(); i.src=u; }); // warm the ca
 function scene(m,rise,set){ const s=set??1050; if(m<11*60) return "morning"; if(m<s-90) return "midday"; if(m<s+45) return "golden"; return "night"; }
 // special days: the Christmas porch replaces the morning scene Dec 18 to 26; game day replaces midday when the Longhorns play today
 function special(sc){ const T=(D&&D.today)||""; const md=T.slice(5); if(sc==="morning"&&md>="12-18"&&md<="12-26") return "xmas";
-  if(sc==="midday"&&(D&&D.games||[]).some(g=>/longhorns|texas(?! a&m| tech| state)/i.test(g.name||""))) return "gameday"; return sc; }
+  if(sc==="midday"&&(D&&D.games||[]).some(g=>/football/i.test(g.lg||"")&&/longhorns|texas(?! a&m| tech| state| southern| state)/i.test(g.name||""))) return "gameday"; return sc; }
 const WXI=d=>{ d=String(d||"").toLowerCase(); return /thunder|storm/.test(d)?"storm":/snow|sleet|flurr/.test(d)?"snow":/rain|drizzle|shower/.test(d)?"rain":/wind|breez/.test(d)?"wind":/partly|mostly sunny|few/.test(d)?"partly":/cloud|overcast|fog/.test(d)?"cloud":"sun"; };
 let shown="", front="artA";
 function drawSky(m){ const rise=D&&D.sun&&D.sun.rise, set=D&&D.sun&&D.sun.set; const sc=(Q.get("scene")&&ART[Q.get("scene")])?Q.get("scene"):special(scene(m,rise,set));
