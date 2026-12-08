@@ -3684,6 +3684,11 @@ body.zn-ink:not(#zn-x):not(#zn-y) .zn-card.zn-mast.zn-capm{position:relative;mar
 body.zn-ink .zn-cap.zn-capm-b{position:absolute;left:16px;bottom:-16px;z-index:3;white-space:nowrap;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
 body.zn-ink .zn-cap.zn-cape{display:inline-block;margin:4px 0 6px}
 body:not(.zn-ink) .zn-cap{display:none}
+/* Dec 8 spot art B: drawings in empty cards beside the caption (both Zones, day and night) */
+body.zn-ink .zn-spot{float:right;height:112px;width:auto;margin:-4px 0 4px 10px;pointer-events:none}
+body.zn-ink .zn-spot.zn-spot-b{height:58px;margin-top:4px}
+@media (max-width:700px){body.zn-ink .zn-spot{height:88px}body.zn-ink .zn-spot.zn-spot-b{height:50px}}
+body:not(.zn-ink) .zn-spot{display:none}
 /* ===== Dec 7 desktop round 1 fixes (both Zones, day, night, weekend) ===== */
 /* F1: the ink skin sets every panel to overflow:visible, which made Plan's To place list spill out of its panel instead of scrolling inside it */
 body.zn-ink:not(#zn-a):not(#zn-b):not(#zn-c) .zn-card.zn-bdlist{overflow:auto !important;overflow-x:hidden !important}
@@ -9043,7 +9048,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function znArtKey(k,work){ return k==="birdie"?"birdie":k==="us"?"us":(k==="focus"||k==="work"||work)?"work":"me"; }
   function znArtImg(cls,name){ const i=new Image(); i.className="zn-art "+cls; i.alt=""; i.setAttribute("aria-hidden","true"); i.decoding="async"; i.draggable=false; i.dataset.n=name; i.src=ZN_ART+name+".webp"; return i; }
   function znArtPut(host,cls,name,first){ if(!host) return; let i=host.querySelector(":scope > img."+cls); if(i&&i.dataset.n===name) return; if(i) i.remove(); i=znArtImg(cls,name); if(first) host.prepend(i); else host.append(i); }
-  function znArtPaint(){ let me="claire"; try{ me=ME(); }catch(e){} const ZN_ART_PICK=ZN_ART_PICKS[me]||ZN_ART_PICKS.claire; document.body.classList.add("zn-art");
+  function znArtPaint(){ let me="claire"; try{ me=ME(); }catch(e){} const ZN_ART_PICK=ZN_ART_PICKS[me]||ZN_ART_PICKS.claire; document.body.classList.add("zn-art"); document.body.dataset.znme=me;
     document.querySelectorAll(".znd-now[data-art]").forEach(c=>znArtPut(c,"zn-art-now",ZN_ART_PICK[c.dataset.art]||ZN_ART_PICK.open));
     document.querySelectorAll(".zn-timer[data-art]").forEach(c=>{ const nh=c.dataset.art==="night"&&c.closest(".zn-hero-night"); znArtPut(nh||c,nh?"zn-art-nite":"zn-art-tim",ZN_ART_PICK[c.dataset.art]||ZN_ART_PICK.open); });
     document.querySelectorAll("#znD2 .znd-tt.znd-tmint").forEach(t=>znArtPut(t,"zn-art-bd","birdie-leash"));
@@ -9851,10 +9856,13 @@ if("serviceWorker" in navigator && !(window.claude&&typeof window.claude.use==="
 <script>/* Dec 7 captions A: "Same ___" caption boxes (both Zones). Adds a caption to the Plan, Us and Me headers, to empty states and to the late-brief header while the ink skin is on. */
 (function(){var MAST={Plan:"Same week, new shape.",Us:"Same us, new week.",Me:"Same me, one day at a time."},LATE="Same desk, late paper.";
 var EMP=[[/brief hasn.t landed/i,"Same porch, paper's late."],[/waiting on anyone/i,"Same inbox, nobody waiting."],[/ideas for the coming nights/i,"Same couch, open nights."],[/Nothing planned yet/i,"Same calendar, blank page."],[/Nothing (was )?picked/i,"Same desk, clear slate."],[/^No meetings on/i,"Same day, no meetings."],[/Every pick is done|^Done today/i,"Same list, all done."],[/Send the first thing/i,"Same mailbox, quiet day."],[/start a book/i,"Same shelf, next book."],[/^Nothing logged/i,"Same day, fresh page."],[/Nothing else on the clock/i,"Same sky, open evening."],[/^Nothing (here|captured|on this day|with a date)/i,"Same page, nothing yet."]];
+function spot(e,x){/* Dec 8 spot art B: a drawing beside the caption in an empty card (both Zones) */if(!document.body.classList.contains("zn-art")||e.classList.contains("znd-empty"))return;var par=e.parentElement;if(!par||par.querySelector(":scope > .zn-spot"))return;var v=document.body.dataset.znme==="victoria",f="birdie-sleep";
+if(/Nothing planned yet/i.test(x))f=v?"victoria-laptop":"claire-clipboard";else if(/ideas for the coming nights/i.test(x))f="couch";else if(/brief hasn.t landed/i.test(x))f=/Victoria/.test(x)?"victoria-read":"claire-coffee";
+var i=document.createElement("img");i.src="art/zone/"+f+".webp";i.alt="";i.className="zn-spot"+(f==="birdie-sleep"?" zn-spot-b":"");i.loading="lazy";par.prepend(i);}
 function cap(t,c){var s=document.createElement("span");s.className="zn-cap "+c;s.textContent=t;s.setAttribute("aria-hidden","true");return s;}
 function run(){if(!document.body.classList.contains("zn-ink"))return;
 document.querySelectorAll(".zn-mast").forEach(function(m){if(m.querySelector(".zn-cap"))return;var t=((m.querySelector(".zn-mt")||{}).textContent||"").trim();var c=MAST[t];if(!c)return;m.classList.add("zn-capm");m.append(cap(c,"zn-capm-b"));});
-document.querySelectorAll(".zn-empty,.znd-empty").forEach(function(e){var p=e.previousElementSibling;if(p&&p.classList.contains("zn-cap"))return;var x=e.textContent.trim();if(/^Zone build /.test(x))return;for(var i=0;i<EMP.length;i++){if(EMP[i][0].test(x)){e.before(cap(EMP[i][1],"zn-cape"));break;}}});
+document.querySelectorAll(".zn-empty,.znd-empty").forEach(function(e){var p=e.previousElementSibling;if(p&&p.classList.contains("zn-cap"))return;var x=e.textContent.trim();if(/^Zone build /.test(x))return;for(var i=0;i<EMP.length;i++){if(EMP[i][0].test(x)){e.before(cap(EMP[i][1],"zn-cape"));spot(e,x);break;}}});
 document.querySelectorAll(".zn-evt,h1,h2,h3").forEach(function(h){if(!/brief is late/i.test(h.textContent))return;var n=h.nextElementSibling;if(n&&n.classList.contains("zn-cap"))return;h.after(cap(LATE,"zn-cape"));});}
 var tm;function soon(){clearTimeout(tm);tm=setTimeout(run,80);}
 function go(){run();new MutationObserver(soon).observe(document.body,{childList:true,subtree:true});}
