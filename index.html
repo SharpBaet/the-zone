@@ -3690,6 +3690,9 @@ body:not(.zn-ink) .zn-cap{display:none}
  body.zn #znD2.znd-lanes .znd-col[data-col="c2"]{display:none}
  body.zn #znD2.znd-lanes .znd-col[data-col="c1"] > .znd-slot[data-full]{grid-column:1 / -1}
  body.zn #znD2.znd-lanes .znd-col[data-col="c1"] > .znd-slot[data-tall]{grid-row:span 2}
+ /* Dec 8 fix: cards side by side in the lane share one height, so the lane has no ragged gaps */
+ body.zn #znD2.znd-lanes .znd-col[data-col="c1"]{align-items:stretch}
+ body.zn #znD2.znd-lanes .znd-col[data-col="c1"] > .znd-slot > :only-child{flex:1 1 auto}
 }
 /* ===== Dec 7 desktop round 1 fixes (both Zones, day, night, weekend) ===== */
 /* F1: the ink skin sets every panel to overflow:visible, which made Plan's To place list spill out of its panel instead of scrolling inside it */
@@ -6281,7 +6284,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   // a card with a tinted header strip (the planning polish B look, the mockup's tints)
   function znD2Card(tone,title,right){ const c=el("section","znd-card znd-"+tone); c.setAttribute("aria-label",title); const h=el("div","znd-h"); const t=el("span","znd-ht",title); const r=el("span","znd-hr"); if(right!=null&&right!=="") r.append(typeof right==="string"?document.createTextNode(right):right); h.append(t,r); const b=el("div","znd-b"); c.append(h,b); return c; }
   /* Dec 8 desktop Today C: a wide main lane (c1, two inner columns) and a side rail (c3); c2 left empty. full = spans the lane, tall = two rows */
-  var ZN_D2_LAYOUT={ night:{lane:true,band:["nband"],strip:["zbuild"],c1:["closeout","tom3","wind","tonight","add","needsline"],c2:[],c3:["track","prep","game","tomwx"],full:["add","needsline"]}, wk:{lane:true,band:["band"],strip:["zbuild"],c1:["pick","game","gita","recov","reads","shelf"],c2:[],c3:["track","teams","listen","boundary"],full:["reads","shelf"]}, day:{lane:true,band:["band"],strip:["zbuild"],c1:["top3","needs","add","week","planline","readings","shelf"],c2:[],c3:["track","teams","listen","heads"],full:["week","planline"],tall:["needs"]} };
+  var ZN_D2_LAYOUT={ night:{lane:true,band:["nband"],strip:["zbuild"],c1:["closeout","tom3","wind","tonight","add","needsline"],c2:[],c3:["track","prep","game","tomwx"],full:["add","needsline"]}, wk:{lane:true,band:["band"],strip:["zbuild"],c1:["pick","game","gita","recov","reads","shelf"],c2:[],c3:["track","teams","listen","boundary"],full:["reads","shelf"]}, day:{lane:true,band:["band"],strip:["zbuild"],c1:["top3","needs","add","week","planline","readings","shelf","heads"],c2:[],c3:["track","teams","listen"],full:["week","planline","heads"],tall:["needs"]} };
   // which phone card fills which slot (taken fresh from #znToday after every render)
   var ZN_D2_TAKE={ wind:":scope > .zn-tonight2 > .znd-wind", tonight:":scope > .zn-tonight2 > .znd-fortonight", gita:":scope > .zn-reading", recov:":scope > .zn-recov", game:":scope > .zn-game", needs:":scope > .zn-needs", readings:":scope > .zn-readings2" };
   function znD2Sync(full){ const v=$("#view-today"); if(!v) return; ZN_D2_WIDE=ZN_DESK(); const on=znD2Active(); v.classList.toggle("zn-d2",on); document.body.classList.toggle("zn-d2on",on&&!v.hidden);
