@@ -3684,6 +3684,13 @@ body.zn-ink:not(#zn-x):not(#zn-y) .zn-card.zn-mast.zn-capm{position:relative;mar
 body.zn-ink .zn-cap.zn-capm-b{position:absolute;left:16px;bottom:-16px;z-index:3;white-space:nowrap;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
 body.zn-ink .zn-cap.zn-cape{display:inline-block;margin:4px 0 6px}
 body:not(.zn-ink) .zn-cap{display:none}
+/* ===== Dec 8 desktop Today C: main lane + side rail (both Zones, day, weekend and night) ===== */
+@media (min-width:1200px){
+ body.zn #znD2.znd-lanes .znd-col[data-col="c1"]{grid-column:1 / span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense;align-items:start;gap:16px 24px}
+ body.zn #znD2.znd-lanes .znd-col[data-col="c2"]{display:none}
+ body.zn #znD2.znd-lanes .znd-col[data-col="c1"] > .znd-slot[data-full]{grid-column:1 / -1}
+ body.zn #znD2.znd-lanes .znd-col[data-col="c1"] > .znd-slot[data-tall]{grid-row:span 2}
+}
 /* ===== Dec 7 desktop round 1 fixes (both Zones, day, night, weekend) ===== */
 /* F1: the ink skin sets every panel to overflow:visible, which made Plan's To place list spill out of its panel instead of scrolling inside it */
 body.zn-ink:not(#zn-a):not(#zn-b):not(#zn-c) .zn-card.zn-bdlist{overflow:auto !important;overflow-x:hidden !important}
@@ -6273,7 +6280,8 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   var ZN_D2_OBS=null, ZN_D2_BUSY=false, ZN_D2_WIDE=null, ZN_D2_T=0;
   // a card with a tinted header strip (the planning polish B look, the mockup's tints)
   function znD2Card(tone,title,right){ const c=el("section","znd-card znd-"+tone); c.setAttribute("aria-label",title); const h=el("div","znd-h"); const t=el("span","znd-ht",title); const r=el("span","znd-hr"); if(right!=null&&right!=="") r.append(typeof right==="string"?document.createTextNode(right):right); h.append(t,r); const b=el("div","znd-b"); c.append(h,b); return c; }
-  var ZN_D2_LAYOUT={ night:{band:["nband"],strip:["zbuild"],c1:["closeout","tom3","add"],c2:["track","wind","tonight","needsline"],c3:["prep","game","tomwx"]}, wk:{band:["band"],strip:["zbuild"],c1:["gita","recov","pick","reads"],c2:["track","game","teams"],c3:["shelf","listen","boundary"]}, day:{band:["band"],strip:["zbuild"],c1:["top3","add","week","planline","shelf"],c2:["track","needs","readings"],c3:["teams","listen","heads"]} };
+  /* Dec 8 desktop Today C: a wide main lane (c1, two inner columns) and a side rail (c3); c2 left empty. full = spans the lane, tall = two rows */
+  var ZN_D2_LAYOUT={ night:{lane:true,band:["nband"],strip:["zbuild"],c1:["closeout","tom3","wind","tonight","add","needsline"],c2:[],c3:["track","prep","game","tomwx"],full:["add","needsline"]}, wk:{lane:true,band:["band"],strip:["zbuild"],c1:["pick","game","gita","recov","reads","shelf"],c2:[],c3:["track","teams","listen","boundary"],full:["reads","shelf"]}, day:{lane:true,band:["band"],strip:["zbuild"],c1:["top3","needs","add","week","planline","readings","shelf"],c2:[],c3:["track","teams","listen","heads"],full:["week","planline"],tall:["needs"]} };
   // which phone card fills which slot (taken fresh from #znToday after every render)
   var ZN_D2_TAKE={ wind:":scope > .zn-tonight2 > .znd-wind", tonight:":scope > .zn-tonight2 > .znd-fortonight", gita:":scope > .zn-reading", recov:":scope > .zn-recov", game:":scope > .zn-game", needs:":scope > .zn-needs", readings:":scope > .zn-readings2" };
   function znD2Sync(full){ const v=$("#view-today"); if(!v) return; ZN_D2_WIDE=ZN_DESK(); const on=znD2Active(); v.classList.toggle("zn-d2",on); document.body.classList.toggle("zn-d2on",on&&!v.hidden);
@@ -6282,7 +6290,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const mode=znD2Mode(); const L=ZN_D2_LAYOUT[mode]||ZN_D2_LAYOUT.day;
     if(!root){ root=el("div","znd"); root.id="znD2"; v.append(root); }
     if(root.dataset.mode!==mode){ root.dataset.mode=mode; root.replaceChildren(); const band=el("div","znd-band"); const strip=el("div","znd-zbrow"); const cols=el("div","znd-cols"); root.append(band,strip,cols); full=true;
-      const slot=(host,k)=>{ const s=el("div","znd-slot"); s.dataset.slot=k; host.append(s); };
+      const slot=(host,k)=>{ const s=el("div","znd-slot"); s.dataset.slot=k; if((L.full||[]).includes(k)) s.dataset.full="1"; if((L.tall||[]).includes(k)) s.dataset.tall="1"; host.append(s); }; root.classList.toggle("znd-lanes",!!L.lane);
       L.band.forEach(k=>slot(band,k)); (L.strip||[]).forEach(k=>slot(strip,k)); ["c1","c2","c3"].forEach(ck=>{ const c=el("div","znd-col"); c.dataset.col=ck; L[ck].forEach(k=>slot(c,k)); cols.append(c); }); }
     root.hidden=false; root.classList.toggle("znd-night",mode==="night"); root.classList.toggle("znd-wk",mode==="wk");
     const cols=root.querySelector(".znd-cols"); if(pn&&pn.parentElement!==cols) cols.append(pn); znD2Drawer();
@@ -6554,7 +6562,9 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     s+=`<circle cx="${c}" cy="${c}" r="${R2}" fill="none" stroke="${night?"rgba(255,255,255,.08)":"rgba(255,255,255,.45)"}" stroke-width="10"/>`;
     const seg=(x,r,w,extra)=>{ const e=Math.min(x.e,x.s+23.9); if(e-x.s<.05) return ""; const past=!night&&x.e<=n; return `<path d="${znArc(c,r,x.s+.03,Math.max(x.s+.08,e-.03))}" fill="none" stroke="${extra&&extra.col||znD2Ring(x)}" stroke-opacity="${past?.45:1}" stroke-width="${w}"${extra&&extra.dash?` stroke-dasharray="4 4"`:""}${r===R2?` stroke-linecap="round"`:""}><title>${znEsc(x.name)} · ${znEsc(hToLabel(x.s))}</title></path>`; };
     items.filter(x=>x.k!=="focus").forEach(x=>{ s+=seg(x,R1,18); });
-    items.filter(x=>x.k==="focus").forEach(x=>{ s+=seg(x,R2,10,{col:x.over?"#FF8E70":null}); });
+    if(o.dots){ /* Dec 8 dial D2: placed picks sit on the outer ring as lime dots at their start time */
+      items.filter(x=>x.k==="focus").forEach(x=>{ const [x0,y0]=pt(x.s,R1); s+=`<circle cx="${x0.toFixed(1)}" cy="${y0.toFixed(1)}" r="8" fill="${x.done?(night?"rgba(200,241,105,.4)":"rgba(200,241,105,.45)"):"#C8F169"}" stroke="${x.over?"#FF8E70":night?"#F3EEFF":"#1F2340"}" stroke-width="2.5"><title>${znEsc(String(x.name).replace(/^💼\s*/,""))} · ${znEsc(hToLabel(x.s))}${x.done?" · done":""}</title></circle>`; }); }
+    else items.filter(x=>x.k==="focus").forEach(x=>{ s+=seg(x,R2,10,{col:x.over?"#FF8E70":null}); });
     (o.gaps||[]).forEach(g=>{ s+=seg({s:g.a,e:g.b,name:"open",k:"gap"},R2,10,{col:night?"rgba(243,238,255,.45)":"rgba(85,81,110,.6)",dash:true}); });
     const lab=(t,h,r,w)=>{ const [x,y]=pt(h,r); return `<text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="11" font-weight="${w}" fill="currentColor" opacity="${w===700?.8:.55}">${t}</text>`; };
     s+=lab("noon",12,118,700)+lab("6p",18,118,700)+lab("midnight",0,118,700)+lab("6a",6,118,700)+lab("9",9,118,500)+lab("3",15,118,500)+lab("9",21,118,500)+lab("3",3,118,500);
@@ -6659,7 +6669,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     c.append(el("p","zsky-then",then+(o.tally?` · ${o.tally}`:""))); return c; }
   // the whole band for a weekday
   function znD2BandDay(){ const T=TODAY(), dt=new Date(T+"T12:00:00Z"), n=nowH(); let items=[]; try{ items=risoItems(); }catch(e){} const PK=window.__znPicks||{picks:[],done3:new Set()}; const done3=PK.done3||new Set();
-    const isD=t=>done3.has(String(t||"").toLowerCase()); items=items.map(x=>{ if(x.k!=="focus") return x; const it=znPickTask(x.name); const st=it&&!isD(x.name)?znState(it,{slot:{s:x.s,e:x.e}}):null; return {...x,over:!!(st&&st.k==="over")}; });
+    const isD=t=>done3.has(String(t||"").toLowerCase()); items=items.map(x=>{ if(x.k!=="focus") return x; const it=znPickTask(x.name); const st=it&&!isD(x.name)?znState(it,{slot:{s:x.s,e:x.e}}):null; return {...x,over:!!(st&&st.k==="over"),done:isD(x.name)}; });
     const cur=items.filter(x=>x.s<=n&&x.e>n).sort((a,b)=>(a.k==="focus")-(b.k==="focus")||a.e-b.e)[0]; const nx=items.filter(x=>x.s>n).sort((a,b)=>a.s-b.s)[0];
     const gaps=znD2Gaps(items,n,Math.max(18,Math.min(21,n+1))); /* open slots to place a task stop at 6pm; the evening shows as its own tint */
     const DN=DAYS_LONG[dt.getUTCDay()], ord=(d=>d+(d%10===1&&d!==11?"st":d%10===2&&d!==12?"nd":d%10===3&&d!==13?"rd":"th"))(dt.getUTCDate());
@@ -6667,7 +6677,8 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const shortN=s=>String(s||"").replace(/^💼\s*/,""); let big="", small="";
     if(cur){ big=znDur(Math.max(1,Math.round((cur.e-n)*60))); small="left"; } else if(nx){ big=znDur(Math.round((nx.s-n)*60)); small=`to ${shortName(shortN(nx.name)).toLowerCase()}`; } else { big=hToLabel(n).replace(/\s*(am|pm)$/i,""); small="all clear"; }
     const band=el("section","znd-bandcard"); band.setAttribute("aria-label","Now and your day");
-    band.innerHTML=znD2Dial(items,n,{big,small,gaps:gaps.filter(g=>g.b>n),label:`Today as a 24-hour dial. Now ${hToLabel(n)}. ${items.filter(x=>x.e>n).map(x=>shortN(x.name)+" at "+hToLabel(x.s)).slice(0,6).join(", ")}`});
+    { const pk0=PK.picks||[]; if(pk0.length){ big=`${pk0.filter(p=>isD(p.title)).length} of ${pk0.length}`; small="picks done"; } } /* Dec 8 dial D2: the centre counts picks; time left stays on the Now card */
+    band.innerHTML=znD2Dial(items,n,{dots:true,big,small,gaps:gaps.filter(g=>g.b>n),label:`Today as a 24-hour dial. Now ${hToLabel(n)}. ${items.filter(x=>x.e>n).map(x=>shortN(x.name)+" at "+hToLabel(x.s)).slice(0,6).join(", ")}`});
     // Dec 3 (round 3 C): the Now card and the sky column replace the Now box and the horizontal strip
     let wxEl=null; if(t!=null){ const lo=num(ROW.Low); const rn=w&&String(w.rain||"").trim(); const uvx=w&&(w.uvMax!=null?w.uvMax:w.uvNow);
       wxEl=znD2WxRibbon(`${t}°`,[hi!=null?`high ${Math.round(hi)}`:"",lo!=null?`low ${Math.round(lo)}`:"",uvx!=null?`UV ${Math.round(uvx)}`:"",rn?(rn.length>18?rn.slice(0,17)+"…":rn):""],!!rn,b=>{ let body; try{ body=znWxBody(); }catch(e){ body=el("div","rs-wxsheet"); } openSheet({kicker:"Weather",title:`${t}°`,body,from:b}); }); }
