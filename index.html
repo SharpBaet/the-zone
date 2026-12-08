@@ -3747,8 +3747,6 @@ body.zn-ink.zn-night:not(#zn-x):not(#zn-y) .zn-card:is(.zn-headlines) > .zn-k,bo
  body.zn #znUs > .znu-lane > *, body.zn #znUs > .znu-rail > *, body.zn #znMe > .znm-lane > *, body.zn #znMe > .znm-rail > *{margin:0 !important;min-width:0}
  body.zn #znUs > .znu-lane > .znu-full, body.zn #znMe > .znm-lane > .znm-full{grid-column:1 / -1}
  body.zn #znUs > .znu-lane > [hidden], body.zn #znUs > .znu-rail > [hidden]{display:none !important}
- body.zn #znMe .znm-stack{display:flex;flex-direction:column;gap:12px}
- body.zn #znMe .znm-stack > *{margin:0 !important}
  body.zn #znMe > .znm-lane > .zn-mepract .zn-ptiles{grid-template-columns:repeat(3,minmax(0,1fr))}
  /* Our shelf sits under the lane, and its books run across as tiles */
  body.zn #view-us:has(#znUs > .znu-lane) > #znOurShelf{margin-right:404px}
@@ -7030,14 +7028,13 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       const body=el("div","zn-mebody"); body.dataset.key=g.k; body.hidden=!open; nodes.forEach(n=>body.append(n));
       row.addEventListener("click",()=>{ const o=body.hidden; body.hidden=!o; row.classList.toggle("open",o); row.setAttribute("aria-expanded",String(o)); if(o) ZN_MEOPEN.add(g.k); else ZN_MEOPEN.delete(g.k); }); wrap.append(row,body); });
     if(!any) return; host.querySelectorAll(":scope > .zn-seclab:not(.zn-seclab2)").forEach(x=>x.remove()); hero.after(wrap); }
-  /* Dec 8 desktop Me B (Claire picked B): no accordion on the desktop. A lane of what you do today (This week across, then Routines,
-     Practices, Readings, Journal, Notebook two across) and a rail of what you look up (Body, Your shelf, Year in books). Desktop only, both Zones. */
+  /* Dec 8 desktop Me B (Claire picked B): no accordion on the desktop. A lane of what you do today (This week across, then Routines +
+     Readings, Journal + Notebook, Practices across) and a rail of what you look up (Body, Your shelf, Year in books). Desktop only, both Zones. */
   function znMeDesk(host){ const q=sel=>host.querySelector(":scope > "+sel); const hero=q(".zn-mehero"); if(!hero) return; const lane=el("div","znm-lane"), rail=el("div","znm-rail");
     const put=(box,n,full)=>{ if(!n) return; if(full) n.classList.add("znm-full"); box.append(n); };
-    put(lane,hero,true); put(lane,q(".zn-routines"));
-    const tl=q(".zn-ptiles"); if(tl){ const pc=znCard("zn-mepract","","Practices"); pc.innerHTML=znH("Practices","this week"); const lab=q(".zn-seclab2"); if(lab) lab.remove(); pc.append(tl); put(lane,pc); }
-    const rd=q(".zn-readings2"); const gs=[...host.querySelectorAll(":scope > .zn-gsmall")]; if(rd||gs.length){ const w=el("div","znm-stack"); if(rd) w.append(rd); gs.forEach(x=>w.append(x)); put(lane,w); }
+    put(lane,hero,true); put(lane,q(".zn-routines")); put(lane,q(".zn-readings2")); /* the small Gita/Recovery cards repeat Readings; they stay hidden, as on Today */
     put(lane,q(".zn-words")); put(lane,q(".zn-notebook"));
+    const tl=q(".zn-ptiles"); if(tl){ const pc=znCard("zn-mepract","","Practices"); pc.innerHTML=znH("Practices","this week"); const lab=q(".zn-seclab2"); if(lab) lab.remove(); pc.append(tl); put(lane,pc,true); }
     put(rail,q(".zn-body")); put(rail,q(".zn-shelfcard")); put(rail,q(".zn-wall"));
     host.querySelectorAll(":scope > .zn-seclab:not(.zn-seclab2)").forEach(x=>x.remove());
     const mast=q(".zn-mast"); (mast?mast.after.bind(mast):host.prepend.bind(host))(lane); lane.after(rail); host.classList.add("znm-desk"); }
