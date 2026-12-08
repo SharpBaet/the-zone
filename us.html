@@ -236,6 +236,22 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;-webkit-user-sele
 #dimv{position:absolute;inset:0;background:#0e1126;opacity:0;pointer-events:none;z-index:50;transition:opacity 20s linear}
 #stage.night #night{animation:nfade 3s ease both}@keyframes nfade{from{opacity:0}to{opacity:1}}
 #stage.late #night{filter:brightness(.7)}
+
+/* Dec 8 (Claire: "still feels too static"): drawn cameos that live on the page */
+.sky .top{position:relative}
+.duo{position:absolute;right:6px;bottom:0;display:flex;align-items:flex-end;pointer-events:none;z-index:2}
+.duo img{height:150px;width:auto;filter:drop-shadow(3px 4px 0 rgba(31,35,64,.25));transform-origin:50% 100%}
+.duo img:nth-child(1){animation:sway 5.5s ease-in-out infinite}.duo img:nth-child(2){margin-left:-30px;animation:sway 6.2s ease-in-out -2s infinite}
+.duo.one img{height:150px}
+.duo img.in{animation:popin .9s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.8deg) translateY(-3px)}}
+@keyframes popin{0%{transform:translateY(60px) scale(.7);opacity:0}100%{transform:none;opacity:1}}
+#runner{position:absolute;left:-260px;bottom:52px;height:120px;z-index:45;pointer-events:none;display:none}
+#runner.go{display:block;animation:runx 9s linear forwards}#runner.go img{height:120px;animation:hop .45s ease-in-out infinite alternate}
+@keyframes runx{to{transform:translateX(2300px)}}@keyframes hop{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-18px) rotate(3deg)}}
+.spot .pop{position:absolute;right:18px;bottom:0;height:62%;max-height:300px;z-index:3;filter:drop-shadow(4px 5px 0 rgba(0,0,0,.35));animation:popin .9s cubic-bezier(.3,1.5,.5,1) .5s both;transform-origin:50% 100%}
+.tile .cam.tilt{animation:tilt 4s ease-in-out infinite}
+@keyframes tilt{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(-9deg)}90%{transform:rotate(6deg)}}
 </style>
 </head>
 <body>
@@ -247,6 +263,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;-webkit-user-sele
         <div class="clock" id="clock">--:--</div>
         <div class="date" id="date"></div>
         <div class="pills" id="pills"></div>
+        <div class="duo" id="duo"></div>
       </div>
     </div>
     <div class="card lanes">
@@ -262,7 +279,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;-webkit-user-sele
     <div class="spot" id="spot"></div>
     <div class="tiles">
       <div class="tile" style="background:#ff6fae;color:#3b0a22"><div id="tNext"></div><i class="cam" style="background-image:url(art/us/spot/next.jpg);background-size:auto 160%;background-position:100% 60%"></i></div>
-      <div class="tile" style="background:#a6dec5;color:#123d2c"><div id="tBirdie"></div><i class="cam" style="background-image:url(art/us/spot/birdie.jpg);background-size:auto 160%;background-position:87% 63%"></i></div>
+      <div class="tile" style="background:#a6dec5;color:#123d2c"><div id="tBirdie"></div><i class="cam tilt" style="background-image:url(art/us/spot/birdie.jpg);background-size:auto 160%;background-position:87% 63%"></i></div>
       <div class="tile" style="background:#ffe27a;color:#3d2304"><div id="tCount"></div><i class="cam" style="background-image:url(art/us/spot/countdown.jpg);background-size:auto 150%;background-position:72% 40%"></i></div>
     </div>
   </div>
@@ -272,7 +289,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;-webkit-user-sele
     <div class="c"><div class="clock" id="nclock">--:--</div><div class="sub" id="nsub"></div></div>
     <div class="np" id="npills"></div>
   </div>
-  <div id="moment"></div><div id="dimv"></div>
+  <div id="moment"></div><div id="runner"><img src="art/zone/birdie-run.webp" alt=""></div><div id="dimv"></div>
   <div id="msg">This screen's link is missing its key.<br>Open the link from the Zone chat on this iPad again.</div>
 </div></div>
 <script>
@@ -312,8 +329,17 @@ function special(sc){ const T=(D&&D.today)||""; const md=T.slice(5); if(sc==="mo
 const WXI=d=>{ d=String(d||"").toLowerCase(); return /thunder|storm/.test(d)?"storm":/snow|sleet|flurr/.test(d)?"snow":/rain|drizzle|shower/.test(d)?"rain":/wind|breez/.test(d)?"wind":/partly|mostly sunny|few/.test(d)?"partly":/cloud|overcast|fog/.test(d)?"cloud":"sun"; };
 let shown="", front="artA";
 const FX=Q.get("fx")||""; /* testing: ?fx=snow|confetti|football */
-const LIVE={morning:"art/us/live/morning."+((()=>{ try{ return document.createElement("video").canPlayType('video/mp4; codecs="avc1.42E01E"')?"mp4":"webm"; }catch(e){ return "mp4"; } })())}; /* Dec 8: living scenes, one short silent loop per scene */
-function drawSky(m){ const rise=D&&D.sun&&D.sun.rise, set=D&&D.sun&&D.sun.set; const sc=(Q.get("scene")&&ART[Q.get("scene")])?Q.get("scene"):special(scene(m,rise,set));
+const LVX=(()=>{ try{ return document.createElement("video").canPlayType('video/mp4; codecs="avc1.42E01E"')?"mp4":"webm"; }catch(e){ return "mp4"; } })();
+const LIVE={}; ["morning","midday","golden","night"].forEach(k=>LIVE[k]="art/us/live/"+k+"."+LVX); /* Dec 8: living scenes, one short silent loop per scene */
+// Dec 8: the two of you (and Birdie) in the clock panel, changing with the day
+const DUO=[[0,["claire-coffee","victoria-coffee"]],[11*60,["claire-laptop","victoria-laptop"]],[14*60+30,["claire-clipboard","victoria-read"]],[17*60,["claire-cheer","victoria-cheer"]],[19*60,["couch"]]];
+let duoSig="";
+function drawDuo(m){ const el=$("duo"); if(!el) return; let pick=DUO[0][1]; DUO.forEach(([t,p])=>{ if(m>=t) pick=p; }); const sig=pick.join(); if(sig===duoSig) return; duoSig=sig;
+  el.className="duo"+(pick.length===1?" one":""); el.innerHTML=pick.map(p=>`<img class="in" src="art/zone/${p}.webp" alt="">`).join(""); setTimeout(()=>el.querySelectorAll("img").forEach(i=>i.classList.remove("in")),1000); }
+// Birdie dashes across the bottom now and then
+let lastRun=0; function runBirdie(force){ const r=$("runner"); if(!r) return; const n=Date.now(); if(!force&&n-lastRun<5*60*1000) return; lastRun=n; r.classList.remove("go"); void r.offsetWidth; r.classList.add("go"); setTimeout(()=>r.classList.remove("go"),9500); }
+setTimeout(()=>runBirdie(true),6000);
+function drawSky(m){ drawDuo(m); const rise=D&&D.sun&&D.sun.rise, set=D&&D.sun&&D.sun.set; const sc=(Q.get("scene")&&ART[Q.get("scene")])?Q.get("scene"):special(scene(m,rise,set));
   const wxi=FX==="snow"?"snow":WXI(D&&D.wx&&D.wx.desc); const fx=$("skyfx"); if(fx) fx.className="fx"+(wxi==="snow"?" snow":sc==="xmas"?" twk":/rain|storm/.test(wxi)?" rain":"");
   const lv=$("live"), lu=Q.get("live")==="off"?"":LIVE[sc]||""; if(lv){ if(lu&&lv.dataset.src!==lu){ lv.dataset.src=lu; lv.preload="auto"; lv.oncanplay=()=>{ lv.classList.add("on"); }; lv.src=lu; lv.play().catch(()=>{}); } else if(!lu&&lv.dataset.src){ lv.classList.remove("on"); lv.dataset.src=""; setTimeout(()=>{ if(!lv.dataset.src){ lv.pause(); lv.removeAttribute("src"); lv.load(); } },1600); } }
   if(sc!==shown){ const back=front==="artA"?"artB":"artA"; const b=$(back), f=$(front);
@@ -344,7 +370,7 @@ const ICON={idea:`<svg width="120" height="120" viewBox="0 0 56 56"><rect x="16"
   note:`<svg width="120" height="120" viewBox="0 0 56 56" fill="none" stroke="#241a5c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14h36v22H24l-10 8v-8h-4z"/></svg>`,
   birdie:`<svg width="120" height="120" viewBox="0 0 56 56" fill="#123d2c"><ellipse cx="22" cy="32" rx="12" ry="7"/><circle cx="36" cy="25" r="6"/><path d="M39 20 l5 -5 l1 7z"/><rect x="13" y="37" width="3" height="8" rx="1.5"/><rect x="27" y="37" width="3" height="8" rx="1.5"/></svg>`};
 function spots(m){ const out=[]; if(!D) return out; const T=D.today;
-  matches().slice(0,2).forEach(x=>out.push({kind:"idea",k:"You're both free",t:`${x.day} after ${x.free}`,s:`${x.idea.title}${x.at!=null?" · "+hmL(x.at):x.range?" · runs through "+x.range:""}${x.idea.where?" · "+x.idea.where.replace(/,.*/,""):""}`,why:x.idea.why}));
+  matches().slice(0,2).forEach(x=>out.push({kind:"free",k:"You're both free",t:`${x.day} after ${x.free}`,s:`${x.idea.title}${x.at!=null?" · "+hmL(x.at):x.range?" · runs through "+x.range:""}${x.idea.where?" · "+x.idea.where.replace(/,.*/,""):""}`,why:x.idea.why}));
   (D.ideas||[]).slice().sort((a,b)=>((dayDiff(a.date,T)<=14&&!a.ahead?0:1)-(dayDiff(b.date,T)<=14&&!b.ahead?0:1))||a.date.localeCompare(b.date)).filter(x=>!(x.date===T&&!x.ahead&&m>20*60)).slice(0,4).forEach(x=>{ const bits=[shortDate(x.date)+(x.time?" · "+x.time:""), x.where].filter(Boolean); if(x.bookBy) bits.push("book by "+shortDate(x.bookBy).replace(/,.*/,"")); out.push({kind:"idea",k:x.ahead?"Worth booking now":"A date idea for you two",t:x.title,s:bits.join(" · ")+(x.why?"\n":""),why:x.why}); });
   if(D.next){ const dd=dayDiff(D.next.date,T); out.push({kind:"next",k:"Together next",t:D.next.title,s:dd===0?`Today at ${hmL(D.next.s)}`:dd===1?`Tomorrow${D.next.s>=0?" at "+hmL(D.next.s):""}`:`${shortDate(D.next.date)}${D.next.s>=0?" at "+hmL(D.next.s):""}`}); }
   (D.games||[]).slice(0,2).forEach(g=>{ const who=g.mc&&g.mv?"You both follow this one":g.mc?"Claire's team":"Victoria's team"; out.push({kind:"game",k:g.state==="in"?"On now":g.state==="post"?"Played today":"Game today",t:g.name,s:[g.s!=null?hmL(g.s):"",g.tv,who].filter(Boolean).join(" · ")}); });
@@ -378,11 +404,12 @@ function countdowns(){ if(!D) return []; const T=D.today, y=+T.slice(0,4); const
   const H=[]; [y,y+1].forEach(yy=>H.push({title:"Christmas",date:mk(12,25,yy)},{title:"New Year's Eve",date:mk(12,31,yy)},{title:"Valentine's Day",date:mk(2,14,yy)},{title:"Halloween",date:mk(10,31,yy)},{title:"Thanksgiving",date:thx(yy)},{title:"Fourth of July",date:mk(7,4,yy)}));
   const all=[...H.filter(h=>{ const n=dayDiff(h.date,T); return n>=0&&n<=45; }),...(D.countdowns||[])].map(x=>({...x,n:dayDiff(x.date,T)})).filter(x=>x.n>=0&&x.n<=120);
   return all.sort((a,b)=>a.n-b.n); }
-const SPOT={idea:"art/us/spot/idea.jpg",next:"art/us/spot/next.jpg",game:"art/us/spot/game.jpg",note:"art/us/spot/note.jpg",birdie:"art/us/spot/birdie.jpg",countdown:"art/us/spot/countdown.jpg",weekend:"art/us/spot/weekend.jpg",weather:"art/us/spot/weather.jpg",reading:"art/us/spot/reading.jpg",radio:"art/us/spot/radio.jpg",local:"art/us/spot/local.jpg",line:"art/us/spot/note.jpg",memory:"art/us/spot/memory.jpg"};
+const POP={reading:"victoria-read",idea:"highfive",free:"highfive",countdown:"claire-cheer",birdie:"birdie-tilt",memory:"couch",line:"claire-coffee",weekend:"highfive",next:"claire-cheer",weather:"birdie-tilt"};
+const SPOT={free:"art/us/spot/free.jpg",home:"art/us/spot/home.jpg",idea:"art/us/spot/idea.jpg",next:"art/us/spot/next.jpg",game:"art/us/spot/game.jpg",note:"art/us/spot/note.jpg",birdie:"art/us/spot/birdie.jpg",countdown:"art/us/spot/countdown.jpg",weekend:"art/us/spot/weekend.jpg",weather:"art/us/spot/weather.jpg",reading:"art/us/spot/reading.jpg",radio:"art/us/spot/radio.jpg",local:"art/us/spot/local.jpg",line:"art/us/spot/home.jpg",memory:"art/us/spot/memory.jpg"};
 Object.values(SPOT).forEach(u=>{ const i=new Image(); i.src=u; });
 function drawSpot(m,advance){ const S=spots(m); const el=$("spot"); if(!S.length){ el.innerHTML=`<img class="bg" src="${SPOT.note}" alt=""><i class="scrim"></i><div class="tx"><div class="k">The Zone</div><div class="t">A quiet day so far</div></div>`; return; }
   if(advance) spotI=(spotI+1)%S.length; if(spotI>=S.length) spotI=0; const x=S[spotI];
-  if(advance){ el.classList.remove("pgin"); el.classList.add("pgout"); } setTimeout(()=>{ el.classList.remove("pgout"); if(advance){ void el.offsetWidth; el.classList.add("pgin"); } el.classList.toggle("q",/^(note|line|memory)$/.test(x.kind)); el.classList.toggle("lst",!!(x.list&&x.list.length)||!!x.big); el.innerHTML=`<img class="bg" src="${SPOT[x.kind]}" alt=""><i class="scrim"></i>${x.rain?`<i class="fx rain" style="left:52%"></i>`:""}<div class="tx"><div class="k">${esc(x.k)}</div><div class="t">${esc(x.t)}</div>${x.big?`<div class="big">${esc(x.big)}</div>`:""}${x.s?`<div class="s">${esc(String(x.s).trim())}</div>`:""}${x.why?`<div class="s" style="font-weight:500">${esc(x.why)}</div>`:""}${x.pct!=null?`<div class="bar"><i style="width:${Math.max(3,Math.min(100,x.pct))}%"></i></div>`:""}${x.list&&x.list.length?`<ul>${x.list.slice(0,3).map(r=>`<li><b>${esc(r[0])}</b> ${esc(r[1])}</li>`).join("")}</ul>`:""}<div class="dots">${S.map((_,i)=>`<i class="${i===spotI?"on":""}"></i>`).join("")}</div></div>`; }, advance?700:0); }
+  if(advance){ el.classList.remove("pgin"); el.classList.add("pgout"); } setTimeout(()=>{ el.classList.remove("pgout"); if(advance){ void el.offsetWidth; el.classList.add("pgin"); } el.classList.toggle("q",/^(note|line|memory)$/.test(x.kind)); el.classList.toggle("lst",!!(x.list&&x.list.length)||!!x.big); const pop=POP[x.kind]&&!x.pct?(x.kind==="reading"&&!/victoria/i.test(x.k)?"":POP[x.kind]):(x.kind==="reading"&&/Victoria/.test(x.k)?"victoria-read":""); el.innerHTML=`<img class="bg" src="${SPOT[x.kind]}" alt=""><i class="scrim"></i>${pop?`<img class="pop" src="art/zone/${pop}.webp" alt="">`:""}${x.rain?`<i class="fx rain" style="left:52%"></i>`:""}<div class="tx"><div class="k">${esc(x.k)}</div><div class="t">${esc(x.t)}</div>${x.big?`<div class="big">${esc(x.big)}</div>`:""}${x.s?`<div class="s">${esc(String(x.s).trim())}</div>`:""}${x.why?`<div class="s" style="font-weight:500">${esc(x.why)}</div>`:""}${x.pct!=null?`<div class="bar"><i style="width:${Math.max(3,Math.min(100,x.pct))}%"></i></div>`:""}${x.list&&x.list.length?`<ul>${x.list.slice(0,3).map(r=>`<li><b>${esc(r[0])}</b> ${esc(r[1])}</li>`).join("")}</ul>`:""}<div class="dots">${S.map((_,i)=>`<i class="${i===spotI?"on":""}"></i>`).join("")}</div></div>`; }, advance?700:0); }
 function drawTiles(m){ const T=D&&D.today; const n=D&&D.next;
   if(n){ const dd=dayDiff(n.date,T); const big=dd===0&&n.s>=0?(n.s>m?dur(n.s-m):"Now"):dd===1?"Tomorrow":`${dd} days`; $("tNext").innerHTML=`<div class="k">${esc(n.title).slice(0,28)}${dd===0?" in":""}</div><div class="big">${big}</div>`; }
   else $("tNext").innerHTML=`<div class="k">Together next</div><div class="ln" style="margin-top:12px">Nothing planned this week</div>`;
@@ -447,7 +474,7 @@ function render(advance){ const t=nowCT(), m=t.m; const st=$("stage"); dim(m);
   const night=m>=22*60||m<6*60, late=m>=23*60||m<6*60; st.classList.toggle("night",night); st.classList.toggle("late",late);
   if(night){ drawNight(m); return; }
   $("clock").textContent=hm(m); $("date").innerHTML=`<i>${esc(t.wd)},</i> ${esc(t.mo)} ${esc(t.day)}`;
-  drawSky(m); drawLanes(m); drawTiles(m); drawWeek(); drawFc(); drawTicker(m); drawSpot(m,advance); moments(m); }
+  drawSky(m); drawLanes(m); drawTiles(m); drawWeek(); drawFc(); drawTicker(m); drawSpot(m,advance); moments(m); runBirdie(false); }
 async function load(){ if(DEMO){ D=demo(); return; } if(!KEY) return;
   try{ const r=await fetch(`${API}?k=${encodeURIComponent(KEY)}`,{cache:"no-store"}); if(r.status===401){ $("stage").classList.add("nokey"); return; } const j=await r.json(); if(!j.error){ D=j; lastOk=Date.now(); } }catch(e){ /* keep the last good data */ } }
 function fit(){ const s=Math.min(innerWidth/1920,innerHeight/1080); $("stage").style.transform=`scale(${s})`; }
