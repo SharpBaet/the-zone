@@ -4429,7 +4429,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     return out.sort((a,b)=>String(b.t).localeCompare(String(a.t))); }
   async function usSend(kind,text){ const lines=String(SET.UsFeed&&SET.UsFeed.value||"").split(/\n+/).filter(Boolean).slice(-79); lines.push(`${ME()}|${new Date().toISOString()}|${kind}|${String(text).replace(/\|/g,"/").replace(/\n/g," ")}`); await saveSetting("UsFeed",lines); SET.UsFeed={value:lines.join("\n")}; }
   // Oct 31: the bedtime episode's player. One audio element for the whole app, so re-rendering Us never interrupts playback.
-  let US_POD={at:0,data:null};
+  let US_POD={at:0,data:null}; window.ZN_USRADIO_OFF=true; /* Dec 8: evening Us Radio retired (Claire: never adopted the evening episodes); morning Zone Radio is separate and untouched. The Prophet reading went with it. */
   const usAudio=()=>{ if(!window.__usAudio){ const a=new Audio(); a.preload="none"; window.__usAudio=a; } return window.__usAudio; };
   const mmss=s=>{ s=Math.max(0,Math.round(s||0)); return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`; };
   async function znUsFeedLoad(){ if(typeof APP==="undefined"||!APP.sb) return false;
@@ -4944,7 +4944,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const pb=hero.querySelector("#znUsPlan"); if(pb) pb.addEventListener("click",()=>openAddEvent(pb,{whose:"us"})); hero.querySelectorAll(".zn-userail > span[data-d]").forEach(s=>{ const dd=new Date(s.dataset.d+"T12:00:00Z"); s.setAttribute("role","button"); s.tabIndex=0; s.setAttribute("aria-label",`${DAYS_LONG[dd.getUTCDay()]} evening: ${s.title||"open"}`); s.addEventListener("click",()=>znEveningSheet(s.dataset.d,s)); s.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); znEveningSheet(s.dataset.d,s); } }); }); host.append(hero);
     try{ znUsProjects(host); }catch(e){ console.error("us projects",e); } /* Nov 20: Our projects, under Together, next */
     // Oct 31: Zone Radio · Us, playable right here. The episode list comes from zone-usfeed (signed-in only; the feed's address stays off GitHub).
-    { const pc2=znCard("zn-uspod","","Tonight's episode"); pc2.hidden=true; host.append(pc2); znUsPod(pc2); }
+    if(!window.ZN_USRADIO_OFF){ const pc2=znCard("zn-uspod","","Tonight's episode"); pc2.hidden=true; host.append(pc2); znUsPod(pc2); }
     // 2. the other person's day, from her own brief
     const pc=znCard("zn-herday","",`${NAME(other)} today`); pc.innerHTML=znH(`${NAME(other)} today`,"from her brief")+`<p class="zn-empty">Looking…</p>`; host.append(pc);
     partnerRow().then(r=>{ pc.replaceChildren(); pc.innerHTML=znH(`${NAME(other)} today`,r?"from her brief":"no brief yet today");
@@ -5651,7 +5651,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     return box; }
   // For tonight: the same invitations as cards on the pink wash; the look-back (and the day's line, which no longer sits on Today) is the last card
   function znTonightCards(invs,windCur,story){ const cards=[]; const cap=s=>String(s||"").replace(/^./,ch=>ch.toUpperCase());
-    try{ const ep=(typeof US_POD!=="undefined"&&US_POD&&US_POD.data&&US_POD.data.episodes&&US_POD.data.episodes[0])||null; if(ep&&ep.date===TODAY()) cards.push({k:"Zone Radio",t:"Tonight’s episode",s:`${Math.max(1,Math.round((ep.seconds||0)/60))} min`,go:()=>show("us")}); }catch(e){}
+    try{ const ep=(typeof US_POD!=="undefined"&&US_POD&&US_POD.data&&US_POD.data.episodes&&US_POD.data.episodes[0])||null; if(!window.ZN_USRADIO_OFF&&ep&&ep.date===TODAY()) cards.push({k:"Zone Radio",t:"Tonight’s episode",s:`${Math.max(1,Math.round((ep.seconds||0)/60))} min`,go:()=>show("us")}); }catch(e){}
     try{ const pr=znReadingsList({prophet:true}).find(x=>x.k==="prophet"); if(pr&&windCur!=="read") cards.push({k:`Bedtime · night ${pr.day}`,t:pr.title||pr.book||"Tonight’s reading",s:pr.min?`${pr.min} min`:"Read",go:()=>{ try{ znReadingRow(pr).click(); }catch(e){} }}); }catch(e){}
     invs.forEach(r=>{ const rd=r.ic==="🪷"||r.ic==="📘"; if(rd&&r.st==="✓"&&!/review/.test(String(r.tx))) return; const parts=String(r.tx).split(" · "); const st=r.done?"Done":r.st==="look back"?"Look back":"";
       if(r.ic==="🪷"){ let g=null; try{ g=gita(); }catch(e){} cards.push({k:g&&g.review?"Gita · the week":`Gita · day ${g&&g.n?g.n:""}`.trim(),t:g?(g.review?"The week in the Gita":cap(g.title||g.ref||"Today’s reading")):"Today’s reading",s:st||(g&&g.review?"4 min":"6 min"),done:r.done,go:b=>r.go(b)}); return; }
@@ -5777,7 +5777,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     // 2. Wind down
     let windCur=""; /* Nov 18: the step showing now, so For tonight doesn't repeat it */
     { const steps=[]; if(wd1>=1&&wd1<=5&&mcp) steps.push({k:"plan",done:tp.length>0,title:`Set ${DAYS_LONG[wd1]}`,sub:znCarrySub(),act:`Plan ${DAYS_LONG[wd1]}`,go:bb=>znPlanTomorrow(bb),stay:true});
-      try{ const ep=(typeof US_POD!=="undefined"&&US_POD&&US_POD.data&&US_POD.data.episodes&&US_POD.data.episodes[0])||null; if(ep&&ep.date===T) steps.push({k:"radio",title:"Tonight’s episode",sub:`Zone Radio · ${Math.max(1,Math.round((ep.seconds||0)/60))} min`,act:"Listen",go:()=>show("us")}); else if(typeof znUsFeedLoad==="function"&&window.__znPodNight!==T){ window.__znPodNight=T; znUsFeedLoad().then(ok=>{ try{ if(ok&&US_POD.data&&US_POD.data.episodes&&US_POD.data.episodes[0]&&US_POD.data.episodes[0].date===T) znRender(); }catch(e){} }).catch(()=>{}); } }catch(e){}
+      try{ const ep=(typeof US_POD!=="undefined"&&US_POD&&US_POD.data&&US_POD.data.episodes&&US_POD.data.episodes[0])||null; if(!window.ZN_USRADIO_OFF&&ep&&ep.date===T) steps.push({k:"radio",title:"Tonight’s episode",sub:`Zone Radio · ${Math.max(1,Math.round((ep.seconds||0)/60))} min`,act:"Listen",go:()=>show("us")}); else if(typeof znUsFeedLoad==="function"&&window.__znPodNight!==T){ window.__znPodNight=T; znUsFeedLoad().then(ok=>{ try{ if(ok&&US_POD.data&&US_POD.data.episodes&&US_POD.data.episodes[0]&&US_POD.data.episodes[0].date===T) znRender(); }catch(e){} }).catch(()=>{}); } }catch(e){}
       try{ const pr=znReadingsList({prophet:true}).find(x=>x.k==="prophet"); if(pr) steps.push({k:"read",title:pr.title||"Tonight’s reading",sub:`${pr.book||"The Prophet"} · night ${pr.day}${pr.of?" of "+pr.of:""}`,act:"Read",go:()=>{ try{ znReadingRow(pr).click(); }catch(e){} }}); }catch(e){}
       steps.forEach(st=>{ if(!st.done&&flags[st.k]) st.done=true; }); const idx=steps.findIndex(st=>!st.done); windCur=idx>=0?steps[idx].k:"";
       if(steps.length){ const wc=znCard("zn-wind3"+(idx<0?" zn-wind3-done":""),""); if(idx<0){ wc.append(el("p","zn-n3k","Wind down · done"),el("h2","zn-n3t","That’s the day."),el("p","zn-n3s","Nothing else is asking for you tonight.")); }
@@ -5794,7 +5794,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       ec.append(er); if(coBtn&&ZN_CO_OPEN&&open) ec.append(...znCloseOut()); wrap.append(ec); }
     try{ const lb=znLookBack(); if(lb) wrap.append(lb); }catch(e){ console.error("look back",e); } /* Nov 13: one-tap look-back */
     // 4. For tonight, if you like
-    { const cards=[]; try{ const ep=(typeof US_POD!=="undefined"&&US_POD&&US_POD.data&&US_POD.data.episodes&&US_POD.data.episodes[0])||null; if(ep&&ep.date===T) cards.push({k:"Zone Radio",ic:"📻",t:"Tonight’s episode",s:`${Math.max(1,Math.round((ep.seconds||0)/60))} min · play`,go:()=>show("us")}); }catch(e){}
+    { const cards=[]; try{ const ep=(typeof US_POD!=="undefined"&&US_POD&&US_POD.data&&US_POD.data.episodes&&US_POD.data.episodes[0])||null; if(!window.ZN_USRADIO_OFF&&ep&&ep.date===T) cards.push({k:"Zone Radio",ic:"📻",t:"Tonight’s episode",s:`${Math.max(1,Math.round((ep.seconds||0)/60))} min · play`,go:()=>show("us")}); }catch(e){}
       try{ const pr=znReadingsList({prophet:true}).find(x=>x.k==="prophet"); if(pr&&windCur!=="read") cards.push({k:`Bedtime · night ${pr.day}`,ic:"🕊️",t:pr.title||pr.book||"Tonight’s reading",s:pr.min?`${pr.min} min`:"",go:()=>{ try{ znReadingRow(pr).click(); }catch(e){} }}); }catch(e){}
       invs.filter(r=>!((r.ic==="🪷"||r.ic==="📘")&&(r.st==="look back"||r.st==="✓")&&!/review/.test(String(r.tx)))).forEach(r=>{ const parts=String(r.tx).split(" · "); const isBook=r.ic==="📖", isJ=r.ic==="📓"; cards.push({k:isBook?"Reading now":parts[0],ic:r.ic,t:isBook?(parts.slice(1).join(" · ")||"Your book"):isJ?(parts[1]||"A few lines"):(parts.slice(1).join(" · ")||parts[0]),s:r.done?"done":isBook?"log pages":isJ?"free write":r.st,done:r.done,go:bb=>r.go(bb)}); });
       if(cards.length){ const fc=znCard("zn-fortonight",""); fc.append(el("p","zn-n3k","For tonight, if you like")); const rail=el("div","zn-invrail"); cards.forEach((cd,i2)=>{ const bt=el("button","zn-inv zn-inv"+(i2%4)+(cd.done?" done":"")); bt.type="button"; bt.append(el("small",null,cd.k),el("em",null,cd.done?"✓":cd.ic),el("b",null,cd.t),el("span",null,cd.s||"")); if(!LIVE) bt.disabled=true; bt.addEventListener("click",()=>{ try{ cd.go(bt); }catch(e){} }); rail.append(bt); }); fc.append(rail); wrap.append(fc); } }
@@ -7377,7 +7377,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function znReadingsList(opts){ opts=opts||{}; const out=[];
     try{ const g=typeof gita==="function"&&readingOn("gita")?gita():null; if(g) out.push({k:"gita",title:g.review?"The week in the Gita":g.title,ref:g.ref||"",day:g.review?(g.done||0):(g.n||0),of:g.of||158,word:g.word||"",min:g.review?4:6,read:g.review?!!clean(ROW["Gita Check"]).trim():gitaReadN()>=(g.n||0),src:g,review:!!g.review}); }catch(e){}
     try{ const R=znRecovNow(); if(R) out.push({k:"recovery",title:R.title,ref:R.ref||"",day:R.n,of:R.total,word:R.word||"",min:5,read:(parseInt(clean(ROW["Recovery Read"]).trim())||0)>=R.n,src:R,book:R.book_title}); }catch(e){}
-    try{ const P=US_POD&&US_POD.data&&US_POD.data.reading; if(P&&(opts.prophet||nowH()>=17)) out.push({k:"prophet",title:P.title,ref:P.aired?"read in tonight’s episode":"tonight, in Zone Radio · Us",day:P.n,of:P.of,word:"",min:Math.max(2,Math.round(String(P.body||"").split(/\s+/).length/150)),read:false,src:{paras:String(P.body||"").split(/\n\n+/).filter(Boolean),cite:P.source}}); }catch(e){}
+    try{ const P=!window.ZN_USRADIO_OFF&&US_POD&&US_POD.data&&US_POD.data.reading; if(P&&(opts.prophet||nowH()>=17)) out.push({k:"prophet",title:P.title,ref:P.aired?"read in tonight’s episode":"tonight, in Zone Radio · Us",day:P.n,of:P.of,word:"",min:Math.max(2,Math.round(String(P.body||"").split(/\s+/).length/150)),read:false,src:{paras:String(P.body||"").split(/\n\n+/).filter(Boolean),cite:P.source}}); }catch(e){}
     return out; }
   const rdUnit=r=>r.k==="prophet"?"night":"day";
   function znReadingRowOld(r){ const S=RD_STYLE[r.k]; const b=el("button","zn-rdrow2"+(r.read?" done":"")); b.type="button"; b.style.setProperty("--rc",S.c); b.style.setProperty("--rbg",S.bg);
@@ -7417,7 +7417,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       if(readingOn("gita")) lk("The path so far",s=>znPathSheet(s)); lk("Past readings",s=>znPastSheet(s)); if(where==="me") lk("Reading settings",()=>{ const g=$("#gear"); if(g) g.click(); }); c.append(m); }
     return c; }
   function znReadingsToday(box){ if(!box) return; box.querySelectorAll(":scope > .zn-readings2").forEach(x=>x.remove()); if(!ROW||document.body.classList.contains("zn-night")) return;
-    if(nowH()>=17&&!(US_POD&&US_POD.data)) znUsFeedLoad().then(ok=>{ if(ok) try{ znReadingsToday($("#znToday")); }catch(e){} });
+    if(!window.ZN_USRADIO_OFF&&nowH()>=17&&!(US_POD&&US_POD.data)) znUsFeedLoad().then(ok=>{ if(ok) try{ znReadingsToday($("#znToday")); }catch(e){} });
     { const stamp=RD.at; znRdLoad().then(()=>{ if(RD.at!==stamp){ try{ znReadingsToday($("#znToday")); }catch(e){} try{ znReadingsMe(); }catch(e){} } }).catch(()=>{}); } /* Nov 13 */
     const c=znReadingsCard("today"); if(!c) return; const anchor=box.querySelector(":scope > .zn-top")||box.querySelector(":scope > .zn-donestrip")||box.querySelector(":scope > .zn-togtoday")||box.querySelector(":scope > .zn-hero"); if(anchor) anchor.after(c); else box.append(c); }
   function znReadingsMe(){ const me=$("#znMe"); if(!me||!ROW) return; me.querySelectorAll(":scope > .zn-readings2").forEach(x=>x.remove()); const c=znReadingsCard("me"); if(!c) return; const a=me.querySelector(":scope > .zn-gsmall")||me.querySelector(":scope > .zn-shelfcard"); if(a) a.before(c); else me.append(c); }
