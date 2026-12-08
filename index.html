@@ -3720,6 +3720,12 @@ body.zn-ink .zn-spot{float:right;height:112px;width:auto;margin:-4px 0 4px 10px;
 body.zn-ink .zn-spot.zn-spot-b{height:58px;margin-top:4px}
 @media (max-width:700px){body.zn-ink .zn-spot{height:88px}body.zn-ink .zn-spot.zn-spot-b{height:50px}}
 body:not(.zn-ink) .zn-spot{display:none}
+/* Dec 8 hand-drawn icons C (both Zones): brush ink with an off-register colour fill, 20% bigger; drawn by the hand-drawn icons script */
+body.zn-ink svg.zn-hw{overflow:visible}
+body.zn-ink svg.zn-hw path{stroke:none !important}
+body.zn-ink:not(.zn-night) svg.zn-ic.zn-hw{--znhc:#1f2340;--znhw:color-mix(in srgb,var(--ic,#f2b84b) 55%,#fff);transform:scale(1.2)}
+body.zn-ink.zn-night svg.zn-ic.zn-hw{--znhc:#f3ead8;--znhw:color-mix(in srgb,var(--ic,#f2b84b) 70%,#05060f);transform:scale(1.2)}
+body.zn-ink svg.zn-ln.zn-hw,body.zn-ink .tab > svg.zn-hw,body.zn-ink .iconbtn > svg.zn-hw{--znhw:#f2b84b}
 /* Dec 8 tags for cards with other title markup (both Zones, phone and desktop): Headlines, Reading now, the night tomorrow card; the one-line Done today strip no longer takes a number */
 body.zn-ink:not(#zn-x):not(#zn-y) .zn-card.zn-donestrip.zn-donestrip{counter-increment:none}
 body.zn-ink:not(#zn-x):not(#zn-y) .zn-card.zn-headlines,body.zn-ink:not(#zn-x):not(#zn-y) .zn-card.zn-readnow,body.zn-ink:not(#zn-x):not(#zn-y) .zn-card.zn-ptom{counter-increment:znink;position:relative;margin-top:12px;overflow:visible !important}
@@ -9999,5 +10005,41 @@ document.querySelectorAll(".zn-evt,h1,h2,h3").forEach(function(h){if(!/brief is 
 var tm;function soon(){clearTimeout(tm);tm=setTimeout(run,80);}
 function go(){run();new MutationObserver(soon).observe(document.body,{childList:true,subtree:true});}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script>
+<script>
+// Dec 8 hand-drawn icons, option C (Claire picked, both Zones): every app icon (svg.zn-ic, svg.zn-ln, tab bar, icon buttons) is redrawn as tapered brush ink with an off-register colour fill. Only with the comic skin (body.zn-ink); ?ink=off brings the plain line icons back. Shapes are cached per icon.
+(function(){ const NS="http://www.w3.org/2000/svg", SEL="svg.zn-ic,svg.zn-ln,.tab > svg,.iconbtn > svg", CACHE=new Map(); let lab=null;
+  const hash=s=>{ let h=2166136261; for(let i=0;i<s.length;i++) h=Math.imul(h^s.charCodeAt(i),16777619); return h>>>0; };
+  const rng=seed=>()=>{ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; };
+  const f=n=>n.toFixed(2), line=p=>"M"+p.map(q=>f(q[0])+" "+f(q[1])).join("L");
+  function sample(el){ const L=el.getTotalLength(); if(!L) return []; const n=Math.max(6,Math.ceil(L/0.45)); let m=null; try{ const t=el.transform&&el.transform.baseVal.consolidate(); if(t) m=t.matrix; }catch(e){}
+    const pts=[]; for(let i=0;i<=n;i++){ let p=el.getPointAtLength(L*i/n); if(m) p={x:m.a*p.x+m.c*p.y+m.e,y:m.b*p.x+m.d*p.y+m.f}; pts.push([p.x,p.y]); }
+    const subs=[[pts[0]]]; for(let i=1;i<pts.length;i++){ const a=pts[i-1],b=pts[i]; if(Math.hypot(b[0]-a[0],b[1]-a[1])>1.2) subs.push([b]); else subs[subs.length-1].push(b); } return subs; }
+  function nrm(p,i){ const n=p.length,a=p[Math.max(0,i-1)],b=p[Math.min(n-1,i+1)]; let x=-(b[1]-a[1]),y=b[0]-a[0]; const l=Math.hypot(x,y)||1; return [x/l,y/l]; }
+  function wob(p,R,amp){ const n=p.length; amp*=Math.min(1,Math.max(.35,n*.045)); const f1=1+R()*2,f2=3+R()*3,p1=R()*6.3,p2=R()*6.3,dx=(R()-.5)*amp,dy=(R()-.5)*amp;
+    return p.map((q,i)=>{ const t=i/(n-1||1), v=nrm(p,i), d=amp*(.6*Math.sin(f1*6.28*t+p1)+.4*Math.sin(f2*6.28*t+p2)); return [q[0]+v[0]*d+dx*t,q[1]+v[1]*d+dy*t]; }); }
+  const closed=p=>p.length>3&&Math.hypot(p[0][0]-p[p.length-1][0],p[0][1]-p[p.length-1][1])<.6;
+  function extend(p,R,k){ if(closed(p)){ const x=Math.floor(p.length*(.06+R()*.06)); return p.concat(p.slice(1,x+1)); } if(p.length<2) return p;
+    const a=p[0],b=p[1],y=p[p.length-1],z=p[p.length-2],ea=Math.hypot(a[0]-b[0],a[1]-b[1])||1,ez=Math.hypot(y[0]-z[0],y[1]-z[1])||1,ka=k*R(),kz=k*R();
+    return [[a[0]+(a[0]-b[0])/ea*ka,a[1]+(a[1]-b[1])/ea*ka]].concat(p,[[y[0]+(y[0]-z[0])/ez*kz,y[1]+(y[1]-z[1])/ez*kz]]); }
+  function brush(p,R,w0,w1){ const n=p.length; if(n<2){ const q=p[0],r=w1/2; return `M${f(q[0]-r)} ${f(q[1])}a${r} ${r} 0 1 0 ${w1} 0a${r} ${r} 0 1 0 ${-w1} 0`; }
+    const ph=R()*6.3,L=[],Rr=[]; for(let i=0;i<n;i++){ const t=i/(n-1), v=nrm(p,i), tp=Math.min(1,Math.min(t,1-t)*(n<20?14:7)+(n<20?.55:.3)), w=(w0+(w1-w0)*tp)*(.85+.25*Math.sin(t*9+ph))/2;
+      L.push([p[i][0]+v[0]*w,p[i][1]+v[1]*w]); Rr.push([p[i][0]-v[0]*w,p[i][1]-v[1]*w]); } return line(L.concat(Rr.reverse()))+"Z"; }
+  function draw(src,key,ln){ if(!lab){ lab=document.createElementNS(NS,"svg"); lab.setAttribute("viewBox","0 0 24 24"); lab.setAttribute("aria-hidden","true"); lab.style.cssText="position:absolute;left:-99px;top:0;width:24px;height:24px;visibility:hidden;pointer-events:none"; document.body.append(lab); }
+    lab.innerHTML=src; const R=rng(hash(key+"c")), st=[]; lab.querySelectorAll("path,rect,circle,ellipse,line,polyline,polygon").forEach(e=>{ try{ sample(e).forEach(p=>st.push(p)); }catch(x){} });
+    if(!st.length) return null; let out="", any=false;
+    st.forEach(p=>{ if(closed(p)&&p.length>12){ any=true; out+=`<path d="${line(wob(p,R,.5).map(z=>[z[0]+1.1,z[1]+1.1]))}Z" fill="var(--znhw,currentColor)" opacity=".9"/>`; } });
+    if(!any) out+=`<path d="${line(wob(Array.from({length:40},(_,i)=>[13+6.2*Math.cos(i/39*6.283),13+6.2*Math.sin(i/39*6.283)]),R,.7))}Z" fill="var(--znhw,currentColor)" opacity=".75"/>`;
+    st.forEach(p=>{ const sh=p.length<14, q=wob(extend(p,R,sh?.2:.6),R,.3); out+=`<path d="${brush(q,R,sh?1.2:.7,ln?3.1:(sh?2.1:2.7))}" fill="var(--znhc,currentColor)"/>`; });
+    return out; }
+  function ink(s){ if(s.dataset.znhw) return; const src=s.innerHTML; if(!src) return; const c=(s.getAttribute("class")||"").match(/zn-ic-(\w+)/), ln=!s.classList.contains("zn-ic"), key=c?c[1]:"h"+hash(src);
+    let out=CACHE.get(key+ln); if(out===undefined){ out=draw(src,key,ln); CACHE.set(key+ln,out); } if(!out) return;
+    s.dataset.znhwSrc=src; s.dataset.znhw="1"; s.innerHTML=out; s.classList.add("zn-hw"); }
+  function plain(s){ if(!s.dataset.znhw) return; s.innerHTML=s.dataset.znhwSrc||""; delete s.dataset.znhw; delete s.dataset.znhwSrc; s.classList.remove("zn-hw"); }
+  function run(){ const on=document.body.classList.contains("zn-ink"); document.querySelectorAll(SEL).forEach(s=>{ try{ on?ink(s):plain(s); }catch(e){} }); }
+  let t=0; const later=()=>{ clearTimeout(t); t=setTimeout(run,60); };
+  const start=()=>{ run(); new MutationObserver(later).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["class"]}); };
+  if(document.body) start(); else document.addEventListener("DOMContentLoaded",start);
+})();
+</script>
 </body>
 </html>
