@@ -6919,14 +6919,14 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
         b.disabled=false; if(ok){ try{ delete ZB_BODY[it.id]; }catch(e){} const zc=$("#znToday > .zn-zbm"); if(zc) zc.remove(); znRender(); } }); r.append(b); lst.append(r); });
     c.append(lst); return c; }
   /* Dec 8 (For me option B, Claire's pick): on the phone, Readings and Birdie stay full size; Reading now, Your teams, Headlines and Listening move into one sideways "Also for you" rail under them. Done today shrinks to one line (CSS). Desktop untouched. */
-  function znFormeRail(box){ if(ZN_DESK()||!box) return; const els=box.querySelector(":scope > .zn-else"), rn=box.querySelector(":scope > .zn-readnow"); let r=box.querySelector(":scope > .zn-frail");
+  function znFormeRail(box){ if(ZN_DESK()||!box) return; const mid=$("#znMid"); const els=box.querySelector(":scope > .zn-else")||(mid&&mid.querySelector(":scope > .zn-funwk")), rn=box.querySelector(":scope > .zn-readnow"); let r=box.querySelector(":scope > .zn-frail"); /* weekends: the fun-stuff section (teams, listening, worth reading) joins the rail too */
     if(!els&&!rn&&!r) return;
     if(!r){ r=el("section","zn-frail"); r.setAttribute("aria-label","Also for you"); r.innerHTML=`<div class="zn-frh"><b>Also for you</b><span></span></div><div class="zn-frs"></div>`; }
     const s=r.querySelector(".zn-frs"); const anc=box.querySelector(":scope > .zn-bd2")||box.querySelector(":scope > .zn-readings2");
     if(anc){ if(anc.nextElementSibling!==r) anc.after(r); } else if(!r.parentNode) (els||rn).before(r);
     if(rn) s.prepend(rn);
     if(els){ const h=els.querySelector(":scope > .zn-h"), rail=els.querySelector(":scope > .zn-rail");
-      if(rail){ const tc=znCard("zn-teamsc","","Your teams"); tc.innerHTML=`<div class="zn-h"><span class="zn-ht">Your teams</span></div>`; const sw=h&&h.querySelector("button"); if(sw) tc.querySelector(".zn-h").append(sw); tc.append(rail); s.append(tc); }
+      if(rail){ const tt=(h&&h.querySelector(".zn-ht")&&h.querySelector(".zn-ht").textContent.trim())||"Your teams"; const tc=znCard("zn-teamsc","",tt); tc.innerHTML=`<div class="zn-h"><span class="zn-ht">${znEsc(tt)}</span></div>`; const sw=h&&h.querySelector("button"); if(sw) tc.querySelector(".zn-h").append(sw); tc.append(rail); s.append(tc); }
       [...els.querySelectorAll(":scope > .zn-card")].forEach(c=>s.append(c)); els.remove(); }
     const n=s.children.length; if(!n){ r.remove(); return; } r.querySelector(".zn-frh span").textContent=n>1?`${n} · swipe ›`:""; }
   function znTodayTabs(){ const box=$("#znToday"); if(!box) return; const on=znTabsOn()&&!box.hidden; box.classList.toggle("zn-tabs",on);
