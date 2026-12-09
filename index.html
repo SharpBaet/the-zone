@@ -4105,6 +4105,18 @@ body.zn.zn-night .znm4-labt{background:color-mix(in srgb,var(--lc) 55%,#2b2e52);
 .znm4-pjb b{font-size:15px}.znm4-pjb small{font-size:11px;color:#5f6278;grid-column:2}
 .znm4-pjb em{grid-row:1/3;grid-column:3;font-style:normal;font-size:20px;opacity:.5}
 .znm4-tail{margin-top:16px}
+.znm4-feat{position:relative;display:block;width:100%;text-align:left;font:inherit;color:#1f2340;cursor:pointer;border:2.5px solid #1f2340;border-radius:18px;padding:16px 92px 16px 16px;box-shadow:4px 4px 0 #1f2340;min-height:112px;box-sizing:border-box}
+.znm4-books{background:linear-gradient(135deg,color-mix(in srgb,#ffb38a 55%,#fffbf3),color-mix(in srgb,#f2c14e 40%,#fffbf3))}
+.znm4-nb{background:linear-gradient(135deg,color-mix(in srgb,#7fb6e8 45%,#fffbf3),color-mix(in srgb,#b9a6f5 35%,#fffbf3))}
+.znm4-fk{font:800 11px 'Plus Jakarta Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.znm4-ft{font:400 24px/1.15 'Fraunces',serif;margin:4px 0 10px}
+.znm4-fchips{display:flex;gap:6px;flex-wrap:wrap}
+.znm4-fchips span{border-radius:999px;padding:3px 9px;font:700 11px 'Plus Jakarta Sans',sans-serif;background:rgba(255,255,255,.75)}
+.znm4-fchips span.on{background:#1f2340;color:#fff}
+.znm4-fcov{position:absolute;right:16px;top:50%;transform:translateY(-50%) rotate(3deg);width:60px;height:86px;object-fit:cover;border:2px solid #1f2340;border-radius:6px;box-shadow:3px 3px 0 #1f2340;background:#fffbf3}
+.znm4-fcov0{display:grid;place-items:center;font-size:30px}
+.znm4-feat em{position:absolute;right:6px;bottom:6px;font-style:normal;opacity:.5}
+.znm4-jpanel[hidden]{display:none !important}
 .znm4-gone{display:none !important}
 .znm4-lent{display:flex;flex-direction:column;gap:12px}
 .znm4-lent > .zn-card{margin:0 !important}
@@ -7662,7 +7674,6 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     let A=setLines("Practices").map(l=>l.split("|")).filter(p=>p[0].trim()==="@area"&&p[1]&&p[1].trim()).map((p,i)=>({k:p[1].trim(),name:(p[2]||p[1]).trim(),col:ok((p[3]||"").trim())?p[3].trim():ZNM4_COLS[i%ZNM4_COLS.length],keys:(p[4]||"").split(",").map(x=>x.trim()).filter(Boolean),pj:(p[5]||"").split(",").map(x=>x.trim()).filter(Boolean),saved:true}));
     if(!A.length){ const mind=keys.filter(x=>ZNM4_MIND.includes(x.k)).map(x=>x.k); A=[{k:"body",name:"Body",col:"#8fcca6",keys:keys.filter(x=>!ZNM4_MIND.includes(x.k)).map(x=>x.k),pj:[]}]; if(mind.length) A.push({k:"mind",name:"Mind",col:"#b9a6f5",keys:mind,pj:[]}); }
     if(hasChores&&!A.some(a=>a.k==="house")) A.unshift({k:"house",name:ZNM4_AREA,col:"#9fbf3a",keys:[],pj:[]});
-    if(hasRead&&!A.some(a=>a.k==="read")) A.push({k:"read",name:"Reading",col:"#ffb38a",keys:[],pj:[]}); /* Dec 9 R6b: Readings, shelf, Year in books and Saved to read live in a Reading area */
     const seen=new Set(); A.forEach(a=>{ a.keys=a.keys.filter(k=>has.has(k)&&!seen.has(k)&&!!seen.add(k)); });
     const left=keys.filter(x=>!seen.has(x.k)).map(x=>x.k); if(left.length) A.push({k:"other",name:"Other",col:"#c9c3b4",keys:left,pj:[],auto:true});
     return A; }
@@ -7700,7 +7711,6 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const hd=el("div","znm4-aphd"); hd.innerHTML=`<div><div class="znm4-apk">${a.k==="house"?"chores kept up":M.gita?"Gita read · 2 weeks":"kept up · 2 weeks"}</div><div class="znm4-appct">${M.pct==null?"—":M.pct+"%"}</div></div>${a.k!=="house"&&(a.keys.length||M.gita)?znm4Strip(M.strip,a.col):""}${a.k==="house"?`<img src="art/zone/g-house.webp" alt="" onerror="this.remove()">`:""}`; w.append(hd);
     if(a.k==="body"||/body/i.test(a.name)){ const rd=num(ROW.Readiness), sl=num(ROW["Sleep Score"]), stp=num(ROW.Steps); if(rd!=null||sl!=null||stp!=null){ const o=el("div","znm4-g znm4-oura"); o.innerHTML=`<div class="znm4-gh"><span>This morning</span><small>Oura</small></div><div class="znm4-o3">${[[sl,"sleep"],[rd,"ready"],[stp!=null?(stp>=1000?(stp/1000).toFixed(1)+"k":stp):null,"steps yesterday"]].filter(x=>x[0]!=null).map(([v,l])=>`<div><b>${znEsc(String(v))}</b><small>${l}</small></div>`).join("")}</div>`; w.append(o); } }
     const lent=[]; const lend=(keys,t)=>{ const got=keys.flatMap(k=>(ctx.nodes[k]||[]).map(nd=>({k,nd}))); if(!got.length) return; const g=el("div","znm4-lent"); if(t) g.append(el("div","znm4-shl",t)); got.forEach(({k,nd})=>{ lent.push({k,nd}); nd.hidden=false; g.append(nd); }); w.append(g); };
-    if(a.k==="read") lend(["toread","readings","shelf","wall"]);
     if(a.k==="house"){ const g=el("div","znm4-g"); g.innerHTML=`<div class="znm4-gh"><span>Chores</span><small>${ctx.budget}m a day · <button type="button" class="znm4-lnk">change</button></small></div>`; g.querySelector(".znm4-lnk").addEventListener("click",e=>znm4BudgetSheet(e.currentTarget));
       ctx.C.L.slice().sort((x,y)=>(y.due-x.due)||(y.score-x.score)).forEach(c=>{ const li=el("div","znm4-li"); const ck=el("button","znm4-ck"+(c.doneToday?" on":"")); ck.type="button"; ck.disabled=c.doneToday||(!ctx.ok&&!c.it.seed); ck.setAttribute("aria-label",`Mark ${c.it.name} done`); ck.addEventListener("click",()=>ctx.tick(c,ck));
         const tx=el("span","znm4-ltx"); tx.innerHTML=`<b>${znEsc(c.it.name)}</b> <small>· ${znEsc(String(c.it.repeat||""))} · ${c.it.est||15}m · ${c.doneToday?"done today":c.late?(c.late===1?"a day late":c.late+" days late"):c.due?"due today":(c.it.due?"next "+znEsc(znPjIn(c.it.due)):"no date")}</small>`; if(!c.it.seed) tx.addEventListener("click",()=>openListItem(c.it,tx)); li.append(ck,tx); g.append(li); });
@@ -7711,11 +7721,26 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
         li.append(tx); if(x.btn&&!x.on){ const b=el("button","znm4-ch znm4-ink",x.btn.t); b.type="button"; b.disabled=!ctx.ok; b.addEventListener("click",()=>x.btn.fn(b)); li.append(b); } else if(x.on) li.append(el("span","znm4-dc","done")); g.append(li); });
       if(!a.keys.length) g.append(el("p","znm4-shp","No rhythms here yet. Use Edit area to move some in, or add a new one."));
       const nb=el("button","znm4-ch znm4-ink","+ Add a rhythm"); nb.type="button"; nb.disabled=!mcp; nb.addEventListener("click",()=>znNewSheet(nb)); const nr=el("div","znm4-acts"); nr.append(nb); g.append(nr); w.append(g); }
-    if(a===ctx.writeArea) lend(["journal","notebook"],"Write");
     const pjs=(ZN_PJ.list||[]).filter(p=>a.pj.includes(p.id)); if(pjs.length){ const g=el("div","znm4-g"); g.innerHTML=`<div class="znm4-gh"><span>Projects in ${znEsc(a.name)}</span></div>`; pjs.forEach(p=>g.append(ctx.pjBtn(p,false))); w.append(g); }
     const ed=el("button","zn-btn",a.auto?"Make it an area":"Edit area"); ed.type="button"; ed.disabled=!mcp||!LOADED.has("Practices"); let close=null; ed.addEventListener("click",()=>{ close&&close(); znm4AreaEdit(a.auto?null:a,A,ctx,from); });
     const giveBack=()=>{ lent.forEach(({k,nd})=>{ const home=ctx.stash&&ctx.stash.querySelector(`.zn-mebody[data-key="${k}"]`); if(home&&home.isConnected) home.append(nd); }); };
     close=openSheet({kicker:"Area",title:a.name,body:w,color:a.col,from,foot:ed,onClose:giveBack}); }
+  /* Dec 9 R6c (Claire: Journal becomes a tag inside Notebook, the only place for writing; Books & reading is its own feature, Stacks later):
+     cards from the old fold are lent to a sheet and handed back when it closes. */
+  function znm4Lend(ctx,{kicker,title,col,keys,from,top}){ const w=el("div","znm4-sh znm4-lent"); if(top) w.append(top); const lent=[]; keys.forEach(k=>(ctx.nodes[k]||[]).forEach(nd=>{ lent.push({k,nd}); nd.hidden=false; w.append(nd); }));
+    const back=()=>{ lent.forEach(({k,nd})=>{ const home=ctx.stash&&ctx.stash.querySelector(`.zn-mebody[data-key="${k}"]`); if(home&&home.isConnected) home.append(nd); }); };
+    return openSheet({kicker,title,body:w,color:col,from,onClose:back}); }
+  const znm4Books=(ctx,from)=>znm4Lend(ctx,{kicker:"Books & reading",title:"Books & reading",col:"#ffb38a",keys:["shelf","toread","readings","wall"],from});
+  const znm4Notebook=(ctx,from)=>znm4Lend(ctx,{kicker:"Notebook",title:"Notebook",col:"#7fb6e8",keys:["notebook"],from});
+  let ZNM4_NBJ=false;
+  function znm4NbMerge(nb,jw){ if(nb.querySelector(".znm4-jpanel")) return; const fr=nb.querySelector(":scope > .zn-tfil"); if(!fr) return; const sb=nb.querySelector(":scope > .zn-tsearch"); const list=fr.nextElementSibling; const hint=nb.querySelector(":scope > .zn-nbhint");
+    const pr=jw.querySelector(".zn-prompts"); const head=nb.querySelector(":scope > .zn-h"); if(pr) (head?head.after(pr):nb.prepend(pr));
+    const jh=jw.querySelector(":scope > .zn-h"); if(jh) jh.remove(); const jp=el("div","znm4-jpanel"); jp.append(...[...jw.childNodes]); fr.after(jp); jw.remove();
+    const jb=el("button","zn-chip","✍️ Journal"); jb.type="button"; const first=fr.querySelector(".zn-chip"); (first?first.after(jb):fr.prepend(jb));
+    const show=on=>{ ZNM4_NBJ=on; jp.hidden=!on; [sb,list,hint].forEach(x=>{ if(x) x.hidden=on; }); jb.classList.toggle("on",on); jb.setAttribute("aria-pressed",String(on)); if(on) fr.querySelectorAll(".zn-chip").forEach(x=>{ if(x!==jb){ x.classList.remove("on"); x.setAttribute("aria-pressed","false"); } }); };
+    jb.addEventListener("click",()=>show(true)); fr.addEventListener("click",e=>{ const b=e.target.closest(".zn-chip"); if(b&&b!==jb) show(false); });
+    if(hint) hint.innerHTML="Write here with the Journal tag, or capture with <b>Idea:</b>, <b>Note:</b> or <b>Thought:</b> from +."; show(ZNM4_NBJ);
+    const h=nb.querySelector(":scope > .zn-h .zn-hr"); if(h&&pr) h.textContent=(h.textContent?h.textContent+" · ":"")+"journal prompts today"; }
   function znMeA4(host,fold){ if(!host||ZN_DESK()||!ROW) return; host.querySelectorAll(":scope > .znm4").forEach(x=>x.remove()); const T=TODAY(), n=nowH(), dt=new Date(T+"T12:00:00Z"); const tod=znm4Tod(n);
     host.classList.add("znm4-on"); host.style.setProperty("--znm4bg",`url("art/zone/scene-${tod}.webp")`); host.dataset.tod=tod;
     const box=el("div","znm4"); const ok=!!(mcp&&LIVE);
@@ -7742,11 +7767,11 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       [...fold.querySelectorAll(":scope > .zn-mebody")].forEach(bd=>{ const k=bd.dataset.key; const rw=bd.previousElementSibling; if(rw&&rw.classList.contains("zn-merow")) stash.append(rw); bd.hidden=false; stash.append(bd); if(k) nodes[k]=[...bd.children]; });
       fold.append(stash); }
     const hasRead=["toread","readings","shelf","wall"].some(k=>nodes[k]&&nodes[k].length);
-    const D=meDays().slice(-14); const A=znm4Areas(rh.map(x=>({k:x.k,name:x.name})),C.L.length>0,hasRead);
-    const writeArea=(nodes.journal||nodes.notebook)?(A.find(a=>a.k==="mind")||A.find(a=>a.k!=="house"&&a.k!=="read"&&!a.auto)||A.find(a=>a.k!=="house")):null; const areaOf=k=>A.find(a=>a.keys.includes(k));
+    const D=meDays().slice(-14); const A=znm4Areas(rh.map(x=>({k:x.k,name:x.name})),C.L.length>0,false);
+    if(nodes.notebook&&nodes.notebook[0]&&nodes.journal&&nodes.journal[0]){ try{ znm4NbMerge(nodes.notebook[0],nodes.journal[0]); nodes.journal=[]; }catch(e){ console.error("nb merge",e); } } const areaOf=k=>A.find(a=>a.keys.includes(k));
     const tick=(c,b)=>{ if(c.it.seed){ toast("Sample chore: your real ones show after the next refresh"); return; } act(b,()=>setDone(c.it,true)); };
     const pjBtn=(p,tag)=>{ const b=el("button","znm4-pjb"); b.type="button"; b.style.setProperty("--pjc",znPjCol(p)); const ar=tag?A.find(a=>a.pj.includes(p.id)):null; b.innerHTML=`<i></i><b>${znEsc(p.name)}</b><small>${ar?`<span class="znm4-tag" style="--tc:${ar.col}">${znEsc(ar.name)}</span> `:""}${znEsc(p.whose==="ours"?"Ours":"Mine")}</small><em>›</em>`; b.addEventListener("click",()=>znPjPage(p.id,b)); return b; };
-    const ctx={rh,C,D,ok,tick,budget,pjBtn,nodes,stash,writeArea};
+    const ctx={rh,C,D,ok,tick,budget,pjBtn,nodes,stash};
     const lab=(num,t,c,extra)=>{ const l=el("div","znm4-lab"); l.style.setProperty("--lc",c); l.innerHTML=`<span class="znm4-labn">${num}</span><span class="znm4-labt">${t}</span>`; if(extra) l.append(extra); return l; };
     // ---------- hero ----------
     const r=42, cc=2*Math.PI*r, frac=total?done/total:0; const hero=el("div","znm4-hero");
@@ -7779,7 +7804,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     box.append(now);
     // ---------- today's checklist: every rhythm due today, each tagged with its area ----------
     if(rh.length||XR.length||doneCh.length){ const cl=el("div","znm4-g znm4-list"); cl.innerHTML=`<div class="znm4-gh"><span>Today's checklist</span><small>tick things off here</small></div>`;
-      const areaOf0=areaOf; const areaOf2=k=>k==="gita"?A.find(a=>a.k==="read"):areaOf0(k); XR.forEach(x=>{ const ra=A.find(a=>a.k==="read"); x.btn={t:"Read",fn:b=>{ if(ra) znm4AreaPage(ra,A,ctx,b); }}; });
+      const areaOf0=areaOf; const RDA={k:"read",name:"Reading",col:"#ffb38a"}; const areaOf2=k=>k==="gita"?RDA:areaOf0(k); XR.forEach(x=>{ x.btn={t:"Read",fn:b=>znm4Books(ctx,b)}; });
       const ord=[...rh,...XR].filter(x=>!x.on).sort((a,b)=>(a.slot==="evening")-(b.slot==="evening"));
       ord.forEach(x=>{ const ar=areaOf2(x.k); const col=ar?ar.col:"#c9c3b4"; const li=el("div","znm4-li"); const ring=el("span","znm4-dot"); ring.style.borderColor=col; if(x.pct!=null&&x.pct>0) ring.style.background=`conic-gradient(${col} 0 ${Math.round(x.pct*100)}%,#fff ${Math.round(x.pct*100)}% 100%)`;
         const later=x.slot==="evening"&&tod!=="night"; const tx=el("span","znm4-ltx"); tx.innerHTML=`<b>${znEsc(x.name)}</b> ${ar?`<span class="znm4-tag" style="--tc:${col}">${znEsc(ar.name)}</span>`:""}${later?` <small>· tonight</small>`:x.sub?` <small>· ${znEsc(x.sub)}</small>`:""}`; li.append(ring,tx);
@@ -7791,13 +7816,21 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const nw=el("button","znm4-new","+ New area"); nw.type="button"; nw.disabled=!mcp||!LOADED.has("Practices"); nw.addEventListener("click",()=>znm4AreaEdit(null,A,ctx,nw));
     box.append(lab("2","Areas","#9fbf3a",nw)); const rail=el("div","znm4-rail");
     A.forEach(a=>{ const M=znm4Meter(a,D,ctx.C); let note=""; if(a.k==="house"){ const late=C.L.filter(c=>c.late>0&&!c.doneToday).sort((x,y)=>y.late/y.every-x.late/x.every)[0]; note=late?`${znm4Short(late.it.name)} ${late.late===1?"a day":late.late+" days"} late`:"all caught up"; }
-      else if(a.k==="read"&&!a.keys.length){ let n0=0; try{ n0=znReadItems().length; }catch(e){} note=[g?(XR[0].on?"Gita read ✓":"Gita day "+(g.n||"")):"",n0?n0+" saved to read":"","shelf · year in books"].filter(Boolean).slice(0,2).join(" · "); }
-      else { const op=a.keys.map(k=>rh.find(x=>x.k===k)).filter(x=>x&&!x.on); note=a.keys.length?(op.length?`${op.length} open today`:"all done today"):"nothing in it yet"; const np=a.pj.length; if(np) note+=` · ${np} project${np===1?"":"s"}`; if(a===writeArea) note+=" · journal"; }
+      else { const op=a.keys.map(k=>rh.find(x=>x.k===k)).filter(x=>x&&!x.on); note=a.keys.length?(op.length?`${op.length} open today`:"all done today"):"nothing in it yet"; const np=a.pj.length; if(np) note+=` · ${np} project${np===1?"":"s"}`; }
       const c=el("button","znm4-area"); c.type="button"; c.style.setProperty("--ac",a.col); c.innerHTML=`<b>${znEsc(a.name)} <em>›</em></b><div class="znm4-pct">${M.pct==null?"—":M.pct+"%"}</div><div class="znm4-mtr"><i style="width:${M.pct||0}%"></i></div><p>${znEsc(note)}</p>${a.k==="house"?`<img src="art/zone/g-house.webp" alt="" onerror="this.remove()">`:""}`; c.addEventListener("click",()=>znm4AreaPage(a,A,ctx,c)); rail.append(c); });
-    box.append(rail);
+    box.append(rail); let partN=2;
+    // ---------- 3 · books & reading: its own feature (Stacks can plug in here later) ----------
+    if(hasRead){ partN++; box.append(lab(String(partN),"Books & reading","#ffb38a")); const sh=(nodes.shelf||[])[0], wl=(nodes.wall||[])[0]; const bk=sh&&sh.querySelector(".zn-jacket b, .zn-bcover b"); const yr=wl&&wl.querySelector(":scope > .zn-h .zn-hr"); let sv=0; try{ sv=znReadItems().length; }catch(e){}
+      const cov=sh&&sh.querySelector(".zn-jacket img, .zn-bcover img"); const b=el("button","znm4-feat znm4-books"); b.type="button";
+      b.innerHTML=`<div class="znm4-fk">Reading now</div><div class="znm4-ft">${znEsc(bk?bk.textContent.trim():"Pick your next book")}</div><div class="znm4-fchips">${g?`<span>${XR[0].on?"Gita read ✓":"Gita, day "+znEsc(String(g.n||""))}</span>`:""}${sv?`<span>${sv} saved to read</span>`:""}${yr&&yr.textContent.trim()?`<span>${znEsc(yr.textContent.trim())}</span>`:""}</div>${cov&&cov.src?`<img class="znm4-fcov" src="${znEsc(cov.src)}" alt="">`:`<span class="znm4-fcov znm4-fcov0">📚</span>`}<em>›</em>`;
+      b.addEventListener("click",()=>znm4Books(ctx,b)); box.append(b); }
+    // ---------- 4 · notebook: the only place for writing (Journal is a tag in it) ----------
+    if(nodes.notebook&&nodes.notebook.length){ partN++; box.append(lab(String(partN),"Notebook","#7fb6e8")); const nb=nodes.notebook[0]; const rows=[...nb.querySelectorAll(".zn-nbrow b")].slice(0,2).map(x=>x.textContent.trim()); const np=window.__ZN_PROMPTS||0;
+      const b=el("button","znm4-feat znm4-nb"); b.type="button"; b.innerHTML=`<div class="znm4-fk">Notebook</div><div class="znm4-ft">${np?`${np} journal prompt${np===1?"":"s"} today`:"Write something"}</div><div class="znm4-fchips"><span class="on">✍️ Journal</span>${rows.map(r=>`<span>${znEsc(r.length>26?r.slice(0,25)+"…":r)}</span>`).join("")}</div><span class="znm4-fcov znm4-fcov0">📓</span><em>›</em>`;
+      b.addEventListener("click",()=>znm4Notebook(ctx,b)); box.append(b); }
     const mast=host.querySelector(":scope > .zn-mast"); (mast?mast.after.bind(mast):host.prepend.bind(host))(box);
     // ---------- projects, at the bottom ----------
-    { const pj=el("div","znm4 znm4-tail"); const card=el("div","znm4-g znm4-pj"); pj.append(lab("3","Projects","#7fb6e8"),card);
+    { const pj=el("div","znm4 znm4-tail"); const card=el("div","znm4-g znm4-pj"); pj.append(lab(String(partN+1),"Projects","#b9a6f5"),card);
       const fillPj=()=>{ const L=(ZN_PJ.list||[]).filter(p=>p.status==="active").sort((a,b)=>(a.whose==="ours")-(b.whose==="ours")||String(a.name).localeCompare(String(b.name))); card.innerHTML=`<div class="znm4-gh"><span>Your projects</span><small>${L.length?"tap one to open":""}</small></div>`; const rw=el("div","znm4-pjrow");
         if(!L.length) rw.append(el("span","znm4-pjnone",ZN_PJ.list?"No active projects.":card.dataset.fail?"Couldn’t load projects here. They’re also on Plan › Projects.":"Loading…")); L.forEach(p=>rw.append(pjBtn(p,true))); card.append(rw); };
       fillPj(); if(!ZN_PJ.list) znPjLoad().then(r=>{ if(!r) card.dataset.fail="1"; if(card.isConnected) fillPj(); }).catch(()=>{ card.dataset.fail="1"; if(card.isConnected) fillPj(); });
