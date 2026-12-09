@@ -7235,7 +7235,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     return {todo:open3+needs+zb}; }
   // To do: Today's 3 (picks or what's due), drawn from the same picks as Your day; tapping a row opens its task
   /* Dec 8: the suggested tasks in Today's priorities when nothing is picked (Needs you skips these on the phone) */
-  function znT3Due(){ const T=TODAY(); return LIST.filter(it=>it.status==="Open"&&isTask(it)&&forClaire(it)&&it.due&&it.due<=addDays(T,2)&&!(it.snooze&&it.snooze>T)).sort((a,b)=>(a.due||"").localeCompare(b.due||"")||(b.star-a.star)).slice(0,3); }
+  function znT3Due(){ const T=TODAY(); return LIST.filter(it=>it.status==="Open"&&isTask(it)&&forClaire(it)&&it.project!=="House Boy"&&it.due&&it.due<=addDays(T,2)&&!(it.snooze&&it.snooze>T)).sort((a,b)=>(a.due||"").localeCompare(b.due||"")||(b.star-a.star)).slice(0,3); }
   function znT3Card(){ const PK=window.__znPicks||{picks:[],done3:new Set()}; const T=TODAY(); const c=znCard("zn-t3","","Today’s priorities");
     const pk=new Set(PK.picks.map(p=>p.title.toLowerCase())); const dn=PK.picks.filter(p=>PK.done3.has(p.title.toLowerCase())).length;
     c.innerHTML=znH("Today’s priorities",PK.picks.length?`${dn} of ${PK.picks.length} done`:"nothing picked yet"); const lst=el("div","zn-t3l");
@@ -7364,8 +7364,8 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const cand=dueCh.slice().sort((a,b)=>b.score-a.score||a.it.name.localeCompare(b.it.name));
     if(G.mins>=10&&n<G.wind) for(const c of cand){ const m=c.it.est||15; if(m<=fill){ pick.push(c); fill-=m; } if(pick.length>=3) break; }
     const spare=G.mins-pick.reduce((s,c)=>s+(c.it.est||15),0);
-    const tick=(c,b)=>{ if(c.it.seed){ toast("Sample chore: your real House Boy chores get added when this ships"); return; } act(b,()=>setDone(c.it,true)); };
-    const swap=(c,b)=>{ if(c.it.seed){ toast("Sample chore: Not today moves a real chore to tomorrow"); return; } act(b,()=>listUpdate(c.it,{"date:Snooze Until:start":addDays(T,1)},{snooze:addDays(T,1)},"Not today. Back tomorrow")); };
+    const tick=(c,b)=>{ if(c.it.seed){ toast("Sample chore: your real ones show after the next refresh"); return; } act(b,()=>setDone(c.it,true)); };
+    const swap=(c,b)=>{ if(c.it.seed){ toast("Sample chore: Not today moves a real one to tomorrow"); return; } act(b,()=>listUpdate(c.it,{"date:Snooze Until:start":addDays(T,1)},{snooze:addDays(T,1)},"Not today. Back tomorrow")); };
     const hd=G.cur&&G.cur.s<=n?`in ${znm4Short(String(G.cur.name).replace(/^💼\s*/,""))} till ${hToLabel(G.g0)}`:"";
     if(n>=G.wind){ now.innerHTML=`<div class="znm4-kal">day's done, go easy</div><div class="znm4-big">Wind-down time</div>`; }
     else if(G.mins<10){ now.innerHTML=`<div class="znm4-kal">${znEsc(hd||"busy stretch")}</div><div class="znm4-big">No open time right now</div>${G.nx?`<p class="znm4-sub">Next: ${znEsc(znm4Short(String(G.nx.name).replace(/^💼\s*/,"")))} at ${hToLabel(G.nx.s)}</p>`:""}`; }
@@ -7381,7 +7381,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       const mr=el("div","znm4-more"); mr.append(el("span",null,"Or fill it with:")); more.forEach(m=>{ const b=el("button","znm4-ch znm4-dk",m.t); b.type="button"; b.addEventListener("click",()=>m.fn(b)); mr.append(b); }); now.append(mr); }
     const eve=[...rh.filter(x=>x.slot==="evening"&&!x.on).map(x=>x.name),...(g&&!gitaDone?[`the Gita (day ${g.n||""})`]:[])];
     if(eve.length&&tod!=="night"){ const lt=el("div","znm4-later"); lt.innerHTML=`<img src="art/zone/g-moon.webp" alt=""><span>Later tonight: ${znEsc(eve.join(" · "))}</span>`; now.append(lt); }
-    if(C.sample) now.append(el("p","znm4-sample","Sample chores from your list. The real ones get added when this ships."));
+    if(C.sample) now.append(el("p","znm4-sample","Sample chores. Your real House Boy chores show after the next refresh."));
     box.append(now);
     // ---------- still open from earlier ----------
     const open=rh.filter(x=>!x.on&&(x.slot!=="evening"||tod==="night")), dn=[...rh.filter(x=>x.on).map(x=>x.name),...doneCh.map(c=>znm4Short(c.it.name))];
@@ -8326,7 +8326,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     
     // ---------- needs you: compact rows ----------
     const clr=inboxCleared(); const inboxLeft=(INBOX.items||[]).filter(l=>{ const [ic]=iconOf(l); return !INBOX_SKIP.has(ic)&&!clr.has(inboxKey(l)); });
-    const lateL=LIST.filter(it=>it.status==="Open"&&isTask(it)&&forClaire(it)&&it.due&&it.due<=T&&it.owner!=="Alice"&&!(it.area==="Zone build"&&typeof zbOn==="function"&&zbOn()) /* Dec 8 W1 */);
+    const lateL=LIST.filter(it=>it.status==="Open"&&isTask(it)&&forClaire(it)&&it.due&&it.due<=T&&it.owner!=="Alice"&&it.project!=="House Boy"/* Dec 9: chores live on Me */&&!(it.area==="Zone build"&&typeof zbOn==="function"&&zbOn()) /* Dec 8 W1 */);
     const alL=LIST.filter(it=>it.owner==="Alice"&&alNeedsYou(it)&&it.status==="Open"&&!alAnswered(it));
     const total=inboxLeft.length+lateL.length+alL.length;
     if(total&&wk){ const ln=el("button","zn-boundary"); ln.type="button"; ln.innerHTML=`<span><b>${total} ${total===1?"thing":"things"} can wait until Monday.</b> <span>Nothing urgent.</span></span><span class="zn-peek">Peek</span>`; ln.addEventListener("click",()=>znNeedsSheet(inboxLeft,lateL,alL,ln)); end.append(ln); }
