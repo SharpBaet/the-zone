@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-09.8"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
+<meta name="zone-build" content="2026-12-09.9"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Kalam:wght@700&display=swap" rel="stylesheet">
@@ -3794,6 +3794,32 @@ body.zn-ink.zn-night:not(#zn-x):not(#zn-y) .zn-card:is(.zn-headlines) > .zn-k,bo
  /* Dec 8 fix: cards side by side in the lane share one height, so the lane has no ragged gaps */
  body.zn #znD2.znd-lanes .znd-col[data-col="c1"]{align-items:stretch}
  body.zn #znD2.znd-lanes .znd-col[data-col="c1"] > .znd-slot > :only-child{flex:1 1 auto}
+}
+/* ===== Dec 9 desktop Today band B (Claire picked B, both Zones, weekday, weekend and night): the Now card is a wide strip across the
+   top of the band (date and weather · now and its buttons · Alice's prep · then), and the dial and the day column sit side by side under
+   it at their own heights. Replaces the 300px Now card that grew tall and thin and stretched the day column. ===== */
+@media (min-width:1200px){
+ html body.zn #znD2 .znd-bandcard.zsky-band{grid-template-columns:300px minmax(0,1fr);grid-template-areas:"now now" "dial sky";align-items:start;row-gap:20px}
+ html body.zn #znD2 .zsky-band > .znd-dial{grid-area:dial;width:300px;height:300px;align-self:center}
+ html body.zn #znD2 .zsky-band > .znd-next{grid-area:sky;align-self:start}
+ html body.zn #znD2 .zsky-band .zsky{flex:none}
+ html body.zn #znD2 .zsky-band > .znd-now{grid-area:now;display:grid !important;grid-template-columns:260px minmax(240px,1fr) minmax(300px,1.35fr) 250px;grid-auto-rows:min-content;column-gap:26px;align-items:start;align-content:start;padding:18px 22px;min-height:0}
+ html body.zn #znD2 .zsky-band > .znd-now > *{grid-column:2;margin-top:0}
+ html body.zn #znD2 .zsky-band > .znd-now > .znd-nowtop{grid-column:1;grid-row:1;flex-wrap:wrap;row-gap:8px;min-width:0}
+ html body.zn #znD2 .zsky-band > .znd-now > .znd-wxr{grid-column:1;grid-row:2 / span 6;margin-top:10px}
+ html body.zn #znD2 .zsky-band > .znd-now > .znd-k{grid-row:1;margin-top:4px}
+ html body.zn #znD2 .zsky-band > .znd-now > .zsky-prep{grid-column:3;grid-row:1 / span 7;padding-right:12px !important}
+ html body.zn #znD2 .zsky-band > .znd-now > .zsky-then{grid-column:4;grid-row:1 / span 7;padding-right:0 !important;margin-top:4px}
+ html body.zn #znD2 .zsky-band > .znd-now:not(:has(> .zsky-prep)) > .zsky-then{grid-column:3 / span 2;padding-right:150px !important}
+ html body.zn #znD2 .zsky-band > .znd-now > .znd-bar{margin:10px 0 0 !important;max-width:220px}
+ html body.zn #znD2 .zsky-band > .znd-now > .zsky-acts{margin-top:14px;padding-right:0}
+ html body.zn-art #znD2 .zsky-band > .znd-now > .zn-art-now{right:14px;bottom:10px;height:110px}
+}
+@media (min-width:1200px) and (max-width:1359px){
+ html body.zn #znD2 .znd-bandcard.zsky-band{grid-template-columns:260px minmax(0,1fr)}
+ html body.zn #znD2 .zsky-band > .znd-dial{width:260px;height:260px}
+ html body.zn #znD2 .zsky-band > .znd-now{grid-template-columns:210px minmax(200px,1fr) minmax(240px,1.3fr) 190px;column-gap:20px}
+ html body.zn-art #znD2 .zsky-band > .znd-now > .zn-art-now{height:92px}
 }
 /* ===== Dec 8 desktop Us A + Me B: lane and rail, like Today C (both Zones, day, night, weekend) ===== */
 @media (min-width:1200px){
