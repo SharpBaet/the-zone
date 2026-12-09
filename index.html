@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-09.4"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
+<meta name="zone-build" content="2026-12-09.5"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Kalam:wght@700&display=swap" rel="stylesheet">
@@ -6819,10 +6819,10 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   // (Claire hit this). On the desktop app it now also asks the Zone List directly (rows query, Area "Zone build", open or done this week)
   // at most once a minute, and merges the answer into LIST. The index stays the source for everything else.
   var ZB_GONE=new Set(), ZB_TICKED={}; // ids the direct query says are no longer open (dropped, moved, or done earlier)
-  function zbListLoad(force){ if(!ZB_DESK||!mcp||!zbOn()) return; const now=Date.now(); if(zbListLoad.busy) return; if(!force&&now-(zbListLoad.at||0)<60000) return; if((zbListLoad.err||0)>=3&&now-(zbListLoad.at||0)<600000) return;
+  function zbListLoad(force){ const ZB_API=!ZB_DESK&&typeof APP!=="undefined"&&!!APP.sb; /* Dec 9 X7: the signed-in web app asks zone-api for the Zone build tasks */ if((!ZB_DESK&&!ZB_API)||!mcp||!zbOn()) return; const now=Date.now(); if(zbListLoad.busy) return; if(!force&&now-(zbListLoad.at||0)<60000) return; if((zbListLoad.err||0)>=3&&now-(zbListLoad.at||0)<600000) return;
     zbListLoad.busy=true; zbListLoad.at=now; const sel=(p,v)=>({type:"property",property:p,propertyType:"select",operator:"enum_is",value:{type:"exact",value:v}});
     const q={data:{mode:"rows",data_source_url:"collection://20ce7447-d822-41e7-9f8d-b05ec181ee7f",filter:{type:"group",operator:"and",filters:[sel("Area","Zone build"),{type:"group",operator:"or",filters:[sel("Status","Open"),{type:"property",property:"Done On",propertyType:"date",operator:"date_is_on_or_after",value:{type:"relative",value:"one_week_ago"}}]}]},filter_properties:["Name","Status","Area","Kind","Due","Done On","Created","Private","Source"],limit:100}};
-    mcp.callTool(SERVER,"notion-query-data-sources",q).then(r=>{ const p=r&&r.payload!==undefined?r.payload:r; let d=p&&Array.isArray(p.results)?p:null; if(!d){ const t=zbPayloadText(p); const m=t.match(/\{[\s\S]*\}/); d=m?JSON.parse(m[0]):null; }
+    (ZB_API?mcp.callTool(SERVER,"zone-build-tasks",{}):mcp.callTool(SERVER,"notion-query-data-sources",q)).then(r=>{ const p=r&&r.payload!==undefined?r.payload:r; let d=p&&Array.isArray(p.results)?p:null; if(!d){ const t=zbPayloadText(p); const m=t.match(/\{[\s\S]*\}/); d=m?JSON.parse(m[0]):null; }
         if(!d||!Array.isArray(d.results)) throw new Error("no rows"); zbListLoad.err=0;
         const got=d.results.map(x=>listItem(x)).filter(it=>it.id&&it.name&&it.area==="Zone build"); const ids=new Set(got.map(x=>x.id)); let changed=false;
         got.forEach(n=>{ ZB_GONE.delete(n.id); if(ZB_TICKED[n.id]&&ZB_TICKED[n.id]>now-120000) return; const o=LIST.find(x=>x.id===n.id);
@@ -6830,7 +6830,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
         LIST.forEach(o=>{ if(o.area==="Zone build"&&o.status==="Open"&&!ids.has(o.id)&&!(ZB_TICKED[o.id]&&ZB_TICKED[o.id]>now-120000)&&!ZB_GONE.has(o.id)){ ZB_GONE.add(o.id); changed=true; } });
         return changed; })
       .catch(e=>{ zbListLoad.err=(zbListLoad.err||0)+1; console.warn("zone build list",e&&(e.code||e.message)); return false; })
-      .then(ch=>{ zbListLoad.busy=false; if(ch) zbRefresh(); }); }
+      .then(ch=>{ zbListLoad.busy=false; if(ch){ zbRefresh(); if(ZB_API){ try{ znRender(); }catch(e){} } } }); }
   setInterval(()=>{ try{ if(document.visibilityState==="visible"&&document.querySelector('#znD2 .znd-slot[data-slot="zbuild"]')) zbListLoad(); }catch(e){} },65000);
   /* Dec 6 (strip look A, picked Dec 3 in "Design the ring-to-tick autopilot loop"): one line per request from the Notion database
      Zone builds, with its stops as a row of steps and what happens next. Desktop app only, read-only: one rows query a minute,
@@ -7246,7 +7246,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     c.append(lst); if(!PK.picks.length){ const EN=znEaseNote(); if(EN) c.append(el("p","zn-t3n",EN)); const b=el("button","zn-btn","Pick today’s priorities"); b.type="button"; b.disabled=!mcp; b.addEventListener("click",()=>openPickToday(b)); c.append(b); }
     return c; }
   // To do (Claire's Zone): the open Zone build tasks, read-only; each opens in Notion, where it is ticked or answered
-  function znZbMini(){ if(typeof zbOn!=="function"||!zbOn()) return null; const open=zbTasks().filter(it=>it.status==="Open"); if(!open.length) return null;
+  function znZbMini(){ if(typeof zbOn!=="function"||!zbOn()) return null; try{ zbListLoad(); }catch(e){} const open=zbTasks().filter(it=>it.status==="Open"); if(!open.length) return null;
     const c=znCard("zn-zbm","","Zone build"); c.innerHTML=znH("Zone build",`${open.length} need${open.length===1?"s":""} you`); const lst=el("div","zn-t3l");
     try{ zbLoad(open.slice(0,4)); }catch(e){}
     open.slice(0,4).forEach(it=>{ const k=zbKind(it); const r=el("div","zn-t3r zn-zbr"); const a=el("a","zn-zbl"); a.href=it.url||"#"; a.target="_blank"; a.rel="noopener"; a.append(el("b",null,it.name),el("span",null,`${k.label} · open in Notion`)); r.append(a);
