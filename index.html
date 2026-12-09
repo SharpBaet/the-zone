@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-09.15"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
+<meta name="zone-build" content="2026-12-09.16"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Kalam:wght@700&display=swap" rel="stylesheet">
@@ -3805,8 +3805,8 @@ body.zn-ink.zn-night:not(#zn-x):not(#zn-y) .zn-card:is(.zn-headlines) > .zn-k,bo
  html body.zn #znD2 .zsky-band .zsky{flex:none}
  html body.zn #znD2 .zsky-band > .znd-now{grid-area:now;display:grid !important;grid-template-columns:260px minmax(240px,1fr) minmax(300px,1.35fr) 250px;grid-auto-rows:min-content;column-gap:26px;align-items:start;align-content:start;padding:18px 22px;min-height:0}
  html body.zn #znD2 .zsky-band > .znd-now > *{grid-column:2;margin-top:0}
- html body.zn #znD2 .zsky-band > .znd-now > .znd-nowtop{grid-column:1;grid-row:1;flex-wrap:wrap;row-gap:8px;min-width:0}
- html body.zn #znD2 .zsky-band > .znd-now > .znd-wxr{grid-column:1;grid-row:2 / span 6;margin-top:10px}
+ html body.zn #znD2 .zsky-band > .znd-now > .znd-nowtop{grid-column:1;grid-row:1 / span 2;flex-wrap:wrap;row-gap:8px;min-width:0}
+ html body.zn #znD2 .zsky-band > .znd-now > .znd-wxr{grid-column:1;grid-row:3 / span 6;margin-top:10px}
  html body.zn #znD2 .zsky-band > .znd-now > .znd-k{grid-row:1;margin-top:4px}
  html body.zn #znD2 .zsky-band > .znd-now > .zsky-prep{grid-column:3;grid-row:1 / span 7;padding-right:12px !important}
  html body.zn #znD2 .zsky-band > .znd-now > .zsky-then{grid-column:4;grid-row:1 / span 7;padding-right:0 !important;margin-top:4px}
@@ -3821,6 +3821,31 @@ body.zn-ink.zn-night:not(#zn-x):not(#zn-y) .zn-card:is(.zn-headlines) > .zn-k,bo
  html body.zn #znD2 .zsky-band > .znd-now{grid-template-columns:210px minmax(200px,1fr) minmax(240px,1.3fr) 190px;column-gap:20px}
  html body.zn-art #znD2 .zsky-band > .znd-now > .zn-art-now{height:92px}
 }
+/* ===== Dec 9 desktop Now card Light C (Claire picked it): a sunrise wash instead of the dark navy card, ink text and ink-outlined
+   buttons, Alice's prep in a white box, and the Coming up list. Day and weekend; night keeps its own dark card. Both Zones. ===== */
+@media (min-width:1200px){
+ html body.zn:not(.zn-night) #znD2 .zsky-band > .znd-now.zsky-card{background:linear-gradient(110deg,#FFE6D3 0%,#FBEFE0 45%,#EBE2FF 100%) !important;color:#1F2340 !important;box-shadow:6px 6px 0 #1f2340 !important}
+ html body.zn:not(.zn-night) #znD2 .zsky-band > .znd-now .znd-title{color:#1F2340 !important}
+ html body.zn:not(.zn-night) #znD2 .zsky-band > .znd-now .znd-k{color:#8a620c !important;opacity:1}
+ html body.zn:not(.zn-night) #znD2 .zsky-band > .znd-now .zsky-meta{opacity:.8}
+ html body.zn:not(.zn-night) #znD2 .zsky-band > .znd-now .znd-bar{background:rgba(31,35,64,.14) !important}
+ html body.zn:not(.zn-night) #znD2 .zsky-band > .znd-now .znd-bar i{background:#f4b63f !important}
+ html body.zn:not(.zn-night) #znD2 .zsky-band > .znd-now .zsky-gh{color:#1F2340 !important;border:2.5px solid #1F2340 !important;background:rgba(255,255,255,.55) !important}
+ html body.zn:not(.zn-night) #znD2 .zsky-band > .znd-now .zsky-preph{color:#5b3fc4 !important}
+ html body.zn:not(.zn-night) #znD2 .zsky-band > .znd-now .zsky-prep{border:2px solid #1F2340;background:rgba(255,255,255,.75) !important}
+ html body.zn:not(.zn-night) #znD2 .zsky-band > .znd-now .znd-wxr{background:#fff !important}
+ html body.zn:not(.zn-night) #znD2 .zsky-band > .znd-now .zn-bodyln b{color:#a3530f !important}
+ html body.zn #znD2 .zsky-band > .znd-now > .zsky-then.zcu{opacity:1;font:500 13px/1.35 'Plus Jakarta Sans',sans-serif;padding-bottom:64px}
+ html body.zn-art #znD2 .zsky-band > .znd-now > .zn-art-now{height:84px !important;bottom:12px !important}
+}
+body.zn #znD2 .zcu-k{display:block;font:800 11px 'Plus Jakarta Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a620c;margin-bottom:6px}
+body.zn #znD2 .zcu-r{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-top:1.5px dashed rgba(31,35,64,.22)}
+body.zn #znD2 .zcu-r:first-of-type{border-top:0}
+body.zn #znD2 .zcu-t{flex:0 0 64px;white-space:nowrap;font-weight:800;font-variant-numeric:tabular-nums}
+body.zn #znD2 .zcu-n{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}
+body.zn #znD2 .zcu-r.open .zcu-n{font-weight:700;color:#2c6fb3}
+body.zn #znD2 .zcu-tally{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+body.zn #znD2 .zcu-tally span{border:2px solid currentColor;border-radius:5px;padding:2px 7px;font:800 11px 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;text-transform:uppercase}
 /* ===== Dec 8 desktop Us A + Me B: lane and rail, like Today C (both Zones, day, night, weekend) ===== */
 @media (min-width:1200px){
  body.zn #znUs:has(> .znu-lane), body.zn #znMe:has(> .znm-lane){display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px 24px;align-items:start}
@@ -7464,7 +7489,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const it=cur||(nx&&nx.s-n<=3?nx:null); const c=el("div","znd-now zsky-card");
     const top=el("div","znd-nowtop"); const dd=el("span","znd-date"); dd.innerHTML=o.dateHTML||""; top.append(dd); c.append(top); { const bl=znBodyLine(); if(bl) top.append(bl); } if(o.wx) c.append(o.wx);
     if(!it){ c.dataset.art="open"; const part=n<12?"morning":n<17?"afternoon":"evening"; c.append(el("p","znd-k",`Now · open ${part}`)); c.append(el("h2","znd-title",nx?`${shortName(shortN(nx.name))} at ${hToLabel(nx.s)}`:"Nothing else on the clock"));
-      c.append(el("p","zsky-meta",nx?`${znDur(Math.round((nx.s-n)*60))} of open time first`:"the rest of the day is yours")); if(o.tally) c.append(el("p","zsky-then",o.tally)); return c; }
+      c.append(el("p","zsky-meta",nx?`${znDur(Math.round((nx.s-n)*60))} of open time first`:"the rest of the day is yours")); c.append(znD2Coming(items,n,o.tally,shortN)); return c; }
     const isNow=it===cur; const mins=Math.max(1,Math.round(((isNow?it.e:it.s)-n)*60));
     c.append(el("p","znd-k",isNow?`Now · ${znDur(mins)} left`:`Next · in ${znDur(mins)}`));
     const nm=shortN(it.name); const h=el("button","znd-title",nm); h.type="button"; const ev=it.k==="focus"?null:zmEvOf(T,it.name,it.s,it.e,it.k);
@@ -7479,9 +7504,16 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       if(ev.work&&(ZB_DESK||(typeof APP!=="undefined"&&APP.sb))){ const na=el("button","zsky-gh","I’m not attending"); na.type="button"; na.addEventListener("click",()=>{ let close=null; close=openSheet({kicker:"Not attending",title:nm,body:[zskCard(ev,()=>{ try{ close&&close(); }catch(e){} })],from:na}); }); acts.append(na); }
       c.append(acts); }
     else if(it.k==="focus"){ const acts=el("div","zsky-acts"); const go=el("button","zsky-go","Open task"); go.type="button"; go.addEventListener("click",()=>openIt(go)); acts.append(go); c.append(acts); }
-    const after=items.filter(x=>x!==it&&x.s>=it.e-1e-6).sort((a,b)=>a.s-b.s)[0]; let then="";
-    if(after&&after.s-it.e>=.5) then=`Then: open ${hRange(it.e,after.s)} · ${shortN(after.name)} ${hToLabel(after.s)}`; else if(after) then=`Then: ${shortN(after.name)} ${hToLabel(after.s)}`; else then=`Then: open from ${hToLabel(it.e)}`;
-    c.append(el("p","zsky-then",then+(o.tally?` · ${o.tally}`:""))); return c; }
+    c.append(znD2Coming(items.filter(x=>x!==it),it.e,o.tally,shortN)); return c; }
+  /* Dec 9 (Claire picked Light C): "Coming up" replaces the grey Then line: the next three things after the current one, open time
+     of 30 minutes or more as its own blue row, and the picks tally as two small tags. Desktop band only (both Zones, day and weekend). */
+  function znD2Coming(rest,from,tally,shortN){ const box=el("div","zsky-then zcu"); box.append(el("span","zcu-k","Coming up"));
+    const nx=rest.filter(x=>x.s>=from-1e-6).sort((a,b)=>a.s-b.s); let t=from, rows=0;
+    const row=(cls,time,name)=>{ const r=el("div","zcu-r"+(cls?" "+cls:"")); r.append(el("span","zcu-t",time),el("span","zcu-n",name)); box.append(r); rows++; };
+    for(const x of nx){ if(rows>=3) break; if(x.s-t>=.5){ row("open",hToLabel(t),`${znDur(Math.round((x.s-t)*60))} open sky`); if(rows>=3) break; } row("",hToLabel(x.s),shortN(x.name)); t=Math.max(t,x.e); }
+    if(!rows) row("open",hToLabel(from),"open the rest of the day");
+    if(tally){ const tg=el("div","zcu-tally"); String(tally).split(" · ").forEach(p=>tg.append(el("span",null,p))); box.append(tg); }
+    return box; }
   // the whole band for a weekday
   function znD2BandDay(){ const T=TODAY(), dt=new Date(T+"T12:00:00Z"), n=nowH(); let items=[]; try{ items=risoItems(); }catch(e){} const PK=window.__znPicks||{picks:[],done3:new Set()}; const done3=PK.done3||new Set();
     const isD=t=>done3.has(String(t||"").toLowerCase()); items=items.map(x=>{ if(x.k!=="focus") return x; const it=znPickTask(x.name); const st=it&&!isD(x.name)?znState(it,{slot:{s:x.s,e:x.e}}):null; return {...x,over:!!(st&&st.k==="over"),done:isD(x.name)}; });
