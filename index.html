@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-09.1"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
+<meta name="zone-build" content="2026-12-09.2"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Kalam:wght@700&display=swap" rel="stylesheet">
@@ -5498,17 +5498,41 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function znSlipClear(id){ try{ const m=JSON.parse(localStorage.getItem("zn-slips")||"{}"); delete m[id]; localStorage.setItem("zn-slips",JSON.stringify(m)); }catch(e){} }
   function znSlipTriage(){ let items=[]; try{ const T=TODAY(), sl=znbSlippedFn(T); items=LIST.filter(it=>it.status==="Open"&&isTask(it)&&forClaire(it)&&!isSnoozed(it)&&it.sched&&sl(it)).map(it=>({it,n:znSlipN(it)})).filter(x=>x.n>=3); }catch(e){ return null; }
     if(!items.length) return null; const b=el("button","zn-sliptri"); b.type="button"; b.innerHTML=`<span>${items.length===1?"1 task keeps":items.length+" tasks keep"} slipping</span><b>Sort ${items.length===1?"it":"them"} out ›</b>`;
-    b.addEventListener("click",()=>{ const T=TODAY(); const wrap=el("div","schd"); wrap.append(el("p","muted","Each of these has been placed and missed three times or more. Make it smaller, park it, or let it go."));
+    b.addEventListener("click",()=>{ const T=TODAY(); const wrap=el("div","schd"); wrap.append(el("p","muted","Each of these has been placed and missed three times or more. Give it a set time, make it smaller, park it, or let it go."));
       const ul=el("ul","litems"); items.forEach(({it,n})=>{ const li=el("li","litem zn-slipli"); li.append(el("span","ln",`${it.name} · slipped ${n} times${it.est?` · ${it.est}m`:""}`)); const a=el("div","wacts");
         const mk=(t,props,patch,msg,cls)=>{ const x=el("button","btn sm"+(cls||""),t); x.type="button"; x.disabled=!mcp; x.addEventListener("click",async()=>{ x.disabled=true; if(it.sched&&!(await znUnplace(it))){ x.disabled=false; return; } if(await listUpdate(it,props,patch,msg)){ znSlipClear(it.id); li.remove(); try{ znPlanRender(); }catch(e){} } else x.disabled=false; }); a.append(x); };
+        { const tb=el("button","btn sm","Pick a time"); tb.type="button"; tb.disabled=!mcp; tb.addEventListener("click",()=>{ try{ znSlipClear(it.id); openScheduleSheet(it,tb); }catch(e){} }); a.append(tb); }
         if(!it.est||it.est>15) mk("Shrink to 15 min",{Estimate:15,"Estimate Source":"Mine"},{est:15,estSource:"Mine"},"Now a 15 minute task, back in To place");
         mk("Snooze a week",{"date:Snooze Until:start":addDays(T,7)},{snooze:addDays(T,7)},"Snoozed a week"," ghost");
         mk("Drop it",{Status:"Dropped"},{status:"Dropped"},"Dropped"," ghost warn");
         li.append(a); ul.append(li); }); wrap.append(ul);
       openSheet({kicker:"Plan",title:"These keep slipping",body:[wrap],color:"var(--plan)",from:b}); });
     return b; }
+  /* Dec 9 (review B1, second half): sizes Alice guessed wait for one tap each. Keep it (it becomes yours) or pick another size. */
+  function znSizeThese(){ let items=[]; try{ items=LIST.filter(it=>it.status==="Open"&&it.kind==="To-do"&&forClaire(it)&&it.est>0&&it.estSource==="Guessed"&&it.area!=="Zone build"&&it.id&&!/^tmp/.test(it.id)); }catch(e){ return null; }
+    if(items.length<3) return null; const b=el("button","zn-sliptri zn-sizetri"); b.type="button"; b.innerHTML=`<span>Alice sized ${items.length} tasks</span><b>Check them ›</b>`;
+    b.addEventListener("click",()=>{ const wrap=el("div","schd"); wrap.append(el("p","muted","Alice’s guess is marked. Tap it to keep it, or tap another size. Sizes you set teach the next guesses."));
+      const ul=el("ul","litems"); items.slice(0,40).forEach(it=>{ const li=el("li","litem zn-slipli"); li.append(el("span","ln",it.name)); const a=el("div","wacts"); const opts=[15,30,60,120]; if(!opts.includes(it.est)) opts.push(it.est); opts.sort((x,y)=>x-y);
+        opts.forEach(m=>{ const x=el("button","btn sm"+(m===it.est?"":" ghost"),(m===it.est?"✓ ":"")+znDur(m)); x.type="button"; x.disabled=!mcp; x.setAttribute("aria-label",m===it.est?`Keep ${znDur(m)} for ${it.name}`:`Set ${znDur(m)} for ${it.name}`);
+          x.addEventListener("click",async()=>{ a.querySelectorAll("button").forEach(q=>q.disabled=true); if(await listUpdate(it,{Estimate:m,"Estimate Source":"Mine"},{est:m,estSource:"Mine"},m===it.est?"Kept":"Size set")) li.remove(); else a.querySelectorAll("button").forEach(q=>q.disabled=false); }); a.append(x); });
+        li.append(a); ul.append(li); }); wrap.append(ul);
+      openSheet({kicker:"Plan",title:"Check Alice’s sizes",body:[wrap],color:"var(--plan)",from:b,onClose:()=>{ try{ znPlanRender(); }catch(e){} }}); });
+    return b; }
+  /* Dec 9 (review B7): things handed to Alice that have not moved in three weeks get one question each. Claire's Zone only. */
+  function znAliceStale(){ if(!(PERSON&&PERSON.person==="claire")) return null; let items=[], keep={}; try{ keep=JSON.parse(localStorage.getItem("zn-alkeep")||"{}")||{}; }catch(e){}
+    try{ const T=TODAY(), cut=addDays(T,-21); items=LIST.filter(it=>it.owner==="Alice"&&it.status==="Open"&&!alNeedsYou(it)&&it.id&&!/^tmp/.test(it.id)&&((it.aupd||String(it.created||"").slice(0,10)||T)<cut)&&!(keep[it.id]&&keep[it.id]>cut)); }catch(e){ return null; }
+    if(!items.length) return null; const b=el("button","zn-sliptri zn-altri"); b.type="button"; b.innerHTML=`<span>${items.length===1?"1 thing":items.length+" things"} with Alice ${items.length===1?"has":"have"} not moved in 3 weeks</span><b>Sweep ›</b>`;
+    b.addEventListener("click",()=>{ const wrap=el("div","schd"); wrap.append(el("p","muted","Leave it with Alice, take it back onto your own list, or drop it. Leaving it asks again in three weeks."));
+      const ul=el("ul","litems"); items.forEach(it=>{ const li=el("li","litem zn-slipli"); li.append(el("span","ln",`${it.name}${it.aupd?` · last moved ${shortDate(it.aupd)}`:""}`)); const a=el("div","wacts");
+        const kb=el("button","btn sm","Leave with Alice"); kb.type="button"; kb.addEventListener("click",()=>{ try{ keep[it.id]=TODAY(); localStorage.setItem("zn-alkeep",JSON.stringify(keep)); }catch(e){} li.remove(); }); a.append(kb);
+        const mk=(t,props,patch,msg,cls)=>{ const x=el("button","btn sm"+(cls||""),t); x.type="button"; x.disabled=!mcp; x.addEventListener("click",async()=>{ x.disabled=true; if(await listUpdate(it,props,patch,msg)) li.remove(); else x.disabled=false; }); a.append(x); };
+        mk("Take it back",{Owner:"Claire"},{owner:"Claire"},"Back on your list"," ghost"); mk("Drop it",{Status:"Dropped"},{status:"Dropped"},"Dropped"," ghost warn");
+        li.append(a); ul.append(li); }); wrap.append(ul);
+      openSheet({kicker:"Alice",title:"Not moving",body:[wrap],color:"var(--plan)",from:b,onClose:()=>{ try{ znPlanRender(); }catch(e){} }}); });
+    return b; }
+  function znPlanNudges(host){ try{ [znSlipTriage(),znSizeThese(),znAliceStale()].forEach(x=>{ if(x) host.append(x); }); }catch(e){} }
   /* Dec 8 (review B3): a day with five or more hours of work meetings is a heavy day. Priorities then lead with what is due and what is short. */
-  function znHeavyDay(){ try{ const L=dayLoad(TODAY()); const mt=(L.busy||[]).filter(x=>x.work&&!/work blocks?\b|work day/i.test(x.n||"")).reduce((a,x)=>a+Math.max(0,x.e-x.s),0); if(mt>=5) return {h:Math.round(mt*2)/2,t:"of meetings"}; }catch(e){} return null; }
+  function znHeavyDay(d){ try{ const L=dayLoad(d||TODAY()); const mt=(L.busy||[]).filter(x=>x.work&&!/work blocks?\b|work day/i.test(x.n||"")).reduce((a,x)=>a+Math.max(0,x.e-x.s),0); if(mt>=5) return {h:Math.round(mt*2)/2,t:"of meetings"}; }catch(e){} return null; }
   /* Dec 8 review B4: a low Oura readiness (under 70) eases the day's priorities the same way a heavy day does. */
   function znLowDay(){ try{ const rd=num(ROW&&ROW.Readiness); if(rd!=null&&rd>0&&rd<70) return Math.round(rd); }catch(e){} return null; }
   function znEaseNote(){ const HV=znHeavyDay(); if(HV) return `Heavy day: about ${HV.h}h ${HV.t}. One or two is plenty.`; const lo=znLowDay(); if(lo!=null) return `Readiness is ${lo} this morning. One or two is plenty, light ones first.`; return ""; }
@@ -5569,7 +5593,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     ctl.append(seg); if(desk){ ctl.classList.add("znb-ctl2"); ctl.append(znbAreaPill(A,k=>znbSetPlan(null,k)),znbSearchBtn()); } wrap.append(ctl);
     if(ZN_PLAN.searchOpen||ZN_PLAN.q){ const sb=el("div","zn-tsearch znb-search"); const si=el("input"); si.type="search"; si.placeholder="Search tasks, notes, ideas"; si.setAttribute("aria-label","Search"); si.value=ZN_PLAN.q; let tm=null; si.addEventListener("input",()=>{ clearTimeout(tm); tm=setTimeout(()=>{ ZN_PLAN.q=si.value.trim(); draw(); },200); }); sb.append(el("span","zn-tsi",""),si); sb.firstChild.innerHTML=ZNB_SEARCH_SVG; wrap.append(sb); if(ZN_PLAN.focusSearch){ setTimeout(()=>{ ZN_PLAN.focusSearch=false; const i=document.querySelector((desk?"#znDeskPlan":"#znPlan")+" .znb-search input"); try{ if(i) i.focus(); }catch(e){} },150); } }
     if(desk) wrap.append(znAddTaskCard(()=>znPlanRender())); /* Nov 10: on the phone the + button is the way in; the add card stays in the desktop column */
-    { const tri=V==="tasks"?znSlipTriage():null; if(tri) wrap.append(tri); } const body=el("div","znb-body"); wrap.append(body);
+    if(V==="tasks") znPlanNudges(wrap); const body=el("div","znb-body"); wrap.append(body);
     const inArea=it=>A==="all"||it.area===A;
     const draw=()=>{ body.replaceChildren(); const q=ZN_PLAN.q.toLowerCase(); const hit=it=>!q||[it.name,it.project,it.area,it.kind,it.waiting].some(x=>String(x||"").toLowerCase().includes(q));
       const base=LIST.filter(it=>forClaire(it)&&inArea(it)); const live=it=>it.status==="Open"&&!(it.snooze&&it.snooze>T);
@@ -6009,7 +6033,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     else { let sug=[]; try{ sug=unfinishedTasks().slice(0,3); }catch(e){}
       sug.forEach((t,i)=>{ let it=null; try{ it=znPickTask(t)||twinOf(t); }catch(e){} if(it) shown.push(it); const sl=slotOf(it); let pb=null; if(it&&!sl){ pb=el("button","zn-pill zn-psm","Place it"); pb.type="button"; pb.disabled=!calOK()||!LIVE; pb.addEventListener("click",()=>openScheduleSheet(it,pb)); }
         row(i+1,it&&it.name?it.name:bareTitle(t),`From today · ${sl?`placed ${sl}`:"not placed"}`,pb,it?tx=>openListItem(it,tx):null); });
-      if(sug.length<3){ const ch=el("button","zn-pill zn-psm","Choose"); ch.type="button"; ch.disabled=!mcp||!LIVE; ch.addEventListener("click",()=>znPlanTomorrow(ch)); row(sug.length+1,"Open slot","",ch,null,true); } }
+      const HV1=znHeavyDay(T1); if(HV1&&sug.length<3) c.append(el("p","zn-t3n",`${DAY} is heavy: about ${HV1.h}h ${HV1.t}. Two is plenty.`)); if(sug.length<(HV1?2:3)){ const ch=el("button","zn-pill zn-psm","Choose"); ch.type="button"; ch.disabled=!mcp||!LIVE; ch.addEventListener("click",()=>znPlanTomorrow(ch)); row(sug.length+1,"Open slot","",ch,null,true); } }
     const due=LIST.filter(it=>it.status!=="Done"&&forClaire(it)&&isTask(it)&&(it.due===T1||it.focus===T1)); const rest=due.filter(it=>!shown.some(p=>p===it||(p.id&&p.id===it.id))&&!top.some(x=>bareTitle(x).toLowerCase()===String(it.name||"").toLowerCase()));
     if(rest.length){ c.append(el("p","zn-p3k","Due tomorrow")); rest.slice(0,5).forEach(it=>{ const sl=slotOf(it); row("·",it.name,[it.area||"",sl?`placed ${sl}`:"",it.star?"★":""].filter(Boolean).join(" · "),null,tx=>openListItem(it,tx),true); }); }
     const pk=el("button","zn-pill zn-dark zn-ppick",top.length?"Change priorities":`Pick ${DAY}’s priorities`); pk.type="button"; pk.disabled=!mcp||!LIVE; pk.addEventListener("click",()=>znPlanTomorrow(pk)); c.append(pk);
@@ -7081,8 +7105,8 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     else { let sug=[]; try{ sug=unfinishedTasks().slice(0,3); }catch(e){} /* nothing picked: today's unfinished picks are suggested, the same rule as the phone */
       sug.forEach((t,i)=>{ let it=null; try{ it=znPickTask(t)||twinOf(t); }catch(e){} const sl=slotOf(it); let pb=null; if(it&&!sl){ pb=el("button","zn-pill znd-sm","Place it"); pb.type="button"; pb.disabled=!calOK()||!LIVE; pb.addEventListener("click",()=>openScheduleSheet(it,pb)); }
         row(i+1,it&&it.name?it.name:bareTitle(t),`From today · ${sl||"not placed"}`,pb,it?tx=>openListItem(it,tx):null); }); k=sug.length; }
-    for(let i=k;i<3;i++){ const cb=el("button","zn-pill znd-sm","Choose"); cb.type="button"; cb.disabled=!mcp||!LIVE; cb.addEventListener("click",()=>znPlanTomorrow(cb)); row(i+1,"Open slot","",cb,null,true); }
-    b.append(el("p","znd-note","Skip it and the 6am pick-from-list still runs.")); return c; }
+    const HV1=znHeavyDay(T1); if(HV1&&k<3) b.append(el("p","znd-note",`${D1} is heavy: about ${HV1.h}h ${HV1.t}. Two is plenty.`)); for(let i=k;i<(HV1?Math.max(k,2):3);i++){ const cb=el("button","zn-pill znd-sm","Choose"); cb.type="button"; cb.disabled=!mcp||!LIVE; cb.addEventListener("click",()=>znPlanTomorrow(cb)); row(i+1,"Open slot","",cb,null,true); }
+    b.append(el("p","znd-note","Skip it and the 6am pick-from-list still runs.")); try{ const tri=znSlipTriage(); if(tri) b.append(tri); }catch(e){} return c; }
   // Needs you, folded to one line at night
   function znD2NeedsLine(){ let n=0; try{ const clr=inboxCleared(); n=(INBOX.items||[]).filter(l=>{ const [ic]=iconOf(l); return !INBOX_SKIP.has(ic)&&!clr.has(inboxKey(l)); }).length; }catch(e){} if(!n) return null;
     const b=el("button","znd-card znd-planline znd-needsline"); b.type="button"; b.innerHTML=`<span class="znd-cap">Needs you</span><span class="znd-plm"><b>${n}</b> · they’ll keep until morning</span>`; b.setAttribute("aria-label",`Needs you: ${n}. Triage`); b.addEventListener("click",()=>znTriage(b)); return b; }
@@ -7323,7 +7347,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const F=ZN_BOARD.filter, q=ZN_BOARD.q.trim().toLowerCase(); const shown=all.filter(it=>(F==="All"||(F==="Deep"?it.energy==="Deep":it.area===F))&&(!q||it.name.toLowerCase().includes(q)||String(it.project||"").toLowerCase().includes(q)));
     const lh=el("div","zn-bdh"); lh.append(el("h2",null,"To place"),el("small",null,shown.length?znbTotal(shown):"")); left.append(lh);
     const sr=el("input","zn-bdsearch"); sr.type="search"; sr.placeholder="Search"; sr.value=ZN_BOARD.q; sr.setAttribute("aria-label","Search tasks to place"); sr.addEventListener("input",()=>{ ZN_BOARD.q=sr.value; clearTimeout(sr._t); sr._t=setTimeout(()=>{ znPlanRender(); const n2=document.querySelector("#znPlan .zn-bdsearch"); if(n2){ n2.focus(); try{ n2.setSelectionRange(n2.value.length,n2.value.length); }catch(e){} } },250); }); left.append(sr);
-    const fl=el("div","zn-bdfil znb-chips"); ["All","Work","Personal","Home","Deep"].forEach(k=>{ const b=el("button","znb-chip"+(F===k?" on":"")); b.innerHTML=(ZNB_AREA[k]?`<i class="znb-dot" style="background:${ZNB_AREA[k]}"></i>`:"")+k; b.type="button"; b.setAttribute("aria-pressed",String(F===k)); b.addEventListener("click",()=>{ ZN_BOARD.filter=k; znPlanRender(); }); fl.append(b); }); left.append(fl); { const tri=znSlipTriage(); if(tri) left.append(tri); }
+    const fl=el("div","zn-bdfil znb-chips"); ["All","Work","Personal","Home","Deep"].forEach(k=>{ const b=el("button","znb-chip"+(F===k?" on":"")); b.innerHTML=(ZNB_AREA[k]?`<i class="znb-dot" style="background:${ZNB_AREA[k]}"></i>`:"")+k; b.type="button"; b.setAttribute("aria-pressed",String(F===k)); b.addEventListener("click",()=>{ ZN_BOARD.filter=k; znPlanRender(); }); fl.append(b); }); left.append(fl); znPlanNudges(left);
     const groups=znbGroups(shown,T,slipped);
     const stOf=it=>znbStOf(it,T,slipped);
     groups.forEach(([lab,items,gk])=>{ if(!items.length) return; const nd=gk==="nodate"; const gh=el(nd?"button":"p","zn-bdg znb-bdg znb-bdg-"+gk); gh.innerHTML=`<span>${lab}</span><span>${znbTotal(items)}${nd?` <i aria-hidden="true">${ZN_BOARD.nodate?"▾":"▸"}</i>`:""}</span>`; if(nd){ gh.type="button"; gh.setAttribute("aria-expanded",String(!!ZN_BOARD.nodate)); gh.addEventListener("click",()=>{ ZN_BOARD.nodate=!ZN_BOARD.nodate; znPlanRender(); }); } left.append(gh); if(nd&&!ZN_BOARD.nodate) return; items.sort((a,b)=>(b.star-a.star)||((a.due||"9999").localeCompare(b.due||"9999"))).forEach(it=>{ const r=el("div","zn-bdrow znb-a-"+String(it.area||"").toLowerCase()); r.title=it.name; r.draggable=true; r.tabIndex=0; r.setAttribute("role","button"); r.setAttribute("aria-label",`${it.name}, ${fmt(it.est||30)}. Drag onto a day to place it, or press Enter to open.`);
