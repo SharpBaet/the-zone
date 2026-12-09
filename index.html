@@ -3720,6 +3720,13 @@ body.zn-ink .zn-spot{float:right;height:112px;width:auto;margin:-4px 0 4px 10px;
 body.zn-ink .zn-spot.zn-spot-b{height:58px;margin-top:4px}
 @media (max-width:700px){body.zn-ink .zn-spot{height:88px}body.zn-ink .zn-spot.zn-spot-b{height:50px}}
 body:not(.zn-ink) .zn-spot{display:none}
+/* Dec 9 non-person art (Claire's Zone picks): coffee-and-note panel framed like a comic panel, smaller ink check, forecast sticker in the desktop weather ribbon */
+img.zn-art[data-n="note-panel"]{height:92px !important;border:3px solid #fbf6ec;border-radius:8px;box-shadow:4px 4px 0 #05060f;transform:rotate(-3deg);bottom:16px;right:16px !important}
+img.zn-art-now[data-n="g-check"],img.zn-art-tim[data-n="g-check"]{height:78px !important;bottom:18px}
+img.zn-art-tim[data-n="note-panel"]{height:72px !important}
+img.zn-wxst{display:none}
+body.zn-art #znD2 .znd-wxr img.zn-wxst{display:block;height:30px;width:auto;margin:-4px 0 -4px -2px}
+body.zn-art #znD2 .znd-wxr img.zn-wxst + svg{display:none}
 /* Dec 8 hand-drawn icons C (both Zones): brush ink with an off-register colour fill, 20% bigger; drawn by the hand-drawn icons script */
 body.zn-ink svg.zn-hw{overflow:visible}
 body.zn-ink svg.zn-hw path{stroke:none !important}
@@ -6969,7 +6976,11 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   // Nov 16 (follow-ups, W3): the weather as a sky ribbon under the date, by day today's and at night tomorrow's
   function znD2WxRibbon(big,chips,rainy,onClick){ const r=el(onClick?"button":"div","znd-wxr"); if(onClick){ r.type="button"; r.setAttribute("aria-label",`Weather: ${big}, ${chips.filter(Boolean).join(", ")}`); r.addEventListener("click",()=>onClick(r)); }
     r.innerHTML=(rainy?'<svg width="24" height="22" viewBox="0 0 26 22" aria-hidden="true"><path d="M7 15h13a5 5 0 0 0 0-10 7 7 0 0 0-13 2 4 4 0 0 0 0 8z" fill="#fff"/><path d="M9 18l-1 3M14 18l-1 3M19 18l-1 3" stroke="#3B7DD8" stroke-width="2" stroke-linecap="round"/></svg>':'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="#FFC93C"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8" stroke="#F2A900" stroke-width="1.8" stroke-linecap="round"/></svg>')+`<b>${znEsc(big)}</b>`+chips.filter(Boolean).map(c=>`<em>${znEsc(c)}</em>`).join("");
+    try{ r.prepend(znArtImg("zn-wxst","wx-"+znWxKind(rainy))); }catch(e){} /* Dec 9: comic weather sticker by forecast (shown only with the art on) */
     return r; }
+  function znWxKind(rainy){ const w=wxNow()||{}; const d=String(w.desc||"").toLowerCase(); const night=document.body.classList.contains("zn-night");
+    if(/thunder|storm|lightning/.test(d)) return "storm"; if(/snow|sleet|flurr|ice/.test(d)) return "snow"; if(rainy||/rain|shower|drizzle/.test(d)) return "rain"; if(/wind|breez|gust/.test(d)) return "wind";
+    if(/partly|mostly sunny|few cloud|scattered|mix/.test(d)) return night?"moon":"partly"; if(/cloud|overcast|fog|mist|haze|gray|grey/.test(d)) return "cloud"; return night?"moon":"sun"; }
   // ---- Nov 16 (A+B 2, stage 3): Today's tracking (water, Birdie, routines, the sit) and the bookshelf card ----
   // Every tile logs with the writes the app already makes: water and Birdie press the phone widget's and the Birdie card's own buttons
   // (still drawn, out of sight, in #znToday: same toast, undo and hold-to-fix), routines use rtSet, the sit opens openSit.
@@ -9361,7 +9372,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
      a character in the Now card and the phone Now strip that matches what is on (work, Birdie, together, open time, night), Birdie in her tile,
      Birdie asleep in empty cards, an ink check when Zone build is clear, an ink moon in the night dial. Images live in art/zone/. */
   const ZN_ART="art/zone/";
-  const ZN_ART_PICKS={claire:{work:"claire-laptop",task:"claire-laptop",birdie:"birdie-leash",us:"highfive",me:"claire-cheer",meet:"claire-cheer",open:"claire-coffee",clear:"claire-cheer",night:"claire-asleep"},
+  const ZN_ART_PICKS={claire:{work:"claire-laptop",task:"claire-laptop",birdie:"birdie-leash",us:"highfive",me:"claire-cheer",meet:"birdie-tilt",open:"note-panel",clear:"g-check",/* Dec 9: Claire picked non-person art for meetings, open time and clear days */night:"claire-asleep"},
     victoria:{work:"victoria-laptop",task:"victoria-laptop",birdie:"birdie-leash",us:"highfive",me:"victoria-cheer",meet:"victoria-cheer",open:"victoria-coffee",clear:"victoria-cheer",night:"victoria-asleep"}};
   function znArtKey(k,work){ return k==="birdie"?"birdie":k==="us"?"us":(k==="focus"||k==="work"||work)?"work":"me"; }
   function znArtImg(cls,name){ const i=new Image(); i.className="zn-art "+cls; i.alt=""; i.setAttribute("aria-hidden","true"); i.decoding="async"; i.draggable=false; i.dataset.n=name; i.src=ZN_ART+name+".webp"; return i; }
