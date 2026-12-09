@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-09.18"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
+<meta name="zone-build" content="2026-12-09.19"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Kalam:wght@700&display=swap" rel="stylesheet">
@@ -4143,7 +4143,7 @@ body.zn.zn-night #znMe.znm4-desk .znm4-hero svg text{fill:#fdf6e8}
 #znMe.znm4-desk .znm4-rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));overflow:visible;margin:0;padding:0 4px 4px 0}
 #znMe.znm4-desk .znm4-area{min-width:0}
 #znMe.znm4-desk .znm4-tail{margin-top:0}
-#znMe.znm4-desk .znm4-cr > .zn-card{margin:0 !important}
+#znMe.znm4-desk .znm4-cr > .zn-card, #znMe.znm4-desk .znm4-cm > .zn-card{margin:0 !important}
 #znMe.znm4-desk > .zn-merows{display:none}
 body.zn #znMe.znm4-on > .znm4{grid-column:1/-1}
 @media (max-width:1199px){ #znMe.znm4-desk[data-dm="b"] > .znm4{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px} }
@@ -4152,7 +4152,7 @@ body.zn.zn-night #znMe.znm4-desk .znm4-hero{background:rgba(36,38,72,.85);border
 #znMe.znm4-desk .znm4-hero svg{width:64px;height:64px}
 #znMe.znm4-desk .znm4-me{font-size:32px}
 body.zn-ink:not(#zn-x):not(#zn-y):not(#zn-z) #znMe.znm4-on .zn-ht::before, body.zn-ink:not(#zn-x):not(#zn-y):not(#zn-z) .znm4-sh .zn-ht::before{display:none !important}
-body.zn:not(#zn-x):not(#zn-y):not(#zn-z) #znMe.znm4-desk .znm4-cr .zn-notebook > .zn-h .zn-ht{display:none !important}
+body.zn:not(#zn-x):not(#zn-y):not(#zn-z) #znMe.znm4-desk .znm4-col .zn-notebook > .zn-h .zn-ht{display:none !important}
 #znMe.znm4-desk .znm4-area{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:10px;padding:12px 14px}
 #znMe.znm4-desk .znm4-area b{grid-column:1/-1}
 #znMe.znm4-desk .znm4-area .znm4-pct{grid-column:2;grid-row:2/4;font-size:32px;margin:0;align-self:center}
@@ -4179,6 +4179,13 @@ body.zn:not(#zn-x):not(#zn-y):not(#zn-z) #znMe.znm4-desk .znm4-cr .zn-notebook >
 .znm4-gone{display:none !important}
 .znm4-lent{display:flex;flex-direction:column;gap:12px}
 .znm4-lent > .zn-card{margin:0 !important}
+/* Dec 9 fix: at night the lent cards kept the dark night card fill inside the light sheet, with the sheet's dark text on it; keep them light like the sheet */
+body.zn.zn-night:not(#zn-x):not(#zn-y):not(#zn-z) .znm4-lent > .zn-card{background:#fbf6ec !important;color:#1f2340 !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+body.zn.zn-night:not(#zn-x):not(#zn-y):not(#zn-z) .znm4-lent > .zn-card .zn-empty, body.zn.zn-night:not(#zn-x):not(#zn-y):not(#zn-z) .znm4-lent > .zn-card p{color:#3a3650 !important}
+body.zn.zn-night:not(#zn-x):not(#zn-y):not(#zn-z) .znm4-lent > .zn-card button:not(.zn-wcover):not(.zn-jadd){color:#1f2340 !important}
+body.zn.zn-night:not(#zn-x):not(#zn-y):not(#zn-z) .znm4-lent > .zn-card .zn-pill{background:#fff !important;border-color:#1f2340 !important}
+body.zn.zn-night:not(#zn-x):not(#zn-y):not(#zn-z) .znm4-lent > .zn-card .zn-chip:not([aria-pressed="true"]):not(.on){background:rgba(31,35,64,.08) !important}
+body.zn.zn-night:not(#zn-x):not(#zn-y):not(#zn-z) .znm4-lent > .zn-card .zn-wslot{border-color:rgba(43,42,51,.45) !important}
 body.zn.zn-night .znm4-sh .znm4-g{background:#fffbf3 !important;border-color:rgba(31,35,64,.08) !important;color:#1f2340}
 body.zn.zn-night .znm4-sh, body.zn.zn-night .znm4-sh .znm4-gh{color:#1f2340}
 }
@@ -6193,7 +6200,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const projects=[...new Set(all.map(x=>x.project).filter(Boolean))].sort(); const fr=el("div","zn-tfil"); const fil=[["all","All"],["Idea","💡 Ideas"],["Note","📝 Notes"],["Thought","💭 Thoughts"],...projects.map(p=>["p:"+p,p])];
     fil.forEach(([k,l])=>{ const b=el("button","zn-chip"+(ZN_NB.f===k?" on":""),l); b.type="button"; b.setAttribute("aria-pressed",String(ZN_NB.f===k)); b.addEventListener("click",()=>{ ZN_NB.f=k; fr.querySelectorAll(".zn-chip").forEach(x=>{ x.classList.toggle("on",x===b); x.setAttribute("aria-pressed",String(x===b)); }); draw(); }); fr.append(b); }); c.append(fr);
     const body=el("div"); c.append(body);
-    const row=it=>{ const r=el("button","zn-nbrow"); r.type="button"; r.append(el("span","zn-nbic",NB_IC[it.kind]||"📝"),(()=>{ const t=el("span","zn-ttx"); t.innerHTML=`<b>${znEsc(it.name)}${it.priv?" 🔒":""}</b><span>${[it.project||it.area||"",nbDate(it.created)].filter(Boolean).join(" · ")}</span>`; return t; })()); r.addEventListener("click",()=>openListItem(it,r)); return r; };
+    const row=it=>{ const r=el("button","zn-nbrow"); r.type="button"; r.append(el("span","zn-nbic",NB_IC[it.kind]||"📝"),(()=>{ const t=el("span","zn-ttx"); t.innerHTML=`<b>${znEsc(it.name)}${it.priv?"&nbsp;🔒":""}</b><span>${[it.project||it.area||"",nbDate(it.created)].filter(Boolean).join(" · ")}</span>`; return t; })()); r.addEventListener("click",()=>openListItem(it,r)); return r; };
     const draw=()=>{ body.replaceChildren(); const q=ZN_NB.q.toLowerCase(); const f=ZN_NB.f; const list=all.filter(it=>(f==="all"||(f.startsWith("p:")?it.project===f.slice(2):it.kind===f))&&(!q||[it.name,it.project,it.area].some(x=>String(x||"").toLowerCase().includes(q)))).sort((a,b)=>(b.created||"").localeCompare(a.created||""));
       const wk=addDays(T,-7); const recent=list.filter(x=>(x.created||"").slice(0,10)>=wk), older=list.filter(x=>(x.created||"").slice(0,10)<wk);
       const grp=(lab,rows,cap)=>{ if(!rows.length) return; body.append(el("p","zn-nbg",lab)); rows.slice(0,cap).forEach(it=>body.append(row(it))); if(rows.length>cap){ const m=el("button","zn-pill","Show all "+rows.length); m.type="button"; m.addEventListener("click",()=>{ m.remove(); rows.slice(cap).forEach(it=>body.append(row(it))); }); body.append(m); } };
@@ -7947,6 +7954,8 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const stash=el("div","znm4-stash"); stash.hidden=true; const nodes={};
     if(fold){ fold.classList.add("znm4-gone"); const hero0=host.querySelector(":scope > .zn-mehero"); if(hero0) stash.append(hero0);
       [...fold.querySelectorAll(":scope > .zn-mebody")].forEach(bd=>{ const k=bd.dataset.key; const rw=bd.previousElementSibling; if(rw&&rw.classList.contains("zn-merow")) stash.append(rw); bd.hidden=false; stash.append(bd); if(k) nodes[k]=[...bd.children]; });
+      /* Dec 9 fix: the small Gita/Recovery cards repeat Readings and are hidden only while they sit on Me itself; never lend them out */
+      if(nodes.readings&&nodes.readings.some(x=>x.classList.contains("zn-readings2"))) nodes.readings=nodes.readings.filter(x=>!x.classList.contains("zn-gsmall"));
       fold.append(stash); }
     const hasRead=["toread","readings","shelf","wall"].some(k=>nodes[k]&&nodes[k].length);
     const D=meDays().slice(-14); const A=znm4Areas(rh.map(x=>({k:x.k,name:x.name})),C.L.length>0,false);
@@ -8022,10 +8031,10 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       if(DESK&&DM!=="old"){ host.classList.add("znm4-desk"); host.dataset.dm=DM; const q=c=>box.querySelector(":scope > "+c); const part=t=>box.querySelector(`:scope > .znm4-lab[data-part="${t}"]`);
         const col=c=>el("div","znm4-col "+c); const L=col("znm4-cl"), M=col("znm4-cm"); const HD=q(".znm4-hero"); [part("Today"),q(".znm4-now"),q(".znm4-list")].forEach(x=>{ if(x) L.append(x); });
         if(DM==="a"){ [part("Areas"),q(".znm4-rail"),part("Books & reading"),q(".znm4-books"),part("Notebook"),q(".znm4-nb"),pj].forEach(x=>{ if(x) M.append(x); }); box.replaceChildren(...[HD,L,M].filter(Boolean)); }
-        else { const R=col("znm4-cr"); [part("Areas"),q(".znm4-rail"),pj].forEach(x=>{ if(x) M.append(x); });
+        else { const R=col("znm4-cr"); [part("Areas"),q(".znm4-rail"),pj].forEach(x=>{ if(x) M.append(x); }); /* Dec 9 fix: Notebook sits under Projects so the Books column is not the only long one */
           const bl=part("Books & reading"), nl=part("Notebook"); const bk=q(".znm4-books"), nbc=q(".znm4-nb"); if(bk) bk.remove(); if(nbc) nbc.remove();
           if(bl){ R.append(bl); ["shelf","toread","readings","wall"].forEach(k=>(nodes[k]||[]).forEach(nd=>{ nd.hidden=false; R.append(nd); })); }
-          if(nl){ R.append(nl); (nodes.notebook||[]).forEach(nd=>{ nd.hidden=false; R.append(nd); }); }
+          if(nl){ M.append(nl); (nodes.notebook||[]).forEach(nd=>{ nd.hidden=false; M.append(nd); }); }
           ctx.booksFn=()=>{ const t=R.querySelector(".zn-readings2")||bl; if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); };
           let k=2; [pj&&pj.querySelector(".znm4-lab"),bl,nl].forEach(l=>{ if(l){ k++; const n=l.querySelector(".znm4-labn"); if(n) n.textContent=String(k); } }); /* desktop B reads left to right: Projects sits under Areas, so it is 3 */
           box.replaceChildren(...[HD,L,M,R].filter(Boolean)); } } } }
