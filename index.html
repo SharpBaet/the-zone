@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-09.4"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
+<meta name="zone-build" content="2026-12-09.5"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Kalam:wght@700&display=swap" rel="stylesheet">
@@ -3976,6 +3976,13 @@ body.zn.zn-night .znm4-g{background:rgba(36,38,72,.82) !important;border-color:r
 .znm4-mtr i{display:block;height:100%;border-radius:9px}
 .znm4-area p{margin:8px 0 0;font-size:12px;color:#5f6278;width:96px;line-height:1.35}
 .znm4-area img{position:absolute;right:-6px;bottom:-2px;width:80px}
+.znm4-gh small{font:600 12px 'Plus Jakarta Sans',sans-serif;color:#5f6278}
+.znm4-pjrow{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.znm4-pjb{display:flex;align-items:center;gap:10px;text-align:left;border:0;border-top:1px solid rgba(31,35,64,.1);background:none;padding:10px 0 2px;font:inherit;color:inherit;cursor:pointer}
+.znm4-pjb i{width:14px;height:14px;border-radius:5px;background:var(--pjc);border:1.5px solid #1f2340;flex:none}
+.znm4-pjb b{flex:1;font-size:15px}
+.znm4-pjb small{font-size:12px;color:#5f6278}
+.znm4-pjnone{font-size:13px;color:#5f6278}
 }
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
@@ -7362,7 +7369,9 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     // ---------- the inked Now card ----------
     const now=el("div","znm4-now"); const pick=[]; let fill=Math.min(G.mins,room);
     const cand=dueCh.slice().sort((a,b)=>b.score-a.score||a.it.name.localeCompare(b.it.name));
+    const xk="zone:me-add:"+T; let extra=[]; try{ extra=JSON.parse(localStorage.getItem(xk)||"[]"); }catch(e){} /* Dec 9: a chore tapped under "Or fill it with" joins the list (past the budget), it is not marked done */
     if(G.mins>=10&&n<G.wind) for(const c of cand){ const m=c.it.est||15; if(m<=fill){ pick.push(c); fill-=m; } if(pick.length>=3) break; }
+    cand.forEach(c=>{ if(extra.includes(c.it.id)&&!pick.includes(c)) pick.push(c); });
     const spare=G.mins-pick.reduce((s,c)=>s+(c.it.est||15),0);
     const tick=(c,b)=>{ if(c.it.seed){ toast("Sample chore: your real ones show after the next refresh"); return; } act(b,()=>setDone(c.it,true)); };
     const swap=(c,b)=>{ if(c.it.seed){ toast("Sample chore: Not today moves a real one to tomorrow"); return; } act(b,()=>listUpdate(c.it,{"date:Snooze Until:start":addDays(T,1)},{snooze:addDays(T,1)},"Not today. Back tomorrow")); };
@@ -7376,7 +7385,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
           const tx=el("span","znm4-rtx"); tx.innerHTML=`<b>${znEsc(c.it.name)}</b><small>${ZNM4_AREA} · ${c.it.est||15}m${c.late?` · ${c.late===1?"a day":c.late+" days"} late`:""}</small>`; const sw=el("button","znm4-ch znm4-ink","Not today"); sw.type="button"; sw.disabled=!ok&&!c.it.seed; sw.addEventListener("click",()=>swap(c,sw));
           if(!c.it.seed) tx.addEventListener("click",()=>openListItem(c.it,tx)); rw.append(ck,tx,sw); rows.append(rw); }); now.append(rows); }
       else now.append(el("p","znm4-sub",dueCh.length?(room<=0?`That's your ${budget} minutes of chores for today. The rest can wait.`:"None of today's chores fit this gap."):(C.L.length?"House Boy is all caught up.":"Nothing waiting. Enjoy it.")));
-      const more=[...cand.filter(c=>!pick.includes(c)).slice(0,2).map(c=>({t:`${znm4Short(c.it.name)} ${c.it.est||15}m${c.late?" · late":""}`,fn:b=>tick(c,b)}))];
+      const more=[...cand.filter(c=>!pick.includes(c)).slice(0,2).map(c=>({t:`+ ${znm4Short(c.it.name)} ${c.it.est||15}m${c.late?" · late":""}`,fn:()=>{ try{ localStorage.setItem(xk,JSON.stringify([...extra,c.it.id])); }catch(e){} redraw(); }}))];
       const sit=P.find(x=>x.k==="sit"&&!x.on); if(sit) more.push({t:`${sit.name} ${(SIT&&SIT.min)||7}m`,fn:()=>openSit()}); more.push({t:"Rest",fn:()=>toast("Rest it is.")});
       const mr=el("div","znm4-more"); mr.append(el("span",null,"Or fill it with:")); more.forEach(m=>{ const b=el("button","znm4-ch znm4-dk",m.t); b.type="button"; b.addEventListener("click",()=>m.fn(b)); mr.append(b); }); now.append(mr); }
     const eve=[...rh.filter(x=>x.slot==="evening"&&!x.on).map(x=>x.name),...(g&&!gitaDone?[`the Gita (day ${g.n||""})`]:[])];
@@ -7395,6 +7404,8 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     if(bodyPct!=null) areas.push({t:"Body",p:bodyPct,c:"#8fcca6",note:"practices + routines, 2 weeks"});
     if(areas.length){ const ah=el("div","znm4-ah"); ah.innerHTML=`<span>Areas</span><small>kept up${areas.length>1?" · swipe":""}</small>`; box.append(ah); const rail=el("div","znm4-rail");
       areas.forEach(a=>{ const c=el("div","znm4-g znm4-area"); c.innerHTML=`<b>${znEsc(a.t)}</b><div class="znm4-pct">${a.p}%</div><div class="znm4-mtr"><i style="width:${a.p}%;background:${a.c}"></i></div><p>${znEsc(a.note)}</p>${a.art?`<img src="${a.art}" alt="" onerror="this.remove()">`:""}`; rail.append(c); }); box.append(rail); }
+    { const pj=el("div","znm4-g znm4-pj"); const fillPj=()=>{ const L=(ZN_PJ.list||[]).filter(p=>p.status==="active"); pj.innerHTML=`<div class="znm4-gh"><span>Projects</span><small>${L.length?"tap one to open":""}</small></div>`; const rw=el("div","znm4-pjrow"); if(!L.length) rw.append(el("span","znm4-pjnone",ZN_PJ.list?"No active projects.":pj.dataset.fail?"Couldn’t load projects here. They’re also on Plan › Projects.":"Loading…")); L.forEach(p=>{ const b=el("button","znm4-pjb"); b.type="button"; b.style.setProperty("--pjc",znPjCol(p)); b.innerHTML=`<i></i><b>${znEsc(p.name)}</b><small>${znEsc(p.whose==="ours"?"Ours":"Mine")}</small>`; b.addEventListener("click",()=>znPjPage(p.id,b)); rw.append(b); }); pj.append(rw); }; /* Dec 9: Claire asked where projects open from on Me */
+      fillPj(); if(!ZN_PJ.list) znPjLoad().then(ok=>{ if(!ok) pj.dataset.fail="1"; if(pj.isConnected) fillPj(); }).catch(()=>{ pj.dataset.fail="1"; if(pj.isConnected) fillPj(); }); box.append(pj); }
     const mast=host.querySelector(":scope > .zn-mast"); (mast?mast.after.bind(mast):host.prepend.bind(host))(box);
     if(fold){ fold.classList.add("znm4-g"); const hero0=host.querySelector(":scope > .zn-mehero"); if(hero0&&!fold.querySelector(".zn-mehero")){ const rw=el("button","zn-merow"); rw.type="button"; rw.setAttribute("aria-expanded","false"); rw.append(el("span","zn-meic","◔"),(()=>{ const x=el("span","zn-metx"); x.append(el("b",null,"This week"),el("small",null,hero0.querySelector(".zn-meline")?.textContent.trim()||"")); return x; })(),el("span","zn-mego","›")); const bd=el("div","zn-mebody"); bd.hidden=!ZN_MEOPEN.has("week"); if(!bd.hidden) rw.classList.add("open"); bd.append(hero0); rw.addEventListener("click",()=>{ const o=bd.hidden; bd.hidden=!o; rw.classList.toggle("open",o); rw.setAttribute("aria-expanded",String(o)); if(o) ZN_MEOPEN.add("week"); else ZN_MEOPEN.delete("week"); }); fold.prepend(rw,bd); } } }
   function znUnfold(node){ try{ if(!node) return; const b=node.closest(".zn-mebody"); if(b&&b.hidden){ b.hidden=false; ZN_MEOPEN.add(b.dataset.key); const r=b.previousElementSibling; if(r){ r.classList.add("open"); r.setAttribute("aria-expanded","true"); } } const c=node.closest(".zn-tfold-hide"); if(c){ ZN_TFOLD=c.dataset.tkey||""; znTodayFold(); } }catch(e){} }
