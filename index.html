@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-08.13"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
+<meta name="zone-build" content="2026-12-08.14"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Kalam:wght@700&display=swap" rel="stylesheet">
@@ -3852,6 +3852,10 @@ body.zn .zn-t3n{margin:8px 0 2px;font-size:12.5px;line-height:1.35;opacity:.78}
  body.zn #znD2 .zbs-lanes:has(> .zbs-lane > .zbs-c) .zbs-lane.zbs-you:has(> .zbs-c){flex-basis:100%}
 }
 body.zn{font-variant-numeric:tabular-nums}
+
+/* Dec 8 review B6: gear dot */
+#gear.zn-gearwarn{position:relative}
+#gear.zn-gearwarn::after{content:"";position:absolute;top:3px;right:3px;width:10px;height:10px;border-radius:50%;background:#FF8E70;border:2px solid #1F2340;box-sizing:border-box}
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
@@ -4288,8 +4292,9 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const w=t.split(/\s+/); let o=""; for(const x of w){ if((o+" "+x).trim().length>15) break; o=(o+" "+x).trim(); } return (o||t.slice(0,14))+"…"; }
   function openPickToday(from){ const T=TODAY(); const cand=LIST.filter(it=>it.status==="Open"&&isTask(it)&&forClaire(it)&&!isSnoozed(it)&&!it.waiting&&it.area!=="Zone build")
       .sort((a,b)=>(b.star-a.star)||((a.due||"9999").localeCompare(b.due||"9999"))).slice(0,10);
-    const HV=znHeavyDay(); if(HV){ const dn=it=>(it.due&&it.due<=T)?0:1; cand.sort((a,b)=>(dn(a)-dn(b))||(b.star-a.star)||((a.est||45)-(b.est||45))); }
-    const wrap=el("div","schd"); if(HV&&cand.length) wrap.append(el("p","muted",`Heavy day: about ${HV.h}h ${HV.t}. Pick one or two. What is due comes first, then starred, then the short ones.`)); if(!cand.length) wrap.append(el("p","muted","Nothing open on your list. Add something on the List tab first."));
+    const HV=znHeavyDay(); const LO=HV?null:znLowDay(); if(HV){ const dn=it=>(it.due&&it.due<=T)?0:1; cand.sort((a,b)=>(dn(a)-dn(b))||(b.star-a.star)||((a.est||45)-(b.est||45))); }
+    else if(LO!=null){ const dn=it=>(it.due&&it.due<=T)?0:1, dp=it=>it.energy==="Deep"?1:0; cand.sort((a,b)=>(dn(a)-dn(b))||(dp(a)-dp(b))||(b.star-a.star)); }
+    const wrap=el("div","schd"); if(LO!=null&&cand.length) wrap.append(el("p","muted",`Readiness is ${LO} this morning. Pick one or two. What is due comes first, then light work before deep.`)); if(HV&&cand.length) wrap.append(el("p","muted",`Heavy day: about ${HV.h}h ${HV.t}. Pick one or two. What is due comes first, then starred, then the short ones.`)); if(!cand.length) wrap.append(el("p","muted","Nothing open on your list. Add something on the List tab first."));
     const ul=el("ul","litems"); cand.forEach(it=>{ const li=el("li","litem frow"); li.append(el("span","ln",`${it.star?"★ ":""}${it.name}${it.due?` · ${dueLabel(it.due)}`:""}${it.est?` · ${it.est}m`:""}`));
       const b=el("button","btn sm","Add to today"); b.type="button"; b.addEventListener("click",async()=>{ b.disabled=true; await pickToday(it.name); b.textContent="Added ✓"; try{ znRender(); }catch(e){} }); li.append(b); ul.append(li); });
     wrap.append(ul); openSheet({kicker:"🎯 Today's priorities",title:"Pick from your list",body:[wrap],color:"var(--plan)",from}); }
@@ -5439,8 +5444,13 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
         li.append(a); ul.append(li); }); wrap.append(ul);
       openSheet({kicker:"Plan",title:"These keep slipping",body:[wrap],color:"var(--plan)",from:b}); });
     return b; }
-  /* Dec 8 (review B3): a day with five or more hours of meetings, or seven booked, is a heavy day. Priorities then lead with what is due and what is short. */
-  function znHeavyDay(){ try{ const L=dayLoad(TODAY()); const bk=(L.busy||[]).reduce((a,x)=>a+Math.max(0,x.e-x.s),0); if(L.meet>=5) return {h:Math.round(L.meet*2)/2,t:"of meetings"}; if(bk>=7) return {h:Math.round(bk*2)/2,t:"already booked"}; }catch(e){} return null; }
+  /* Dec 8 (review B3): a day with five or more hours of work meetings is a heavy day. Priorities then lead with what is due and what is short. */
+  function znHeavyDay(){ try{ const L=dayLoad(TODAY()); const mt=(L.busy||[]).filter(x=>x.work&&!/work blocks?\b|work day/i.test(x.n||"")).reduce((a,x)=>a+Math.max(0,x.e-x.s),0); if(mt>=5) return {h:Math.round(mt*2)/2,t:"of meetings"}; }catch(e){} return null; }
+  /* Dec 8 review B4: a low Oura readiness (under 70) eases the day's priorities the same way a heavy day does. */
+  function znLowDay(){ try{ const rd=num(ROW&&ROW.Readiness); if(rd!=null&&rd>0&&rd<70) return Math.round(rd); }catch(e){} return null; }
+  function znEaseNote(){ const HV=znHeavyDay(); if(HV) return `Heavy day: about ${HV.h}h ${HV.t}. One or two is plenty.`; const lo=znLowDay(); if(lo!=null) return `Readiness is ${lo} this morning. One or two is plenty, light ones first.`; return ""; }
+  /* Dec 8 review B6: a dot on the gear when a morning check on any setting says it couldn't do something. Settings shows which one. */
+  function znCheckDot(){ try{ const g=document.getElementById("gear"); if(!g) return; const bad=Object.keys(SET).filter(k=>SET[k]&&/couldn['’]t/i.test(String(SET[k].check||""))); g.classList.toggle("zn-gearwarn",bad.length>0); g.setAttribute("aria-label",bad.length?`Settings. ${bad.length} morning check${bad.length===1?"":"s"} need a look`:"Settings"); if(bad.length) g.title=`Morning check needs a look: ${bad.join(", ")}`; else g.removeAttribute("title"); }catch(e){} }
   function znAddTaskCard(onAdded,preset){ // Nov 3 (tasks, round two); preset = {project} from a project page: capture — Alice reads it back as chips; tap any chip to change it; shorthand still works
     const T=TODAY(); const st={kind:"",area:"",est:0,energy:"",when:null,project:(preset&&preset.project)||null,repeat:null,priv:false,mine:false,guess:null,seq:0,sizeOpen:false,open:""};
     const add=znCard("zn-tadd",""); const ta=el("textarea","zn-cta"); ta.rows=2; ta.placeholder="Add a task, note or idea…"; ta.setAttribute("aria-label","New task, note or idea"); add.append(ta);
@@ -6731,7 +6741,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   // Top 3: the picks with one label each; an overdue or slipped pick gets Place it. Checking one off writes Top 3 Done, same as the day spine.
   function znD2Top3(){ const PK=window.__znPicks||{picks:[],done3:new Set()}; const picks=(PK.picks||[]).slice(0,5); const done3=PK.done3||new Set(); const dn=picks.filter(p=>done3.has(String(p.title).toLowerCase())).length;
     const c=znD2Card("lime","Today’s priorities",picks.length?`${dn} of ${picks.length} done`:"nothing picked yet"); const b=c.querySelector(".znd-b");
-    if(!picks.length){ { const HV=znHeavyDay(); b.append(el("p","znd-empty",HV?`Heavy day: about ${HV.h}h ${HV.t}. One or two is plenty.`:"Nothing picked for today.")); } const pb=el("button","zn-pill zn-dark","Pick today’s priorities"); pb.type="button"; pb.disabled=!mcp; pb.addEventListener("click",()=>openPickToday(pb)); b.append(pb); return c; }
+    if(!picks.length){ b.append(el("p","znd-empty",znEaseNote()||"Nothing picked for today.")); const pb=el("button","zn-pill zn-dark","Pick today’s priorities"); pb.type="button"; pb.disabled=!mcp; pb.addEventListener("click",()=>openPickToday(pb)); b.append(pb); return c; }
     const slots={}; try{ parseDay().tasks.forEach(t=>{ if(t&&t.r&&t.title) slots[String(t.title).toLowerCase()]={s:t.r.start,e:t.r.end}; }); }catch(e){}
     picks.forEach(p=>{ const title=p.title, key=String(title).toLowerCase(), isD=done3.has(key); const it=znPickTask(title); const sl=slots[key]||null;
       const r=el("div","znb-row znd-pick"+(isD?" on":"")); const chk=el("button","znb-chk"+(isD?" on":""),isD?"✓":""); chk.type="button"; chk.disabled=!mcp; chk.setAttribute("aria-pressed",String(isD)); chk.setAttribute("aria-label",(isD?"Undo: ":"Done: ")+title);
@@ -7082,7 +7092,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     if(PK.picks.length) PK.picks.forEach(p=>{ const d=PK.done3.has(p.title.toLowerCase()); row(p.title,d?"Done":p.sub||"",d?"zn-done":"",znPickTask(p.title)); });
     else { const due=znT3Due();
       due.forEach(it=>{ const st=znState(it); row(it.name,[st&&st.t,it.est?znDur(it.est):""].filter(Boolean).join(" · "),st&&st.k==="over"?"zn-over":"",it); }); }
-    c.append(lst); if(!PK.picks.length){ const HV=znHeavyDay(); if(HV) c.append(el("p","zn-t3n",`Heavy day: about ${HV.h}h ${HV.t}. One or two is plenty.`)); const b=el("button","zn-btn","Pick today’s priorities"); b.type="button"; b.disabled=!mcp; b.addEventListener("click",()=>openPickToday(b)); c.append(b); }
+    c.append(lst); if(!PK.picks.length){ const EN=znEaseNote(); if(EN) c.append(el("p","zn-t3n",EN)); const b=el("button","zn-btn","Pick today’s priorities"); b.type="button"; b.disabled=!mcp; b.addEventListener("click",()=>openPickToday(b)); c.append(b); }
     return c; }
   // To do (Claire's Zone): the open Zone build tasks, read-only; each opens in Notion, where it is ticked or answered
   function znZbMini(){ if(typeof zbOn!=="function"||!zbOn()) return null; const open=zbTasks().filter(it=>it.status==="Open"); if(!open.length) return null;
@@ -9941,7 +9951,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     unsub.push(mcp.watchTool(SERVER,"notion-fetch",{id:INDEX_ID},ev=>{
       if(ev.type!=="data"){ handleError(ev.error,{part:"Tasks",retry:ev.retry,storedAt:ev.storedAt}); return; } if(ALERT_PART==="Tasks") showAlert(); const pr=parseProps(ev.result.payload); let idx=null; try{ idx=JSON.parse(clean(pr&&pr.Value)); }catch(e){}
       if(!idx||!Array.isArray(idx.rows)){ if(PERSON.person!=="claire"){ showAlert(`Welcome, ${PERSON.name}`,"Your Zone is being built. Your first morning brief will show up here soon."); } else showAlert("Setting things up","The dashboard index is being built. Refresh in a minute."); return; }
-      INDEX_AT=Date.parse(idx.at)||0; INDEX_ROWS=idx.rows||[]; BOOKS=Array.isArray(idx.books)?bkOverlay(idx.books,INDEX_AT):BOOKS; INDEX_REC=Array.isArray(idx.rec)?idx.rec:[];  try{ primeSettings(); }catch(e){} LIST=mergeLocal(idx.list.map(x=>listItem({url:"https://www.notion.so/"+x.id,Name:x.n,Kind:x.k,Area:x.a,Status:x.s,Star:x.star?"__YES__":"__NO__","date:Due:start":x.due||null,Created:x.c,"date:Done On:start":x.done||null,"date:Focus:start":x.f||null,Source:x.src,Owner:x.own||"","Alice Status":x.as||"","Alice Notes":Array.isArray(x.an)?x.an.join("\n"):(x.an||""),"date:Alice Updated:start":x.au||null,"Job Type":x.jt||"","Alice Options":Array.isArray(x.ao)?x.ao.join("\n"):"","Claire Reply":Array.isArray(x.cr)?x.cr.join("\n"):"",Outcome:x.out||"",Repeat:x.rp||"","date:Snooze Until:start":x.sz||null,"Waiting On":x.wo||"","date:Waiting Since:start":x.ws||null,Project:x.pj||"",Estimate:x.est||null,Energy:x.en||"","Estimate Source":x.es||"",Private:x.pv?"__YES__":"__NO__",Actual:x.ac||null,Steps:Array.isArray(x.st)?x.st.join("\n"):"","date:Last Done:start":x.ld||null,"date:Scheduled:start":x.sc||null,__hp:x.hp||"",__hpx:x.hpx||0,"date:Handoff Used:start":x.hu||null}))).filter(it=>it.id&&it.name); LIST=LIST.filter(x=>!znIsGone(x.id)); LIST_LOADED=true; try{ if(typeof znAutoSize==="function") setTimeout(znAutoSize,9000); }catch(e){}
+      INDEX_AT=Date.parse(idx.at)||0; INDEX_ROWS=idx.rows||[]; BOOKS=Array.isArray(idx.books)?bkOverlay(idx.books,INDEX_AT):BOOKS; INDEX_REC=Array.isArray(idx.rec)?idx.rec:[];  try{ primeSettings(); }catch(e){} LIST=mergeLocal(idx.list.map(x=>listItem({url:"https://www.notion.so/"+x.id,Name:x.n,Kind:x.k,Area:x.a,Status:x.s,Star:x.star?"__YES__":"__NO__","date:Due:start":x.due||null,Created:x.c,"date:Done On:start":x.done||null,"date:Focus:start":x.f||null,Source:x.src,Owner:x.own||"","Alice Status":x.as||"","Alice Notes":Array.isArray(x.an)?x.an.join("\n"):(x.an||""),"date:Alice Updated:start":x.au||null,"Job Type":x.jt||"","Alice Options":Array.isArray(x.ao)?x.ao.join("\n"):"","Claire Reply":Array.isArray(x.cr)?x.cr.join("\n"):"",Outcome:x.out||"",Repeat:x.rp||"","date:Snooze Until:start":x.sz||null,"Waiting On":x.wo||"","date:Waiting Since:start":x.ws||null,Project:x.pj||"",Estimate:x.est||null,Energy:x.en||"","Estimate Source":x.es||"",Private:x.pv?"__YES__":"__NO__",Actual:x.ac||null,Steps:Array.isArray(x.st)?x.st.join("\n"):"","date:Last Done:start":x.ld||null,"date:Scheduled:start":x.sc||null,__hp:x.hp||"",__hpx:x.hpx||0,"date:Handoff Used:start":x.hu||null}))).filter(it=>it.id&&it.name); LIST=LIST.filter(x=>!znIsGone(x.id)); LIST_LOADED=true; try{ if(typeof znAutoSize==="function") setTimeout(znAutoSize,9000); if(typeof znCheckDot==="function"){ setTimeout(znCheckDot,8000); setTimeout(znCheckDot,45000); } }catch(e){}
       watchRows(idx.rows.slice(0,7)); 
     },{cache:{staleTime:60000},refetchInterval:600000}));
     unsub.push(mcp.watchTool(SERVER,"notion-fetch",{id:SET_IDS.SideB},ev=>{ if(ev.type==="data"){ const pr=parseProps(ev.result.payload); if(pr){ SET.SideB={value:clean(pr.Value),check:clean(pr.Check)}; if(ROW) renderSideB(); } } },{cache:{staleTime:300000},refetchInterval:1800000}));
