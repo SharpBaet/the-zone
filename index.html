@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-09.10"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
+<meta name="zone-build" content="2026-12-09.11"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Kalam:wght@700&display=swap" rel="stylesheet">
@@ -4064,6 +4064,45 @@ body.zn .zn-latebar b{flex:none;font:800 11px/1 'Plus Jakarta Sans',system-ui,sa
 body.zn #znD2 > .zn-latebar{grid-column:1/-1}
 /* Dec 9: on the phone Now strip a drawing never sits over a button; it shows only when the strip has no buttons */
 body.zn-art .zn-timer:has(button) > .zn-art-tim{display:none}
+/* Dec 9 Later items: upload box (U1), Saved to read (S1), Our evening (P2) */
+.zd-adhoc{background:#7B63E0 !important}.zd-adhoc .zm-adhoct b{color:#fff}.zd-adhoci{display:flex;align-items:center;justify-content:center;width:28px;height:28px;font-size:20px;color:#FFE27A;flex:none}
+.zd-wrap{display:flex;flex-direction:column;gap:12px}
+.zd-zone{display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px 14px;border:2px dashed rgba(123,99,224,.55);border-radius:18px;background:rgba(123,99,224,.07);text-align:center;cursor:pointer}
+.zd-zone b{font:700 16px 'Plus Jakarta Sans',system-ui,sans-serif}.zd-zone span{font:500 12.5px/1.35 'Plus Jakarta Sans',system-ui,sans-serif;opacity:.75}.zd-zone .zd-big{font-size:26px;line-height:1;opacity:1;color:#7B63E0}
+.zd-zone.on{background:rgba(123,99,224,.18);border-color:#7B63E0}
+.zd-btns{display:flex;gap:8px;flex-wrap:wrap}.zd-btns .zn-chip{flex:1 1 140px;justify-content:center;text-align:center;min-height:40px}
+.zd-link{display:flex;gap:8px}.zd-link input{flex:1;min-width:0}
+.zd-file{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(31,35,64,.06)}.zd-file .zd-fic{font:800 11px 'Plus Jakarta Sans',system-ui,sans-serif;background:#1F2340;color:#FFE27A;border-radius:6px;padding:5px 6px;flex:none}
+.zd-file div{display:flex;flex-direction:column;min-width:0}.zd-file b{font:700 14px 'Plus Jakarta Sans',system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.zd-file small{font:500 12px 'Plus Jakarta Sans',system-ui,sans-serif;opacity:.7}
+.zd-row{display:flex;align-items:flex-start;gap:10px;width:100%;padding:10px 4px;border:0;border-top:1px solid rgba(31,35,64,.08);background:none;text-align:left;cursor:pointer;color:inherit;font:inherit}
+.zd-row:first-child{border-top:0}.zd-row .zd-tick{width:22px;height:22px;border-radius:7px;border:2px solid rgba(31,35,64,.4) !important;box-sizing:border-box;flex:none;display:flex;align-items:center;justify-content:center;font:800 13px system-ui;color:transparent;margin-top:1px}
+.zd-row[aria-pressed="true"] .zd-tick{background:#7B63E0;border-color:#7B63E0 !important;color:#fff}.zd-row div{display:flex;flex-direction:column;gap:2px;min-width:0}.zd-row b{font:700 14.5px/1.3 'Plus Jakarta Sans',system-ui,sans-serif}.zd-row small{font:500 12px/1.35 'Plus Jakarta Sans',system-ui,sans-serif;opacity:.72}
+.zd-kind{display:inline-block;font:800 10.5px 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:6px;margin-right:6px;background:#D6EC63;color:#1F2340}.zd-kind.event{background:#AFD6F2}.zd-kind.note{background:#FFE27A}
+.zd-go{width:100%;justify-content:center;text-align:center}.zd-hint{font:500 12px/1.4 'Plus Jakarta Sans',system-ui,sans-serif;opacity:.7;margin:0}
+.zd-over{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:rgba(31,35,64,.45);pointer-events:none}
+.zd-over div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:34px 46px;border:3px dashed #FFE27A;border-radius:26px;background:#1F2340;color:#fff;text-align:center;max-width:420px}
+.zd-over b{font:700 22px 'Plus Jakarta Sans',system-ui,sans-serif;color:#FFE27A}.zd-over span{font:500 14px/1.4 'Plus Jakarta Sans',system-ui,sans-serif;opacity:.85}
+.zd-spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(123,99,224,.3);border-top-color:#7B63E0;border-radius:50%;animation:zdspin 1s linear infinite;vertical-align:-2px;margin-right:6px}@keyframes zdspin{to{transform:rotate(360deg)}}
+body.zn.zn-night .zd-file{background:rgba(255,255,255,.08)} body.zn.zn-night .zd-row{border-top-color:rgba(255,255,255,.1)} body.zn.zn-night .zd-tick{border-color:rgba(255,255,255,.4)}
+.zsr-chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 6px}
+.zsr-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(31,35,64,.08)}.zsr-row:first-of-type{border-top:0}
+.zsr-a{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;color:inherit;text-decoration:none}.zsr-a small{font:600 11.5px 'Plus Jakarta Sans',system-ui,sans-serif;opacity:.65;letter-spacing:.02em}.zsr-a b{font:400 17px/1.22 'Fraunces',Georgia,serif}
+.zsr-done{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(31,35,64,.25);background:none;color:inherit;font:700 15px system-ui;cursor:pointer}.zsr-done:hover{background:#D6EC63;border-color:#D6EC63}
+.zsr-foot{font:500 12px/1.4 'Plus Jakarta Sans',system-ui,sans-serif;opacity:.7;margin:8px 0 0}.zsr-more{margin-top:6px}
+body.zn.zn-night .zsr-row{border-top-color:rgba(255,255,255,.1)} body.zn.zn-night .zsr-done{border-color:rgba(255,255,255,.3)}
+.zev-line{font:400 21px/1.2 'Fraunces',Georgia,serif;margin:0 0 4px}.zev-line small{display:block;font:600 12px 'Plus Jakarta Sans',system-ui,sans-serif;opacity:.65;margin-bottom:3px;letter-spacing:.03em}
+.zev-grid{display:grid;grid-template-columns:52px 1fr 1fr;gap:5px;margin:8px 0 6px}
+.zev-hd{font:800 11px 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.7;padding:0 8px}
+.zev-t{font:700 12px 'Plus Jakarta Sans',system-ui,sans-serif;opacity:.6;padding-top:9px}
+.zev-c{padding:8px 10px;border-radius:12px;background:rgba(31,35,64,.06);font:600 13.5px/1.3 'Plus Jakarta Sans',system-ui,sans-serif;min-height:20px}
+.zev-c.me{background:rgba(255,194,161,.55)}.zev-c.vi{background:rgba(175,214,242,.6)}.zev-c.free{background:none;border:1.5px dashed rgba(31,35,64,.16);opacity:.6;font-weight:500}
+.zev-c small{display:block;font:500 11.5px 'Plus Jakarta Sans',system-ui,sans-serif;opacity:.7}
+.zev-sh{grid-column:2 / span 2;padding:9px 12px;border-radius:12px;background:#FFA3CB;color:#1F2340;font:700 14px/1.3 'Plus Jakarta Sans',system-ui,sans-serif}
+.zev-wk{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 2px}.zev-wk .zn-chip.on{background:#1F2340;color:#fff}
+.zev-note{display:flex;gap:8px;margin-top:10px}.zev-note input{flex:1;min-width:0}
+.zev-today{display:flex;align-items:center;gap:10px;width:100%;padding:2px 0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.zev-today .zn-ric{font-size:17px}.zev-today b{flex:1;font:700 15px/1.3 'Plus Jakarta Sans',system-ui,sans-serif}.zev-today span.zev-go{opacity:.5;font-weight:700}
+body.zn.zn-night .zev-c{background:rgba(255,255,255,.08)} body.zn.zn-night .zev-c.me{background:rgba(255,194,161,.25)} body.zn.zn-night .zev-c.vi{background:rgba(175,214,242,.22)} body.zn.zn-night .zev-c.free{background:none;border-color:rgba(255,255,255,.18)}
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
@@ -4677,7 +4716,29 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       box.append(grid); const st=el("div","zn-hstats"); st.innerHTML=`<span><b>${done}</b> of ${logged} logged days</span><span><b>${cur}</b> in a row now</span><span><b>${best}</b> best run</span>`; box.append(st);
       if(logged<14) box.append(el("p","zn-empty","Your history grows a day at a time; a year fills in as you go.")); };
     draw(); return box; }
-  function znMe(){ try{ znMeInner(); try{ znReadingsMe(); }catch(e2){ console.error("readings me",e2); } try{ znMeFold(); }catch(e3){ console.error("me fold",e3); } }catch(e){ console.error("znMe",e); const host=$("#znMe"); if(host){ host.hidden=false; host.replaceChildren(); const c=el("div","zn-card"); c.innerHTML=`<span class="zn-k">ME COULDN’T DRAW</span><p class="zn-empty" style="user-select:text">${znEsc(String((e&&e.stack)||e).slice(0,400))}</p>`; host.append(c); } } }
+  /* Dec 9 Later items (Claire picked S1): Saved to read. Links shared to the Zone from Apple News (or any page) land in the Zone List as
+     Kind "Read" (zone-capture 4: title, Steps = link + "site · n min", Estimate = minutes); older "Read https://…" to-dos count too.
+     A card on Me (phone: in the fold; desktop: top of the rail). Tap to open in Apple News or the browser; ✓ marks it read. */
+  let ZSR={f:"all",more:false};
+  function znReadItems(){ return LIST.filter(it=>it.status==="Open"&&(it.kind==="Read"||(isTask(it)&&/^read\s+https?:\/\//i.test(it.name)))).map(it=>{
+      const L=String(it.steps||"").replace(/\\_/g,"_").split(/\n|<br\s*\/?>/i).map(x=>x.trim()).filter(Boolean); const url=(L[0]&&/^https?:\/\//.test(L[0]))?L[0]:((it.name.match(/https?:\/\/\S+/)||[])[0]||"");
+      let host=""; try{ host=new URL(url).hostname.replace(/^www\./,""); }catch(e){} const meta=it.kind==="Read"?(L[1]||""):""; const min=it.est||Number((meta.match(/(\d+)\s*min/)||[])[1])||0;
+      return {it,url,title:it.kind==="Read"?it.name:`A page on ${host||"the web"}`,site:(meta.split(" · ")[0]||host||"").trim(),min}; }).sort((a,b)=>String(b.it.created||"").localeCompare(String(a.it.created||""))); }
+  function znSavedRead(host){ if(!host) return; host.querySelectorAll(":scope > .zn-savedread").forEach(x=>x.remove()); let all=[]; try{ all=znReadItems(); }catch(e){ all=[]; } if(!all.length&&ME()!=="claire") return;
+    const wkend=[0,6].includes(new Date(TODAY()+"T12:00:00Z").getUTCDay()); if(wkend) all=[...all].sort((a,b)=>(b.min>=12)-(a.min>=12));
+    const short=all.filter(x=>x.min&&x.min<10).length, long=all.filter(x=>x.min>=12).length;
+    const c=znCard("zn-savedread","","Saved to read"); c.innerHTML=znH("Saved to read",all.length?[`${all.length}`,short?`${short} under 10 min`:""].filter(Boolean).join(" · "):"nothing yet"); const desk=ZN_DESK();
+    const draw=()=>{ c.querySelectorAll(":scope > .zsr-chips, :scope > .zsr-row, :scope > .zsr-more, :scope > .zsr-foot, :scope > .zn-empty").forEach(x=>x.remove());
+      if(all.length>2&&!desk){ const ch=el("div","zsr-chips"); [["all",`All ${all.length}`],["short","Under 10 min"],["long","Long reads"]].forEach(([k,t])=>{ if(k==="short"&&!short) return; if(k==="long"&&!long) return; const b=el("button","zn-chip"+(ZSR.f===k?" on":""),t); b.type="button"; b.addEventListener("click",()=>{ ZSR.f=k; draw(); }); ch.append(b); }); c.append(ch); }
+      let list=ZSR.f==="short"?all.filter(x=>x.min&&x.min<10):ZSR.f==="long"?all.filter(x=>x.min>=12):all; if(!list.length) list=all;
+      const cap=desk&&!ZSR.more?3:99; list.slice(0,cap).forEach(x=>{ const r=el("div","zsr-row"); const a=el("a","zsr-a"); if(x.url){ a.href=x.url; a.target="_blank"; a.rel="noopener"; } a.innerHTML=`<small>${znEsc([x.site,x.min?`${x.min} min`:""].filter(Boolean).join(" · "))}</small><b>${znEsc(x.title)}</b>`;
+        const d=el("button","zsr-done","✓"); d.type="button"; d.title="Mark as read"; d.setAttribute("aria-label",`Mark ${x.title} as read`); d.disabled=!mcp; d.addEventListener("click",async()=>{ d.disabled=true; const ok=await listUpdate(x.it,{Status:"Done","date:Done On:start":TODAY()},{status:"Done",doneOn:TODAY()},"Marked as read",{Status:"Open","date:Done On:start":null},{status:"Open",doneOn:""}); if(ok){ all=all.filter(y=>y!==x); r.remove(); const hr=c.querySelector(".zn-hr"); if(hr) hr.textContent=all.length?`${all.length}`:"nothing yet"; } else d.disabled=false; });
+        r.append(a,d); c.append(r); });
+      if(desk&&list.length>3){ const m=el("button","zn-chip zsr-more",ZSR.more?"Show fewer":`${list.length-3} more${wkend?" · long reads first on weekends":""}`); m.type="button"; m.addEventListener("click",()=>{ ZSR.more=!ZSR.more; draw(); }); c.append(m); }
+      if(!all.length) c.append(el("p","zn-empty","Nothing saved yet."));
+      c.append(el("p","zsr-foot",all.length?"Tap one to open it in Apple News or your browser. ✓ when you’re done.":"In Apple News (or Safari), tap Share, then Add to Zone. The article lands here with its length.")); };
+    draw(); host.append(c); }
+  function znMe(){ try{ znMeInner(); try{ znReadingsMe(); }catch(e2){ console.error("readings me",e2); } try{ znSavedRead($("#znMe")); }catch(e4){ console.error("saved to read",e4); } try{ znMeFold(); }catch(e3){ console.error("me fold",e3); } }catch(e){ console.error("znMe",e); const host=$("#znMe"); if(host){ host.hidden=false; host.replaceChildren(); const c=el("div","zn-card"); c.innerHTML=`<span class="zn-k">ME COULDN’T DRAW</span><p class="zn-empty" style="user-select:text">${znEsc(String((e&&e.stack)||e).slice(0,400))}</p>`; host.append(c); } } }
   function znMeInner(){ const host=$("#znMe"); if(!host) return; if(!znOn()||!ROW){ host.hidden=true; return; } host.hidden=false; host.replaceChildren();
     const T=TODAY(); const dt=new Date(T+"T12:00:00Z");
     host.append((()=>{ const m=el("div","zn-mast zn-card"); m.innerHTML=`<span class="zn-mt">Me</span><span class="zn-md">${znEsc(DAYS_LONG[dt.getUTCDay()].slice(0,3))} ${dt.getUTCDate()} ${WD_MONTHS[dt.getUTCMonth()].slice(0,3)}</span>`; return m; })());
@@ -5602,18 +5663,39 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function znPlanDays(){ const T=TODAY(); return Array.from({length:7},(_,i)=>addDays(T,i)); }
   // Oct 31: connections. Shared plans (Us · List) are one list wherever they show; a day's evening opens in place.
   function znSharedPlans(){ try{ const W=typeof usWeek==="function"?usWeek():null; return [...US_LOCAL.filter(x=>!(W&&W.list.some(y=>y.n===x.n))),...(W?W.list:[])].filter(x=>x.s!=="Done"&&x.s!=="Dropped"&&x.k!=="Idea"&&!znIsGone(x.id)); }catch(e){ return []; } }
-  function znEveningSheet(date,from){ const W=typeof usWeek==="function"?usWeek():null; const day=W&&(W.days||[]).find(x=>x.date===date); const dd=new Date(date+"T12:00:00Z"); const T=TODAY(); const label=date===T?"Tonight":date===addDays(T,1)?"Tomorrow evening":`${DAYS_LONG[dd.getUTCDay()]} evening`;
-    const w=el("div","zn-npsheet"); const st=String(day&&day.status||""); const says={"together":"You have something together.","both free":"You’re both free.","both busy":"You’re both busy.","claire busy":"Claire is busy; Victoria is free.","victoria busy":"Victoria is busy; Claire is free."}; w.append(el("p","zn-empty",says[st]||(st?st:"Nothing known about this evening yet.")));
-    (day&&day.shared||[]).filter(e=>e.s!==-1).forEach(e=>{ const r=el("div","zn-shrow"); r.innerHTML=`<span class="zn-ric">♡</span><div class="zn-shtx"><b>${znEsc(e.title)}</b><span>${e.s>=0?znMins(e.s):"all day"} · on both calendars</span></div>`; w.append(r); });
-    let close=null; znSharedPlans().filter(x=>x.due===date).forEach(x=>{ const r=el("button","zn-shrow"); r.type="button"; r.style.cssText="width:100%;background:none;border:0;text-align:left;cursor:pointer"; r.innerHTML=`<span class="zn-ric">💕</span><div class="zn-shtx"><b>${znEsc(x.n)}</b><span>a shared plan · tap to edit</span></div>`; r.addEventListener("click",()=>{ close&&close(); znEditPlan(x,from); }); w.append(r); });
+  /* Dec 9 Later items (Claire picked P2): one shared evening view. Both of you side by side from 5pm, the plan on top, this week's
+     plans as chips. Opens from Us (rail and week card), Plan's day (Our evening chip) and the Tonight line on Today; on desktop in
+     the side panel where there is one. Both Zones (Victoria sees the same view with her own column first). */
+  function znEveSummary(date){ const W=typeof usWeek==="function"?usWeek():null; const day=W&&(W.days||[]).find(x=>x.date===date); const sh=(day&&day.shared||[]).filter(e=>e.s>=16*60).sort((a,b)=>a.s-b.s); const pl=znSharedPlans().filter(x=>x.due===date);
+    const top=sh[0]?`${sh[0].title}, ${znMins(sh[0].s)}`:pl[0]?pl[0].n:""; return {day,sh,pl,top,n:sh.length+pl.length}; }
+  function znEveningSheet(date,from){ const W=typeof usWeek==="function"?usWeek():null; const S=znEveSummary(date); const day=S.day; const dd=new Date(date+"T12:00:00Z"); const T=TODAY(); const label=date===T?"Tonight":date===addDays(T,1)?"Tomorrow evening":`${DAYS_LONG[dd.getUTCDay()]} evening`;
+    const w=el("div","zn-npsheet zev"); const st=String(day&&day.status||""); const says={"together":"You have something together.","both free":"You’re both free.","both busy":"You’re both busy.","claire busy":"Claire is busy; Victoria is free.","victoria busy":"Victoria is busy; Claire is free."};
+    const line=el("p","zev-line"); line.innerHTML=`<small>${znEsc(label)}</small>${znEsc(S.top||says[st]||(st?st:"Nothing known about this evening yet."))}`; w.append(line);
+    if(day){ const me=ME(), ot=OTHER(); const g=el("div","zev-grid"); g.append(el("span"),el("span","zev-hd",NAME(me)),el("span","zev-hd",NAME(ot)));
+      const evs=(p,h)=>(day[p]||[]).filter(e=>e.s>=h*60&&e.s<(h+1)*60);
+      const pre=(p)=>(day[p]||[]).filter(e=>e.s>=15*60&&e.s<17*60);
+      const cell=(cls,list)=>{ const c=el("div","zev-c "+cls); if(!list.length){ c.classList.add("free"); c.textContent="Free"; return c; } c.innerHTML=list.map(e=>`${znEsc(e.title)}<small>${znMins(e.s)}</small>`).join(""); return c; };
+      const p0m=pre(me), p0o=pre(ot); if(p0m.length||p0o.length){ g.append(el("span","zev-t","Before"),cell("me",p0m),cell("vi",p0o)); }
+      let h=17; while(h<=22){ const shr=(day.shared||[]).filter(e=>e.s>=h*60&&e.s<(h+1)*60); const a=evs(me,h), b=evs(ot,h); const tl=`${((h+11)%12)+1}pm`;
+        if(shr.length){ g.append(el("span","zev-t",tl)); const c=el("div","zev-sh"); c.textContent="♥ "+shr.map(e=>`${e.title} · ${znMins(e.s)}`).join(" · "); g.append(c); if(a.length||b.length){ g.append(el("span"),cell("me",a),cell("vi",b)); } h++; continue; }
+        if(!a.length&&!b.length){ let k=h; while(k+1<=22&&!evs(me,k+1).length&&!evs(ot,k+1).length&&!(day.shared||[]).some(e=>e.s>=(k+1)*60&&e.s<(k+2)*60)) k++; g.append(el("span","zev-t",k>h?`${((h+11)%12)+1}–${((k+1+11)%12)+1}pm`:tl),cell("me",[]),cell("vi",[])); h=k+1; continue; }
+        g.append(el("span","zev-t",tl),cell("me",a),cell("vi",b)); h++; }
+      w.append(g); }
+    let close=null; S.pl.forEach(x=>{ const r=el("button","zn-shrow"); r.type="button"; r.style.cssText="width:100%;background:none;border:0;text-align:left;cursor:pointer"; r.innerHTML=`<span class="zn-ric">💕</span><div class="zn-shtx"><b>${znEsc(x.n)}</b><span>a shared plan · tap to edit</span></div>`; r.addEventListener("click",()=>{ close&&close(); znEditPlan(x,from); }); w.append(r); });
     if(st==="both free"){ const I=znIdeasFor(date); if(I.list.length){ w.append(el("p","zn-evk",I.same.length?"An idea for this evening":"Ideas that could fit")); I.list.forEach(x=>{ const r=el("div","zn-evidea"); r.innerHTML=`<b>${znEsc(x.title)}</b><span>${znEsc([x.where,x.date===date?x.time:"",x.cost].filter(Boolean).join(" · "))}</span>`;
         const acts=znIdeaActs({...x,date},"",true); const ask=el("button","zn-chip",`Ask ${NAME(OTHER())}`); ask.type="button"; ask.disabled=!mcp; ask.addEventListener("click",async()=>{ ask.disabled=true; try{ await usSend("note",`${label}: ${x.title}? We’re both free.`); ask.textContent="Asked ✓"; toast(`Sent to ${NAME(OTHER())}`); }catch(e){ toast(writeErr(e)); ask.disabled=false; } }); acts.append(ask);
         acts.addEventListener("click",e=>{ const b=e.target.closest("button"); if(b&&b!==ask) setTimeout(()=>{ close&&close(); },50); }); r.append(acts); w.append(r); }); } }
+    // this week's plans: shared evening events and dated shared plans, one chip each; a chip opens that evening
+    const wk=[]; ((W&&W.days)||[]).filter(x=>x.date>=T).slice(0,7).forEach(x=>{ const E=znEveSummary(x.date); if(E.n) wk.push({d:x.date,t:E.sh[0]?E.sh[0].title:E.pl[0].n}); });
+    if(wk.length){ w.append(el("p","zn-evk","This week’s plans")); const box=el("div","zev-wk"); wk.forEach(x=>{ const dx=new Date(x.d+"T12:00:00Z"); const b=el("button","zn-chip"+(x.d===date?" on":""),`${x.d===T?"Tonight":DAYS_LONG[dx.getUTCDay()].slice(0,3)} · ${x.t.length>26?x.t.slice(0,25)+"…":x.t}`); b.type="button"; b.addEventListener("click",()=>{ if(x.d===date) return; close&&close(); setTimeout(()=>znEveningSheet(x.d,from),180); }); box.append(b); }); w.append(box); }
     if(calOK()){ const a=el("button","zn-btn",st==="both free"?"Plan something together":"Add something for the two of you"); a.type="button"; a.addEventListener("click",()=>{ close&&close(); openAddEvent(from,{whose:"us",date}); }); const h=el("div","zn-hows"); h.append(a); w.append(h); }
-    close=openSheet({kicker:"Us",title:label,body:[w],from}); }
+    if(mcp){ const nr=el("div","zev-note"); const ni=el("input","field"); ni.type="text"; ni.placeholder=`A note to ${NAME(OTHER())} about ${label.toLowerCase()}`; ni.setAttribute("aria-label",`Send ${NAME(OTHER())} a note`); const nb=el("button","zn-chip","Send"); nb.type="button";
+      const send=async()=>{ const t=ni.value.trim(); if(!t) return; nb.disabled=true; try{ await usSend("note",`${label}: ${t}`); ni.value=""; toast(`Sent to ${NAME(OTHER())}`); }catch(e){ toast(writeErr(e)); } nb.disabled=false; }; nb.addEventListener("click",send); ni.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); send(); } }); nr.append(ni,nb); w.append(nr); }
+    close=openSheet({kicker:"Us",title:`Our evening · ${DAYS_LONG[dd.getUTCDay()].slice(0,3)} ${WD_MONTHS[dd.getUTCMonth()].slice(0,3)} ${dd.getUTCDate()}`,body:[w],from,panel:true}); }
   // Today: shared plans due today, under the hero
-  function znTogetherToday(box){ if(!box||!ROW||document.body.classList.contains("zn-night")) return; const T=TODAY(); const sp=znSharedPlans().filter(x=>x.due===T); const old=box.querySelector(".zn-togtoday"); if(old) old.remove(); if(!sp.length) return;
-    const c=znCard("zn-togtoday","","Together today"); c.innerHTML=znH("Together today","from Us · Plans"); sp.forEach(x=>{ const r=el("button","zn-shrow"); r.type="button"; r.style.cssText="width:100%;background:none;border:0;text-align:left;cursor:pointer"; r.innerHTML=`<span class="zn-ric">${x.a==="Birdie"?"🐕":x.a==="Home"?"🏡":"💕"}</span><div class="zn-shtx"><b>${znEsc(x.n)}</b><span>${x.by?znEsc(x.by)+" added · ":""}a shared plan</span></div>`; r.addEventListener("click",()=>znEditPlan(x,r)); c.append(r); });
+  function znTogetherToday(box){ if(!box||!ROW||document.body.classList.contains("zn-night")) return; const T=TODAY(); const old=box.querySelector(".zn-togtoday"); if(old) old.remove(); const S=znEveSummary(T); if(!S.n) return;
+    /* Dec 9 (P2): one line on Today, "Tonight · Dinner at Suerte, 7pm"; it opens Our evening */
+    const c=znCard("zn-togtoday","","Tonight together"); const b=el("button","zev-today"); b.type="button"; b.innerHTML=`<span class="zn-ric">♥</span><b>Tonight · ${znEsc(S.top)}${S.n>1?` <small>+${S.n-1} more</small>`:""}</b><span class="zev-go">›</span>`; b.addEventListener("click",()=>znEveningSheet(T,b)); c.append(b);
     const hero=box.querySelector(".zn-hero"); if(hero) hero.after(c); else box.prepend(c); }
   function znEveFor(d){ const uw=typeof usWeek==="function"?usWeek():null; const e=uw&&(uw.days||[]).find(x=>x.date===d); return e?String(e.status||""):""; }
   // Oct 27: the tasks view inside Plan (the "All tasks" segment), replacing the old List page. One list grouped by when; add at the top
@@ -5835,7 +5917,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     try{ zmLooseRows(d,riv); }catch(e){} L.due.forEach(it=>{ const rw=el("div","zn-rr"); const ln=el("span","zn-rl"); const di=el("i"); di.style.background=ZC.cor; ln.append(di); const cd=el("button","zn-rc zn-duec"); cd.type="button"; cd.style.background="rgba(255,142,112,.25)"; cd.append(el("b",null,it.name),el("span",null,`due · ${it.est||30} min · not placed`)); cd.addEventListener("click",()=>openScheduleSheet(it,cd)); rw.append(el("span","zn-rt","due"),ln,cd); riv.append(rw); });
     znSharedPlans().filter(x=>x.due===d).forEach(x=>{ const rw=el("div","zn-rr"); const ln=el("span","zn-rl"); const di=el("i"); di.style.background="#FFA3CB"; ln.append(di); const cd=el("button","zn-rc"); cd.type="button"; cd.style.background="rgba(255,163,203,.3)"; cd.append(el("b",null,x.n),el("span",null,"together · a shared plan")); cd.addEventListener("click",()=>znEditPlan(x,cd)); rw.append(el("span","zn-rt","♡"),ln,cd); riv.append(rw); });
     if(!riv.children.length) riv.append(el("p","zn-empty","Nothing on this day yet."));
-    dc.append(riv); { const ev=znEveFor(d); if(ev==="both free"&&calOK()){ const b=el("button","zn-chip zn-evechip",`♡ ${d===T?"Tonight":"That evening"}: you’re both free · plan something`); b.type="button"; b.addEventListener("click",()=>openAddEvent(b,{whose:"us",date:d})); const w=el("div","zn-hows"); w.append(b); dc.append(w); } } { const acts=el("div","zn-pdacts"); if(d===T){ const b=el("button","zn-pill zn-dark","Pick today’s priorities"); b.type="button"; b.disabled=!mcp; b.addEventListener("click",()=>openPickToday(b)); acts.append(b); } else if(d===addDays(T,1)){ const b=el("button","zn-pill zn-dark",`Plan ${DAYS_LONG[dd.getUTCDay()]}`); b.type="button"; b.disabled=!mcp; b.addEventListener("click",()=>znPlanTomorrow(b)); acts.append(b); } if(L.tight){ const nb=el("button","zn-pill","Won’t fit · even it out"); nb.type="button"; nb.addEventListener("click",()=>openFixDay(L,nb)); acts.append(nb); } if(acts.children.length) dc.append(acts); } host.append(dc);
+    dc.append(riv); { const ev=znEveFor(d); if(ev){ const E=znEveSummary(d); const sub=E.top||(ev==="both free"?"you’re both free":ev==="both busy"?"you’re both busy":ev==="claire busy"?"Claire is busy":ev==="victoria busy"?"Victoria is busy":""); const b=el("button","zn-chip zn-evechip",`♡ Our evening · ${sub}`); b.type="button"; b.addEventListener("click",()=>znEveningSheet(d,b)); const w=el("div","zn-hows"); w.append(b); dc.append(w); } } { const acts=el("div","zn-pdacts"); if(d===T){ const b=el("button","zn-pill zn-dark","Pick today’s priorities"); b.type="button"; b.disabled=!mcp; b.addEventListener("click",()=>openPickToday(b)); acts.append(b); } else if(d===addDays(T,1)){ const b=el("button","zn-pill zn-dark",`Plan ${DAYS_LONG[dd.getUTCDay()]}`); b.type="button"; b.disabled=!mcp; b.addEventListener("click",()=>znPlanTomorrow(b)); acts.append(b); } if(L.tight){ const nb=el("button","zn-pill","Won’t fit · even it out"); nb.type="button"; nb.addEventListener("click",()=>openFixDay(L,nb)); acts.append(nb); } if(acts.children.length) dc.append(acts); } host.append(dc);
     }
     try{ host.append(znTasksView(host)); }catch(e){ console.error("tasks",e); }
   }
@@ -5940,7 +6022,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     shut=openSheet({kicker:`${AREA_IC[st.area]||"🗂️"} ${st.area==="Work"?"Work":"Personal"} project`,title:name,body:[box],color:"var(--plan)",from}); }
   // Nov 3: the Notebook on Me — notes, ideas and thoughts, newest first, with search and kind / project filters
   let ZN_NB={f:"all",q:""};
-  function znNotebookCard(){ const T=TODAY(); const all=LIST.filter(it=>forClaire(it)&&!isTask(it)&&it.status!=="Dropped"); const c=znCard("zn-notebook","");
+  function znNotebookCard(){ const T=TODAY(); const all=LIST.filter(it=>forClaire(it)&&!isTask(it)&&it.kind!=="Read"&&it.status!=="Dropped"); const c=znCard("zn-notebook","");
     const nNotes=all.filter(x=>x.kind==="Note").length, nIdeas=all.filter(x=>x.kind==="Idea").length; c.innerHTML=znH("Notebook",all.length?[nNotes?`${nNotes} note${nNotes===1?"":"s"}`:"",nIdeas?`${nIdeas} idea${nIdeas===1?"":"s"}`:""].filter(Boolean).join(" · ")||`${all.length}`:"");
     const sb=el("div","zn-tsearch"); const si=el("input"); si.type="search"; si.placeholder="Search notes, ideas, thoughts"; si.setAttribute("aria-label","Search the notebook"); si.value=ZN_NB.q; let t=null; si.addEventListener("input",()=>{ clearTimeout(t); t=setTimeout(()=>{ ZN_NB.q=si.value.trim(); draw(); },200); }); sb.append(el("span","zn-tsi","🔍"),si); c.append(sb);
     const projects=[...new Set(all.map(x=>x.project).filter(Boolean))].sort(); const fr=el("div","zn-tfil"); const fil=[["all","All"],["Idea","💡 Ideas"],["Note","📝 Notes"],["Thought","💭 Thoughts"],...projects.map(p=>["p:"+p,p])];
@@ -7474,6 +7556,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const hr=n=>{ const x=n&&n.querySelector(":scope > .zn-h .zn-hr"); return x?x.textContent.trim():""; };
     const groups=[
       {k:"routines",ic:"✦",t:"Routines",nodes:[q(".zn-routines")],st:n=>hr(n[0])},
+      {k:"toread",ic:"📰",t:"Saved to read",nodes:[q(".zn-savedread")],st:n=>hr(n[0])},
       {k:"notebook",ic:"📓",t:"Notebook",nodes:[q(".zn-notebook")],st:n=>hr(n[0])||(()=>{ const c=n[0].querySelectorAll(".zn-nbrow").length; return c?`${c} recent`:"nothing yet"; })()},
       {k:"readings",ic:"🕯️",t:"Readings",nodes:[q(".zn-readings2"),...host.querySelectorAll(":scope > .zn-gsmall")],st:n=>hr(n[0])||"open"},
       {k:"shelf",ic:"📚",t:"Your shelf",nodes:[q(".zn-shelfcard")],st:n=>{ const b=n[0].querySelector(".zn-jacket b, .zn-bcover b"); return [b?b.textContent.trim():"",hr(n[0])].filter(Boolean).join(" · "); }},
@@ -7494,7 +7577,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     put(lane,hero,true); put(lane,q(".zn-routines")); put(lane,q(".zn-readings2")); /* the small Gita/Recovery cards repeat Readings; they stay hidden, as on Today */
     put(lane,q(".zn-words")); put(lane,q(".zn-notebook"));
     const tl=q(".zn-ptiles"); if(tl){ const pc=znCard("zn-mepract","","Practices"); pc.innerHTML=znH("Practices","this week"); const lab=q(".zn-seclab2"); if(lab) lab.remove(); pc.append(tl); put(lane,pc,true); }
-    put(rail,q(".zn-body")); put(rail,q(".zn-shelfcard")); put(rail,q(".zn-wall"));
+    put(rail,q(".zn-savedread")); put(rail,q(".zn-body")); put(rail,q(".zn-shelfcard")); put(rail,q(".zn-wall"));
     host.querySelectorAll(":scope > .zn-seclab:not(.zn-seclab2)").forEach(x=>x.remove());
     const mast=q(".zn-mast"); (mast?mast.after.bind(mast):host.prepend.bind(host))(lane); lane.after(rail); host.classList.add("znm-desk"); }
   /* Dec 9 phone Me A4 (Claire picked S4-SceneInk on canvas A4m4HGtusB29RJx4xpNKZq; data plan X44BzppnkTSeGL8SpsUwKm): painted time-of-day sky behind
@@ -9141,11 +9224,73 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   // (older wraps also covered tomorrow and skincare; those live on the Tomorrow card and practices now, so they're left out)
   
 
+  /* Dec 9 Later items (Claire picked U1): give Alice something. A photo, screenshot, PDF, Word file, text or a link; zone-drop (Alice,
+     prompt alice.drop) says what she found and you tick what to add: to-dos and notes to the Zone List, events to your personal calendar
+     (never the work one). Phone: from the + sheet. Desktop: drop a file anywhere, paste a screenshot, or press ⌘U. Needs the signed-in
+     web app (APP.sb), so not in the installed desktop app. Both Zones. */
+  const znDropOK=()=>typeof APP!=="undefined"&&!!APP.sb;
+  async function znDropFetch(part,body,ms){ if(!znDropOK()) throw {code:"not_signed_in"}; const s=await APP.sb.auth.getSession(); const tk=s&&s.data&&s.data.session&&s.data.session.access_token; if(!tk) throw {code:"not_signed_in"};
+    const ac=new AbortController(); const tm=setTimeout(()=>ac.abort(),ms||120000);
+    try{ const r=await fetch(APP.url+"/functions/v1/zone-drop?part="+part,{method:"POST",signal:ac.signal,headers:{"Content-Type":"application/json",Authorization:`Bearer ${tk}`},body:JSON.stringify(body||{})}); const j=await r.json().catch(()=>null);
+      if(!r.ok||!j||j.error) throw {code:"drop",message:(j&&j.error&&(j.error.message||j.error))||("HTTP "+r.status)}; return j; }
+    catch(e){ if(e&&e.name==="AbortError") throw {code:"drop",message:"Alice took too long. Try again in a minute."}; throw e; } finally{ clearTimeout(tm); } }
+  function znDropBtn(shut){ if(!znDropOK()) return null; return zmBtn("zm-adhoc zd-adhoc",`<span class="zd-adhoci">⇪</span><span class="zm-adhoct"><b>Give Alice something</b><span>A photo, screenshot, PDF or Word file. She finds the to-dos, events and notes.</span></span>`,()=>{ const anchor=document.querySelector(".zn-fab")||$("#logBtn"); try{ shut&&shut(); }catch(e){} setTimeout(()=>znDropSheet(anchor),260); }); }
+  // images are shrunk on the device (longest side 1800px, JPEG) so a phone photo goes up quickly
+  function znDropPrep(file){ return new Promise((res,rej)=>{ const isImg=/^image\//.test(file.type||"")&&!/gif$/.test(file.type);
+    const toB64=blob=>{ const fr=new FileReader(); fr.onload=()=>res({name:file.name||"screenshot.png",mime:blob.type||file.type||"",data:String(fr.result).split(",")[1]||""}); fr.onerror=()=>rej({code:"drop",message:"Couldn’t read that file."}); fr.readAsDataURL(blob); };
+    if(!isImg){ if(file.size>12*1024*1024){ rej({code:"drop",message:"That file is too big. Up to 12 MB."}); return; } toB64(file); return; }
+    const url=URL.createObjectURL(file); const img=new Image(); img.onload=()=>{ try{ const k=Math.min(1,1800/Math.max(img.naturalWidth,img.naturalHeight)); const cv=document.createElement("canvas"); cv.width=Math.round(img.naturalWidth*k); cv.height=Math.round(img.naturalHeight*k); cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height); URL.revokeObjectURL(url); cv.toBlob(b=>b?toB64(b):toB64(file),"image/jpeg",.86); }catch(e){ toB64(file); } }; img.onerror=()=>{ URL.revokeObjectURL(url); toB64(file); }; img.src=url; }); }
+  function znDropWhen(x){ const d=x.date?(()=>{ const n=dayDiff(x.date,TODAY()); return n===0?"today":n===1?"tomorrow":n>1&&n<7?new Date(x.date+"T12:00:00Z").toLocaleDateString("en-US",{weekday:"short",timeZone:"UTC"}):new Date(x.date+"T12:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"}); })():"";
+    const t=x.time?(()=>{ const [h,m]=x.time.split(":").map(Number); return hLabel(h+(m||0)/60); })():""; return [d,t].filter(Boolean).join(", "); }
+  function znDropSheet(from,file){ if(!znDropOK()){ toast("Open the Zone in your browser to give Alice a file"); return; } if(znDropSheet.open){ if(file) znDropSheet.open(file); return; }
+    const wrap=el("div","zd-wrap"); const pick=el("input"); pick.type="file"; pick.accept="image/*,application/pdf,.pdf,.docx,.txt,.md,.csv,.ics"; pick.hidden=true; const cam=el("input"); cam.type="file"; cam.accept="image/*"; cam.setAttribute("capture","environment"); cam.hidden=true;
+    const zone=el("button","zd-zone"); zone.type="button"; zone.innerHTML=`<span class="zd-big">⇪</span><b>Photo, screenshot or file</b><span>PDF, image, Word, or paste a link. Up to 12 MB.</span>`; zone.addEventListener("click",()=>pick.click());
+    ["dragenter","dragover"].forEach(ev=>zone.addEventListener(ev,e=>{ e.preventDefault(); zone.classList.add("on"); })); ["dragleave","drop"].forEach(ev=>zone.addEventListener(ev,()=>zone.classList.remove("on")));
+    zone.addEventListener("drop",e=>{ e.preventDefault(); e.stopPropagation(); const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]; if(f) go(f); });
+    const btns=el("div","zd-btns"); const b1=el("button","zn-chip","Take a photo"); b1.type="button"; b1.addEventListener("click",()=>cam.click()); const b2=el("button","zn-chip","Choose a file"); b2.type="button"; b2.addEventListener("click",()=>pick.click()); btns.append(b1,b2);
+    const lk=el("div","zd-link"); const li=el("input","field"); li.type="text"; li.placeholder="…or paste a link or some text"; li.setAttribute("aria-label","A link or text for Alice"); const lb=el("button","zn-chip","Read it"); lb.type="button"; lk.append(li,lb);
+    const out=el("div","zd-out"); const start=el("div","zd-wrap"); start.append(zone,btns,lk); wrap.append(pick,cam,start,out);
+    [pick,cam].forEach(i=>i.addEventListener("change",()=>{ const f=i.files&&i.files[0]; i.value=""; if(f) go(f); }));
+    lb.addEventListener("click",()=>{ const t=li.value.trim(); if(t) go(null,t); }); li.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); lb.click(); } });
+    li.addEventListener("paste",e=>{ const f=e.clipboardData&&[...e.clipboardData.files||[]][0]; if(f){ e.preventDefault(); go(f); } });
+    let busy=false;
+    async function go(f,text){ if(busy) return; busy=true; start.hidden=true; out.replaceChildren(); const nm=f?(f.name||"Screenshot"):(/^https?:\/\//.test(text)?text.replace(/^https?:\/\/(www\.)?/,"").slice(0,60):"Pasted text");
+      const ext=f?((nm.match(/\.([a-z0-9]{2,4})$/i)||[,/^image\//.test(f.type)?"IMG":"FILE"])[1]).toUpperCase():(/^https?:/.test(text)?"LINK":"TEXT");
+      const chip=el("div","zd-file"); chip.innerHTML=`<span class="zd-fic">${znEsc(ext)}</span><div><b>${znEsc(nm)}</b><small><span class="zd-spin"></span>Alice is reading it…</small></div>`; out.append(chip);
+      try{ const body=f?await znDropPrep(f):{text}; const j=await znDropFetch("read",body); review(j,chip); }
+      catch(e){ chip.querySelector("small").textContent=(e&&e.message)||writeErr(e); const again=el("button","zn-chip","Try another"); again.type="button"; again.addEventListener("click",()=>{ out.replaceChildren(); start.hidden=false; }); out.append(again); }
+      busy=false; }
+    function review(j,chip){ const items=j.items||[]; chip.querySelector("small").textContent=items.length?`Alice read it · ${items.length} thing${items.length===1?"":"s"} found`:"Alice read it · nothing to add"; if(j.summary) out.append(el("p","zd-hint",j.summary));
+      const list=el("div"); const sel=new Set(); items.forEach((x,i)=>{ if(x.kind!=="note") sel.add(i); const r=el("button","zd-row"); r.type="button"; r.setAttribute("aria-pressed",String(sel.has(i)));
+        const k=x.kind==="todo"?"To-do":x.kind==="event"?"Event":"Note"; const wh=znDropWhen(x); r.innerHTML=`<span class="zd-tick">✓</span><div><b>${znEsc(x.title)}</b><small><span class="zd-kind ${x.kind}">${k}</span>${znEsc([wh,x.detail].filter(Boolean).join(" · "))}</small></div>`;
+        r.addEventListener("click",()=>{ if(sel.has(i)) sel.delete(i); else sel.add(i); r.setAttribute("aria-pressed",String(sel.has(i))); upd(); }); list.append(r); }); out.append(list);
+      let keep=false; const kb=j.file?el("button","zn-chip","Keep the file"):null; if(kb){ kb.type="button"; kb.addEventListener("click",()=>{ keep=!keep; kb.classList.toggle("on",keep); kb.textContent=keep?"Keeping the file ✓":"Keep the file"; }); }
+      const go2=el("button","zn-btn zd-go"); go2.type="button"; const upd=()=>{ go2.textContent=sel.size?`Add ${sel.size} to your Zone`:"Nothing ticked"; go2.disabled=!sel.size||!mcp; }; upd();
+      const again=el("button","zn-chip","Give her another"); again.type="button"; again.addEventListener("click",()=>{ out.replaceChildren(); start.hidden=false; });
+      const row=el("div","zd-btns"); if(kb) row.append(kb); row.append(again); out.append(go2,row,el("p","zd-hint","Events go on your personal calendar, never the work one. The file is deleted after a day unless you keep it."));
+      go2.addEventListener("click",async()=>{ go2.disabled=true; go2.textContent="Adding…"; let n=0, bad=0;
+        for(const i of [...sel].sort((a,b)=>a-b)){ const x=items[i]; try{
+          if(x.kind==="event"&&x.date&&x.time){ const [h,m]=x.time.split(":").map(Number); const s0=h+(m||0)/60; let e0=s0+(x.minutes>0?x.minutes/60:1); if(x.end){ const [eh,em]=x.end.split(":").map(Number); const e1=eh+(em||0)/60; if(e1>s0) e0=e1; } await queueCal("me",x.date,s0,Math.min(23.99,e0),30,x.title,true); n++; }
+          else { const kind=x.kind==="note"?"Note":"To-do"; const name=x.kind==="note"&&x.detail?`${x.title} · ${x.detail}`:x.kind==="event"?`${x.title}${x.date?"":" (no date found)"}`:x.title; let area="Personal"; try{ area=parseCapture(x.title).area||"Personal"; }catch(e){}
+            if(await listCreate({name:name.slice(0,200),kind,area,due:x.kind==="note"?"":(x.date||""),est:x.kind==="todo"&&x.minutes?x.minutes:0},"Alice")) n++; else bad++; } }catch(e){ bad++; console.error("drop add",e); } }
+        if(keep&&j.file){ try{ await znDropFetch("keep",{file:j.file},20000); }catch(e){ toast("Added, but the file couldn’t be kept"); } }
+        toast(bad?`Added ${n}; ${bad} didn’t save`:`Added ${n} to your Zone`); try{ znPlanRender(); }catch(e){} try{ znRender(); }catch(e){} if(!bad) closeIt(); else { go2.disabled=false; upd(); } }); }
+    const closeIt=openSheet({kicker:"Alice",title:"Give Alice something",body:[wrap],from,panel:true,onClose:()=>{ znDropSheet.open=null; }}); znDropSheet.open=f=>{ if(!busy) go(f); };
+    if(file) go(file); }
+  // desktop: drop a file anywhere, paste a screenshot, or ⌘U
+  (()=>{ let over=null, depth=0; const typing=()=>{ const a=document.activeElement; return a&&(a.matches("input,textarea,select,[contenteditable='true']")); };
+    const ready=()=>ZN_DESK()&&znDropOK()&&!!mcp; const hide=()=>{ depth=0; if(over){ over.remove(); over=null; } };
+    document.addEventListener("dragenter",e=>{ if(!ready()||!e.dataTransfer||![...e.dataTransfer.types||[]].includes("Files")) return; depth++; if(!over){ over=el("div","zd-over"); over.innerHTML=`<div><b>⇪ Drop to give it to Alice</b><span>Anywhere on the page. She reads it and shows what she found.</span></div>`; document.body.append(over); } });
+    document.addEventListener("dragover",e=>{ if(over) e.preventDefault(); });
+    document.addEventListener("dragleave",()=>{ if(!over) return; depth=Math.max(0,depth-1); if(!depth) hide(); });
+    document.addEventListener("drop",e=>{ if(!over) return; e.preventDefault(); hide(); const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]; if(f) znDropSheet(null,f); });
+    document.addEventListener("paste",e=>{ if(!ready()||typing()||window.__SHEETS) return; const f=e.clipboardData&&[...e.clipboardData.files||[]].find(x=>/^image\//.test(x.type)); if(f){ e.preventDefault(); znDropSheet(null,f); } });
+    document.addEventListener("keydown",e=>{ if(!ready()||typing()||!(e.metaKey||e.ctrlKey)||e.shiftKey||e.altKey||String(e.key).toLowerCase()!=="u") return; e.preventDefault(); znDropSheet(null); setTimeout(()=>{ const i=document.querySelector(".zd-wrap input[type=file]:not([capture])"); if(i) i.click(); },300); }); })();
   // ---------- quick log ----------
   const MOODS=[["😵‍💫","fried"],["😮‍💨","meh"],["😐","neutral"],["🙂","good"],["🤩","glowing"]];
   // the same quick-log buttons, lifted into a sheet from the header and put back when it closes
   $("#logBtn").addEventListener("click",()=>{ // Oct 29: one capture sheet. The same Add as Plan's tasks on top; the day's quick logs below, in the Routines/Practices vocabulary.
-    const body=[]; const zc={}; try{ body.push(znAddTaskCard(()=>{ try{ znPlanRender(); }catch(e){} })); }catch(e){ console.error("add card",e); } try{ if(LIVE) body.push(zmAdhocBtn(()=>{ zc.close&&zc.close(); })); }catch(e){ console.error("record",e); }
+    const body=[]; const zc={}; try{ body.push(znAddTaskCard(()=>{ try{ znPlanRender(); }catch(e){} })); }catch(e){ console.error("add card",e); } try{ if(LIVE) body.push(zmAdhocBtn(()=>{ zc.close&&zc.close(); })); }catch(e){ console.error("record",e); } try{ const db=znDropBtn(()=>{ zc.close&&zc.close(); }); if(db) body.push(db); }catch(e){ console.error("drop",e); }
     if(LIVE&&ROW){ const lg=el("div","zn-hows zn-qlogs"); const tick=(label,on,fn)=>{ const b=el("button","zn-chip"+(on?" on":""),label); b.type="button"; b.disabled=!mcp||on; b.addEventListener("click",async()=>{ b.disabled=true; try{ await fn(); toast(`${label} ✓`);  znRender(); try{ znMe(); }catch(e){} b.classList.add("on"); b.textContent=label+" ✓"; }catch(e){ toast(writeErr(e)); b.disabled=false; } }); lg.append(b); };
       routineDefs().filter(rtDays).filter(d=>d.action!=="walk"&&d.action!=="guided").forEach(d=>tick(`${d.icon} ${d.name}`,rtDone(ROW,d),()=>rtSet(d,true)));
       const F=(()=>{ const P=practiceDefs(); const k=prGet("feature"); return P.find(x=>x.k===k&&x.type==="count")||P.find(x=>x.k==="water")||P.find(x=>x.type==="count")||null; })();
