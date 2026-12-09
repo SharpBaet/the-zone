@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-09.6"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
+<meta name="zone-build" content="2026-12-09.7"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Kalam:wght@700&display=swap" rel="stylesheet">
@@ -2970,6 +2970,49 @@ body.zn #znD2 .zn-pgame .zn-plist span:nth-child(even){text-align:right;white-sp
 .zm-meter{display:flex;align-items:center;gap:5px;height:84px}.zm-meter span{width:6px;border-radius:3px;background:#B9A6F5;transition:height .2s ease}.zm-meter span.hot{background:#FF8E70}
 .zm-info{display:flex;gap:10px;align-items:flex-start;padding:14px;border-radius:18px;background:#F1ECFF;color:#2E2A55;font:500 13.5px/1.45 'Plus Jakarta Sans',system-ui,sans-serif}.zm-infoi{display:flex;color:#4A3CA8;flex:none}
 .zm-racts{display:flex;gap:10px}.zm-racts .zm-go{flex:1}
+/* Dec 9 (Later items, picked A2/B2/C2 + desktop): marks while recording, name the speakers, past meetings for prep */
+.zm-mk{gap:12px}.zm-mkb{display:flex;gap:8px}
+.zm-mkbtn{flex:1;min-height:56px;padding:0 10px;border:0;border-radius:18px;font:700 15px 'Plus Jakarta Sans',system-ui,sans-serif;color:#1F2340;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:inset 0 0 0 1.5px rgba(31,35,64,.14)}
+.zm-mkbtn:active{transform:scale(.97)}.zm-mkbtn.zm-mkon{box-shadow:inset 0 0 0 3px #1F2340}.zm-mkbtn:disabled{opacity:.45;cursor:default}
+.zm-mk-todo{background:#E6F6A8}.zm-mk-decision{background:#E6DEFF}.zm-mk-important{background:#FFDCC8}
+.zm-mkk{font:700 11px ui-monospace,Menlo,monospace;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.75);color:#4A4762}
+.zm-mkn{display:flex;flex-direction:column;gap:6px}
+.zm-mkta{min-height:112px;resize:vertical;padding:12px 14px;border-radius:16px;border:1.5px solid rgba(31,35,64,.16);background:#FBFAFF;color:#1F2340;font:500 15px/1.45 'Plus Jakarta Sans',system-ui,sans-serif;box-sizing:border-box;width:100%}
+.zm-mkta:disabled{opacity:.6}
+.zm-mkl{display:flex;flex-direction:column;gap:6px}
+.zm-mkr{display:flex;gap:10px;align-items:baseline;font:500 13.5px/1.4 'Plus Jakarta Sans',system-ui,sans-serif;color:#1F2340}
+.zm-mkt{font:600 12px ui-monospace,Menlo,monospace;color:#5F5B78;flex:none;min-width:38px}
+.zm-mkg{flex:none;font:700 11px 'Plus Jakarta Sans',system-ui,sans-serif;padding:2px 8px;border-radius:999px;color:#1F2340}
+.zm-mkx{min-width:0}.zm-mkno{color:#7A7690;font-style:italic}
+.zm-nm{gap:12px}.zm-nmh{display:flex;flex-direction:column;gap:2px}.zm-nmh b{font:800 19px 'Plus Jakarta Sans',system-ui,sans-serif;color:#1F2340}.zm-nmc{font:500 13px 'Plus Jakarta Sans',system-ui,sans-serif;color:#5F5B78}
+.zm-nmtr{display:flex;flex-direction:column;gap:2px;max-height:52vh;overflow-y:auto;margin:0 -6px;padding:0 6px}
+.zm-nmtag{border:0;cursor:pointer;align-self:flex-start;min-height:28px;padding:2px 10px;border-radius:999px;background:#FFE7A3;color:#1F2340;font:700 12.5px 'Plus Jakarta Sans',system-ui,sans-serif}
+.zm-nmtag.on{background:#E6DEFF;color:#3B2F8C}
+.zm-nmpop{margin-top:8px;padding:12px;border-radius:16px;background:#fff;box-shadow:0 6px 22px rgba(31,35,64,.16);display:flex;flex-direction:column;gap:8px}
+.zm-nmpop b{font:700 14px 'Plus Jakarta Sans',system-ui,sans-serif;color:#1F2340}
+.zm-nmq{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.zm-nmq .zm-aedit{flex:1 1 120px;min-width:0}
+.zm-nmchip{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:rgba(31,35,64,.08);color:#1F2340;font:700 13px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer}
+.zm-nmchip.on{background:#1F2340;color:#FFE27A}
+.zm-nmacts{display:flex;flex-direction:column;gap:8px;align-items:stretch}.zm-nmacts .zm-link{align-self:center}
+.zm-nmf{display:flex;flex-direction:column;gap:12px}
+.zm-nmrow{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:16px;background:#FBFAFF;box-shadow:inset 0 0 0 1px rgba(31,35,64,.08)}
+.zm-nmrt{display:flex;justify-content:space-between;gap:8px;font:500 12.5px 'Plus Jakarta Sans',system-ui,sans-serif;color:#5F5B78}.zm-nmrt b{color:#1F2340;font-weight:700}
+.zm-wide .zm-nmcols{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.zm-wide .zm-nmtr{max-height:none;overflow:visible}
+ul .zm-pen{list-style:none;margin-left:-1.3em;display:flex;gap:6px}.zm-pen svg{flex:none;margin-top:3px;color:#4A3CA8}
+.zm-pp{gap:10px}
+.zm-ppsum{border:0;background:#F6F3FF;border-radius:16px;padding:12px 14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;font:500 14px/1.45 'Plus Jakarta Sans',system-ui,sans-serif;color:#1F2340}
+.zm-ppask{font-size:13px;color:#4A4762}
+.zm-ppuse{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.zm-ppk{font:700 12px 'Plus Jakarta Sans',system-ui,sans-serif;color:#5F5B78;margin-right:2px}
+.zm-ppchip{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 4px 0 12px;border-radius:999px;background:#1F2340;color:#fff;font:700 12.5px 'Plus Jakarta Sans',system-ui,sans-serif;max-width:100%}
+.zm-ppchip>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zm-ppx{border:0;background:rgba(255,255,255,.16);color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;font:700 12px system-ui;flex:none}
+.zm-ppq{margin:4px 0 0;font:700 13.5px 'Plus Jakarta Sans',system-ui,sans-serif;color:#1F2340}
+.zm-ppsug{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:#FBFAFF;box-shadow:inset 0 0 0 1px rgba(31,35,64,.08)}
+.zm-ppst{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.zm-ppst b{font:700 14px 'Plus Jakarta Sans',system-ui,sans-serif;color:#1F2340;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.zm-ppst span{font:500 12.5px 'Plus Jakarta Sans',system-ui,sans-serif;color:#5F5B78}
+.zm-pppick{display:flex;flex-direction:column;gap:8px}
+@media (min-width:1100px){ .zm-mkta{min-height:150px} }
+
 .zm-ghost{flex:none;min-height:52px;padding:0 20px;border:0;border-radius:999px;background:rgba(31,35,64,.08);color:#1F2340;font:700 15px 'Plus Jakarta Sans',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
 .zm-prog{height:8px;border-radius:4px;background:rgba(31,35,64,.10);overflow:hidden}.zm-prog i{display:block;height:100%;width:0;border-radius:4px;background:#7B63E0;transition:width .3s ease}
 .zm-prog.zm-run i{width:35%;animation:zmRun 1.6s ease-in-out infinite}@keyframes zmRun{0%{margin-left:-35%}100%{margin-left:100%}}
@@ -6299,7 +6342,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     if(work) cal="work"; /* Nov 20: work meetings can be recorded too (Claire reversed "personal only"; zone-meet 4 accepts cal "work") */
     return {d,n,s,e,cal,id,work,task}; }
   function zmChip(ev,short){ const m=zmFor(ev.d,ev.n); if(!m) return null; const c=el("span","zm-chip"+(short?" zm-tag":""));
-    const t=short?"Notes":m.status==="ready"?(m.actions?`Notes · ${m.actions} action item${m.actions===1?"":"s"}`:"Notes"):m.status==="failed"?"Notes · didn’t finish":"Notes · writing…";
+    const t=short?"Notes":m.status==="ready"?(m.actions?`Notes · ${m.actions} action item${m.actions===1?"":"s"}`:"Notes"):m.status==="failed"?"Notes · didn’t finish":m.status==="naming"?"Notes · name speakers":"Notes · writing…";
     c.innerHTML=(short?"":ZM_IC.doc)+`<span>${znEsc(t)}</span>`; return c; }
   // make an event's block open the event sheet (work meetings too, since Nov 20). A placed task's own block is left alone.
   function zmWire(elm,ev,o){ o=o||{}; if(!elm||!ev||ev.task||!ev.n) return; try{ zmLoad(); }catch(e){}
@@ -6313,7 +6356,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   async function zmDbPut(mid,i,blob){ const db=await zmDb(); if(!db) return false; return new Promise(res=>{ try{ const tx=db.transaction("chunks","readwrite"); tx.objectStore("chunks").put({mid,i,blob,at:Date.now()}); tx.oncomplete=()=>res(true); tx.onerror=()=>res(false); tx.onabort=()=>res(false); }catch(e){ res(false); } }); }
   async function zmDbAll(mid){ const db=await zmDb(); if(!db) return []; return new Promise(res=>{ try{ const out=[]; const rq=db.transaction("chunks","readonly").objectStore("chunks").index("mid").openCursor(IDBKeyRange.only(mid)); rq.onsuccess=()=>{ const c=rq.result; if(c){ out.push(c.value); c.continue(); } else res(out.sort((a,b)=>a.i-b.i).map(x=>x.blob)); }; rq.onerror=()=>res([]); }catch(e){ res([]); } }); }
   async function zmDbClear(mid){ const db=await zmDb(); if(!db) return; return new Promise(res=>{ try{ const tx=db.transaction("chunks","readwrite"); const rq=tx.objectStore("chunks").index("mid").openKeyCursor(mid?IDBKeyRange.only(mid):null); rq.onsuccess=()=>{ const c=rq.result; if(c){ tx.objectStore("chunks").delete(c.primaryKey); c.continue(); } }; tx.oncomplete=()=>res(); tx.onerror=()=>res(); }catch(e){ res(); } }); }
-  const zmMeta=R=>{ try{ localStorage.setItem(ZM_META,JSON.stringify({id:R.id,key:R.key,ev:R.ev,mime:R.mime,ext:R.ext,startedAt:R.startedAt,ms:zmMs(R),person:(PERSON&&PERSON.person)||""})); }catch(e){} };
+  const zmMeta=R=>{ try{ localStorage.setItem(ZM_META,JSON.stringify({id:R.id,key:R.key,ev:R.ev,mime:R.mime,ext:R.ext,startedAt:R.startedAt,ms:zmMs(R),marks:R.marks||[],person:(PERSON&&PERSON.person)||""})); }catch(e){} };
   const zmMetaClear=()=>{ try{ localStorage.removeItem(ZM_META); }catch(e){} };
   const zmMs=R=>R.ms+(R.state==="recording"?Date.now()-R.runAt:0);
 
@@ -6331,19 +6374,19 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const chromey=/Chrome\/|Chromium|Edg\//.test(navigator.userAgent); const order=chromey?["audio/webm;codecs=opus","audio/webm","audio/mp4"]:["audio/mp4","audio/webm;codecs=opus","audio/webm"];
     const mime=order.find(t=>{ try{ return MediaRecorder.isTypeSupported(t); }catch(e){ return false; } })||""; const ext=/mp4/.test(mime)?"mp4":"webm";
     const off=()=>{ try{ stream.getTracks().forEach(t=>t.stop()); }catch(e){} };
-    const j=await zmCall("start",{date:ev.d,title:ev.n,cal:ev.cal==="fam"?"fam":ev.cal==="work"?"work":ev.cal==="none"?"none":"me",event_id:ev.id||undefined,ext});
+    const j=await zmCall("start",{date:ev.d,title:ev.n,cal:ev.cal==="fam"?"fam":ev.cal==="work"?"work":ev.cal==="none"?"none":"me",event_id:ev.id||undefined,ext,name_first:true}); /* Dec 9: B2, name the speakers before the notes (the engine skips it for one voice) */
     if(!j||!j.ok||!j.id||!j.upload){ off(); say((j&&j.error)||"Couldn’t start the recording. Try again."); return false; }
     let rec; try{ rec=new MediaRecorder(stream,mime?{mimeType:mime,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000}); }catch(e){ off(); zmCall("remove",{id:j.id}); say("This browser couldn’t start a recorder."); return false; }
-    const R=ZM.rec={id:j.id,key:zmKey(ev.d,ev.n),ev,upload:j.upload,mime:rec.mimeType||mime||"audio/webm",ext,rec,stream,startedAt:Date.now(),ms:0,runAt:Date.now(),state:"recording",n:0,mem:[],bars:[],saved:true};
+    const R=ZM.rec={id:j.id,key:zmKey(ev.d,ev.n),ev,upload:j.upload,mime:rec.mimeType||mime||"audio/webm",ext,rec,stream,startedAt:Date.now(),ms:0,runAt:Date.now(),state:"recording",n:0,mem:[],bars:[],saved:true,marks:[]};
     rec.ondataavailable=e=>{ if(R.gone) return; if(e.data&&e.data.size){ const i=R.n++; R.mem.push(e.data); zmDbPut(R.id,i,e.data).then(ok=>{ if(!ok) R.saved=false; }); zmMeta(R); } };
     rec.onstop=()=>{ if(R.onstop) R.onstop(); else if(ZM.rec===R&&!R.stopping){ R.dead=true; if(R.state==="recording"){ R.ms+=Date.now()-R.runAt; R.state="held"; } zmSync(); } };
     rec.onerror=()=>{ if(ZM.rec===R&&!R.stopping){ R.dead=true; if(R.state==="recording"){ R.ms+=Date.now()-R.runAt; R.state="held"; } zmSync(); } };
     const tr=stream.getAudioTracks()[0]; if(tr){ tr.addEventListener("mute",()=>{ if(ZM.rec===R) zmHold("phone"); }); tr.addEventListener("unmute",()=>{ if(ZM.rec===R&&R.state==="held") zmGo(); }); tr.addEventListener("ended",()=>{ if(ZM.rec===R&&!R.stopping){ R.dead=true; if(R.state==="recording"){ R.ms+=Date.now()-R.runAt; R.state="held"; } zmSync(); } }); }
     try{ rec.start(10000); }catch(e){ off(); ZM.rec=null; zmCall("remove",{id:j.id}); say("This browser couldn’t start a recorder."); return false; }
     zmMeta(R); zmMeter(R); zmWake(); clearInterval(ZM.tick); ZM.tick=setInterval(zmTick,250); zmSync(); return true; }
-  async function zmStop(){ const R=ZM.rec; if(!R||R.stopping) return; R.stopping=true; if(R.state==="recording") R.ms+=Date.now()-R.runAt; R.state="stopping"; zmMeta(R);
+  async function zmStop(){ const R=ZM.rec; if(!R||R.stopping) return; R.stopping=true; clearTimeout(R.mkT); if(R.state==="recording") R.ms+=Date.now()-R.runAt; R.state="stopping"; zmMeta(R);
     await new Promise(res=>{ let done=false; const fin=()=>{ if(!done){ done=true; res(); } }; R.onstop=()=>setTimeout(fin,60); try{ if(R.rec.state!=="inactive") R.rec.stop(); else fin(); }catch(e){ fin(); } setTimeout(fin,4000); });
-    zmRelease(R); clearInterval(ZM.tick); ZM.rec=null; await zmFinish({id:R.id,key:R.key,ev:R.ev,mime:R.mime,ext:R.ext,ms:R.ms,startedAt:R.startedAt,upload:R.upload,mem:R.mem}); }
+    zmRelease(R); clearInterval(ZM.tick); ZM.rec=null; await zmFinish({id:R.id,key:R.key,ev:R.ev,mime:R.mime,ext:R.ext,ms:R.ms,startedAt:R.startedAt,upload:R.upload,mem:R.mem,marks:R.marks||[]}); }
   function zmPut(url,file,onPct){ return new Promise((res,rej)=>{ const x=new XMLHttpRequest(); x.open("PUT",url); x.setRequestHeader("Content-Type",file.type||"application/octet-stream"); x.upload.onprogress=e=>{ if(e.lengthComputable) onPct(Math.round(e.loaded/e.total*100)); }; x.onload=()=>{ if(x.status>=200&&x.status<300) res(); else rej(new Error("upload "+x.status)); }; x.onerror=()=>rej(new Error("network")); x.ontimeout=()=>rej(new Error("timeout")); x.send(file); }); }
   // build the file from the stored chunks, send it straight to Storage, then tell the engine. A failure keeps the chunks for Retry.
   async function zmFinish(P){ const U=ZM.up={id:P.id,key:P.key,ev:P.ev,state:"uploading",pct:0,err:"",P}; ZM.lost=null; zmSync();
@@ -6352,10 +6395,11 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const file=new Blob(blobs,{type:String(P.mime||"audio/webm").split(";")[0]}); let up=P.upload;
     if(!up||Date.now()-P.startedAt>85*60e3){ const j=await zmCall("url",{id:P.id}); if(j&&j.ok&&j.upload) up=j.upload; else { U.state="upfail"; U.err=(j&&j.error)||"Couldn’t get an upload address. Your recording is still saved on this device."; zmSync(); return; } } /* the first address lasts two hours */
     try{ await zmPut(up.url,file,p=>{ U.pct=p; zmSync(true); }); }catch(e){ P.upload=null; U.state="upfail"; U.err="The upload didn’t finish. Your recording is still saved on this device."; zmSync(); return; }
+    if(P.marks&&P.marks.length&&!P.marksSent){ const mk=await zmCall("mine",{id:P.id,marks:P.marks}); if(mk&&mk.ok) P.marksSent=true; } /* Dec 9: her marks reach the engine before the transcript does */
     const d=await zmCall("done",{id:P.id,seconds:Math.round(P.ms/1000)}); if(!d||!d.ok){ P.upload=null; U.state="upfail"; U.err=(d&&d.error)||"The recording was sent, but the Zone didn’t take it. Try again."; zmSync(); return; }
     await zmDbClear(P.id); zmMetaClear(); ZM.up=null; ZM.at=0; delete ZM.full[P.id]; await zmLoad(true); zmSync(); }
   async function zmDiscard(){ const R=ZM.rec, U=ZM.up, Lo=ZM.lost; const id=(R&&R.id)||(U&&U.id)||(Lo&&Lo.id); if(!id) return;
-    if(R){ R.stopping=true; R.gone=true; try{ if(R.rec.state!=="inactive") R.rec.stop(); }catch(e){} zmRelease(R); clearInterval(ZM.tick); ZM.rec=null; } ZM.up=null; ZM.lost=null; zmMetaClear(); await zmDbClear(id); await zmCall("remove",{id}); zmMetaClear(); zmDbClear(id); ZM.at=0; zmLoad(true); zmSync(); }
+    if(R){ R.stopping=true; R.gone=true; clearTimeout(R.mkT); try{ if(R.rec.state!=="inactive") R.rec.stop(); }catch(e){} zmRelease(R); clearInterval(ZM.tick); ZM.rec=null; } ZM.up=null; ZM.lost=null; zmMetaClear(); await zmDbClear(id); await zmCall("remove",{id}); zmMetaClear(); zmDbClear(id); ZM.at=0; zmLoad(true); zmSync(); }
   function zmTick(){ const R=ZM.rec; if(!R){ clearInterval(ZM.tick); return; } const t=zmClock(zmMs(R)); document.querySelectorAll(".zm-time").forEach(n=>{ if(n.textContent!==t) n.textContent=t; });
     const host=document.querySelector(".zm-meter"); if(host&&!zmQuiet()&&R.state==="recording"){ R.bars.push(zmLevel(R)); if(R.bars.length>25) R.bars.shift(); const kids=host.children, off=25-R.bars.length; for(let i=0;i<kids.length;i++){ const v=i>=off?R.bars[i-off]:0; kids[i].style.height=Math.round(10+v*60)+"px"; } } }
   // after a reload or crash: is there an unfinished recording on this device?
@@ -6363,6 +6407,28 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const blobs=await zmDbAll(m.id); if(!blobs.length){ zmMetaClear(); zmCall("remove",{id:m.id}); return; } ZM.lost=m; zmSync(); }
   document.addEventListener("visibilitychange",()=>{ const R=ZM.rec; if(!R||document.visibilityState!=="visible") return; zmWake(); try{ R.ac&&R.ac.state==="suspended"&&R.ac.resume(); }catch(e){} if(R.rec.state==="inactive"&&!R.stopping){ R.dead=true; if(R.state==="recording"){ R.ms+=Date.now()-R.runAt; R.state="held"; } } zmSync(); });
   addEventListener("beforeunload",e=>{ if(ZM.rec){ e.preventDefault(); e.returnValue=""; } });
+
+  // ----- Dec 9 (Later items, picked A2 + desktop): mark moments while recording. To-do, Decision, Important, with her own words on the last one.
+  // Kept on the recording (R.marks, and the crash copy in localStorage) and sent to zone-meet 9 (?part=mine); the notes are written with them.
+  const ZM_MK={todo:"To-do",decision:"Decision",important:"Important"}, ZM_MKK={t:"todo",d:"decision",i:"important"};
+  const ZM_PEN='<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>';
+  function zmNoteLi(x){ const t=String(x||""); if(!/^✎\s*/.test(t)) return el("li",null,t); const li=el("li","zm-pen"); const i=el("span"); i.innerHTML=ZM_PEN; li.append(i,el("span",null,t.replace(/^✎\s*/,""))); li.title="From your marks"; return li; }
+  function zmMarkSave(R,now){ clearTimeout(R.mkT); const go=()=>{ zmMeta(R); if(R.id&&!R.gone) zmCall("mine",{id:R.id,marks:R.marks}); }; if(now) go(); else R.mkT=setTimeout(go,1500); }
+  function zmMark(R,kind){ if(!R||R.dead||R.state==="stopping"||R.gone) return; if(!R.marks) R.marks=[]; if(R.marks.length>=200){ toast("That’s the most marks for one recording."); return; } R.marks.push({t:Math.round(zmMs(R)/1000),kind,text:""}); zmMarkSave(R); zmMkPaint(R,true); try{ navigator.vibrate&&navigator.vibrate(12); }catch(e){} document.querySelectorAll(".zm-mkbtn.zm-mk-"+kind).forEach(b=>{ b.classList.remove("zm-mkon"); void b.offsetWidth; b.classList.add("zm-mkon"); setTimeout(()=>b.classList.remove("zm-mkon"),700); }); }
+  function zmMkUI(R){ const w=el("div","zm-card zm-mk"); const desk=innerWidth>=1100; const off=R.dead||R.state==="stopping"; const row=el("div","zm-mkb");
+    [["todo","T"],["decision","D"],["important","I"]].forEach(([k,key])=>{ const b=zmBtn("zm-mkbtn zm-mk-"+k,`<span>${ZM_MK[k]}</span>${desk?`<kbd class="zm-mkk">${key}</kbd>`:""}`,()=>zmMark(R,k)); b.setAttribute("aria-label",`Mark this moment: ${ZM_MK[k]}${desk?`, key ${key}`:""}`); if(off) b.disabled=true; row.append(b); });
+    w.append(row,el("p","zm-fine","Tap one to mark this moment. Add words if you like; the notes fill in the rest from what was said."));
+    const lb=el("label","zm-mkn"); const ta=el("textarea","zm-mkta"); ta.rows=4; ta.maxLength=1000; lb.append(el("span","zm-lab","Notes on the last mark (optional)"),ta); w.append(lb);
+    if(desk) w.append(el("p","zm-fine","Keys work while this box isn’t focused. Esc leaves the box."));
+    const list=el("div","zm-mkl"); list.setAttribute("aria-live","polite"); w.append(list);
+    ta.addEventListener("input",()=>{ const m=(R.marks||[])[R.marks.length-1]; if(!m) return; m.text=ta.value.slice(0,1000); zmMarkSave(R); const x=list.querySelector(".zm-mkr:last-child .zm-mkx"); if(x){ x.textContent=m.text.trim()||"No words added"; x.classList.toggle("zm-mkno",!m.text.trim()); } });
+    ta.addEventListener("keydown",e=>{ if(e.key==="Escape"){ e.preventDefault(); e.stopPropagation(); ta.blur(); } });
+    R.mkUI={ta,list}; zmMkPaint(R,false); return w; }
+  function zmMkPaint(R,fresh){ const U=R.mkUI; if(!U) return; const M=R.marks||[], last=M[M.length-1];
+    U.ta.disabled=!last; U.ta.placeholder=last?`Words for the ${ZM_MK[last.kind].toLowerCase()} at ${zmClock(last.t*1000)}`:"Tap a mark first, then add words here."; if(fresh||document.activeElement!==U.ta) U.ta.value=last?last.text:"";
+    U.list.replaceChildren(); if(!M.length) return; U.list.append(el("div","zm-lab",`Marked so far · ${M.length}`));
+    M.forEach(m=>{ const r=el("div","zm-mkr"); const g=el("span","zm-mkg zm-mk-"+m.kind,ZM_MK[m.kind]); const x=el("span","zm-mkx"+(m.text.trim()?"":" zm-mkno"),m.text.trim()||"No words added"); r.append(el("span","zm-mkt",zmClock(m.t*1000)),g,x); U.list.append(r); }); }
+  document.addEventListener("keydown",e=>{ const R=ZM.rec; if(!R||!ZM.ui||ZM.ui.key!==R.key||e.metaKey||e.ctrlKey||e.altKey||e.repeat) return; const t=e.target; if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName||""))) return; const k=ZM_MKK[String(e.key||"").toLowerCase()]; if(!k) return; e.preventDefault(); zmMark(R,k); });
 
   // ----- the bar that shows on every tab while a recording is running and its sheet is closed -----
   function zmBarSync(){ let bar=document.getElementById("zmBar"); const R=ZM.rec, U=ZM.up, Lo=ZM.lost; const cur=R||U||Lo; const open=ZM.ui&&cur&&ZM.ui.key===cur.key;
@@ -6395,12 +6461,12 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     // --- 1: the event, with Record ---
     function drawMain(Lo){ box.append(head()); const c=card("zm-reccard");
       if(Lo){ const t=el("div","zm-rtop"); const ic=el("span","zm-mic"); ic.innerHTML=ZM_IC.mic; const tx=el("div","zm-rtx"); tx.append(el("b",null,`Finish the recording from ${zmAt(Lo.startedAt)}`),el("span",null,`About ${zmMin(Lo.ms/1000)} is saved on this device. It was interrupted before it could be sent.`)); t.append(ic,tx); c.append(t);
-        c.append(zmBtn("zm-go","<span>Finish and write notes</span>",b=>{ b.disabled=true; zmFinish({id:Lo.id,key:Lo.key,ev:Lo.ev,mime:Lo.mime,ext:Lo.ext,ms:Lo.ms,startedAt:Lo.startedAt,upload:null,mem:[]}); })); c.append(discardLink()); box.append(c); return; }
+        c.append(zmBtn("zm-go","<span>Finish and write notes</span>",b=>{ b.disabled=true; zmFinish({id:Lo.id,key:Lo.key,ev:Lo.ev,mime:Lo.mime,ext:Lo.ext,ms:Lo.ms,startedAt:Lo.startedAt,upload:null,mem:[],marks:Lo.marks||[]}); })); c.append(discardLink()); box.append(c); return; }
       const t=el("div","zm-rtop"); const ic=el("span","zm-mic"); ic.innerHTML=ZM_IC.mic; const tx=el("div","zm-rtx"); tx.append(el("b",null,"Record this meeting"),el("span",null,"Get a transcript, notes and action items to review.")); t.append(ic,tx); c.append(t);
       const other=ZM.rec||ZM.up||ZM.lost;
       if(other){ c.append(el("p","zm-warn",`You already have a recording going (${(other.ev&&other.ev.n)||"another meeting"}). Finish that one first.`)); }
       else { const go=zmBtn("zm-go",'<i class="zm-godot" aria-hidden="true"></i><span>Start recording</span>',async b=>{ if(busy) return; busy=true; b.disabled=true; b.querySelector("span").textContent="Starting…"; msg=""; const ok=await zmStart(ev,t2=>{ msg=t2; }); busy=false; if(!ok) draw(); }); c.append(go); if(msg){ const w=el("p","zm-warn",msg); w.setAttribute("role","alert"); c.append(w); } }
-      c.append(el("p","zm-fine",ZM_LINE.card)); box.append(c);
+      c.append(el("p","zm-fine",ZM_LINE.card)); { const pc=ppCard(); if(pc) box.append(pc); } box.append(c);
       if(ev.cal==="work"&&!o.id&&ev.s!=null&&!ev.task&&(ZB_DESK||(typeof APP!=="undefined"&&APP.sb))) box.append(zskCard(ev,()=>{ try{ ui.close&&ui.close(); }catch(e){} })); /* Dec 3: Mark A */
       const rows=el("div","zm-rows"); rows.append(row("Notes","None yet")); let p=null; try{ p=znPrepFor(ev.d,ev.n); }catch(e){} rows.append(p?row("Prep","Ready",r=>znPrepSheet(p,r,kick)):row("Prep","None")); rows.append(row("Linked tasks","0")); box.append(rows); }
     function discardLink(){ const w=el("div","zm-disc"); const a=zmBtn("zm-link","Discard recording",()=>{ w.replaceChildren(el("span",null,"Delete this recording? It can’t be brought back."),zmBtn("zm-mini zm-danger","Delete",b=>{ b.disabled=true; zmDiscard(); }),zmBtn("zm-mini","Keep",()=>{ w.replaceChildren(a); })); }); w.append(a); return w; }
@@ -6408,9 +6474,9 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     function drawRec(R){ const top=el("div","zm-rectop"); const st=R.dead?"Recording stopped":R.state==="recording"?"Recording":R.state==="held"?"Paused by your phone":R.state==="stopping"?"Stopping…":"Paused";
       top.append(pill("zm-recp"+(R.state==="recording"?" on":""),`<i aria-hidden="true"></i>${st}`)); const tm=el("div","zm-big zm-time",zmClock(zmMs(R))); tm.setAttribute("role","timer"); top.append(tm,el("div","zm-sub",`${ev.n} · started ${zmAt(R.startedAt)}`));
       const mt=el("div","zm-meter"); mt.setAttribute("aria-hidden","true"); const still=[14,26,40,22,54,36,62,30,48,70,44,58,28,66,38,20,50,34,60,24,42,16,30,52,26]; for(let i=0;i<25;i++){ const b=el("span",i>=18?"hot":null); b.style.height=(zmQuiet()?still[i]:10+Math.round((R.bars[i-(25-R.bars.length)]||0)*60))+"px"; mt.append(b); } top.append(mt); box.append(top);
-      const info=el("div","zm-info"); const li=el("span","zm-infoi"); li.innerHTML=ZM_IC.lock; info.append(li,el("span",null,R.dead?`The recording stopped at about ${zmClock(R.ms)} because the Zone was closed or went to the background. Everything up to then is saved. Tap Stop and write notes to use it.`:R.saved===false?ZM_LINE.rec+" This device couldn’t save a backup copy, so keep the Zone open until the upload finishes.":ZM_LINE.rec)); box.append(info);
+      const info=el("div","zm-info"); const li=el("span","zm-infoi"); li.innerHTML=ZM_IC.lock; info.append(li,el("span",null,R.dead?`The recording stopped at about ${zmClock(R.ms)} because the Zone was closed or went to the background. Everything up to then is saved. Tap Stop and write notes to use it.`:R.saved===false?ZM_LINE.rec+" This device couldn’t save a backup copy, so keep the Zone open until the upload finishes.":ZM_LINE.rec)); box.append(zmMkUI(R)); /* Dec 9: A2; the screen line moves under Pause and Stop */
       const acts=el("div","zm-racts"); if(!R.dead&&R.state!=="stopping"){ const pb=zmBtn("zm-ghost",R.state==="recording"?ZM_IC.pause+"<span>Pause</span>":"<span>Resume</span>",()=>{ if(R.state==="recording") zmHold("user"); else zmGo(); }); acts.append(pb); }
-      const sb=zmBtn("zm-go",ZM_IC.stop+"<span>Stop and write notes</span>",b=>{ b.disabled=true; zmStop(); }); if(R.state==="stopping") sb.disabled=true; acts.append(sb); box.append(acts); box.append(discardLink()); }
+      const sb=zmBtn("zm-go",ZM_IC.stop+"<span>Stop and write notes</span>",b=>{ b.disabled=true; zmStop(); }); if(R.state==="stopping") sb.disabled=true; acts.append(sb); box.append(acts); box.append(info); box.append(discardLink()); }
     // --- between Stop and the engine having it ---
     function drawUp(U){ box.append(head()); const c=card("zm-state");
       if(U.state==="uploading"){ c.append(lab("Sending the recording"),(()=>{ const p=el("div","zm-prog"); p.append(el("i")); p.firstChild.style.width=U.pct+"%"; return p; })(),el("p","zm-progt",`${U.pct}% sent`),el("p","zm-fine","Keep the Zone open until this finishes.")); }
@@ -6435,13 +6501,65 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       if(!full){ box.append(head(),el("p","zm-fine zm-wait","Opening your notes…")); fetchIt(); return; }
       if(stt==="failed"){ box.append(head()); const c=card("zm-state"); const w=el("p","zm-warn",`This recording didn’t finish: ${String(full.error||"something went wrong").replace(/^(notes|transcription):\s*/,"")}.`); w.setAttribute("role","alert"); c.append(lab("Didn’t finish"),w);
         const hasTr=Array.isArray(full.transcript)&&full.transcript.length>0; c.append(zmBtn("zm-go","<span>Try again</span>",async b=>{ b.disabled=true; const j=await zmCall(hasTr?"notes":"done",hasTr?{id}:{id,seconds:full.seconds||0}); if(j&&j.ok){ const lm=ZM.list.find(x=>x.id===id); if(lm) lm.status=j.status||"transcribing"; delete ZM.full[id]; draw(); } else { toast((j&&j.error)||"Couldn’t try again right now."); b.disabled=false; } })); box.append(c); if(hasTr) box.append((()=>{ const rs=el("div","zm-rows"); rs.append(row("Transcript",zmMin(full.seconds),r=>trSheet(full,r))); return rs; })()); if(full.cal==="none"){ const rs=el("div","zm-rows"); rs.append(moveRow()); box.append(rs); if(mvOpen) box.append(moveBox(full)); } box.append(more(full)); return; }
+      if(stt==="naming") return drawName(full); /* Dec 9: B2 */
       // ready
       setPill(pill("zm-ok",ZM_IC.check+`<span>Notes ready · ${zmMin(full.seconds)} recorded</span>`)); const N=full.notes||{}; const wide=!!box.closest(".sheet")&&innerWidth>=1100; box.classList.toggle("zm-wide",wide); const sh=box.closest(".sheet"); if(sh) sh.classList.toggle("zm-widesheet",wide);
       const L=el("div","zm-colL"); L.append(head()); const s=card("zm-short"); s.append(lab("In short"),el("p",null,N.short||"No summary was written.")); L.append(s);
-      const pair=el("div","zm-pair"); const nc=card("zm-notes"); nc.append(lab("Notes")); const ul=el("ul"); (N.notes||[]).forEach(x=>ul.append(el("li",null,x))); if(!(N.notes||[]).length) nc.append(el("p","zm-fine","No notes were written.")); else nc.append(ul); pair.append(nc,actCard(full)); L.append(pair); /* Nov 22 (Us projects, step 4a) */ try{ if(!ZN_PJ.list&&!ZN_PJ.busy&&!o._pj){ o._pj=1; znPjLoad().then(ok=>{ if(ok&&box.isConnected) draw(); }).catch(()=>{}); } const pv=znPjReview(ev,full,()=>draw()); if(pv) L.append(pv); }catch(e){ console.error("pj review",e); }
+      const pair=el("div","zm-pair"); const nc=card("zm-notes"); nc.append(lab("Notes")); const ul=el("ul"); (N.notes||[]).forEach(x=>ul.append(zmNoteLi(x))); if(!(N.notes||[]).length) nc.append(el("p","zm-fine","No notes were written.")); else nc.append(ul); pair.append(nc,actCard(full)); L.append(pair); /* Nov 22 (Us projects, step 4a) */ try{ if(!ZN_PJ.list&&!ZN_PJ.busy&&!o._pj){ o._pj=1; znPjLoad().then(ok=>{ if(ok&&box.isConnected) draw(); }).catch(()=>{}); } const pv=znPjReview(ev,full,()=>draw()); if(pv) L.append(pv); }catch(e){ console.error("pj review",e); }
       const rows=el("div","zm-rows"); if(!wide) rows.append(row("Transcript",zmMin(full.seconds),r=>trSheet(full,r))); const nt=(full.actions||[]).filter(a=>a.page_id).length; const lt=row("Linked tasks",nt?String(nt):"None yet",nt?(()=>{ openTr=!openTr; draw(); }):null); rows.append(lt); if(full.cal==="none") rows.append(moveRow()); try{ const pp=znPrepFor(ev.d,ev.n); if(pp) rows.append(row("Prep","Ready",r=>znPrepSheet(pp,r,kick))); }catch(e){} L.append(rows); if(mvOpen&&full.cal==="none") L.append(moveBox(full)); if(openTr&&nt) L.append(taskRows(full));
       if(Array.isArray(full.transcript)&&full.transcript.length){ const f=el("p","zm-foot"); const i=el("span"); i.innerHTML=ZM_IC.lock; f.append(i,el("span",null,"Audio was deleted after transcription. Only you can see these notes.")); L.append(f); }
       L.append(more(full)); if(wide){ const cols=el("div","zm-cols"); cols.append(L,zmTr(full,()=>draw(),()=>rewrite(full))); box.append(cols); } else box.append(...L.childNodes); }
+    // ===== Dec 9 (Later items; Claire picked B2 and C2, desktop versions approved): name the speakers, and past meetings for this meeting's prep =====
+    function drawName(full){ const segs=Array.isArray(full.transcript)?full.transcript:[]; const wide=!!box.closest(".sheet")&&innerWidth>=1100; box.classList.toggle("zm-wide",wide); const sh=box.closest(".sheet"); if(sh) sh.classList.toggle("zm-widesheet",wide);
+      const ids=[], wc={}; segs.forEach(s=>{ if(!ids.includes(s.speaker)) ids.push(s.speaker); wc[s.speaker]=(wc[s.speaker]||0)+String(s.text||"").split(/\s+/).filter(Boolean).length; }); const tot=Object.values(wc).reduce((a,b)=>a+b,0)||1;
+      const nm=id=>String((full.speakers||{})[id]||"").trim(); const spk=id=>nm(id)||`Speaker ${ids.indexOf(id)+1}`;
+      const meN=(typeof PERSON!=="undefined"&&PERSON.name)||"Me", otN=(typeof PERSON!=="undefined"&&PERSON.person==="victoria")?"Claire":"Victoria"; const shown=n=>n===meN?"Me":n;
+      let open=null; const top=card("zm-nm"); const hh=el("div","zm-nmh"); const cnt=el("span","zm-nmc"); hh.append(el("b",null,"Name the speakers"),cnt);
+      const fields=el("div","zm-nmf"), tr=el("div","zm-nmtr"); const acts=el("div","zm-nmacts");
+      const go=zmBtn("zm-go","<span>Write the notes</span>",()=>write()), skip=zmBtn("zm-link","Skip naming",()=>write()); acts.append(go,skip);
+      async function write(){ go.disabled=true; skip.disabled=true; const j=await zmCall("notes",{id:full.id}); if(j&&j.ok){ const lm=ZM.list.find(x=>x.id===full.id); if(lm) lm.status="writing"; if(ZM.full[full.id]) ZM.full[full.id].status="writing"; full.status="writing"; const s2=box.closest(".sheet"); if(s2) s2.classList.remove("zm-widesheet"); draw(); } else { toast((j&&j.error)||"Couldn’t start the notes right now."); go.disabled=false; skip.disabled=false; } }
+      const save=async(id,name)=>{ name=String(name||"").replace(/\s+/g," ").trim().slice(0,40); open=null; if(name===nm(id)){ paint(); return; } const j=await zmCall("speaker",{id:full.id,speaker:id,name}); if(j&&j.ok){ full.speakers=j.speakers||{}; } else toast((j&&j.error)||"That name didn’t save."); paint(); };
+      const quick=(id,cls)=>{ const q=el("div","zm-nmq"+(cls?" "+cls:"")); [meN,otN].forEach(v=>{ const b=zmBtn("zm-nmchip"+(nm(id)===v?" on":""),znEsc(shown(v)),()=>save(id,v)); b.setAttribute("aria-pressed",String(nm(id)===v)); q.append(b); }); return q; };
+      function paint(){ const n=ids.filter(nm).length; cnt.textContent=`${wide?"Type here, or tap any tag in the transcript.":"Tap any tag."} ${n} of ${ids.length} named.`;
+        if(wide){ fields.replaceChildren(); ids.forEach((id,i)=>{ const r=el("div","zm-nmrow"); const t=el("div","zm-nmrt"); t.append(el("b",null,`Speaker ${i+1}`),el("span",null,`talks ${Math.round(wc[id]/tot*100)}%`)); const inp=el("input","zm-aedit"); inp.type="text"; inp.maxLength=40; inp.value=nm(id); inp.placeholder=`Name for speaker ${i+1}`; inp.setAttribute("aria-label",`Name for speaker ${i+1}`);
+          inp.addEventListener("change",()=>save(id,inp.value)); inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); inp.blur(); } }); r.append(t,inp,quick(id)); fields.append(r); }); }
+        tr.replaceChildren(); segs.forEach((s,i)=>{ const r=el("div","zm-seg"); r.append(el("span","zm-segm",zmClock((Number(s.start)||0)*1000))); const x=el("div","zm-segx"); const isO=!!open&&open.i===i;
+          const tag=zmBtn("zm-nmtag"+(nm(s.speaker)?" on":""),`${znEsc(shown(spk(s.speaker)))} ▾`,()=>{ open=isO?null:{i}; paint(); }); tag.setAttribute("aria-expanded",String(isO)); tag.setAttribute("aria-label",`Name ${spk(s.speaker)}`); x.append(tag,el("span","zm-segt",s.text));
+          if(isO){ const p=el("div","zm-nmpop"); p.append(el("b",null,`Who is ${shown(spk(s.speaker))}?`)); const q=quick(s.speaker); const inp=el("input","zm-aedit"); inp.type="text"; inp.maxLength=40; inp.placeholder="Another name"; inp.setAttribute("aria-label",`Name for ${spk(s.speaker)}`); if(nm(s.speaker)&&nm(s.speaker)!==meN&&nm(s.speaker)!==otN) inp.value=nm(s.speaker);
+            inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); save(s.speaker,inp.value); } if(e.key==="Escape"){ e.preventDefault(); e.stopPropagation(); open=null; paint(); } }); q.append(inp,zmBtn("zm-mini","Save",()=>save(s.speaker,inp.value))); p.append(q); if(nm(s.speaker)) p.append(zmBtn("zm-link","Clear the name",()=>save(s.speaker,""))); x.append(p); setTimeout(()=>{ try{ (wide?inp:tag).focus({preventScroll:true}); }catch(e){} },0); }
+          r.append(x); tr.append(r); }); }
+      top.append(lab(`Transcript in · ${zmMin(full.seconds)} · ${ids.length} speaker${ids.length===1?"":"s"}`),hh);
+      const fine=el("p","zm-fine","Names go into the notes. Anyone you skip stays Speaker 1, 2 and so on. If you leave this, the notes are written by themselves after 12 hours.");
+      if(wide){ top.append(fields,acts,fine); const L=el("div","zm-colL"); L.append(head(),top); const R2=el("div","zm-tr"); const th=el("div","zm-trh"); th.append(el("span","zm-trt","Transcript")); R2.append(th,tr); const cols=el("div","zm-cols zm-nmcols"); cols.append(L,R2); box.append(cols); }
+      else { top.append(tr,acts,fine); box.append(head(),top); }
+      paint(); }
+    const PP={links:null,sug:null,past:null,pastBusy:false,pick:false,q:"",busy:false,redo:false,loaded:false}; let ppT=null;
+    function ppLoad(){ if(PP.loaded) return; PP.loaded=true; Promise.all([zmCall("links",{date:ev.d,title:ev.n}),zmCall("suggest",{date:ev.d,title:ev.n})]).then(([a,b])=>{ PP.links=a&&a.ok?(a.links||[]):[]; PP.sug=b&&b.ok?(b.items||[]):[]; if(box.isConnected&&shown==="main") draw(); }); }
+    function ppCard(){ if(o.id||!ev.n||ev.cal==="none"||ev.task||ev.d<TODAY()||typeof APP==="undefined"||!APP.sb) return null; ppLoad();
+      const c=card("zm-pp"); c.append(lab("Prep")); let p=null; try{ p=znPrepFor(ev.d,ev.n); }catch(e){} const P=(p&&p.prep)||{};
+      if(PP.redo) c.append(el("p","zm-fine","Rewriting the prep with the past meetings you picked…"));
+      else if(p&&P.summary){ const s=zmBtn("zm-ppsum","",r=>znPrepSheet(p,r,kick)); s.append(el("span",null,P.summary)); if((P.ask||[]).length) s.append(el("span","zm-ppask","Ask · "+P.ask.slice(0,2).join(" · "))); c.append(s); }
+      else c.append(el("p","zm-fine",ev.d>addDays(TODAY(),1)?"Prep is written the evening before. Past meetings you pick here go into it.":"No prep yet. Past meetings you pick here go into it."));
+      const L=PP.links||[]; if(L.length){ const u=el("div","zm-ppuse"); u.append(el("span","zm-ppk","Using")); L.forEach(x=>{ const ch=el("span","zm-ppchip"); ch.append(el("span",null,`${x.title}, ${zmDayLbl(x.date).replace(/^\w+ /,"")}`)); const b=zmBtn("zm-ppx","✕",()=>ppLink(x,false)); b.setAttribute("aria-label",`Stop using ${x.title}`); ch.append(b); u.append(ch); }); c.append(u); }
+      const sug=(PP.sug||[]).filter(s=>!L.some(l=>l.kind===s.kind&&l.ref===s.ref));
+      if(sug.length){ c.append(el("p","zm-ppq","These look related. Use them for prep?")); sug.forEach(s=>{ const r=el("div","zm-ppsug"); const t=el("div","zm-ppst"); t.append(el("b",null,s.title),el("span",null,`${zmDayLbl(s.date)}${s.same?" · this meeting last time":(s.words||[]).length?` · same words: ${s.words.join(", ")}`:""}`)); r.append(t,zmBtn("zm-mini","Use",b=>{ b.disabled=true; ppLink(s,true); })); c.append(r); }); }
+      else if(PP.sug===null) c.append(el("p","zm-fine","Looking for related past meetings…"));
+      const pk=zmBtn("zm-link",PP.pick?"Close the list":"Pick another past meeting",()=>{ PP.pick=!PP.pick; draw(); }); pk.setAttribute("aria-expanded",String(PP.pick)); c.append(pk); if(PP.pick) c.append(ppPicker()); return c; }
+    function ppPicker(){ const w=el("div","zm-pppick"); const inp=el("input","zm-aedit"); inp.type="search"; inp.placeholder="Search past meetings"; inp.value=PP.q; inp.setAttribute("aria-label","Search past meetings"); const list=el("div","zm-lnkl"); list.setAttribute("role","list"); w.append(inp,list);
+      const fill=()=>{ list.replaceChildren(); if(!PP.past){ list.append(el("p","zm-lnke","Loading…")); return; } const q=PP.q.toLowerCase(); const have=new Set((PP.links||[]).map(l=>l.kind+"|"+l.ref));
+        const items=PP.past.filter(x=>x.date<ev.d&&!have.has(x.kind+"|"+x.ref)&&(!q||String(x.title).toLowerCase().includes(q))).slice(0,12);
+        if(!items.length) list.append(el("p","zm-lnke",q?"Nothing matches that.":"No past meetings yet."));
+        items.forEach(x=>{ const b=el("button","zm-lnki"); b.type="button"; b.setAttribute("role","listitem"); b.append(el("span","zm-lnkh",zmDayLbl(x.date)),el("span","zm-lnkm",x.title),el("span","zm-lnkg",x.kind==="rec"?"notes":"prep")); b.addEventListener("click",()=>{ b.disabled=true; ppLink(x,true); }); list.append(b); }); };
+      inp.addEventListener("input",()=>{ PP.q=inp.value.trim(); fill(); });
+      if(!PP.past&&!PP.pastBusy){ PP.pastBusy=true; znpCall("past",{}).then(j=>{ const rec=(j.rec||[]).map(r=>({kind:"rec",ref:r.id,date:r.date,title:r.title})); const seen=new Set(rec.map(r=>r.date+"|"+zmNorm(r.title)));
+          const pr=(j.prep||[]).filter(x=>x.kind!=="task"&&x.key).map(x=>({kind:"prep",ref:x.key,date:x.date,title:x.title})).filter(x=>!seen.has(x.date+"|"+zmNorm(x.title))); PP.past=rec.concat(pr).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0); })
+        .catch(()=>{ PP.past=[]; }).finally(()=>{ PP.pastBusy=false; if(list.isConnected) fill(); }); }
+      fill(); setTimeout(()=>{ try{ inp.focus({preventScroll:true}); }catch(e){} },0); return w; }
+    async function ppLink(x,on){ if(PP.busy) return; PP.busy=true; const j=await zmCall("link",{date:ev.d,title:ev.n,kind:x.kind,ref:x.ref,on}); PP.busy=false;
+      if(!j||!j.ok){ toast((j&&j.error)||"Couldn’t change that right now."); draw(); return; }
+      PP.links=j.links||[]; if(on){ PP.pick=false; PP.q=""; } draw(); toast(on?`Using ${x.title} for prep`:`Not using ${x.title}`); ppRedo(); }
+    function ppRedo(){ clearTimeout(ppT); ppT=setTimeout(async()=>{ let p=null; try{ p=znPrepFor(ev.d,ev.n); }catch(e){} if(!p&&ev.d>addDays(TODAY(),1)) return; /* a later meeting's prep is written the evening before and reads the links then */
+      PP.redo=true; if(box.isConnected) draw(); const when=ev.s!=null&&ev.e!=null?`${zmRange(ev.s,ev.e)} on ${ev.d}`:ev.d; const d=await znPrepCall("one",{kind:"event",title:ev.n,date:ev.d,when,force:true}); PP.redo=false; if(!d||d.error) toast("The prep couldn’t be rewritten just now. It uses these the next time it’s written."); try{ await znPrepLoad(true); }catch(e){} if(box.isConnected&&shown==="main") draw(); },1200); }
     async function rewrite(full){ const j=await zmCall("notes",{id:full.id}); if(j&&j.ok){ const lm=ZM.list.find(x=>x.id===full.id); if(lm) lm.status="writing"; delete ZM.full[full.id]; draw(); } else toast((j&&j.error)||"Couldn’t rewrite the notes right now."); }
     function more(full){ const w=el("div","zm-more"); const open=zmBtn("zm-link","More",()=>{ w.replaceChildren(); if(full.status==="ready") w.append(zmBtn("zm-mini","Write the notes again",b=>{ b.disabled=true; rewrite(full); })); const del=zmBtn("zm-mini zm-danger","Delete notes",()=>{ w.replaceChildren(el("span",null,"Delete these notes and the transcript? Tasks already in Plan stay."),zmBtn("zm-mini zm-danger","Delete",async b=>{ b.disabled=true; const j=await zmCall("remove",{id:full.id}); if(j&&j.ok){ ZM.list=ZM.list.filter(x=>x.id!==full.id); delete ZM.full[full.id]; ZM.at=0; ZM.sig=""; try{ ui.close(); }catch(e){} zmLoad(true); toast("Notes deleted"); } else { toast((j&&j.error)||"Couldn’t delete that right now."); b.disabled=false; } }),zmBtn("zm-mini","Keep",()=>{ w.replaceChildren(open); })); }); w.append(del); }); w.append(open); return w; }
     // action items: tick, edit the words, change the date, then Add N to Plan
@@ -6468,7 +6586,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
         else { r.classList.add("zm-not"); const tx=el("span","zm-atext",a.text); r.append(el("span","zm-ack zm-no"),tx,el("span","zm-notl","Not added"),zmBtn("zm-mini","Add",async b=>{ if(!mcp) return; b.disabled=true; const name=a.text.slice(0,120); const before=new Set(LIST.map(x=>x.id)); const ok=await listCreate({name,kind:"To-do",area:ev.cal==="work"?"Work":"Personal",status:"Open",due:a.due||"",...znPjTaskExtra(ev,a,full)}); const it=ok?LIST.find(x=>x.name===name&&!before.has(x.id)&&!String(x.id).startsWith("tmp")):null; if(!it){ b.disabled=false; return; } a.page_id=it.id; a.picked=true; ZM.from[zmPid(it.id)]={id:full.id,t:full.title,d:full.date}; try{ localStorage.setItem("zone:meet:from",JSON.stringify(ZM.from)); }catch(e){} await zmCall("actions",{id:full.id,actions:[{n:a.n,picked:true,page_id:it.id}]}); const lm=ZM.list.find(x=>x.id===full.id); if(lm){ lm.tasks=(lm.tasks||0)+1; ZM.got[full.id]=lm.tasks; } draw(); })); }
         list.append(r); }); c.append(list); return c; }
     function trSheet(full,from2){ const w=zmTr(full,()=>{ draw(); },()=>rewrite(full)); openSheet({kicker:"Transcript",title:ev.n,body:[w],from:from2}); }
-    const close=openSheet({kicker:kick,title:ev.n,body:[box],from,panel:true,onClose:()=>{ clearTimeout(poll); if(ZM.ui===ui) ZM.ui=null; zmBarSync(); }}); ui.close=close; ZM.ui=ui; draw(); zmBarSync(); }
+    const close=openSheet({kicker:kick,title:ev.n,body:[box],from,panel:!(innerWidth>=1100&&(mNow()||{}).status==="naming"),onClose:()=>{ clearTimeout(poll); if(ZM.ui===ui) ZM.ui=null; zmBarSync(); }}); ui.close=close; ZM.ui=ui; draw(); zmBarSync(); }
   // the transcript: timestamps, speaker names she can rename, search, and the lines an action item came from highlighted
   function zmTr(full,redraw,rewrite){ const w=el("div","zm-tr"); const segs=Array.isArray(full.transcript)?full.transcript:[]; let q="", renamed=false;
     const labels=()=>{ const m={}; let n=0; segs.forEach(s=>{ if(!(s.speaker in m)){ n++; m[s.speaker]=String((full.speakers||{})[s.speaker]||"").trim()||`Speaker ${n}`; } }); return m; };
