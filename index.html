@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-09.16"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
+<meta name="zone-build" content="2026-12-09.17"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Kalam:wght@700&display=swap" rel="stylesheet">
@@ -4011,8 +4011,8 @@ body.zn.zn-night .zn-bdrow :is(.zn-bdsz,.znb-st,a,span,em,strong,small){color:#1
 body.zn.zn-night .zn-bdrow .zn-bdsz{background:rgba(31,35,64,.08) !important}
 body.zn.zn-night .zn-bdrow .znb-st.over{color:#B0244F !important;background:#ffe2d8 !important}
 }
-/* Dec 9 phone Me A4 (S4-SceneInk): painted sky + frosted glass, one inked Now card. Phone only (desktop keeps Me B). */
-@media (max-width:999px){
+/* Dec 9 phone Me A4 (S4-SceneInk): painted sky + frosted glass, one inked Now card. Dec 9 R7: also the desktop Me (classes only exist where znMeA4 runs). */
+@media all{
 body.zn #znMe.znm4-on{position:relative;isolation:isolate}
 body.zn #znMe.znm4-on::before{content:"";position:absolute;left:-16px;right:-16px;top:-12px;height:540px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(20,22,50,.5),rgba(20,22,50,0) 34%),linear-gradient(rgba(243,230,214,0) 62%,var(--znm4fade,#f3e6d6) 100%),var(--znm4bg) center top/cover no-repeat}
 body.zn.zn-night #znMe.znm4-on::before{--znm4fade:transparent;background:linear-gradient(rgba(20,22,50,0) 55%,rgba(20,22,50,.0) 100%),var(--znm4bg) center top/cover no-repeat;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
@@ -4130,6 +4130,40 @@ body.zn.zn-night .znm4-labt{background:color-mix(in srgb,var(--lc) 55%,#2b2e52);
 .znm4-pjb b{font-size:15px}.znm4-pjb small{font-size:11px;color:#5f6278;grid-column:2}
 .znm4-pjb em{grid-row:1/3;grid-column:3;font-style:normal;font-size:20px;opacity:.5}
 .znm4-tail{margin-top:16px}
+#znMe.znm4-desk::before{display:none}
+#znMe.znm4-desk > .znm4{display:grid;grid-template-columns:minmax(380px,1fr) minmax(380px,1fr);gap:24px;align-items:start;max-width:1180px;margin:0 auto 24px}
+#znMe.znm4-desk[data-dm="b"] > .znm4{grid-template-columns:minmax(360px,1.05fr) minmax(300px,.9fr) minmax(340px,1fr);max-width:1320px}
+#znMe.znm4-desk .znm4-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+#znMe.znm4-desk .znm4-hero{padding:8px 4px 8px;color:#1f2340;text-shadow:none}
+#znMe.znm4-desk .znm4-hero svg circle:first-child{fill:rgba(255,251,243,.9);stroke:rgba(31,35,64,.15)}
+#znMe.znm4-desk .znm4-hero svg text{fill:#1f2340}
+body.zn.zn-night #znMe.znm4-desk .znm4-hero{color:#fdf6e8}
+body.zn.zn-night #znMe.znm4-desk .znm4-hero svg circle:first-child{fill:rgba(36,38,72,.8)}
+body.zn.zn-night #znMe.znm4-desk .znm4-hero svg text{fill:#fdf6e8}
+#znMe.znm4-desk .znm4-rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));overflow:visible;margin:0;padding:0 4px 4px 0}
+#znMe.znm4-desk .znm4-area{min-width:0}
+#znMe.znm4-desk .znm4-tail{margin-top:0}
+#znMe.znm4-desk .znm4-cr > .zn-card{margin:0 !important}
+#znMe.znm4-desk > .zn-merows{display:none}
+body.zn #znMe.znm4-on > .znm4{grid-column:1/-1}
+@media (max-width:1199px){ #znMe.znm4-desk[data-dm="b"] > .znm4{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px} }
+#znMe.znm4-desk .znm4-hero{grid-column:1/-1;align-self:start;justify-self:start;padding:10px 22px 10px 10px;background:rgba(255,251,243,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:2.5px solid #1f2340;border-radius:999px 22px 22px 999px;box-shadow:4px 4px 0 #1f2340}
+body.zn.zn-night #znMe.znm4-desk .znm4-hero{background:rgba(36,38,72,.85);border-color:#05060f;box-shadow:4px 4px 0 #05060f}
+#znMe.znm4-desk .znm4-hero svg{width:64px;height:64px}
+#znMe.znm4-desk .znm4-me{font-size:32px}
+body.zn-ink:not(#zn-x):not(#zn-y):not(#zn-z) #znMe.znm4-on .zn-ht::before, body.zn-ink:not(#zn-x):not(#zn-y):not(#zn-z) .znm4-sh .zn-ht::before{display:none !important}
+body.zn:not(#zn-x):not(#zn-y):not(#zn-z) #znMe.znm4-desk .znm4-cr .zn-notebook > .zn-h .zn-ht{display:none !important}
+#znMe.znm4-desk .znm4-area{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:10px;padding:12px 14px}
+#znMe.znm4-desk .znm4-area b{grid-column:1/-1}
+#znMe.znm4-desk .znm4-area .znm4-pct{grid-column:2;grid-row:2/4;font-size:32px;margin:0;align-self:center}
+#znMe.znm4-desk .znm4-area .znm4-mtr{grid-column:1;grid-row:2;width:100%;margin-top:8px}
+#znMe.znm4-desk .znm4-area p{grid-column:1;grid-row:3;width:auto;margin-top:6px}
+#znMe.znm4-desk .znm4-area img{display:none}
+#znMe.znm4-desk .znm4-rail{grid-template-columns:1fr;gap:12px}
+#znMe.znm4-desk .znm4-cr .zn-wgrid{grid-template-columns:repeat(auto-fill,64px);gap:10px}
+#znMe.znm4-desk .znm4-cr .zn-wcover, #znMe.znm4-desk .znm4-cr .zn-wslot{width:64px !important;height:92px !important}
+@media (hover:hover){ .znm4-area,.znm4-feat,.znm4-pjb,.znm4-new{transition:transform .12s ease,box-shadow .12s ease} .znm4-area:hover,.znm4-feat:hover{transform:translate(-1px,-2px);box-shadow:6px 7px 0 #1f2340} .znm4-pjb:hover b{text-decoration:underline} .znm4-new:hover{background:#f2c14e} }
+.znm4-area:focus-visible,.znm4-feat:focus-visible,.znm4-pjb:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
 .znm4-feat{position:relative;display:block;width:100%;text-align:left;font:inherit;color:#1f2340;cursor:pointer;border:2.5px solid #1f2340;border-radius:18px;padding:16px 92px 16px 16px;box-shadow:4px 4px 0 #1f2340;min-height:112px;box-sizing:border-box}
 .znm4-books{background:linear-gradient(135deg,color-mix(in srgb,#ffb38a 55%,#fffbf3),color-mix(in srgb,#f2c14e 40%,#fffbf3))}
 .znm4-nb{background:linear-gradient(135deg,color-mix(in srgb,#7fb6e8 45%,#fffbf3),color-mix(in srgb,#b9a6f5 35%,#fffbf3))}
@@ -7769,7 +7803,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
           fb.textContent=ZN_TAB_PAST?"Hide earlier":`${past.length} earlier · show`; fb.setAttribute("aria-expanded",String(ZN_TAB_PAST)); past.forEach(r=>r.classList.toggle("zn-pasthide",!ZN_TAB_PAST)); } }
       if(window.MutationObserver&&(!ZN_TAB_OBS||ZN_TAB_OBS.box!==box)){ if(ZN_TAB_OBS) ZN_TAB_OBS.disconnect(); let t=null; ZN_TAB_OBS=new MutationObserver(()=>{ clearTimeout(t); t=setTimeout(()=>{ try{ znTodayTabs(); }catch(e){ console.error("today tabs",e); } },30); }); ZN_TAB_OBS.box=box; ZN_TAB_OBS.observe(box,{childList:true}); }
     } finally { ZN_TAB_BUSY=false; } }
-  function znMeFold(){ const host=$("#znMe"); if(!host||host.hidden||host.querySelector(":scope > .zn-merows, :scope > .znm-lane")) return; if(ZN_DESK()){ znMeDesk(host); return; } const q=sel=>host.querySelector(":scope > "+sel); const hero=q(".zn-mehero"); if(!hero) return;
+  function znMeFold(){ const host=$("#znMe"); if(!host||host.hidden||host.querySelector(":scope > .zn-merows, :scope > .znm-lane")) return; if(ZN_DESK()&&znm4DeskMode()==="old"){ znMeDesk(host); return; } const q=sel=>host.querySelector(":scope > "+sel); const hero=q(".zn-mehero"); if(!hero) return;
     const hr=n=>{ const x=n&&n.querySelector(":scope > .zn-h .zn-hr"); return x?x.textContent.trim():""; };
     const groups=[
       {k:"routines",ic:"✦",t:"Routines",nodes:[q(".zn-routines")],st:n=>hr(n[0])},
@@ -7888,7 +7922,8 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     jb.addEventListener("click",()=>show(true)); fr.addEventListener("click",e=>{ const b=e.target.closest(".zn-chip"); if(b&&b!==jb) show(false); });
     if(hint) hint.innerHTML="Write here with the Journal tag, or capture with <b>Idea:</b>, <b>Note:</b> or <b>Thought:</b> from +."; show(ZNM4_NBJ);
     const h=nb.querySelector(":scope > .zn-h .zn-hr"); if(h&&pr) h.textContent=(h.textContent?h.textContent+" · ":"")+"journal prompts today"; }
-  function znMeA4(host,fold){ if(!host||ZN_DESK()||!ROW) return; host.querySelectorAll(":scope > .znm4").forEach(x=>x.remove()); const T=TODAY(), n=nowH(), dt=new Date(T+"T12:00:00Z"); const tod=znm4Tod(n);
+  function znm4DeskMode(){ try{ const q=/[?&]mede=(a|b|old)\b/.exec(location.search); if(q) return q[1]; return window.ZNM4_DESK||"b"; }catch(e){ return "b"; } }
+  function znMeA4(host,fold){ if(!host||!ROW) return; const DESK=ZN_DESK()||!!(window.matchMedia&&window.matchMedia("(min-width:1000px)").matches); /* 1000-1199 is a wide two-column page too */ const DM=DESK?znm4DeskMode():""; host.querySelectorAll(":scope > .znm4").forEach(x=>x.remove()); const T=TODAY(), n=nowH(), dt=new Date(T+"T12:00:00Z"); const tod=znm4Tod(n);
     host.classList.add("znm4-on"); host.style.setProperty("--znm4bg",`url("art/zone/scene-${tod}.webp")`); host.dataset.tod=tod;
     const box=el("div","znm4"); const ok=!!(mcp&&LIVE);
     const redraw=()=>{ try{ znMe(); }catch(e){} try{ znRender(); }catch(e){} };
@@ -7919,7 +7954,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const tick=(c,b)=>{ if(c.it.seed){ toast("Sample chore: your real ones show after the next refresh"); return; } act(b,()=>setDone(c.it,true)); };
     const pjBtn=(p,tag)=>{ const b=el("button","znm4-pjb"); b.type="button"; b.style.setProperty("--pjc",znPjCol(p)); const ar=tag?A.find(a=>a.pj.includes(p.id)):null; b.innerHTML=`<i></i><b>${znEsc(p.name)}</b><small>${ar?`<span class="znm4-tag" style="--tc:${ar.col}">${znEsc(ar.name)}</span> `:""}${znEsc(p.whose==="ours"?"Ours":"Mine")}</small><em>›</em>`; b.addEventListener("click",()=>znPjPage(p.id,b)); return b; };
     const ctx={rh,C,D,ok,tick,budget,pjBtn,nodes,stash};
-    const lab=(num,t,c,extra)=>{ const l=el("div","znm4-lab"); l.style.setProperty("--lc",c); l.innerHTML=`<span class="znm4-labn">${num}</span><span class="znm4-labt">${t}</span>`; if(extra) l.append(extra); return l; };
+    const lab=(num,t,c,extra)=>{ const l=el("div","znm4-lab"); l.style.setProperty("--lc",c); l.dataset.part=t; l.innerHTML=`<span class="znm4-labn">${num}</span><span class="znm4-labt">${t}</span>`; if(extra) l.append(extra); return l; };
     // ---------- hero ----------
     const r=42, cc=2*Math.PI*r, frac=total?done/total:0; const hero=el("div","znm4-hero");
     const gapLine=G.mins>=10&&n<G.wind?`${G.mins>=60?znDur(G.mins):G.mins+" minutes"} ${G.nx?"before "+znm4Short(String(G.nx.name).replace(/^💼\s*/,"")):"open this evening"}.`:(n>=G.wind?"Wind-down time.":"");
@@ -7951,7 +7986,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     box.append(now);
     // ---------- today's checklist: every rhythm due today, each tagged with its area ----------
     if(rh.length||XR.length||doneCh.length){ const cl=el("div","znm4-g znm4-list"); cl.innerHTML=`<div class="znm4-gh"><span>Today's checklist</span><small>tick things off here</small></div>`;
-      const areaOf0=areaOf; const RDA={k:"read",name:"Reading",col:"#ffb38a"}; const areaOf2=k=>k==="gita"?RDA:areaOf0(k); XR.forEach(x=>{ x.btn={t:"Read",fn:b=>znm4Books(ctx,b)}; });
+      const areaOf0=areaOf; const RDA={k:"read",name:"Reading",col:"#ffb38a"}; const areaOf2=k=>k==="gita"?RDA:areaOf0(k); XR.forEach(x=>{ x.btn={t:"Read",fn:b=>(ctx.booksFn||znm4Books)(ctx,b)}; });
       const ord=[...rh,...XR].filter(x=>!x.on).sort((a,b)=>(a.slot==="evening")-(b.slot==="evening"));
       ord.forEach(x=>{ const ar=areaOf2(x.k); const col=ar?ar.col:"#c9c3b4"; const li=el("div","znm4-li"); const ring=el("span","znm4-dot"); ring.style.borderColor=col; if(x.pct!=null&&x.pct>0) ring.style.background=`conic-gradient(${col} 0 ${Math.round(x.pct*100)}%,#fff ${Math.round(x.pct*100)}% 100%)`;
         const later=x.slot==="evening"&&tod!=="night"; const tx=el("span","znm4-ltx"); tx.innerHTML=`<b>${znEsc(x.name)}</b> ${ar?`<span class="znm4-tag" style="--tc:${col}">${znEsc(ar.name)}</span>`:""}${later?` <small>· tonight</small>`:x.sub?` <small>· ${znEsc(x.sub)}</small>`:""}`; li.append(ring,tx);
@@ -7963,7 +7998,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const nw=el("button","znm4-new","+ New area"); nw.type="button"; nw.disabled=!mcp||!LOADED.has("Practices"); nw.addEventListener("click",()=>znm4AreaEdit(null,A,ctx,nw));
     box.append(lab("2","Areas","#9fbf3a",nw)); const rail=el("div","znm4-rail");
     A.forEach(a=>{ const M=znm4Meter(a,D,ctx.C); let note=""; if(a.k==="house"){ const late=C.L.filter(c=>c.late>0&&!c.doneToday).sort((x,y)=>y.late/y.every-x.late/x.every)[0]; note=late?`${znm4Short(late.it.name)} ${late.late===1?"a day":late.late+" days"} late`:"all caught up"; }
-      else { const op=a.keys.map(k=>rh.find(x=>x.k===k)).filter(x=>x&&!x.on); note=a.keys.length?(op.length?`${op.length} open today`:"all done today"):"nothing in it yet"; const np=a.pj.length; if(np) note+=` · ${np} project${np===1?"":"s"}`; }
+      else { const op=a.keys.map(k=>rh.find(x=>x.k===k)).filter(x=>x&&!x.on); note=a.keys.length?(op.length?`${op.length} open today`:"all done today"):"nothing in it yet"; if(a.k==="body"||/body/i.test(a.name)){ const sl=num(ROW["Sleep Score"]), rd=num(ROW.Readiness); if(sl!=null||rd!=null) note=[sl!=null?`sleep ${sl}`:"",rd!=null?`ready ${rd}`:""].filter(Boolean).join(" · ")+" · "+note; } const np=a.pj.length; if(np) note+=` · ${np} project${np===1?"":"s"}`; }
       const c=el("button","znm4-area"); c.type="button"; c.style.setProperty("--ac",a.col); c.innerHTML=`<b>${znEsc(a.name)} <em>›</em></b><div class="znm4-pct">${M.pct==null?"—":M.pct+"%"}</div><div class="znm4-mtr"><i style="width:${M.pct||0}%"></i></div><p>${znEsc(note)}</p>${a.k==="house"?`<img src="art/zone/g-house.webp" alt="" onerror="this.remove()">`:""}`; c.addEventListener("click",()=>znm4AreaPage(a,A,ctx,c)); rail.append(c); });
     box.append(rail); let partN=2;
     // ---------- 3 · books & reading: its own feature (Stacks can plug in here later) ----------
@@ -7981,7 +8016,19 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       const fillPj=()=>{ const L=(ZN_PJ.list||[]).filter(p=>p.status==="active").sort((a,b)=>(a.whose==="ours")-(b.whose==="ours")||String(a.name).localeCompare(String(b.name))); card.innerHTML=`<div class="znm4-gh"><span>Your projects</span><small>${L.length?"tap one to open":""}</small></div>`; const rw=el("div","znm4-pjrow");
         if(!L.length) rw.append(el("span","znm4-pjnone",ZN_PJ.list?"No active projects.":card.dataset.fail?"Couldn’t load projects here. They’re also on Plan › Projects.":"Loading…")); L.forEach(p=>rw.append(pjBtn(p,true))); card.append(rw); };
       fillPj(); if(!ZN_PJ.list) znPjLoad().then(r=>{ if(!r) card.dataset.fail="1"; if(card.isConnected) fillPj(); }).catch(()=>{ card.dataset.fail="1"; if(card.isConnected) fillPj(); });
-      box.after(pj); } }
+      box.after(pj);
+    /* Dec 9 R7 desktop Me: the same parts in columns. A: Today | Areas, Books & reading, Notebook, Projects (cards open sheets).
+       B: Today | Areas + Projects | Books & reading and the Notebook shown in full (no tap needed). */
+      if(DESK&&DM!=="old"){ host.classList.add("znm4-desk"); host.dataset.dm=DM; const q=c=>box.querySelector(":scope > "+c); const part=t=>box.querySelector(`:scope > .znm4-lab[data-part="${t}"]`);
+        const col=c=>el("div","znm4-col "+c); const L=col("znm4-cl"), M=col("znm4-cm"); const HD=q(".znm4-hero"); [part("Today"),q(".znm4-now"),q(".znm4-list")].forEach(x=>{ if(x) L.append(x); });
+        if(DM==="a"){ [part("Areas"),q(".znm4-rail"),part("Books & reading"),q(".znm4-books"),part("Notebook"),q(".znm4-nb"),pj].forEach(x=>{ if(x) M.append(x); }); box.replaceChildren(...[HD,L,M].filter(Boolean)); }
+        else { const R=col("znm4-cr"); [part("Areas"),q(".znm4-rail"),pj].forEach(x=>{ if(x) M.append(x); });
+          const bl=part("Books & reading"), nl=part("Notebook"); const bk=q(".znm4-books"), nbc=q(".znm4-nb"); if(bk) bk.remove(); if(nbc) nbc.remove();
+          if(bl){ R.append(bl); ["shelf","toread","readings","wall"].forEach(k=>(nodes[k]||[]).forEach(nd=>{ nd.hidden=false; R.append(nd); })); }
+          if(nl){ R.append(nl); (nodes.notebook||[]).forEach(nd=>{ nd.hidden=false; R.append(nd); }); }
+          ctx.booksFn=()=>{ const t=R.querySelector(".zn-readings2")||bl; if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); };
+          let k=2; [pj&&pj.querySelector(".znm4-lab"),bl,nl].forEach(l=>{ if(l){ k++; const n=l.querySelector(".znm4-labn"); if(n) n.textContent=String(k); } }); /* desktop B reads left to right: Projects sits under Areas, so it is 3 */
+          box.replaceChildren(...[HD,L,M,R].filter(Boolean)); } } } }
   function znUnfold(node){ try{ if(!node) return; const b=node.closest(".zn-mebody"); if(b&&b.hidden){ b.hidden=false; ZN_MEOPEN.add(b.dataset.key); const r=b.previousElementSibling; if(r){ r.classList.add("open"); r.setAttribute("aria-expanded","true"); } } const c=node.closest(".zn-tfold-hide"); if(c){ ZN_TFOLD=c.dataset.tkey||""; znTodayFold(); } }catch(e){} }
   // Nov 11 (the timer ring): the sundial and "Next up" become one thing at the top of Today — a ring that is the block you're in, draining
   // as it passes, with what it is and the one action beside it. Violet-to-pink ombré for a meeting or event, pink-to-gold for a picked
