@@ -3858,26 +3858,29 @@ body.zn{font-variant-numeric:tabular-nums}
 #gear.zn-gearwarn::after{content:"";position:absolute;top:3px;right:3px;width:10px;height:10px;border-radius:50%;background:#FF8E70;border:2px solid #1F2340;box-sizing:border-box}
 /* ===== Dec 9 desktop Settings A: a two-pane panel over the app; sections with line icons on the left, the chosen one on the right ===== */
 @media (min-width:1200px){
-.set.zn-setdesk{top:var(--zn-hdrh,72px);background:rgba(31,35,64,.32) !important;padding:24px 0 !important;overflow:hidden}
-.set.zn-setdesk .in{max-width:1140px;width:calc(100% - 80px);height:100%;box-sizing:border-box;margin:0 auto;display:grid;grid-template-columns:320px 1fr;grid-template-rows:auto 1fr;gap:0;background:#fffdf7;border:2.5px solid #1f2340;border-radius:10px;box-shadow:5px 5px 0 #1f2340;color:#1f2340;overflow:hidden}
-.set.zn-setdesk .zn-setback{display:none !important}
-.set.zn-setdesk .top{grid-column:1/-1;padding:16px 22px 10px;border-bottom:2px solid rgba(31,35,64,.12)}
-.set.zn-setdesk .top h1{font:400 28px/1.1 Fraunces,Georgia,serif;color:#1f2340;margin:0}
-.set.zn-setdesk .top .btn{border:2px solid #1f2340;box-shadow:2px 2px 0 #1f2340;background:#fff;color:#1f2340}
-.set.zn-setdesk .zn-sethome{grid-column:1;overflow-y:auto;padding:14px 14px 20px;border-right:2px solid rgba(31,35,64,.12)}
-.set.zn-setdesk .zn-setsearch{border:2px solid #1f2340;border-radius:6px;background:#fff;padding:8px 10px;font-size:14px}
-.set.zn-setdesk .zn-setrows{background:transparent;padding:0;border-radius:0}
-.set.zn-setdesk .zn-setrow{padding:9px 10px;border:2px solid transparent !important;border-radius:6px;margin:2px 0}
-.set.zn-setdesk .zn-setrow:hover{background:rgba(123,108,246,.08)}
-.set.zn-setdesk .zn-setrow.on{background:#e6dcff;border-color:#1f2340 !important}
-.set.zn-setdesk .zn-setic{width:32px;height:32px;border-radius:8px;background:transparent;color:#1f2340}
-.set.zn-setdesk .zn-setgo{display:none}
-.set.zn-setdesk .zn-settx b{font-size:14.5px}
-.set.zn-setdesk .zn-setdetail{grid-column:2;overflow-y:auto;padding:16px 26px 28px}
-.set.zn-setdesk .zn-setdetail[hidden]{display:block}
-.set.zn-setdesk .zn-setdh small{display:block;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
-.set.zn-setdesk .zn-setdh h2{font:400 30px/1.15 Fraunces,Georgia,serif;margin:4px 0 14px;color:#1f2340}
-.set.zn-setdesk .zn-setdetail > section{background:#fff !important;border:2px solid #1f2340;border-radius:8px;box-shadow:3px 3px 0 #1f2340;color:#1f2340}
+html body.zn .set.zn-setdesk{--card:#fff;--tile:rgba(31,35,64,.06);--line:rgba(31,35,64,.12);--bar:rgba(31,35,64,.08);--ink:#1F2340;--muted:#5a5878;--accent:#8C7AE6;top:var(--zn-hdrh,72px);background:rgba(31,35,64,.32) !important;padding:24px 0 !important;overflow:hidden}
+html body.zn .set.zn-setdesk .in{max-width:1140px;width:calc(100% - 80px);height:100%;box-sizing:border-box;margin:0 auto;display:grid;grid-template-columns:320px 1fr;grid-template-rows:auto 1fr;gap:0;background:#fffdf7;border:2.5px solid #1f2340;border-radius:10px;box-shadow:5px 5px 0 #1f2340;color:#1f2340;overflow:hidden}
+html body.zn .set.zn-setdesk .zn-setback{display:none !important}
+html body.zn .set.zn-setdesk .top{grid-column:1/-1;padding:16px 22px 10px;border-bottom:2px solid rgba(31,35,64,.12)}
+html body.zn .set.zn-setdesk .top h1{font:400 28px/1.1 Fraunces,Georgia,serif;color:#1f2340;margin:0}
+html body.zn .set.zn-setdesk .top .btn{border:2px solid #1f2340;box-shadow:2px 2px 0 #1f2340;background:#fff;color:#1f2340}
+html body.zn .set.zn-setdesk .zn-sethome{grid-column:1;overflow-y:auto;padding:14px 14px 20px;border-right:2px solid rgba(31,35,64,.12)}
+html body.zn .set.zn-setdesk .zn-setsearch{border:2px solid #1f2340;border-radius:6px;background:#fff;padding:8px 10px;font-size:14px}
+html body.zn .set.zn-setdesk .zn-setrows{background:transparent;padding:0;border-radius:0}
+html body.zn .set.zn-setdesk .zn-setrow{padding:9px 10px;border:2px solid transparent !important;border-radius:6px;margin:2px 0}
+html body.zn .set.zn-setdesk .zn-setrow:hover{background:rgba(123,108,246,.08)}
+html body.zn .set.zn-setdesk .zn-setrow.on{background:#e6dcff;border-color:#1f2340 !important}
+html body.zn .set.zn-setdesk .zn-setic{width:32px;height:32px;border-radius:8px;background:transparent;color:#1f2340}
+html body.zn .set.zn-setdesk .zn-setgo{display:none}
+html body.zn .set.zn-setdesk .zn-settx b{font-size:14.5px}
+html body.zn .set.zn-setdesk .zn-setdetail{grid-column:2;overflow-y:auto;padding:16px 26px 28px}
+html body.zn .set.zn-setdesk .zn-setdetail[hidden]{display:block}
+html body.zn .set.zn-setdesk .zn-setdh small{display:block;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+html body.zn .set.zn-setdesk .zn-setdh h2{font:400 30px/1.15 Fraunces,Georgia,serif;margin:4px 0 14px;color:#1f2340}
+html body.zn .set.zn-setdesk .zn-setdetail > section{background:#fff !important;border:2px solid #1f2340 !important;border-radius:8px !important;box-shadow:3px 3px 0 #1f2340 !important;color:#1f2340}
+html body.zn.zn-night .set.zn-setdesk .btn{background:#1F2340;color:#FFE27A;border-color:#1F2340}
+html body.zn.zn-night .set.zn-setdesk .btn.ghost,html body.zn.zn-night .set.zn-setdesk .top .btn{background:#fff;color:#1f2340}
+html body.zn.zn-night .set.zn-setdesk .zn-switch{background:rgba(31,35,64,.18)}html body.zn.zn-night .set.zn-setdesk .zn-switch[aria-checked="true"]{background:#1F2340}
 }
 /* ===== Dec 9 desktop Plan A: white blocks with a coloured left edge per kind, legend, 60px hours, no wash on the board, one-line To place rows (both Zones, day, night, weekend) ===== */
 @media (min-width:1200px){
