@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-08.10"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
+<meta name="zone-build" content="2026-12-08.11"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Kalam:wght@700&display=swap" rel="stylesheet">
@@ -3793,6 +3793,28 @@ body.zn-ink:not(#zn-a):not(#zn-b):not(#zn-c) .zn-card.zn-bdlist{overflow:auto !i
 /* Dec 8 W3 (plain fix, both Zones): night desktop tracking tiles and the Ask Alice link were dark on dark */
 body.zn.zn-night #znD2 .znd-tts{color:rgba(243,238,255,.8) !important}
 body.zn.zn-night .zn-asklink{color:#cfc4ff !important;border-top-color:rgba(243,238,255,.14) !important}
+
+/* Dec 8 review round 2 (both Zones). W6: phone tab rows get a panel by day; X1 desktop Plan views; X2 phone week paging; X3 phone command button; X4 open-sky fit */
+@media (max-width:1199px){
+  body.zn-ink:not(.zn-night):not(#zn-x):not(#zn-y) .zn-ztabs, body.zn-ink:not(.zn-night):not(#zn-x):not(#zn-y) #znPlan .znb-ctl > .znb-seg{background:rgba(251,246,236,.94) !important;border:2.5px solid var(--ink,#1f2340);border-radius:8px !important;box-shadow:3px 3px 0 var(--ink,#1f2340);padding:4px !important}
+}
+body.zn .znp-dmr{margin-left:auto;flex:0 1 auto;flex-wrap:nowrap}
+body.zn .znp-dseg{min-width:420px}
+body.zn .znp-dlist{grid-column:1/-1;width:100%;max-width:980px;margin:14px auto 0}
+body.zn .znp-dlist .znb-ctl{display:none}
+body.zn .znp-pnav{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:-2px 0 12px}
+body.zn .znp-pnl:empty{display:none}
+body.zn-ink:not(.zn-night) .znp-pnl{background:rgba(251,246,236,.94);border:2px solid var(--ink,#1f2340);border-radius:6px;padding:5px 9px;opacity:1}
+body.zn .znp-pnl{flex:1;min-width:0;font:700 12.5px/1.3 'Plus Jakarta Sans',sans-serif;color:var(--ink,#1F2340);opacity:.8}
+body.zn.zn-night .znp-pnl{color:#F3EEFF}
+body.zn .znp-pnb{min-height:34px;padding:4px 12px;font-size:13px}
+#znkBtn{display:none}
+@media (max-width:899px),(hover:none){ body.zn #znkBtn{display:inline-flex} }
+body.zn-ink:not(.zn-night):not(#zn-x) #znkBtn{border:2.5px solid var(--ink) !important;border-radius:6px !important;box-shadow:3px 3px 0 var(--ink) !important;background:var(--inkc) !important}
+body.zn-ink.zn-night:not(#zn-x):not(#zn-y) #znkBtn{border:2px solid #05060f !important;border-radius:6px !important;box-shadow:3px 3px 0 #05060f !important;background:rgba(27,30,58,.97) !important}
+.zsky-open .zsky-fit{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;opacity:.9}
+.zsky-open > b{flex:none}
+.zsky-open:has(.zsky-fit) .zsky-place{margin-left:auto}
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
@@ -3817,6 +3839,7 @@ body.zn.zn-night .zn-asklink{color:#cfc4ff !important;border-top-color:rgba(243,
       <button class="iconbtn logbtn" id="logBtn" type="button" aria-label="Quick add: a task for tomorrow, or log water, meds, walks, or mood">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
       </button>
+      <button class="iconbtn" id="znkBtn" type="button" aria-label="Search, jump or add"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
       <button class="iconbtn" id="gear" type="button" aria-label="Settings">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
       </button>
@@ -5445,9 +5468,15 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     r.addEventListener("pointerup",end); r.addEventListener("pointercancel",end);
     r.addEventListener("click",e=>{ if(moved){ e.stopPropagation(); e.preventDefault(); moved=false; } },true); }
   function znPlanRender(){ try{ znDeskPlanRender(); }catch(e){ console.error("desk plan",e); } const host=$("#znPlan"); if(!host) return; if(!znOn()||!ROW){ host.hidden=true; return; } host.hidden=false; host.replaceChildren();
-    const T=TODAY(); if(!ZN_PLAN.day||ZN_PLAN.day<T) ZN_PLAN.day=T; const days=znPlanDays();
+    const T=TODAY(); if(!ZN_PLAN.day||ZN_PLAN.day<T) ZN_PLAN.day=T; let days=znPlanDays();
     const mh=el("div","zn-mast zn-card"); mh.innerHTML=`<span class="zn-mt">Plan</span>`; const addb=el("button","zn-pill","+ Event"); addb.type="button"; addb.disabled=!calOK(); addb.hidden=!calOK(); /* Oct 31: hidden, not greyed, where adding events isn't wired (Victoria) */ addb.addEventListener("click",()=>openAddEvent(addb)); mh.append(addb); host.append(mh);
-    ZN_BOARD.wide=!!(window.matchMedia&&matchMedia("(min-width:1200px)").matches); if(ZN_BOARD.wide){ try{ znBoard(host); }catch(e){ console.error("board",e); } return; }
+    ZN_BOARD.wide=!!(window.matchMedia&&matchMedia("(min-width:1200px)").matches); if(ZN_BOARD.wide){ /* Dec 8 X1: the phone's Projects, Notes and Waiting views on the computer too */
+      const dv=ZN_BOARD.view||"board"; const mr=el("div","znb-mastr znp-dmr"); const sg=el("div","znb-seg znp-dseg"); sg.setAttribute("role","tablist"); sg.setAttribute("aria-label","Plan view");
+      [["board","Board"],["projects","Projects"],["notes","Notes"],["waiting","Waiting"]].forEach(([k,l])=>{ const b=el("button","znb-segb"+(dv===k?" on":""),l); b.type="button"; b.setAttribute("role","tab"); b.setAttribute("aria-selected",String(dv===k)); b.addEventListener("click",()=>{ ZN_BOARD.view=k; znPlanRender(); }); sg.append(b); });
+      mr.append(sg); if(dv!=="board"){ znbPlanState(); ZN_PLAN.view=dv; ZN_PLAN.filter=ZN_PLAN._f="b:"+dv+":"+(ZN_PLAN.area||"all"); mr.append(znbAreaPill(ZN_PLAN.area,k=>znbSetPlan(null,k)),znbSearchBtn()); } mr.append(addb); mh.append(mr);
+      if(dv==="board"){ try{ znBoard(host); }catch(e){ console.error("board",e); } return; }
+      try{ const pc=el("div","znp-dlist"); pc.append(znTasksView(host)); host.append(pc); }catch(e){ console.error("plan list",e); } return; }
+    const PW=Math.max(0,Math.min(typeof ZNP_MAX==="number"?ZNP_MAX:0,typeof znpWk==="function"?znpWk():0)); if(PW){ days=Array.from({length:7},(_,i)=>addDays(T,PW*7+i)); try{ znpPrep(days); }catch(e){} } /* Dec 8 X2: later weeks on the phone */
     { znbPlanState(); const mr=el("div","znb-mastr"); mr.append(znbSearchBtn(),znbAreaPill(ZN_PLAN.area,k=>znbSetPlan(null,k)),znpBtn(),addb); mh.append(mr); } /* Nov 16 (polish B): search is an icon; the area is a menu */ /* Nov 12: the planning board on a wide screen */
     // Nov 10 (phone pass, part 2): Plan is one screen — a week strip, the day you tap (opens above the list, tap again to close), and the one
     // list. No segments: Work, Alice, Projects and Notes are filters in the list. (The old Week cards, Unplaced tray and projects rail are gone.)
@@ -5458,6 +5487,10 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       c.innerHTML=`<small>${L.d===T?"TODAY":DAYS_LONG[dd.getUTCDay()].slice(0,3).toUpperCase()}</small><b>${dd.getUTCDate()}</b><i><em style="width:${pct}%"></em></i><span class="zn-wsdots">${"<u></u>".repeat(nd)}</span>`;
       c.addEventListener("click",()=>{ ZN_PLAN.open=sel?"":L.d; znPlanRender(); }); strip.append(c); });
     host.append(strip);
+    { const nv=el("div","znp-pnav"); const mk=(l,n,off,aria)=>{ const b=el("button","zn-pill znp-pnb",l); b.type="button"; b.disabled=off; b.setAttribute("aria-label",aria); b.addEventListener("click",()=>{ ZN_PLAN.open=""; if(n===0) ZNP.wk=0; else ZNP.wk=Math.max(0,Math.min(ZNP_MAX,PW+n)); znPlanRender(); }); return b; };
+      const d0=new Date(days[0]+"T12:00:00Z"), d6=new Date(days[6]+"T12:00:00Z"); const md=x=>x.toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"});
+      const lab=el("span","znp-pnl",PW?`${md(d0)} to ${md(d6)}${days.every(d=>znpLoaded(d))?"":" · loading"}`:"");
+      if(PW){ nv.append(mk("‹",-1,false,"Earlier week"),lab,mk("This week",0,false,"Back to this week"),mk("›",1,PW>=ZNP_MAX,"Later week")); } else { nv.append(lab,mk("Later ›",1,false,"Later week")); } host.append(nv); }
     if(ZN_PLAN.open&&ZN_PLAN.open>=T){
     // ---------- the chosen day ----------
     const d=ZN_PLAN.open, L=loads.find(x=>x.d===d)||dayLoad(d), dd=new Date(d+"T12:00:00Z"); const n=d===T?nowH():null;
@@ -6743,7 +6776,8 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     vis.forEach(block);
     (o.gaps||[]).forEach(gp=>{ const a=Math.max(gp.a,h0,n!=null?n:-1), b=Math.min(gp.b,h1); if(b-a<.5) return; const m=Math.round((b-a)*60); const d=el("div","zsky-open"); d.style.top=(Y(a)+2)+"px"; d.style.height=Math.max(22,Y(b)-Y(a)-5)+"px";
       d.innerHTML=`<svg width="14" height="14" viewBox="0 0 24 24" fill="#FFC94A" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg><b>${znEsc(znHM(m))} open sky</b>`;
-      if(o.place){ const p=el("button","zsky-place","+ task"); p.type="button"; p.setAttribute("aria-label",`Place a task in the ${znHM(m)} open from ${hToLabel(a)}`); p.addEventListener("click",()=>o.place(a,b,p)); d.append(p); } col.append(d); });
+      let fitN=""; if(o.place&&typeof znFitCands==="function"){ try{ const c=znFitCands(m); fitN=c&&c[0]?c[0].name:""; }catch(e){} } if(fitN&&(Y(b)-Y(a))>=26){ const f=el("span","zsky-fit","fits "+fitN); f.title=fitN; d.append(f); } /* Dec 8 X4 */
+      if(o.place){ const p=el("button","zsky-place",fitN?"Place ›":"+ task"); p.type="button"; p.setAttribute("aria-label",`Place a task in the ${znHM(m)} open from ${hToLabel(a)}`); p.addEventListener("click",()=>o.place(a,b,p)); d.append(p); } col.append(d); });
     if(n!=null&&n>=h0&&n<=h1){ const nl=el("div","zsky-nowl"); nl.style.top=Y(n)+"px"; nl.setAttribute("aria-hidden","true"); nl.append(el("i","zsky-sun")); col.append(nl); }
     return wrap; }
   // the open minutes in the column's window, for its header
@@ -9400,6 +9434,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     ov.addEventListener("click",e=>{ if(e.target===ov) close(); });
     ZNK.open={inp,close}; draw(); inp.focus(); }
   function znkRows(){ const scope=document.querySelector(".view:not([hidden])")||document; return [...scope.querySelectorAll(".znb-row:not(.on) .znb-tx, .znb-row:not(.on) .zn-ttx")].filter((b,i,a)=>b.offsetParent!==null&&a.indexOf(b)===i&&!b.closest("#layer")); }
+  try{ const kb=$("#znkBtn"); if(kb) kb.addEventListener("click",()=>{ try{ if(ZNK.open) ZNK.open.close(); else znkBar(); }catch(e){ console.error("znk",e); } }); }catch(e){} /* Dec 8 X3: the command bar on the phone */
   document.addEventListener("keydown",e=>{ try{
     if((e.metaKey||e.ctrlKey)&&!e.altKey&&!e.shiftKey&&(e.key==="k"||e.key==="K")){ if(!znkDesk()) return; e.preventDefault(); if(ZNK.open) ZNK.open.close(); else if(!znkSheetOpen()) znkBar(); return; }
     if(e.metaKey||e.ctrlKey||e.altKey||e.defaultPrevented||!znkDesk()||znkTyping(e.target)||znkSheetOpen()) return;
@@ -9439,7 +9474,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     body.zn-night .znk-bar{background:#1E1A40;color:#F3EEFF;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(243,238,255,.12)}
     body.zn-night .znk-top{border-color:rgba(243,238,255,.12)} body.zn-night .znk-hint,body.zn-night .znk-bar .znk-hk,body.zn-night .znk-foot{color:rgba(243,238,255,.7)}
     body.zn-night .znk-res.on{background:rgba(255,226,122,.18)} body.zn-night .znk-foot{background:rgba(243,238,255,.05)} body.zn-night .znk-task{background:rgba(243,238,255,.12);color:#F3EEFF}
-    @media (max-width:899px),(hover:none){.znk-ov{display:none !important}}`; document.head.append(st); }
+    @media (max-width:899px),(hover:none){.znk-ov{padding-top:8vh} .znk-foot{display:none}} /* Dec 8 X3: the bar opens on the phone from the search button */`; document.head.append(st); }
 
   // ---------- health strip ----------
   
