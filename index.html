@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-09.17"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
+<meta name="zone-build" content="2026-12-09.18"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Kalam:wght@700&display=swap" rel="stylesheet">
@@ -4518,7 +4518,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   // ---------- mode + theme ----------
   // weekend = Saturday or Sunday in Claire's timezone (Friday stays a weekday for now)
   // weekend = Friday from 5pm, then all of Saturday and Sunday, in Claire's timezone
-  const wkDay=()=>{ const d=new Date(TODAY()+"T12:00:00Z").getUTCDay(); let off=null; try{ off=offFor(TODAY()); }catch(e){} return d===6?"sat":d===0?"sun":off?"sat":d===5&&nowH()>=17?"fri":""; }; // a day off runs like a Saturday
+  const wkDay=()=>{ const d=new Date(TODAY()+"T12:00:00Z").getUTCDay(); let off=null; try{ off=offFor(TODAY()); }catch(e){} return d===6?"sat":d===0?"sun":off?"sat":d===5&&nowH()>=19?"fri":""; }; /* Dec 10: Friday evening (weekend night) starts at 7pm, with the day view cutoff */ // a day off runs like a Saturday
   
   
   // ---------- time off as one stretch (Oct 16): the weekend, a day off, or both joined up ----------
@@ -4530,10 +4530,10 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   
   
   
-  let NIGHT=false;
-  function mode(){ const n=nowH(); const set=SUN.set??19.2, rise=SUN.rise??7.3; const night=n>=set||n<rise-1.5; NIGHT=night;
+  let NIGHT=false; const ZN_DAY_END=19; /* Dec 10: the hour the night view takes over, weekday and weekend, both Zones */
+  function mode(){ const n=nowH(); const set=SUN.set??19.2, rise=SUN.rise??7.3; const night=n>=ZN_DAY_END||n<rise-1.5; NIGHT=night; /* Dec 10 (Claire): the day view lasts until 7pm, whatever the sunset */
     document.documentElement.classList.toggle("clay",night); document.documentElement.classList.toggle("wknd",!!wkDay());
-    if(n<9) return ["dawn",n<5.5?"Before the gym":"Dawn · after the gym"]; if(n<16) return ["work","Workday"]; if(n<set) return ["wrap","Day Wrap"]; return ["evening","Evening"]; }
+    if(n<9) return ["dawn",n<5.5?"Before the gym":"Dawn · after the gym"]; if(n<16) return ["work","Workday"]; if(n<ZN_DAY_END) return ["wrap","Day Wrap"]; return ["evening","Evening"]; }
   // Nov 1 (stage 3b): the day's clock for the new screens. Sun times come from the brief's Weather line, then mode() sets MODE / NIGHT
   // and the root classes. This replaces renderWeather + applyMode, which also drew and reshuffled the retired cards.
   function znDayMode(){ SUN={rise:null,set:null};
@@ -7866,7 +7866,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     let hit=0,all=0; const strip=D.map(d=>{ if(!d.r||!a.keys.length) return null; let h=0; a.keys.forEach(k=>{ if(dotState(d.r,k)===1) h++; }); hit+=h; all+=a.keys.length; return h/a.keys.length; }); return {pct:all?Math.round(hit/all*100):null,strip}; }
   const znm4Strip=(strip,col)=>`<span class="znm4-strip">${strip.map(v=>`<i style="background:${v==null?"rgba(31,35,64,.08)":v>=1?col:v>0?`color-mix(in srgb, ${col} 45%, #fff)`:"rgba(31,35,64,.12)"}"></i>`).join("")}</span>`;
   const znm4Tint=(c,p)=>`color-mix(in srgb, ${c} ${p}%, #fffbf3)`;
-  function znm4Tod(n){ return document.body.classList.contains("zn-night")||n>=19.5||n<5?"night":n<11?"morning":n<16?"midday":"golden"; }
+  function znm4Tod(n){ return document.body.classList.contains("zn-night")||n>=19||n<5?"night":n<11?"morning":n<16?"midday":"golden"; }
   function znm4Gap(n){ let items=[]; try{ items=risoItems().filter(x=>x.e>n).sort((a,b)=>a.s-b.s); }catch(e){} const wind=znWindH(); let g0=n, cur=null;
     for(const x of items){ if(x.s<=g0+.01&&x.e>g0){ if(!cur) cur=x; g0=x.e; } } const nx=items.find(x=>x.s>g0); const end=Math.min(nx?nx.s:wind,wind);
     return {cur,g0,end,mins:Math.max(0,Math.round((end-g0)*60)),nx:nx&&nx.s<wind?nx:null,wind}; }
@@ -8784,7 +8784,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function znRender(){ try{ znRenderInner(); try{ znDoneStrip($("#znToday")); }catch(e2){ console.error("done strip",e2); } try{ znTogetherToday($("#znToday")); }catch(e3){ console.error("together today",e3); } try{ znReadingsToday($("#znToday")); }catch(e4){ console.error("readings today",e4); } try{ znBirdieToday($("#znToday")); }catch(e5){ console.error("birdie today",e5); } try{ znPrepToday($("#znToday")); znPrepLoad(); znPrefsLoad(); }catch(e7){ console.error("prep today",e7); } try{ znDeskSync(); }catch(e10){ console.error("desk",e10); } try{ znTodayFold(); }catch(e11){ console.error("today fold",e11); } try{ znTodayTabs(); }catch(e12){ console.error("today tabs",e12); } try{ if(location.hash==="#plan-tomorrow"&&!window.__znPlanHash&&LIVE&&ROW){ window.__znPlanHash=true; try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} setTimeout(()=>znPlanTomorrow(document.querySelector(".zn-fab")),500); } }catch(e9){ console.error("plan hash",e9); } try{ zmOnRender(); }catch(e12){ console.error("meet",e12); } /* Nov 9: the evening ritual from its push */ try{ const bx=$("#znToday"); const he=bx.querySelector(":scope > .zn-hero"); const nu=bx.querySelector(":scope > .zn-nextup"); const dy=bx.querySelector(":scope > .zn-day.zn-spine"); const rv=bx.querySelector(":scope > .zn-review"); const anchor=rv||he; if(anchor&&nu){ anchor.after(nu); if(dy) nu.after(dy); } else if(anchor&&dy) anchor.after(dy); }catch(e8){ console.error("spine order",e8); } /* Nov 9: Next up and Your day sit right under the sundial */ try{ const bx=$("#znToday"), rv=bx&&bx.querySelector(":scope > .zn-review"), hh=bx&&bx.querySelector(":scope > .zn-hero"); if(rv&&hh&&hh.nextElementSibling!==rv) hh.after(rv); }catch(e6){} /* Nov 1: Land the week stays right under the sundial */ try{ znD2Sync(true); }catch(e12){ console.error("desk A+B 2",e12); } /* Nov 16 */ try{ znLandSync(true); }catch(e13){ console.error("landscape",e13); } /* Nov 16: phone landscape board */ try{ znLateBar(); }catch(e14){ console.error("late bar",e14); } }catch(e){ console.error("znRender",e); const box=$("#znToday"); if(box){ box.hidden=false; box.replaceChildren(); const c=el("div","zn-card"); c.innerHTML=`<span class="zn-k">TODAY COULDN’T DRAW</span><p class="zn-empty" style="user-select:text">${znEsc(String((e&&e.stack)||e).slice(0,400))}</p><p class="zn-empty">Screenshot this for the build chat.</p>`; box.append(c); } } } // Oct 29: errors show instead of a blank page
   // Nov 1 (stage 3c): the stylesheet still keys parts of the look (sheets, buttons, the tab bar, night cards) on the riso layer's body classes.
   // The riso layer no longer draws; these keep its classes exactly as it set them (on once today's brief is in) until the CSS is folded in.
-  function znLegacyClasses(){ const live=!!((LIVE||LATE)&&ROW), wk=live?wkDay():""; const night=live&&(wk?(NIGHT||wk==="fri"):(MODE==="wrap"||MODE==="evening")); const b=document.body.classList;
+  function znLegacyClasses(){ const live=!!((LIVE||LATE)&&ROW), wk=live?wkDay():""; const night=live&&(wk?(NIGHT||wk==="fri"):MODE==="evening"); const b=document.body.classList;
     b.toggle("riso",live); b.toggle("riso-night",!!night); b.toggle("riso-wk",!!(live&&wk)); }
   // Nov 1 (stage 3d): the Inbox Rundown, read for the new screens (Needs you, triage, the mail actions). It used to come from renderInbox, which
   // also drew the old Inbox card, the health strip and the old plan ideas. Same parsing; redraws Today when it changes.
@@ -8816,7 +8816,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function znRenderInner(){ try{ znLegacyClasses(); }catch(e){} const box=$("#znToday"); if(!box) return; const on=znOn()&&ROW; document.body.classList.toggle("zn",!!on); if(!on){ box.hidden=true; return; }
     try{ znLateSync(); }catch(e){}
     if(!LIVE&&!LATE){ znBetween(box); return; } /* Oct 25: before the brief lands (or if it failed), never fall back to the old, empty layout */ box.hidden=false; box.replaceChildren();
-    const T=TODAY(), dt=new Date(T+"T12:00:00Z"), n=nowH(), wk=wkDay(); const night=wk?(NIGHT||wk==="fri"):(MODE==="wrap"||MODE==="evening"); document.body.classList.toggle("zn-night",!!night); document.body.classList.toggle("zn-wk",!!wk&&!night); document.body.classList.toggle("zn-pn",!!night&&!ZN_DESK()); /* Nov 18: the phone night page (night hybrid) */
+    const T=TODAY(), dt=new Date(T+"T12:00:00Z"), n=nowH(), wk=wkDay(); const night=wk?(NIGHT||wk==="fri"):MODE==="evening"; /* Dec 10: weekday night from 7pm (was 4pm), weekend from 7pm (was sunset) */ document.body.classList.toggle("zn-night",!!night); document.body.classList.toggle("zn-wk",!!wk&&!night); document.body.classList.toggle("zn-pn",!!night&&!ZN_DESK()); /* Nov 18: the phone night page (night hybrid) */
     let items=[]; try{ items=risoItems(); }catch(e){} const w=wxNow(), hi=num(ROW.High), lo=num(ROW.Low);
     const DN=DAYS_LONG[dt.getUTCDay()], ord=(d=>d+(d%10===1&&d!==11?"st":d%10===2&&d!==12?"nd":d%10===3&&d!==13?"rd":"th"))(dt.getUTCDate());
     // masthead
