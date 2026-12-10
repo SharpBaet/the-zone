@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-09.21"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
+<meta name="zone-build" content="2026-12-09.22"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Kalam:wght@700&display=swap" rel="stylesheet">
@@ -5710,7 +5710,25 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const nb={i:id,t:b.t,a:b.a||"",who:other,s:"Next",nt:[props.Notes],...(b.cv?{cv:b.cv}:{})}; BOOKS.unshift(nb); bkPatchSave(id,nb); return true; }
   const bkRefresh=()=>{ try{ znRender(); }catch(e){} try{ if(typeof znMe==="function") znMe(); }catch(e){} try{ znOurShelf(); }catch(e){} };
   async function bkUpdate(b,props,local){ if(!mcp) throw {code:"not_granted"}; await mcp.callTool(SERVER,"notion-update-page",{page_id:b.i,command:"update_properties",properties:props,allow_async:false}); Object.assign(b,local||{}); bkPatchSave(b.i,local); }
-  function bkCover(b,el2){ const put=u=>{ el2.style.backgroundImage=`url("${u}")`; el2.classList.add("has"); }; if(b.cv){ put(b.cv); return; }
+  /* Dec 9 fix (Claire: covers don't load in the installed app): the claude.ai app frame blocks pictures and fetches from other sites.
+     There, the Zone's database fetches each cover (Supabase execute_sql, extensions.http_get through the wsrv.nl image proxy, which
+     returns a small JPEG as a data: URL) and the cover lookup, a few at a time; pictures are kept in localStorage zone:coverdata. */
+  const BKC_ART=!!(window.claude&&typeof window.claude.use==="function"); const BKC_Q=[]; let BKC_RUN=false;
+  const bkcSq=x=>String(x).replace(/'/g,"%27");
+  const bkcData=()=>{ try{ return JSON.parse(localStorage.getItem("zone:coverdata")||"{}"); }catch(e){ return {}; } };
+  const bkcKeep=(u,d)=>{ const m=bkcData(); m[u]={d,t:Date.now()}; let ks=Object.keys(m).sort((a,b2)=>m[a].t-m[b2].t); while(ks.length>80){ delete m[ks.shift()]; }
+    for(let i=0;i<6;i++){ try{ localStorage.setItem("zone:coverdata",JSON.stringify(m)); return; }catch(e){ ks=Object.keys(m).sort((a,b2)=>m[a].t-m[b2].t); if(ks.length<2) return; ks.slice(0,Math.ceil(ks.length/4)).forEach(k=>delete m[k]); } } };
+  async function bkcPump(){ if(BKC_RUN||!mcp) return; BKC_RUN=true; try{ while(BKC_Q.length){ const batch=BKC_Q.splice(0,6);
+      const parts=batch.map((j,i)=>j.kind==="img"?`select ${i} as i, (extensions.http_get('https://wsrv.nl/?url=${bkcSq(encodeURIComponent(j.u))}&w=200&output=jpg&q=78&encoding=base64')).content as c`
+        :`select ${i} as i, (extensions.http_get('https://openlibrary.org/search.json?title=${bkcSq(encodeURIComponent(j.t))}${j.a?"&author="+bkcSq(encodeURIComponent(j.a)):""}&limit=1&fields=cover_i,key')).content as c`);
+      let rows=[]; try{ const r=await mcp.callTool("Supabase","execute_sql",{project_id:"mzofmpbkmwnpabtwhytk",query:`select coalesce(json_agg(x),'[]'::json)::text as zs from (${parts.join(" union all ")}) x`}); rows=zskRows(r)||[]; }catch(e){ console.warn("covers",e); }
+      batch.forEach((j,i)=>{ const row=rows.find(x=>x.i===i); try{ j.done(row&&row.c||""); }catch(e){} }); } } finally{ BKC_RUN=false; } }
+  const bkcAsk=j=>new Promise(res=>{ j.done=res; BKC_Q.push(j); setTimeout(bkcPump,0); });
+  async function bkcShow(u,put){ const m=bkcData(); if(m[u]&&m[u].d){ put(m[u].d); return; } const c=await bkcAsk({kind:"img",u}); if(/^data:image\//.test(c)){ bkcKeep(u,c); put(c); } }
+  function bkCover(b,el2){ const put0=u=>{ el2.style.backgroundImage=`url("${u}")`; el2.classList.add("has"); }; const put=u=>{ if(BKC_ART&&!/^data:/.test(u)){ bkcShow(u,put0).catch(()=>{}); return; } put0(u); };
+    if(BKC_ART&&!b.cv){ let cache={}; try{ cache=JSON.parse(localStorage.getItem("zone:covers")||"{}"); }catch(e){} const k=(b.t+"|"+(b.a||"")).toLowerCase(); if(cache[k]){ put(cache[k]); return; }
+      if(!mcp) return; bkcAsk({kind:"find",t:b.t,a:b.a||""}).then(c=>{ let j={}; try{ j=JSON.parse(c||"{}"); }catch(e){ return; } const d=j.docs&&j.docs[0]; if(!d||!d.cover_i) return; const u=`https://covers.openlibrary.org/b/id/${d.cover_i}-M.jpg`; cache[k]=u; try{ localStorage.setItem("zone:covers",JSON.stringify(cache)); }catch(e){} put(u); if(!b.cv){ bkUpdate(b,{Cover:u,OLID:String(d.key||"").replace("/works/","")},{cv:u}).catch(()=>{}); } }).catch(()=>{}); return; }
+    if(b.cv){ put(b.cv); return; }
     let cache={}; try{ cache=JSON.parse(localStorage.getItem("zone:covers")||"{}"); }catch(e){} const k=(b.t+"|"+(b.a||"")).toLowerCase(); if(cache[k]){ put(cache[k]); return; }
     fetch(`https://openlibrary.org/search.json?title=${encodeURIComponent(b.t)}${b.a?"&author="+encodeURIComponent(b.a):""}&limit=1&fields=cover_i,key`).then(r=>r.json()).then(j=>{ const d=j.docs&&j.docs[0]; if(!d||!d.cover_i) return; const u=`https://covers.openlibrary.org/b/id/${d.cover_i}-M.jpg`; cache[k]=u; try{ localStorage.setItem("zone:covers",JSON.stringify(cache)); }catch(e){} put(u); if(mcp&&!b.cv){ bkUpdate(b,{Cover:u,OLID:String(d.key||"").replace("/works/","")},{cv:u}).catch(()=>{}); } }).catch(()=>{}); }
   function bkCoverEl(b,size){ const c=el("span","zn-bcover"+(size?" "+size:"")); c.setAttribute("aria-hidden","true"); c.innerHTML=`<b>${znEsc(b.t)}</b>`; bkCover(b,c); return c; }
