@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-09.20"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
+<meta name="zone-build" content="2026-12-09.21"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Kalam:wght@700&display=swap" rel="stylesheet">
@@ -3712,7 +3712,7 @@ body.zn-ink:not(.zn-night):not(#zn-x) .znb-segb{border-radius:5px !important;fon
 body.zn-ink:not(.zn-night):not(#zn-x) .znb-segb.on{background:var(--inkl) !important;border:2.5px solid var(--ink) !important;box-shadow:2px 2px 0 var(--ink) !important}
 body.zn-ink:not(.zn-night):not(#zn-x) .znb-grp{background-color:rgba(251,246,236,.97) !important}
 /* ===== Dec 7 night ink A (both Zones, night: body.zn-ink.zn-night). Navy panels, black ink, cream numbered tags, gold frame on the night card ===== */
-body.zn-ink.zn-night:not(#zn-x):not(#zn-y) :is(.znd-card,.zn-card,.zbs,.znd-bandcard):not(.zn-mast){border:3px solid #05060f !important;border-radius:8px !important;box-shadow:6px 6px 0 #05060f !important;background-color:rgba(27,30,58,.96) !important;background-image:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;overflow:visible !important}
+body.zn-ink.zn-night:not(#zn-x):not(#zn-y) :is(.znd-card,.zn-card,.zbs,.znd-bandcard):not(.zn-mast){border:3px solid #05060f !important;border-radius:8px !important;box-shadow:6px 6px 0 #05060f !important;background-color:rgba(50,41,79,.96) !important;background-image:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;overflow:visible !important}
 body.zn-ink.zn-night:not(#zn-x):not(#zn-y) :is(.znd-card,.zn-card) :is(.znd-card,.zn-card){box-shadow:none !important;border:0 !important;background-color:transparent !important;background-image:none !important;margin-top:0 !important}
 body.zn-ink.zn-night:not(#zn-x):not(#zn-y) #znD2{counter-reset:znink}
 body.zn-ink.zn-night:not(#zn-x):not(#zn-y) :is(.znd-card,.zn-card):not(:is(.znd-card,.zn-card) *) > :is(.znd-h,.zn-h):has(> :is(.znd-ht,.zn-ht)){overflow:visible;justify-content:flex-end}
@@ -3734,20 +3734,30 @@ body.zn-ink.zn-night:not(#zn-x):not(#zn-y) :is(.zn-pill,.zsky-place,.znd-ttgo,.z
 body.zn-ink.zn-night:not(#zn-x):not(#zn-y) :is(.zn-pill.zn-dark,.zbs-go,.zn-btn){background:#f4b63f !important;color:#1f2340 !important;border:2px solid #f4b63f !important;border-radius:5px !important;box-shadow:3px 3px 0 #05060f !important;font-weight:800 !important}
 body.zn-ink.zn-night:not(#zn-x):not(#zn-y) .zbs-t{font:700 15px 'Kalam',cursive !important;text-transform:uppercase;letter-spacing:.03em;color:#1f2340 !important;background:#fbf6ec;border:2px solid #05060f;padding:2px 10px}
 body.zn-ink.zn-night:not(#zn-x):not(#zn-y) :is(.zbs-n,.zn-due,.zbs-b,.znb-st){border-radius:4px !important}
-body.zn-ink.zn-night:not(#zn-x):not(#zn-y) nav.bottom{border:3px solid #05060f !important;border-radius:8px !important;box-shadow:5px 5px 0 #05060f !important;background:rgba(27,30,58,.97) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+body.zn-ink.zn-night:not(#zn-x):not(#zn-y) nav.bottom{border:3px solid #05060f !important;border-radius:8px !important;box-shadow:5px 5px 0 #05060f !important;background:rgba(50,41,79,.97) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 body.zn-ink.zn-night:not(#zn-x):not(#zn-y) nav.bottom .tab{border-radius:5px !important;font-weight:800 !important}
 body.zn-ink.zn-night:not(#zn-x):not(#zn-y) nav.bottom .tab[aria-selected="true"]{background:#e6dcff !important;border:2px solid #05060f !important;color:#1f2340 !important}
 body.zn-ink.zn-night:not(#zn-x):not(#zn-y) .zn-fab{background:#c8f169 !important;border:3px solid #05060f !important;box-shadow:3px 3px 0 #05060f !important;color:#1f2340 !important}
-body.zn-ink.zn-night:not(#zn-x):not(#zn-y) #gear{border:2px solid #05060f !important;border-radius:6px !important;box-shadow:3px 3px 0 #05060f !important;background:rgba(27,30,58,.97) !important}
+body.zn-ink.zn-night:not(#zn-x):not(#zn-y) #gear{border:2px solid #05060f !important;border-radius:6px !important;box-shadow:3px 3px 0 #05060f !important;background:rgba(50,41,79,.97) !important}
 body.zn-ink.zn-night:not(#zn-x):not(#zn-y) .zn-ztabs{background:transparent !important}
 body.zn-ink.zn-night:not(#zn-x):not(#zn-y) .zn-ztab{border-radius:5px !important;text-transform:uppercase;letter-spacing:.06em;font-size:13px !important;font-weight:800 !important}
 body.zn-ink.zn-night:not(#zn-x):not(#zn-y) .zn-ztab.on{background:#e6dcff !important;color:#1f2340 !important;border:2px solid #05060f !important;box-shadow:3px 3px 0 #05060f !important}
-body.zn-ink.zn-night:not(#zn-x):not(#zn-y) .zn-card.zn-mast{border:3px solid #05060f !important;border-radius:8px !important;box-shadow:6px 6px 0 #05060f !important;background-color:rgba(27,30,58,.96) !important;padding:10px 18px !important;margin-bottom:10px !important}
-body.zn-ink.zn-night:not(#zn-x):not(#zn-y) :is(.znb-grp,.znb-tile){border:3px solid #05060f !important;border-radius:8px !important;box-shadow:5px 5px 0 #05060f !important;background-color:rgba(27,30,58,.96) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+body.zn-ink.zn-night:not(#zn-x):not(#zn-y) .zn-card.zn-mast{border:3px solid #05060f !important;border-radius:8px !important;box-shadow:6px 6px 0 #05060f !important;background-color:rgba(50,41,79,.96) !important;padding:10px 18px !important;margin-bottom:10px !important}
+body.zn-ink.zn-night:not(#zn-x):not(#zn-y) :is(.znb-grp,.znb-tile){border:3px solid #05060f !important;border-radius:8px !important;box-shadow:5px 5px 0 #05060f !important;background-color:rgba(50,41,79,.96) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 body.zn-ink.zn-night:not(#zn-x):not(#zn-y) :is(.zn-wsd,.znb-ico,.znb-pill){border:2px solid rgba(251,246,236,.55) !important;border-radius:5px !important}
 body.zn-ink.zn-night:not(#zn-x):not(#zn-y) .zn-wsd.today{background-color:#e6dcff !important;color:#1f2340 !important}
 body.zn-ink.zn-night:not(#zn-x):not(#zn-y) .znb-seg{background:transparent !important}
 body.zn-ink.zn-night:not(#zn-x):not(#zn-y) .znb-segb.on{background:#e6dcff !important;color:#1f2340 !important;border:2px solid #05060f !important}
+/* ===== Dec 10 night palette B dusk plum (Claire: the night navy was too dark; lifted toward the plum of the day phone strip). Both Zones, weekday and weekend night. Panel fill is in the night ink A block above ===== */
+html.clay, html.clay body, body.zn.zn-night, body.zn.riso.zn-night, body.zn.zn-skyon.zn-night{background-color:#221B3A !important}
+html body.zn.zn-art.zn-night .zn-sky{background:linear-gradient(rgba(90,56,112,.30),rgba(90,56,112,.30)),#221B3A url(art/zone/bg-night.webp) center 100%/cover no-repeat !important;filter:brightness(1.14)}
+html body.zn.zn-night #main::before{background:linear-gradient(180deg,rgba(27,21,48,.92),rgba(27,21,48,.8) 70%,rgba(27,21,48,0)) !important}
+html body.zn.zn-night .zn-ptile{background:color-mix(in srgb, var(--c) 26%, #221B3A) !important}
+html body.zn.zn-night .set{background:radial-gradient(90% 60% at 15% -10%,rgba(90,56,112,.9) 0%,transparent 55%),linear-gradient(180deg,#1B1530 0%,#221B3A 50%,#32294F 100%) !important}
+html body.zn.zn-night .sheet:has(.zn-finsheet){background-color:#221B3A !important}
+html body.zn #znD2.znd-night #znDeskPanel.znd-drawer .zn-deskpanel{background:rgba(50,41,79,.97) !important}
+html body.zn.zn-night .znm4-g, html body.zn.zn-night #znMe.znm4-desk .znm4-hero{background-color:rgba(50,41,79,.88) !important}
+html body.zn-night .znk-bar{background:#32294F !important}
 /* ===== Dec 7 captions A (both Zones, day and night): "Same ___" caption boxes on Plan/Us/Me headers, empty and late states; numbered tags on every tab ===== */
 body.zn-ink:not(#zn-x):not(#zn-y) main{counter-reset:znink}
 body.zn-ink:not(#zn-x):not(#zn-y) :is(.znd-card,.zn-card):not(:is(.znd-card,.zn-card) *):has(> :is(.znd-h,.zn-h) > :is(.znd-ht,.zn-ht)){counter-increment:znink}
@@ -3912,7 +3922,7 @@ body.zn .znp-pnb{min-height:34px;padding:4px 12px;font-size:13px}
 #znkBtn{display:none}
 @media (max-width:899px),(hover:none){ body.zn #znkBtn{display:inline-flex} }
 body.zn-ink:not(.zn-night):not(#zn-x) #znkBtn{border:2.5px solid var(--ink) !important;border-radius:6px !important;box-shadow:3px 3px 0 var(--ink) !important;background:var(--inkc) !important}
-body.zn-ink.zn-night:not(#zn-x):not(#zn-y) #znkBtn{border:2px solid #05060f !important;border-radius:6px !important;box-shadow:3px 3px 0 #05060f !important;background:rgba(27,30,58,.97) !important}
+body.zn-ink.zn-night:not(#zn-x):not(#zn-y) #znkBtn{border:2px solid #05060f !important;border-radius:6px !important;box-shadow:3px 3px 0 #05060f !important;background:rgba(50,41,79,.97) !important}
 .zsky-open .zsky-fit{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;opacity:.9}
 .zsky-open > b{flex:none}
 .zsky-open:has(.zsky-fit) .zsky-place{margin-left:auto}
