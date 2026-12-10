@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-09.19"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
+<meta name="zone-build" content="2026-12-09.20"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Kalam:wght@700&display=swap" rel="stylesheet">
@@ -7368,7 +7368,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     document.addEventListener("visibilitychange",back); window.addEventListener("focus",back); }
   const zbChatAge=iso=>{ const m=zbMins(iso); if(m==null) return ""; return m<2?"just now":m<60?`${m} min ago`:m<24*60?`since ${zbTime(iso)}`:`since ${zbDay(new Date(iso).toLocaleDateString("en-CA",{timeZone:TZ}))}`; };
   const zbKindCls=k=>({Pick:"pick",Ship:"run",Check:"check",Question:"chat"})[k]||"chat";
-  function zbChatOpen(rq,label,cls){ const a=el("a",cls||"zbs-go",label||"Open the chat"); a.href=rq.link||rq.url; a.target="_blank"; a.rel="noopener"; a.title=rq.link?"Opens the chat in Claude":"This chat has no link yet; opens its row in Notion"; return a; }
+  function zbChatOpen(rq,label,cls){ const a=el("a",cls||"zbs-go",label||"Open the chat"); a.href=rq.link||rq.url; a.target="_top"; /* Dec 10: inside the Claude app only a same-window link opens the chat (Claire tested; _blank did nothing) */ a.title=rq.link?"Opens the chat in Claude":"This chat has no link yet; opens its row in Notion"; return a; }
   /* look A: a lane of cards for chats waiting on you, a line for chats building; older Zone List tasks fold into one line */
   function zbChatCard(rq){ const c=el("div","zbs-c zbs-cc"); const m=el("div","zbs-cm"); m.append(el("span","zbs-b zbs-b-"+zbKindCls(rq.kind),rq.kind||"Ask")); const ag=zbChatAge(rq.upd); if(ag) m.append(el("span","zbs-age",ag)); c.append(m);
     c.append(el("p","zbs-ct",rq.ask||"Waiting on you in the chat"), el("p","zbs-cx",rq.name+(rq.build?` · build ${rq.build}`:"")));
