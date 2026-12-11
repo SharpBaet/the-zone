@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-11.3"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-11.4"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -621,18 +621,13 @@ header .mode{ display:none !important; } :root:not(.rf-stale) header #refresh{ d
 /* Oct 22: the riso Today (board D). Only on weekday mornings and work hours while previewing (#riso). */
 
 body.riso{ --rink:#0F3B44; }
-body.riso #view-today > section:not(#risoTop):not([hidden]){ border:2.5px solid #0F3B44 !important; border-radius:22px !important; box-shadow:6px 6px 0 #2FA27A !important; }
-body.riso #wdNeeds{ box-shadow:6px 6px 0 #E2583E !important; } 
 
 .rs-tiles{ align-self:stretch; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; } .rs-tile{ border:2px solid #0F3B44; border-radius:14px; padding:10px; } .rs-tile span{ display:block; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; } .rs-tile b{ font-size:20px; font-weight:800; }
 
 /* Oct 22 (part 2): The day, Needs you and the tab bar in the riso style (body.riso only) */
 body.riso #view-today{ font-family:'Bricolage Grotesque',var(--body),system-ui,sans-serif; }
 
-body.riso #view-today > section.card{ background:#FAF8FF !important; color:#0F3B44; }
 
-body.riso #wdNeeds .ibact{ min-height:40px; border:2px solid #0F3B44; border-radius:12px; background:#fff; color:#0F3B44; font-weight:800; }
-body.riso #wdNeeds .ibact.warn{ color:#B23A22; border-color:#B23A22; }
 
 body.riso .bottom{ left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom,0px)); border-radius:22px; background:#0F3B44; border:0; padding:8px; box-shadow:0 6px 0 rgba(15,59,68,.25); }
 body.riso .bottom .tab{ color:#CDE2E6; border-radius:16px; font-weight:700; }
@@ -641,13 +636,7 @@ body.riso main{ padding-bottom:calc(110px + env(safe-area-inset-bottom,0px)); }
 
 /* Oct 22 (part 3): the riso evening (night palette) */
 
-body.riso-night #view-today > section.card:not([hidden]){ background:#123E47 !important; color:#F2EEFF !important; border-color:#F2EEFF !important; }
-body.riso-night #view-today > section.card:nth-of-type(3n){ box-shadow:6px 6px 0 #7FC9E0 !important; }
-body.riso-night #view-today > section.card:nth-of-type(3n+1){ box-shadow:6px 6px 0 #C6E24A !important; }
-body.riso-night #view-today > section.card:nth-of-type(3n+2){ box-shadow:6px 6px 0 #FF6FA5 !important; }
 
-body.riso-night #wdNeeds .ibact{ border-color:#F2EEFF; }
-body.riso-night #wdNeeds .ibact{ background:#1A4A55; color:#F2EEFF; }
 
 body.riso-night .bottom{ background:#0A2A31; border:2px solid #F2EEFF; }
 
@@ -656,7 +645,6 @@ body.riso-night .bottom{ background:#0A2A31; border:2px solid #F2EEFF; }
 /* Oct 22 (part 5): Ahead in the riso style */
 
 body.riso #view-ahead{ font-family:'Bricolage Grotesque',var(--body),system-ui,sans-serif; }
-body.riso #view-ahead > section.card:not([hidden]){ background:#FAF8FF !important; color:#0F3B44; border:2.5px solid #0F3B44 !important; border-radius:22px !important; box-shadow:6px 6px 0 #2FA27A !important; }
 
 body.riso #view-ahead .ideas button, body.riso #view-ahead .chip{ border:2px solid #0F3B44; border-radius:999px; font-weight:800; }
 
@@ -666,12 +654,11 @@ body.riso #view-ahead textarea{ border:2px solid #0F3B44; border-radius:12px; ba
 /* Oct 22 (part 6): List in the riso style */
 
 body.riso #view-list{ font-family:'Bricolage Grotesque',var(--body),system-ui,sans-serif; }
-body.riso #view-list > section.card{ background:#FAF8FF !important; color:#0F3B44; border:2.5px solid #0F3B44 !important; border-radius:22px !important; box-shadow:6px 6px 0 #2FA27A !important; }
 
 /* Oct 22 (part 7): Us and You in the riso style */
 body.riso #view-us, body.riso #view-you{ font-family:'Bricolage Grotesque',var(--body),system-ui,sans-serif; }
 
-body.riso #view-us > section.card:not([hidden]), body.riso #view-you > section.card:not([hidden]){ background:#FAF8FF !important; color:#0F3B44; border:2.5px solid #0F3B44 !important; border-radius:22px !important; box-shadow:6px 6px 0 #2FA27A !important; }
+body.riso #view-you > section.card:not([hidden]){ background:#FAF8FF !important; color:#0F3B44; border:2.5px solid #0F3B44 !important; border-radius:22px !important; box-shadow:6px 6px 0 #2FA27A !important; }
 
 body.riso #view-you h2{ font-family:inherit; font-weight:800; color:#0F3B44; }
 body.riso #view-us .field, body.riso #view-you .field{ border:2px solid #0F3B44; border-radius:12px; background:#fff; }
@@ -681,7 +668,6 @@ body.riso #view-us .btn:not(.ghost), body.riso #view-you .btn:not(.ghost){ backg
 
 /* Oct 22 (part 8): weekends in the riso style */
 
-body.riso-wk #view-today > section.card:not([hidden]):not(#risoTop){ box-shadow:6px 6px 0 #FF6FA5 !important; }
 
  /* the 7-day strip above replaces the week shape */
 
@@ -689,8 +675,6 @@ body.riso-wk #view-today > section.card:not([hidden]):not(#risoTop){ box-shadow:
 body.riso{ background-color:#EFEBF6 !important; background-image:linear-gradient(rgba(15,59,68,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(15,59,68,.06) 1px,transparent 1px) !important; background-size:22px 22px !important; color:#0F3B44; }
 body.riso.riso-night{ background-color:#0E333B !important; background-image:linear-gradient(rgba(127,201,224,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(127,201,224,.07) 1px,transparent 1px) !important; color:#F2EEFF; }
 
-body.riso #view-today > section.card:not([hidden]):not(#risoTop){ box-shadow:6px 6px 0 #B49CF2 !important; }
-body.riso-wk #view-today > section.card:not([hidden]):not(#risoTop){ box-shadow:6px 6px 0 #FF6FA5 !important; }
   
 body.riso .bottom .tab[aria-selected="true"]{ background:#C6E24A; color:#0F3B44; }
 
@@ -735,17 +719,13 @@ body.riso.riso-wk:not(.riso-night){ --us:#FF6FA5; --birdie:#2A7FA8; --quest:#C6E
 
 /* Oct 23: Today in color (board T3Color) */
 
-body.riso #view-today > section#wdNeeds:not([hidden]){ background:#FFE1EC !important; box-shadow:6px 6px 0 #FF6FA5 !important; }
 
-body.riso-night #view-today > section#wdNeeds:not([hidden]){ background:#123E47 !important; } 
 
 /* Oct 23 sweep */
  
-body.riso #wdNeeds .ibact.more{ background:transparent; border-style:dashed; }
 
 /* Oct 23: leftovers in color + the evening */
 
-body.riso #wdNeeds .ibact.more{ min-width:44px; font-size:17px; line-height:1; border-style:solid; }
 
 /* evening: a few bright cards on the dark page */
 
