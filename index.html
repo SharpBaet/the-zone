@@ -4,7 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-11.3"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
+<meta name="zone-build" content="2026-12-11.3"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+   Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
+   Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
+(function(){
+  var Q=[], T=null, KEY="zone:errsent";
+  function day(){ try{ return new Date().toLocaleDateString("en-CA",{timeZone:"America/Chicago"}); }catch(e){ return ""; } }
+  function build(){ var m=document.querySelector('meta[name="zone-build"]'); return m?m.content:""; }
+  function who(){ try{ return (window.ZN_WHO||(typeof PERSON!=="undefined"&&PERSON.person)||(window.claude&&typeof window.claude.use==="function"?"claire":"")); }catch(e){ return ""; } }
+  function surface(){ if(window.claude&&typeof window.claude.use==="function") return "desktop-app";
+    var sa=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone; return sa?"phone-app":"browser"; }
+  function tab(){ try{ return (location.hash||"").slice(0,20)||(typeof ZN_TAB!=="undefined"?String(ZN_TAB):""); }catch(e){ return ""; } }
+  function seen(fp){ try{ var o=JSON.parse(localStorage.getItem(KEY)||"{}"), d=day(); if(o.d!==d) o={d:d,f:[]};
+    if(o.f.indexOf(fp)>=0||o.f.length>=20) return true; o.f.push(fp); localStorage.setItem(KEY,JSON.stringify(o)); return false; }catch(e){ return false; } }
+  function add(msg,src){ msg=String(msg||"").slice(0,600); if(!msg) return; src=String(src||"").replace(/^.*\//,"").slice(0,200);
+    var fp=msg.replace(/\d+/g,"#").slice(0,120)+"|"+src.replace(/:\d+:\d+$/,""); if(seen(fp)) return;
+    Q.push({msg:msg,src:src,who:who(),surface:surface(),build:build(),tab:tab()}); if(!T) T=setTimeout(flush,4000); }
+  async function flush(){ T=null; var batch=Q.splice(0,Q.length); if(!batch.length) return;
+    try{
+      if(window.claude&&typeof window.claude.use==="function"){
+        var ns=await window.claude.use("mcp"); if(!ns) return;
+        for(var i=0;i<batch.length;i++){ var j=JSON.stringify(batch[i]).split("$zerr$").join("");
+          await ns.callTool("Supabase","execute_sql",{project_id:"mzofmpbkmwnpabtwhytk",query:"select public.zone_error_log($zerr$"+j+"$zerr$::jsonb) as r"}); }
+      } else if(typeof APP!=="undefined"&&APP.sb&&APP.sb.rpc){
+        var s=await APP.sb.auth.getSession(); if(!s||!s.data||!s.data.session) return;
+        for(var k=0;k<batch.length;k++) await APP.sb.rpc("zone_error_log",{e:batch[k]});
+      }
+    }catch(e){}
+  }
+  window.addEventListener("error",function(ev){ try{ if(!ev||!ev.message) return; add(ev.message,(ev.filename||"")+":"+(ev.lineno||0)+":"+(ev.colno||0)); }catch(e){} });
+  window.addEventListener("unhandledrejection",function(ev){ try{ var r=ev&&ev.reason; var m=r&&(r.message||(typeof r==="string"?r:(r.code?"code "+r.code:"")));
+    var st=r&&r.stack?String(r.stack).split("\n")[1]||"":""; add("Unhandled: "+(m||"rejection"),st.trim()); }catch(e){} });
+  window.__zErrFlush=flush;
+})();
+</script><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Kalam:wght@700&display=swap" rel="stylesheet">
