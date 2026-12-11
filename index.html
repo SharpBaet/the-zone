@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-11.1"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
+<meta name="zone-build" content="2026-12-11.2"><script>window.ZONE_FROM_LINK=/type=(magiclink|recovery)/.test(location.hash||"");/* Nov 12: focus outlines are for the keyboard. A focus the app sets itself (closing a sheet hands focus back to the button that opened it) only shows its outline after Tab or an arrow key. */(function(){ var h=document.documentElement; window.addEventListener("keydown",function(e){ if(e.key==="Tab"||/^Arrow/.test(e.key)) h.classList.add("kbd"); },true); window.addEventListener("pointerdown",function(){ h.classList.remove("kbd"); },true); })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Kalam:wght@700&display=swap" rel="stylesheet">
@@ -4285,6 +4285,12 @@ body.zn #znD2 .zbs-cra{font:500 13px/1.35 'Plus Jakarta Sans',sans-serif;opacity
 body.zn #znD2 .zbs-old{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--znd-line);background:transparent;color:inherit;padding:8px 18px;font:600 13px 'Plus Jakarta Sans',sans-serif;opacity:.75;cursor:pointer}
 body.zn #znD2 .zbs-old:hover{opacity:1}
 body.zn #znD2 .zbs-lane.zbs-old-l{flex-basis:100%}
+
+/* Dec 11 Stacks build: links to Stacks on Claire's shelf and Year in books */
+.zn-sxlink{all:unset;cursor:pointer;font-weight:700;color:#5b3f86}
+body.zn-night .zn-sxlink{color:#d9c7ff}
+.zn-sxlink:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:3px}
+.zn-sxnote{margin:6px 2px 0;font-size:12.5px;opacity:.75}
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
@@ -5014,13 +5020,14 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   }
   // the shelf card on Me: jackets on a ledge, pace, nights, a kept line
   function znShelfCard(){ const mine=BOOKS.filter(bkMine); const reading=mine.filter(bkGoing).sort((x,y)=>((y.who===bkMe())-(x.who===bkMe()))||(y.st||"").localeCompare(x.st||"")); const next=mine.filter(b=>b.s==="Next"); const year=TODAY().slice(0,4); const fin=mine.filter(b=>{ const f=bkFin(b,bkMe()); return !!f&&String(f.d||"").startsWith(year); }).length;
-    const c=znCard("zn-shelfcard","","Your shelf"); c.innerHTML=znH("Your shelf",[reading.length?`${reading.length} going`:"",fin?`${fin} this year`:""].filter(Boolean).join(" · ")); // Nov 14: no nightly logging; a book is started and finished, nothing in between
+    const c=znCard("zn-shelfcard","","Your shelf"); c.innerHTML=znH("Your shelf",[reading.length?`${reading.length} going`:"",fin?`${fin} this year`:""].filter(Boolean).join(" · ")); const SX=BK_SX_ON()&&!!BK_SX; bkSxTag(c); // Nov 14: no nightly logging; a book is started and finished, nothing in between
     const b=reading.find(x=>x.i&&x.i===BK_FOCUS)||reading[0];
-    const ledge=el("div","zn-ledge"); reading.slice(0,2).forEach((bk2,i)=>{ const j=bkCoverEl(bk2,bk2===b?"lg":"md"); j.classList.add("zn-jacket"); if(bk2!==b) j.addEventListener("click",()=>{ BK_FOCUS=bk2.i; try{ c.replaceWith(znShelfCard()); }catch(e){} }); ledge.append(j); }); if(next[0]){ const j=bkCoverEl(next[0],"sm"); j.classList.add("zn-jacket","zn-jnext"); ledge.append(j); } const addj=el("button","zn-jadd","+"); addj.type="button"; addj.setAttribute("aria-label","Start a book"); addj.disabled=!mcp; addj.addEventListener("click",()=>bkAddSheet(addj)); ledge.append(addj); ledge.append(el("i","zn-wood")); c.append(ledge);
+    const ledge=el("div","zn-ledge"); reading.slice(0,2).forEach((bk2,i)=>{ const j=bkCoverEl(bk2,bk2===b?"lg":"md"); j.classList.add("zn-jacket"); if(bk2!==b) j.addEventListener("click",()=>{ BK_FOCUS=bk2.i; try{ c.replaceWith(znShelfCard()); }catch(e){} }); ledge.append(j); }); if(next[0]){ const j=bkCoverEl(next[0],"sm"); j.classList.add("zn-jacket","zn-jnext"); ledge.append(j); } const addj=el("button","zn-jadd","+"); addj.type="button"; addj.setAttribute("aria-label","Start a book"); addj.disabled=!mcp&&!SX; addj.addEventListener("click",()=>SX?bkSxOpen(BK_SX.app_url):bkAddSheet(addj)); if(SX) addj.setAttribute("aria-label","Start a book in Stacks"); ledge.append(addj); ledge.append(el("i","zn-wood")); c.append(ledge);
     if(b){ const info=el("div","zn-shinfo"); info.innerHTML=`<div class="zn-shtitle">${znEsc(b.t)}</div><div class="zn-gsub">${znEsc([b.a,b.fmt,b.who==="Both"?"together":""].filter(Boolean).join(" · "))}</div>`; c.append(info);
       try{ c.append(bkCompEl(b)); }catch(e){ console.error("companion",e); } /* Nov 14 (step 3) */
       const q=(b.nt||[]).map(l=>l.split("|")).filter(x=>x[3]==="quote"&&x[1]===bkMe()).pop(); if(q){ const qq=el("p","zn-shquote",`“${q.slice(4).join("|")}”`); c.append(qq); }
-      const act=el("div","zn-hows zn-shacts"); const ak=el("button","zn-pill zn-ink","Ask about it"); ak.type="button"; ak.disabled=typeof APP==="undefined"||!APP.sb; ak.addEventListener("click",()=>bkAskSheet(b,ak)); const sv=el("button","zn-pill zn-line","Save a line"); sv.type="button"; sv.disabled=!mcp; sv.addEventListener("click",()=>bkLineSheet(b,sv)); const fn=el("button","zn-pill zn-line","Finished"); fn.type="button"; fn.disabled=!mcp; fn.addEventListener("click",()=>bkFinishSheet(b,fn)); act.append(ak,sv,fn); c.append(act); }
+      const act=el("div","zn-hows zn-shacts"); const ak=el("button","zn-pill zn-ink","Ask about it"); ak.type="button"; ak.disabled=typeof APP==="undefined"||!APP.sb; ak.addEventListener("click",()=>bkAskSheet(b,ak)); const sv=el("button","zn-pill zn-line","Save a line"); sv.type="button"; sv.disabled=!mcp; sv.addEventListener("click",()=>bkLineSheet(b,sv)); const fn=el("button","zn-pill zn-line","Finished"); fn.type="button"; fn.disabled=!mcp; fn.addEventListener("click",()=>bkFinishSheet(b,fn)); if(SX){ const u=b.sx||BK_SX.app_url; const lp=el("button","zn-pill zn-line","Log pages ↗"); lp.type="button"; lp.addEventListener("click",()=>bkSxOpen(u)); const f2=el("button","zn-pill zn-line","Finished ↗"); f2.type="button"; f2.addEventListener("click",()=>bkSxOpen(u)); act.append(ak,lp,f2); c.append(act); c.append(el("p","zn-sxnote","↗ opens this book in Stacks, where your reading is kept.")); }
+      else { act.append(ak,sv,fn); c.append(act); } }
     else { const e=el("p","zn-empty","Nothing on the go. Tap + to start a book."); c.append(e); }
     const other=bkOther(); const theirs=BOOKS.find(x=>x.s==="Reading"&&x.who===other); const both=BOOKS.find(x=>x.s==="Reading"&&x.who==="Both"); if(theirs||both){ const us=el("div","zn-shus"); us.innerHTML=`${theirs?`${znEsc(other)} is reading <i>${znEsc(theirs.t)}</i>`:""}${theirs&&both?" · ":""}${both?`together: <i>${znEsc(both.t)}</i>`:""}`; us.addEventListener("click",()=>show("us")); c.append(us); }
     return c; }
@@ -5708,6 +5715,42 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const props={Title:b.t,Who:other,Status:"Next",Notes:`${T}|${me}||pass|${v}`}; if(b.a) props.Author=b.a; if(b.cv) props.Cover=b.cv; if(b.ol) props.OLID=b.ol;
     const r=await mcp.callTool(SERVER,"notion-create-pages",{parent:{database_id:"36d3ae2751bb463cada25796aa5416fd"},pages:[{properties:props}]}); const id=bkNewId(r);
     const nb={i:id,t:b.t,a:b.a||"",who:other,s:"Next",nt:[props.Notes],...(b.cv?{cv:b.cv}:{})}; BOOKS.unshift(nb); bkPatchSave(id,nb); return true; }
+  /* Dec 11 (Stacks is the master for Claire's books; Claire picked A, "Same shelf, opens Stacks"): in Claire's Zone her shelf, Up next
+     and Year in books come from Stacks (stacks-by-claire.netlify.app) through zone-books ?part=stacks (phone and browser: her session;
+     installed app: execute_sql calls zone-books from the database, so the key never leaves it). Log pages, Finished and + open Stacks.
+     Victoria's books and the shared layer of together books stay in Zone Books; when Stacks says Claire finished a together book, her
+     verdict line is written to that Zone Books row once, so Victoria's Zone sees it. Last feed kept in localStorage zone:stacks. */
+  let BK_SX=null, BK_SX_AT=0, BK_SX_RUN=false; const BK_SX_SHARED=new Set(); const BK_SX_APP="https://stacks-by-claire.netlify.app";
+  const BK_SX_ON=()=>typeof PERSON!=="undefined"&&!!PERSON&&PERSON.person==="claire";
+  try{ const c0=JSON.parse(localStorage.getItem("zone:stacks")||"null"); if(c0&&c0.feed&&Date.now()-c0.at<3*86400000){ BK_SX=c0.feed; } }catch(e){}
+  const bkSxNorm=x=>String(x||"").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g,"").replace(/[’']/g,"").replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim().replace(/^(the|a|an) /,"");
+  const bkSxSame=(a,b)=>{ const x=bkSxNorm(a), y=bkSxNorm(b); if(!x||!y) return false; return x===y||x.startsWith(y+" ")||y.startsWith(x+" "); };
+  const bkSxOne=x=>String(x||"").replace(/\|/g,"/").replace(/\s+/g," ").trim();
+  function bkSxApply(list){ const F=BK_SX; if(!F||!BK_SX_ON()||!Array.isArray(list)) return list; const me=bkMe(); const Y=String(F.year||TODAY().slice(0,4));
+    const mineNow=b=>b.who===me&&(b.s==="Reading"||b.s==="Next"||b.s==="Someday"||(b.s==="Finished"&&(!b.fn||String(b.fn).startsWith(Y))));
+    const out=list.filter(b=>!mineNow(b)); const used=new Set();
+    const put=(e,s)=>{ const k=e&&e.book; if(!k||!k.title) return;
+      const both=out.find(b=>b.who==="Both"&&b.s!=="Dropped"&&!used.has(b)&&bkSxSame(b.t,k.title));
+      if(both){ used.add(both); both.sx=k.link||BK_SX_APP; if(!both.cv&&k.cover_url) both.cv=k.cover_url; if(e.percent!=null) both.p=e.percent;
+        if(s==="Finished"&&e.finished_on&&!bkLine(both.vd,me)){ both.vd=[...(both.vd||[]),`${e.finished_on}|${me}|${bkSxOne(e.take)}`]; bkSxShare(both); } return; }
+      const old=list.find(b=>b.who===me&&bkSxSame(b.t,k.title));
+      const nb={i:old&&old.i?old.i:"sx-"+k.id,t:k.title,a:(k.authors||[]).join(", "),who:me,s,st:e.started_on||"",sx:k.link||BK_SX_APP,cv:k.cover_url||(old&&old.cv)||""};
+      if(old){ ["ol","nt","ll","fmt","n"].forEach(f=>{ if(old[f]!=null) nb[f]=old[f]; }); }
+      if(s==="Finished"){ nb.fn=e.finished_on||""; nb.vd=[`${nb.fn}|${me}|${bkSxOne(e.take)}`]; }
+      if(e.percent!=null) nb.p=e.percent; out.push(nb); };
+    (F.reading||[]).forEach(e=>put(e,"Reading")); (F.up_next||[]).forEach(e=>put(e,"Next")); (F.finished_this_year||[]).forEach(e=>put(e,"Finished"));
+    return out; }
+  function bkSxShare(b){ if(!mcp||!b.i||String(b.i).startsWith("sx-")||BK_SX_SHARED.has(b.i)) return; BK_SX_SHARED.add(b.i); bkUpdate(b,{Verdict:(b.vd||[]).slice(-4).join("\n")},{vd:b.vd}).catch(e=>console.warn("stacks share",e)); }
+  async function bkSxLoad(force){ if(!BK_SX_ON()||BK_SX_RUN) return; if(!force&&BK_SX_AT&&Date.now()-BK_SX_AT<120000) return; BK_SX_RUN=true;
+    try{ let feed=null;
+      if(typeof APP!=="undefined"&&APP.sb){ try{ const ss=await APP.sb.auth.getSession(); const tk=ss&&ss.data&&ss.data.session&&ss.data.session.access_token;
+        if(tk){ const r=await fetch(APP.url+"/functions/v1/zone-books?part=stacks",{method:"POST",headers:{"Content-Type":"application/json",Authorization:`Bearer ${tk}`},body:"{}"}); const j=await r.json(); if(j&&j.ok) feed=j.feed; } }catch(e){ console.warn("stacks fetch",e); } }
+      if(!feed&&mcp){ const q=`select (extensions.http(('POST','https://mzofmpbkmwnpabtwhytk.supabase.co/functions/v1/zone-books?part=stacks',array[extensions.http_header('x-zone-key',(select value from zone_config where key='zone_job_key'))],'application/json','{"person":"claire"}')::extensions.http_request)).content::json->'feed' as zs`;
+        const r=await mcp.callTool("Supabase","execute_sql",{project_id:"mzofmpbkmwnpabtwhytk",query:q}); feed=zskRows(r); }
+      if(feed&&Array.isArray(feed.reading)){ BK_SX=feed; BK_SX_AT=Date.now(); try{ localStorage.setItem("zone:stacks",JSON.stringify({at:BK_SX_AT,feed})); }catch(e){} BOOKS=bkSxApply(BOOKS); bkRefresh(); }
+    }catch(e){ console.warn("stacks",e); } finally{ BK_SX_RUN=false; } }
+  function bkSxOpen(u){ const a=document.createElement("a"); a.href=u||(BK_SX&&BK_SX.app_url)||BK_SX_APP; a.target="_blank"; a.rel="noopener"; document.body.append(a); a.click(); a.remove(); }
+  function bkSxTag(card){ if(!BK_SX_ON()||!BK_SX) return; const hr=card.querySelector(":scope > .zn-h .zn-hr"); if(!hr||hr.querySelector(".zn-sxlink")) return; const l=el("button","zn-sxlink","Stacks ›"); l.type="button"; l.addEventListener("click",ev=>{ ev.stopPropagation(); bkSxOpen(BK_SX.app_url); }); hr.append(document.createTextNode(hr.textContent.trim()?" · ":""),l); }
   const bkRefresh=()=>{ try{ znRender(); }catch(e){} try{ if(typeof znMe==="function") znMe(); }catch(e){} try{ znOurShelf(); }catch(e){} };
   async function bkUpdate(b,props,local){ if(!mcp) throw {code:"not_granted"}; await mcp.callTool(SERVER,"notion-update-page",{page_id:b.i,command:"update_properties",properties:props,allow_async:false}); Object.assign(b,local||{}); bkPatchSave(b.i,local); }
   /* Dec 9 fix (Claire: covers don't load in the installed app): the claude.ai app frame blocks pictures and fetches from other sites.
@@ -5814,7 +5857,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       else { const f=seg==="me"?fm:fo; if(f) out.push({b,d:f.d||b.fn||"",parts:[{n:seg==="me"?me:other,...f}]}); } });
     return out.sort((x,y)=>String(y.d).localeCompare(String(x.d))); }
   function znWallCard(){ const other=bkOther(); const c=znCard("zn-wall","","Year in books"); const Y=TODAY().slice(0,4); const yr=x=>String(x.d||"").slice(0,4)||Y; const cnt=n=>`${n} book${n===1?"":"s"}`;
-    const draw=focus=>{ const seg=BK_WALL.who; const mineN=bkWallList("me").filter(x=>yr(x)===Y).length; c.innerHTML=znH("Year in books",`${Y} · ${mineN?cnt(mineN):"nothing finished yet"}`);
+    const draw=focus=>{ const seg=BK_WALL.who; const mineN=bkWallList("me").filter(x=>yr(x)===Y).length; c.innerHTML=znH("Year in books",`${Y} · ${mineN?cnt(mineN):"nothing finished yet"}`); bkSxTag(c);
       const sg=el("div","zn-seg"); sg.setAttribute("role","group"); sg.setAttribute("aria-label","Whose wall"); [["me","Mine"],["other",other],["ours","Ours"]].forEach(([k,l])=>{ const bt=el("button",null,l); bt.type="button"; bt.dataset.seg=k; bt.setAttribute("aria-pressed",String(seg===k)); bt.addEventListener("click",()=>{ if(BK_WALL.who===k) return; BK_WALL.who=k; BK_WALL.open=""; draw(`[data-seg="${k}"]`); }); sg.append(bt); }); c.append(sg);
       const list=bkWallList(seg); const years=[...new Set([Y,...list.map(yr)])].sort().reverse();
       years.forEach(y=>{ const items=list.filter(x=>yr(x)===y); const h=el("div","zn-wyh"); h.append(el("b",null,y),el("span",null,items.length?cnt(items.length):"")); c.append(h);
@@ -10957,7 +11000,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     unsub.push(mcp.watchTool(SERVER,"notion-fetch",{id:INDEX_ID},ev=>{
       if(ev.type!=="data"){ handleError(ev.error,{part:"Tasks",retry:ev.retry,storedAt:ev.storedAt}); return; } if(ALERT_PART==="Tasks") showAlert(); const pr=parseProps(ev.result.payload); let idx=null; try{ idx=JSON.parse(clean(pr&&pr.Value)); }catch(e){}
       if(!idx||!Array.isArray(idx.rows)){ if(PERSON.person!=="claire"){ showAlert(`Welcome, ${PERSON.name}`,"Your Zone is being built. Your first morning brief will show up here soon."); } else showAlert("Setting things up","The dashboard index is being built. Refresh in a minute."); return; }
-      INDEX_AT=Date.parse(idx.at)||0; if(idx.duet) ZN_DUET_AT=idx.duet; try{ znDuetPing(); }catch(e){} INDEX_ROWS=idx.rows||[]; BOOKS=Array.isArray(idx.books)?bkOverlay(idx.books,INDEX_AT):BOOKS; INDEX_REC=Array.isArray(idx.rec)?idx.rec:[];  try{ primeSettings(); }catch(e){} LIST=mergeLocal(idx.list.map(x=>listItem({url:"https://www.notion.so/"+x.id,Name:x.n,Kind:x.k,Area:x.a,Status:x.s,Star:x.star?"__YES__":"__NO__","date:Due:start":x.due||null,Created:x.c,"date:Done On:start":x.done||null,"date:Focus:start":x.f||null,Source:x.src,Owner:x.own||"","Alice Status":x.as||"","Alice Notes":Array.isArray(x.an)?x.an.join("\n"):(x.an||""),"date:Alice Updated:start":x.au||null,"Job Type":x.jt||"","Alice Options":Array.isArray(x.ao)?x.ao.join("\n"):"","Claire Reply":Array.isArray(x.cr)?x.cr.join("\n"):"",Outcome:x.out||"",Repeat:x.rp||"","date:Snooze Until:start":x.sz||null,"Waiting On":x.wo||"","date:Waiting Since:start":x.ws||null,Project:x.pj||"",Estimate:x.est||null,Energy:x.en||"","Estimate Source":x.es||"",Private:x.pv?"__YES__":"__NO__",Actual:x.ac||null,Steps:Array.isArray(x.st)?x.st.join("\n"):"","date:Last Done:start":x.ld||null,"date:Scheduled:start":x.sc||null,__hp:x.hp||"",__hpx:x.hpx||0,"date:Handoff Used:start":x.hu||null}))).filter(it=>it.id&&it.name); LIST=LIST.filter(x=>!znIsGone(x.id)); LIST_LOADED=true; try{ if(typeof znAutoSize==="function") setTimeout(znAutoSize,9000); if(typeof znCheckDot==="function"){ setTimeout(znCheckDot,8000); setTimeout(znCheckDot,45000); } }catch(e){}
+      INDEX_AT=Date.parse(idx.at)||0; if(idx.duet) ZN_DUET_AT=idx.duet; try{ znDuetPing(); }catch(e){} INDEX_ROWS=idx.rows||[]; BOOKS=Array.isArray(idx.books)?bkOverlay(idx.books,INDEX_AT):BOOKS; try{ BOOKS=bkSxApply(BOOKS); bkSxLoad(); }catch(e){ console.warn("stacks",e); } INDEX_REC=Array.isArray(idx.rec)?idx.rec:[];  try{ primeSettings(); }catch(e){} LIST=mergeLocal(idx.list.map(x=>listItem({url:"https://www.notion.so/"+x.id,Name:x.n,Kind:x.k,Area:x.a,Status:x.s,Star:x.star?"__YES__":"__NO__","date:Due:start":x.due||null,Created:x.c,"date:Done On:start":x.done||null,"date:Focus:start":x.f||null,Source:x.src,Owner:x.own||"","Alice Status":x.as||"","Alice Notes":Array.isArray(x.an)?x.an.join("\n"):(x.an||""),"date:Alice Updated:start":x.au||null,"Job Type":x.jt||"","Alice Options":Array.isArray(x.ao)?x.ao.join("\n"):"","Claire Reply":Array.isArray(x.cr)?x.cr.join("\n"):"",Outcome:x.out||"",Repeat:x.rp||"","date:Snooze Until:start":x.sz||null,"Waiting On":x.wo||"","date:Waiting Since:start":x.ws||null,Project:x.pj||"",Estimate:x.est||null,Energy:x.en||"","Estimate Source":x.es||"",Private:x.pv?"__YES__":"__NO__",Actual:x.ac||null,Steps:Array.isArray(x.st)?x.st.join("\n"):"","date:Last Done:start":x.ld||null,"date:Scheduled:start":x.sc||null,__hp:x.hp||"",__hpx:x.hpx||0,"date:Handoff Used:start":x.hu||null}))).filter(it=>it.id&&it.name); LIST=LIST.filter(x=>!znIsGone(x.id)); LIST_LOADED=true; try{ if(typeof znAutoSize==="function") setTimeout(znAutoSize,9000); if(typeof znCheckDot==="function"){ setTimeout(znCheckDot,8000); setTimeout(znCheckDot,45000); } }catch(e){}
       watchRows(idx.rows.slice(0,7)); 
     },{cache:{staleTime:60000},refetchInterval:600000}));
     unsub.push(mcp.watchTool(SERVER,"notion-fetch",{id:SET_IDS.SideB},ev=>{ if(ev.type==="data"){ const pr=parseProps(ev.result.payload); if(pr){ SET.SideB={value:clean(pr.Value),check:clean(pr.Check)}; if(ROW) renderSideB(); } } },{cache:{staleTime:300000},refetchInterval:1800000}));
