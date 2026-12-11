@@ -33,7 +33,7 @@ async function one(browser, v) {
   }, {T});
   await p.route('**/*', rt => { const u = rt.request().url(); if (u.startsWith('file:')) return rt.continue(); return rt.abort(); });
   try {
-    await p.goto('file://' + files[v.who]); await p.waitForTimeout(5000);
+    await p.goto('file://' + files[v.who] + (process.env.QUERY || '')); await p.waitForTimeout(5000);
     await p.evaluate(() => window.dispatchEvent(new Event('resize'))); await p.waitForTimeout(1000);
     for (const s of (v.click || '').split('||').filter(Boolean)) {
       try { await p.click(s, {timeout: 3000}); } catch (e) { r.click.push(s + ': ' + e.message.split('\n')[0]); }

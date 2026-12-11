@@ -14,6 +14,13 @@ Every pull request to `main` runs `.github/workflows/zone-checks.yml`:
 Run locally (needs Playwright and Pillow): `tests/run.sh <main index.html> <changed index.html> /tmp/zc`,
 then open `/tmp/zc/report/index.html`.
 
+## Switches (rule 18)
+
+A risky change ships behind `znOn("name")`. While its pull request is open, put the name in `tests/switches.txt`
+(one per line): the checks then also render every view with `?on=name` and compare that with main. The switch list
+itself is the Zone Settings row "Switches" (name | claire | victoria | remove by | note). Remove the name from
+`switches.txt` when the switch is removed.
+
 ## Shipping a build
 
 On Claire's "ship it": claim the gate, merge main into the branch, run
