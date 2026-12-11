@@ -15,5 +15,13 @@ node "$T/render.js" "$BASE" "$W/base" "$W/views.json" "$W/fix" "${CONC:-6}" &
 node "$T/render.js" "$HEAD" "$W/head" "$W/views.json" "$W/fix" "${CONC:-6}" &
 wait
 python3 -I "$T/compare.py" "$W/base" "$W/head" "$W/views.json" "$W/report"; CMP=$?
+# Switches under test (rule 18): names in tests/switches.txt are forced on with ?on= and compared again.
+SW=$(grep -v '^#' "$T/switches.txt" 2>/dev/null | tr -s ' \n' ',' | sed 's/^,//;s/,$//')
+if [ -n "$SW" ]; then
+  QUERY="?on=$SW" node "$T/render.js" "$HEAD" "$W/head-on" "$W/views.json" "$W/fix" "${CONC:-6}"
+  python3 -I "$T/compare.py" "$W/base" "$W/head-on" "$W/views.json" "$W/report/on" > /dev/null; CMP2=$?
+  { printf '\n---\n### With switches on: %s\n\n' "$SW"; sed '1,2d' "$W/report/on/report.md"; } >> "$W/report/report.md"
+  [ $CMP2 = 0 ] || CMP=1
+fi
 if [ $SYN = 1 ]; then printf '\n**Syntax error in a page script (see the log). This fails the check.**\n' >> "$W/report/report.md"; fi
 [ $SYN = 0 ] && [ $CMP = 0 ]

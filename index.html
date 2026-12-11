@@ -11060,7 +11060,15 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   // Oct 29: the settings the day's screens depend on are loaded once at start (they used to load only when the gear was opened, so targets,
   // bottle size, the why lines, the Practices and Routines rows and the Spoilers list were all defaults until then)
   let SET_PRIMED=false; const PRIME_KEYS=["Practices","Routines","Projects","Spoilers","Readings","UsFeed","UsWeek","Ideas","DateHist","UsNotes","History"];
-  function primeSettings(){ if(SET_PRIMED||!mcp) return; SET_PRIMED=true; loadSettings(PRIME_KEYS).then(()=>{ try{ znMe(); }catch(e){} try{ znRender(); }catch(e){} try{ znUs(); }catch(e){} }); }
+  /* Dec 11 process round 2, switches (rule 18): a risky change ships behind znOn("name"). The Zone Settings row "Switches"
+     (one line per switch: name | claire | victoria | remove by | note) says who has it on; ?on=name forces it on for a test copy.
+     Read by its own id so Victoria's Zone (her own set_ids) sees it too; cached in localStorage zone:switches; off when unknown. */
+  let ZN_SW={}; const ZN_SW_ID="433ef44532cf8169b4b6db11d254f8f2";
+  try{ ZN_SW=JSON.parse(localStorage.getItem("zone:switches")||"{}")||{}; }catch(e){ ZN_SW={}; }
+  function znSwParse(v){ const o={}; String(v||"").split("\n").forEach(l=>{ l=l.split(String.fromCharCode(92)).join("").trim(); if(!l||l[0]==="#") return; const p=l.split("|").map(x=>x.trim()); if(p[0]) o[p[0].toLowerCase()]={claire:/^on$/i.test(p[1]||""),victoria:/^on$/i.test(p[2]||""),until:p[3]||"",note:p[4]||""}; }); return o; }
+  async function znSwLoad(){ if(!mcp) return; try{ const r=await mcp.callTool(SERVER,"notion-fetch",{id:ZN_SW_ID}); const pr=parseProps(r&&r.payload); if(pr&&typeof pr.Value==="string"){ ZN_SW=znSwParse(clean(pr.Value)); try{ localStorage.setItem("zone:switches",JSON.stringify(ZN_SW)); }catch(e){} } }catch(e){} }
+  window.znOn=function(n){ n=String(n||"").toLowerCase(); try{ const q=new URLSearchParams(location.search).get("on"); if(q&&q.split(",").map(x=>x.trim().toLowerCase()).indexOf(n)>=0) return true; }catch(e){} const s=ZN_SW[n]; if(!s) return false; let w="claire"; try{ w=window.ZN_WHO||PERSON.person||"claire"; }catch(e){} return !!s[w]; };
+  function primeSettings(){ if(SET_PRIMED||!mcp) return; SET_PRIMED=true; znSwLoad(); loadSettings(PRIME_KEYS).then(()=>{ try{ znMe(); }catch(e){} try{ znRender(); }catch(e){} try{ znUs(); }catch(e){} }); }
 
   // ---------- render all ----------
   // ---------- what the Zone changed on its own today, each with Undo ----------
