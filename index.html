@@ -4278,6 +4278,13 @@ body.zn-night .zn-duetk{color:#C9B6FF}body.zn-night .zn-duetrow.ask{background:r
 /* Dec 9 chats on the Zone build strip (rule 14) */
 body.zn #znD2 .zbs-up{font:500 11px 'Plus Jakarta Sans',sans-serif;opacity:.7;white-space:nowrap}
 body.zn #znD2 .zbs-up:empty{display:none}
+body.zn #znD2 .zbs-kh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 8px} body.zn #znD2 .zbs-kh .zbs-k{margin:0}
+body.zn #znD2 .zbs-apps{display:flex;gap:6px;flex-wrap:wrap}
+body.zn #znD2 .zbs-app{padding:2px 8px;border-radius:8px;font:700 11px/1.4 'Plus Jakarta Sans',sans-serif;white-space:nowrap;flex:none}
+body.zn #znD2 .zbs-app-z{background:#E4DCFB;color:#3B2F7A} body.zn #znD2 .zbs-app-s{background:#F6E3B0;color:#6B4A0A} body.zn #znD2 .zbs-app-b{background:#CFE8D2;color:#1F5130}
+body.zn #znD2 .zbs-apb{min-height:32px;padding:0 12px;border-radius:999px;border:1.5px solid transparent;font:700 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer} body.zn #znD2 .zbs-apb:not(.zbs-app){background:rgba(31,35,64,.08);color:#1F2340}
+body.zn #znD2 .zbs-apb.on{border-color:#1F2340;box-shadow:0 0 0 1.5px #1F2340} body.zn #znD2 .zbs-apb:not(.zbs-app).on{background:#1F2340;color:#FFE27A}
+body.zn #znD2.znd-night .zbs-apb:not(.zbs-app){background:rgba(255,255,255,.12);color:#F3EEFF} body.zn #znD2.znd-night .zbs-apb.on{border-color:#F3EEFF;box-shadow:0 0 0 1.5px #F3EEFF} body.zn #znD2.znd-night .zbs-apb:not(.zbs-app).on{background:#F3EEFF;color:#1F2340}
 body.zn #znD2 .zbs-chats{padding:14px 18px;border-bottom:1px solid var(--znd-line)}
 body.zn #znD2 .zbs-kyou{color:#A63A20;opacity:1}
 body.zn #znD2.znd-night .zbs-kyou{color:#FFB4A1}
@@ -7372,11 +7379,11 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
         else if(!review.length) running.push([t,`Taken ${zbTime(E.taken_at)} by the hourly run.`,""]); } }
     else done.forEach(it=>{ const b=ZB_BODY[it.id]; if(b&&b.run&&it.doneOn>=new Date(Date.now()-864e5).toLocaleDateString("en-CA",{timeZone:TZ})&&!review.some(r=>String(r.created||"").slice(0,10)>=it.doneOn)) running.push([it,`Taken by ${b.run}. It stops by itself when the step is done.`,""]); });
     const busy=yours.length+review.length+queued.length+running.length;
-    const wrap=el("section","zbs"); wrap.setAttribute("aria-label","Zone build");
+    const wrap=el("section","zbs"); wrap.setAttribute("aria-label","Build");
     const folded=zbFolded(mode,busy);
     const hd=el("button","zbs-h"); hd.type="button"; hd.setAttribute("aria-expanded",String(!folded));
     const chatNeed=(ZB_CHATS.rows||[]).filter(r=>r.state==="Needs you"); const mine=(ZB_LOOK!=="C"&&ZB_CHATS.rows?0:yours.length)+review.length+chatNeed.length;
-    hd.append(el("span","zbs-t","Zone build"), el("span","zbs-n"+(mine?"":" zbs-clear"), mine?`${mine} for you`:"Nothing for you"));
+    hd.append(el("span","zbs-t","Build"), el("span","zbs-n"+(mine?"":" zbs-clear"), mine?`${mine} for you`:"Nothing for you"));
     if(chip){ const c=el("span","zbs-chip zbs-chip-"+chip.cls); c.append(el("i","zbs-dot"),document.createTextNode(chip.text)); hd.append(c); }
     const when=mode==="night"?"Last run of the day 8:10pm":`Next run ${zbNext()}`;
     const sub=chip&&chip.cls!=="on"?chip.sub:[when, chip&&chip.sub, !chip&&mine?(mode==="night"?"they'll keep until morning":mode==="wk"?"it'll keep till Monday if you'd rather":""):"", !chip&&mode==="day"?"runs at 10 past, 8am to 2pm and 8pm":""].filter(Boolean).join(" · ");
@@ -7494,10 +7501,10 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   const ZB_CHAT_DS="collection://431ef445-32cf-81a1-8200-000bfa851c93";
   function zbChatLoad(force){ if(!ZB_DESK||!mcp||!zbOn()) return; const now=Date.now(); if(zbChatLoad.busy) return; if(!force&&now-ZB_CHATS.at<55000) return; if(ZB_CHATS.err>=3&&now-ZB_CHATS.at<600000) return;
     zbChatLoad.busy=true; ZB_CHATS.at=now; const sel=v=>({type:"property",property:"State",propertyType:"select",operator:"enum_is",value:{type:"exact",value:v}});
-    const q={data:{mode:"rows",data_source_url:ZB_CHAT_DS,filter:{type:"group",operator:"or",filters:["Needs you","Building","Waiting"].map(sel)},filter_properties:["Chat","Link","State","Ask","Kind","Build","Whose Zone","Updated"],limit:50}};
+    const q={data:{mode:"rows",data_source_url:ZB_CHAT_DS,filter:{type:"group",operator:"or",filters:["Needs you","Building","Waiting"].map(sel)},filter_properties:["Chat","Link","State","Ask","Kind","Build","Whose Zone","Updated","App"],limit:50}};
     mcp.callTool(SERVER,"notion-query-data-sources",q).then(r=>{ const p=r&&r.payload!==undefined?r.payload:r; let d=p&&Array.isArray(p.results)?p:null; if(!d){ const t=zbPayloadText(p); const m=t.match(/\{[\s\S]*\}/); d=m?JSON.parse(m[0]):null; }
         if(!d||!Array.isArray(d.results)) throw new Error("no rows"); ZB_CHATS.err=0; const ord={"Needs you":0,"Building":1,"Waiting":2};
-        const rows=d.results.filter(x=>x&&x.url&&x.State in ord&&(!x["Whose Zone"]||/claire|both/i.test(x["Whose Zone"]))).map(x=>({ id:pageId(x.url), url:x.url, name:clean(x.Chat||"").trim()||"A Zone chat", link:/^https:\/\/claude\.ai\//.test(String(x.Link||""))?String(x.Link):"", state:x.State, ask:clean(x.Ask||"").trim(), kind:String(x.Kind||"").trim(), build:String(x.Build||"").trim(), upd:String(x.Updated||"") }))
+        const rows=d.results.filter(x=>x&&x.url&&x.State in ord&&(!x["Whose Zone"]||/claire|both/i.test(x["Whose Zone"]))).map(x=>({ id:pageId(x.url), url:x.url, name:clean(x.Chat||"").trim()||"A Zone chat", link:/^https:\/\/claude\.ai\//.test(String(x.Link||""))?String(x.Link):"", state:x.State, ask:clean(x.Ask||"").trim(), kind:String(x.Kind||"").trim(), build:String(x.Build||"").trim(), upd:String(x.Updated||""), app:zbAppOf(x.App) }))
           .sort((a,b)=>ord[a.state]-ord[b.state]||(b.upd>a.upd?1:b.upd<a.upd?-1:0));
         const sig=JSON.stringify(rows); const ch=sig!==zbChatLoad.sig; zbChatLoad.sig=sig; ZB_CHATS.rows=rows; return ch; })
       .catch(e=>{ ZB_CHATS.err=(ZB_CHATS.err||0)+1; console.warn("zone chats",e&&(e.code||e.message)); return false; })
@@ -7510,20 +7517,27 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   setInterval(()=>{ try{ if(document.visibilityState==="visible"&&document.querySelector('#znD2 .znd-slot[data-slot="zbuild"]')) zbTick(); }catch(e){} },60000);
   { const back=()=>{ try{ if(document.visibilityState!=="visible"||!document.querySelector('#znD2 .znd-slot[data-slot="zbuild"]')) return; if(Date.now()-(zbTick.back||0)<15000) return; zbTick.back=Date.now(); zbTick(true); }catch(e){} };
     document.addEventListener("visibilitychange",back); window.addEventListener("focus",back); }
+  /* Dec 12 one strip for three apps (look B): each Zone chats row has App (empty = Zone); a tag on every row and filter buttons that remember the choice */
+  const ZB_APPS=["Zone","Stacks","Book Babes"]; function zbAppOf(v){ v=String(v||"").trim(); return ZB_APPS.indexOf(v)>0?v:"Zone"; }
+  const zbAppCls=a=>"zbs-app zbs-app-"+(a==="Stacks"?"s":a==="Book Babes"?"b":"z"); const zbAppTag=rq=>el("span",zbAppCls(rq.app||"Zone"),rq.app||"Zone");
+  function zbAppGet(){ let v=""; try{ v=localStorage.getItem("zone:zbapp")||""; }catch(e){} return ZB_APPS.indexOf(v)>=0?v:""; }
+  function zbAppBar(rows){ const cur=zbAppGet(); const bar=el("div","zbs-apps"); bar.setAttribute("role","group"); bar.setAttribute("aria-label","Show chats for");
+    [""].concat(ZB_APPS).forEach(a=>{ const n=a?rows.filter(r=>r.app===a).length:rows.length; const b=el("button","zbs-apb"+(a?" "+zbAppCls(a):"")+(cur===a?" on":""),`${a||"All"} ${n}`); b.type="button"; b.setAttribute("aria-pressed",String(cur===a));
+      b.addEventListener("click",()=>{ try{ localStorage.setItem("zone:zbapp",a); }catch(e){} zbRefresh(); }); bar.append(b); }); return bar; }
   const zbChatAge=iso=>{ const m=zbMins(iso); if(m==null) return ""; return m<2?"just now":m<60?`${m} min ago`:m<24*60?`since ${zbTime(iso)}`:`since ${zbDay(new Date(iso).toLocaleDateString("en-CA",{timeZone:TZ}))}`; };
   const zbKindCls=k=>({Pick:"pick",Ship:"run",Check:"check",Question:"chat"})[k]||"chat";
   function zbChatOpen(rq,label,cls){ const a=el("a",cls||"zbs-go",label||"Open the chat"); a.href=rq.link||rq.url; a.target="_top"; /* Dec 10: inside the Claude app only a same-window link opens the chat (Claire tested; _blank did nothing) */ a.title=rq.link?"Opens the chat in Claude":"This chat has no link yet; opens its row in Notion"; return a; }
   /* look A: a lane of cards for chats waiting on you, a line for chats building; older Zone List tasks fold into one line */
-  function zbChatCard(rq){ const c=el("div","zbs-c zbs-cc"); const m=el("div","zbs-cm"); m.append(el("span","zbs-b zbs-b-"+zbKindCls(rq.kind),rq.kind||"Ask")); const ag=zbChatAge(rq.upd); if(ag) m.append(el("span","zbs-age",ag)); c.append(m);
+  function zbChatCard(rq){ const c=el("div","zbs-c zbs-cc"); const m=el("div","zbs-cm"); m.append(zbAppTag(rq), el("span","zbs-b zbs-b-"+zbKindCls(rq.kind),rq.kind||"Ask")); const ag=zbChatAge(rq.upd); if(ag) m.append(el("span","zbs-age",ag)); c.append(m);
     c.append(el("p","zbs-ct",rq.ask||"Waiting on you in the chat"), el("p","zbs-cx",rq.name+(rq.build?` · build ${rq.build}`:"")));
     const a=el("div","zbs-ca"); a.append(zbChatOpen(rq)); c.append(a); return c; }
   function zbChatBusyLine(list){ const row=el("div","zbs-cb"); row.append(el("p","zbs-k","Building now"));
     if(!list.length){ row.append(el("p","zbs-e","No chat is building right now. The next one to ship claims the build first.")); return row; }
-    list.forEach(rq=>{ const ln=el("div","zbs-cbl"); ln.append(el("span","zbs-b "+(rq.state==="Building"?"zbs-b-live":"zbs-b-stop"),rq.state==="Building"?"Building":"Waiting"), el("span","zbs-cbn",rq.name+(rq.ask?` · ${rq.ask}`:rq.build?` · build ${rq.build}`:"")), zbChatOpen(rq,"Open","zbs-ghost")); row.append(ln); });
+    list.forEach(rq=>{ const ln=el("div","zbs-cbl"); ln.append(el("span","zbs-b "+(rq.state==="Building"?"zbs-b-live":"zbs-b-stop"),rq.state==="Building"?"Building":"Waiting"), zbAppTag(rq), el("span","zbs-cbn",rq.name+(rq.ask?` · ${rq.ask}`:rq.build?` · build ${rq.build}`:"")), zbChatOpen(rq,"Open","zbs-ghost")); row.append(ln); });
     return row; }
-  function zbChatBlockA(){ const rows=ZB_CHATS.rows; if(!rows) return null; const need=rows.filter(r=>r.state==="Needs you"), busy=rows.filter(r=>r.state!=="Needs you");
-    const box=el("div","zbs-chats zbs-chats-a"); const l=el("div","zbs-cl"); l.append(el("p","zbs-k zbs-kyou",`Chats waiting on you · ${need.length}`));
-    if(!need.length) l.append(el("p","zbs-e","No chat is waiting on you."));
+  function zbChatBlockA(){ const all=ZB_CHATS.rows; if(!all) return null; const app=zbAppGet(); const rows=app?all.filter(r=>r.app===app):all; const need=rows.filter(r=>r.state==="Needs you"), busy=rows.filter(r=>r.state!=="Needs you");
+    const box=el("div","zbs-chats zbs-chats-a"); const l=el("div","zbs-cl"); const kh=el("div","zbs-kh"); kh.append(el("p","zbs-k zbs-kyou",`Chats waiting on you · ${need.length}`), zbAppBar(all)); l.append(kh);
+    if(!need.length) l.append(el("p","zbs-e",app?`No ${app} chat is waiting on you.`:"No chat is waiting on you."));
     else { const g=el("div","zbs-cgrid"); need.forEach(rq=>g.append(zbChatCard(rq))); l.append(g); }
     box.append(l, zbChatBusyLine(busy)); return box; }
   /* look B: one list, a row per chat */
