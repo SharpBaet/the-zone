@@ -4370,6 +4370,94 @@ body.zn-night .zn-sxlink{color:#d9c7ff}
 .bd3-cadd{display:flex;gap:6px;flex-wrap:wrap} .bd3-cadd input{flex:1 1 160px;min-width:0;border:1.5px solid rgba(31,35,64,.2);border-radius:999px;padding:9px 12px;font:500 14px 'Plus Jakarta Sans',sans-serif;background:#fff}
 .bd3-cadd select{border:1.5px solid rgba(31,35,64,.2);border-radius:999px;padding:9px 10px;font:500 14px 'Plus Jakarta Sans',sans-serif;background:#fff;color:#1F2340}
 
+/* Dec 12 desktop polish DT1-DT4 (Claire picked B, which includes these; both Zones, day, night and weekend): the top card wears one frame,
+   each thing is said once, every card uses one recipe (2px ink, 4px offset, 8px corners) without the jumping 01-07 numbers, and short open
+   gaps use the same quiet hatch as the long fold. The 4x #znD2 beats the stacked older layers until DR4 folds them. */
+html body.zn #znD2#znD2#znD2#znD2 .zsky-band > .znd-now{border:0 !important;box-shadow:none !important;border-radius:6px !important;outline:0 !important}
+html body.zn #znD2#znD2#znD2#znD2 .znd-bandcard{padding:16px 20px !important}
+html body.zn #znD2#znD2#znD2#znD2 .znd-wxr{flex-wrap:nowrap !important;white-space:nowrap;border:0 !important;box-shadow:none !important;background:transparent !important;padding:4px 0 !important;display:flex !important;align-items:center;gap:2px 10px;height:auto !important;min-height:0 !important}
+html body.zn #znD2#znD2#znD2#znD2 .znd-wxr em{border:0 !important;background:transparent !important;padding:0 !important;font:600 13px 'Plus Jakarta Sans',sans-serif !important;color:#4a4560 !important;font-style:normal !important;text-transform:none !important;box-shadow:none !important}
+html body.zn #znD2#znD2#znD2#znD2 .znd-wxr b{font:400 24px Fraunces,serif !important}
+html body.zn #znD2#znD2#znD2#znD2 .znd-wxr em::before{content:"·";margin-right:8px;color:#a59fb8}
+@media (max-width:1359px){ html body.zn #znD2#znD2#znD2#znD2 .znd-wxr{flex-wrap:wrap !important;white-space:normal} }
+html body.zn.zn-night #znD2#znD2#znD2#znD2 .znd-wxr em{color:#d9d0f0 !important}
+html body.zn #znD2#znD2#znD2#znD2 .zsky-acts{display:flex !important;flex-wrap:nowrap !important;gap:10px !important;align-items:center;margin-top:12px !important}
+html body.zn #znD2#znD2#znD2#znD2 .zsky-acts button{text-transform:none !important;letter-spacing:0 !important;font:700 13px 'Plus Jakarta Sans',sans-serif !important;height:34px !important;white-space:nowrap}
+html body.zn #znD2#znD2#znD2#znD2 .zsky-acts .zsky-gh + .zsky-gh{border:0 !important;background:transparent !important;box-shadow:none !important;text-decoration:underline;text-underline-offset:3px;padding:0 4px !important;color:#4a4560 !important}
+html body.zn #znD2#znD2#znD2#znD2 .zcu-tally,html body.zn #znD2#znD2#znD2#znD2 .zcu-r.open{display:none !important}
+html body.zn #znD2#znD2#znD2#znD2 .znd-tomwx{display:none !important}
+html body.zn #znD2#znD2#znD2#znD2 :is(.znd-card,.zn-card,.znd-bandcard,.zbs){border-width:2px !important;box-shadow:4px 4px 0 #1f2340 !important;border-radius:8px !important}
+html body.zn.zn-night #znD2#znD2#znD2#znD2 :is(.znd-card,.zn-card,.znd-bandcard,.zbs){box-shadow:4px 4px 0 #05060f !important}
+html body.zn #znD2#znD2#znD2#znD2 .znd-ht::before,html body.zn #znD2#znD2#znD2#znD2 .zn-ht::before,html body.zn #znD2#znD2#znD2#znD2 .zn-k::before{content:none !important;display:none !important}
+html body.zn #znD2#znD2#znD2#znD2 :is(.znd-card,.zn-card) > :is(.znd-h,.zn-h) > :is(.znd-ht,.zn-ht)::before{content:none !important;display:none !important}
+html body.zn #znD2#znD2#znD2#znD2 .zn-card.zn-headlines > .zn-k::before{content:none !important}
+html body.zn #znD2#znD2#znD2#znD2 :is(.znd-ht,.zn-ht){border-width:2px !important}
+html body.zn #znD2#znD2#znD2#znD2 .zn-card.zn-readnow::before{content:"Reading now" !important;border-width:2px !important}
+html body.zn #znD2#znD2#znD2#znD2 .zn-card.zn-ptom::before{content:"Tomorrow" !important;border-width:2px !important}
+html body.zn #znD2#znD2#znD2#znD2 .zn-needs > .zn-h{background:transparent !important}
+html body.zn #znD2#znD2#znD2#znD2 .zsky{border-width:2px !important;box-shadow:4px 4px 0 #1f2340 !important;border-radius:8px !important}
+html body.zn.zn-night #znD2#znD2#znD2#znD2 .zsky{box-shadow:4px 4px 0 #05060f !important}
+html body.zn #znD2#znD2#znD2#znD2 .zsky-open:not(.zsky-fold){border-style:solid !important;border-width:1px !important;border-color:rgba(31,35,64,.25) !important;background:repeating-linear-gradient(135deg,rgba(120,150,210,.10) 0 6px,transparent 6px 12px) !important}
+html body.zn #znD2#znD2#znD2#znD2 .znd-planline{box-shadow:4px 4px 0 #1f2340 !important}
+/* Dec 12 desktop polish, switch deskcalm (rule 18; Claire picked B with P3 pop shadows): DT5 build strip folds to a top-bar pill when nothing
+   needs Claire, DT6/DT8 smaller dial with four labels, DT7 cards pair up and end evenly, colour pops (each card's offset shadow and label in its
+   colour), tracking tiles get their pastel fills back, and the add box becomes "Add or ask" with two equal buttons. Body class zn-calm. */
+html body.zn.zn-calm #znD2#znD2#znD2#znD2.zdc-clear .znd-zbrow{display:none !important}
+html body.zn.zn-calm #znD2 .zdc-pill{position:fixed;top:20px;right:118px;z-index:60;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border:2px solid #1f2340;border-radius:8px;background:#fbf6ec;box-shadow:3px 3px 0 #1f2340;font:700 13px 'Plus Jakarta Sans',sans-serif;color:#1f2340;cursor:pointer}
+html body.zn.zn-calm #znD2 .zdc-pill i{width:8px;height:8px;border-radius:50%;background:#3fae74;display:inline-block}
+html body.zn.zn-calm #znD2 .zdc-pill:focus-visible{outline:3px solid #F2B84B;outline-offset:2px}
+html body.zn.zn-calm.zn-night #znD2 .zdc-pill{background:#32294f;color:#f3ead8;border-color:#05060f;box-shadow:3px 3px 0 #05060f}
+html body.zn.zn-calm #znD2:not(.zdc-clear) .zdc-pill{display:none}
+@media (min-width:1200px){
+ html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zsky-band{grid-template-columns:240px minmax(0,1fr) !important}
+ html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zsky-band > .znd-dial{width:240px !important;height:240px !important}
+ html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zsky-band > .znd-dial svg{width:240px !important;height:240px !important}
+ html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-dial .znd-dc b{font-size:40px !important;white-space:nowrap}
+ html body.zn.zn-calm #znD2#znD2#znD2#znD2.znd-night .zsky-band{grid-template-columns:200px minmax(0,1fr) !important}
+ html body.zn.zn-calm #znD2#znD2#znD2#znD2.znd-night .zsky-band > .znd-dial,html body.zn.zn-calm #znD2#znD2#znD2#znD2.znd-night .zsky-band > .znd-dial svg{width:200px !important;height:200px !important}
+ html body.zn.zn-calm #znD2#znD2#znD2#znD2.znd-night .zsky-band > .znd-dial .znd-dc img{width:60px !important;height:auto !important}
+}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-dial svg text.zdc-num,html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-dial svg text:nth-of-type(n+5){display:none}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2.znd-lanes .znd-col[data-col="c1"] > .znd-slot[data-tall]{grid-row:auto !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2.znd-lanes .znd-col[data-col="c1"] > .znd-slot.zdc-full{grid-column:1 / -1 !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2.znd-lanes .znd-col[data-col="c1"] > .znd-slot.zdc-half{grid-column:auto !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2.znd-lanes .znd-col[data-col="c1"] > .znd-slot.zdc-gone{display:none !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-planline.zdc-foot{border:0 !important;box-shadow:none !important;border-top:1px dashed rgba(31,35,64,.25) !important;border-radius:0 !important;background:transparent !important;margin:0 16px !important;width:calc(100% - 32px) !important;padding:10px 0 2px !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zdc-full .znd-shelf .znd-b{display:flex;align-items:center;justify-content:space-between;gap:16px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-slot[data-slot="boundary"] .zn-boundary{border:2px solid #1f2340 !important;border-radius:8px !important;box-shadow:4px 4px 0 #1f2340 !important;background:rgba(251,246,236,.97) !important}
+/* the add / ask box */
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zdc-full .zn-tadd{position:relative;display:flex !important;flex-wrap:wrap !important;align-items:center;gap:8px 12px;padding:22px 18px 12px !important;overflow:visible !important;margin-top:10px;min-height:0 !important;height:auto !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zdc-full .zn-tadd > *{margin:0 !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zdc-full .zn-tadd textarea{flex:1 1 300px;width:auto !important;height:46px !important;padding:11px 14px !important;line-height:20px !important;overflow:hidden;resize:none;font-size:16px !important;border:2px solid #1f2340 !important;border-radius:8px !important;background:#fff !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zdc-full .zn-tadd .zn-cread{flex:1 1 100%;order:8}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zdc-full .zn-tadd .zn-clinks{display:none !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zn-tadd .zn-cbar{flex:none;position:static !important;display:flex !important;gap:10px;margin:0 !important;order:2}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zn-tadd .zn-cbar .zn-pill{height:46px !important;padding:0 18px !important;font:800 14px 'Plus Jakarta Sans',sans-serif !important;border:2px solid #1f2340 !important;border-radius:8px !important;background:#F2B84B !important;color:#1f2340 !important;box-shadow:3px 3px 0 #1f2340 !important;white-space:nowrap}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zn-tadd .zn-cbar .zn-pill:disabled{opacity:.55}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zn-tadd .zn-cbar .zn-asklink.zdc-ask{width:auto !important;height:46px;padding:0 18px !important;margin:0 !important;font:800 14px 'Plus Jakarta Sans',sans-serif !important;border:2px solid #1f2340 !important;border-radius:8px;background:#3D2B56 !important;color:#fff !important;box-shadow:3px 3px 0 #1f2340;white-space:nowrap;cursor:pointer;text-align:center}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zdc-ask span{color:#FFC9A8}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zdc-hint{flex:1 1 100%;order:9;margin:0;font:500 13px 'Plus Jakarta Sans',sans-serif;color:#5b5672}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zdc-hint i{font-style:normal;font-weight:700;background:rgba(31,35,64,.08);border-radius:4px;padding:0 5px;margin-left:2px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zdc-addtag{position:absolute;top:-14px;left:14px;background:#F2B84B;border:2px solid #1f2340;padding:3px 10px 2px;font:800 11px/1.35 'Plus Jakarta Sans',sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#1f2340}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .zdc-hint{color:#c9c0e6}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .zn-tadd textarea{background:#2a2346 !important;border-color:#05060f !important;color:#f3ead8 !important}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .zn-tadd .zn-cbar .zn-asklink.zdc-ask{background:#FFC9A8 !important;color:#1f2340 !important;border-color:#05060f !important;box-shadow:3px 3px 0 #05060f}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .zdc-ask span{color:#3D2B56}
+/* tracking tiles get their own colours back */
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-trk > .znd-tsky{background:#DCEEFB !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-trk > .znd-tmint{background:#D5F0E3 !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-trk > .znd-tlil{background:#E7DFFD !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-trk > .znd-tpeach{background:#FFE2D2 !important}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .znd-trk > *{background:rgba(255,255,255,.06) !important}
+/* P3 pop shadows */
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 [data-pop]{box-shadow:6px 6px 0 var(--zdc-popc),6px 6px 0 2px #1f2340 !important}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 [data-pop]{box-shadow:6px 6px 0 var(--zdc-popc),6px 6px 0 2px #05060f !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 [data-pop] > :is(.znd-h,.zn-h) > :is(.znd-ht,.zn-ht){background:var(--zdc-pop) !important;color:#1f2340 !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 [data-pop].zn-headlines > .zn-k{background:var(--zdc-pop) !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zsky{box-shadow:6px 6px 0 #AFD6F2,6px 6px 0 2px #1f2340 !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-bandcard{box-shadow:6px 6px 0 #F2B84B,6px 6px 0 2px #1f2340 !important}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .zsky{box-shadow:6px 6px 0 #AFD6F2,6px 6px 0 2px #05060f !important}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .znd-bandcard{box-shadow:6px 6px 0 #F2B84B,6px 6px 0 2px #05060f !important}
 /* Dec 12 desktop polish DR1 + DR2 (plain fixes, both Zones): Birdie's drawing never rises into the count line; Routines steps not done yet show as a light track by day (they were white on a white tile), and the done steps show at night (they were navy on navy) */
 body.zn-art #znD2 .znd-tt.znd-tmint > .zn-art-bd{height:min(88px,calc(100% - 66px))}
 body.zn:not(.zn-night) #znD2 .znd-seg i:not(.on){background:rgba(31,35,64,.14)}
@@ -7234,6 +7322,34 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   var ZN_D2_LAYOUT={ night:{lane:true,band:["nband"],strip:["zbuild"],c1:["closeout","tom3","wind","tonight","add","needsline"],c2:[],c3:["track","prep","game","tomwx"],full:["add","needsline"]}, wk:{lane:true,band:["band"],strip:["zbuild"],c1:["pick","game","gita","recov","reads","shelf"],c2:[],c3:["track","teams","listen","boundary"],full:["reads","shelf"]}, day:{lane:true,band:["band"],strip:["zbuild"],c1:["top3","needs","add","week","planline","readings","shelf","heads"],c2:[],c3:["track","teams","listen"],full:["week","planline","heads"],tall:["needs"]} };
   // which phone card fills which slot (taken fresh from #znToday after every render)
   var ZN_D2_TAKE={ wind:":scope > .zn-tonight2 > .znd-wind", tonight:":scope > .zn-tonight2 > .znd-fortonight", gita:":scope > .zn-reading", recov:":scope > .zn-recov", game:":scope > .zn-game", needs:":scope > .zn-needs", readings:":scope > .zn-readings2" };
+  /* Dec 12 desktop polish, switch deskcalm (rule 18): Claire picked B with P3 pop shadows. Runs after each desktop Today sync and only
+     rearranges what znD2Sync drew (idempotent): strip pill, dial labels, paired lanes, plan line into This week, colours, the add / ask box. */
+  const ZDC_POP={lime:"#D6EC63",peach:"#FFA98C",sky:"#AFD6F2",lilac:"#CDBEFA",pink:"#FFB3D4",amber:"#FFC97A",mint:"#A6DEC5",gold:"#F2B84B"};
+  const ZDC_SLOT={top3:"lime",pick:"lime",closeout:"lime",tom3:"lime",needs:"peach",needsline:"peach",week:"sky",shelf:"lilac",wind:"lilac",heads:"pink",reads:"pink",tonight:"pink",listen:"amber",prep:"amber",add:"gold"};
+  function znD2Calm(root,mode){ let on=false; try{ on=!!(window.znOn&&window.znOn("deskcalm")); }catch(e){} document.body.classList.toggle("zn-calm",on); if(!on||!root) return;
+    try{ const col=root.querySelector('.znd-col[data-col="c1"]'); const S=k=>col&&col.querySelector(`:scope > .znd-slot[data-slot="${k}"]`);
+      // DT5: the strip folds into a pill when nothing needs Claire; the pill opens it again for this visit
+      const clear=!!root.querySelector(".znd-zbrow .zbs-n.zbs-clear")&&!root.dataset.zdcOpen; root.classList.toggle("zdc-clear",clear);
+      if(root.querySelector(".znd-zbrow .zbs")&&!root.querySelector(":scope > .zdc-pill")){ const p=el("button","zdc-pill"); p.type="button"; p.setAttribute("aria-label","Build: nothing for you. Show the build strip"); p.append(el("i"),document.createTextNode("Build · nothing for you")); p.addEventListener("click",()=>{ root.dataset.zdcOpen="1"; root.classList.remove("zdc-clear"); }); root.append(p); }
+      // DT6: four dial labels (noon, 6p, midnight, 6a)
+      root.querySelectorAll(".znd-dial svg text").forEach(t=>{ if(/^(3|9)$/.test(t.textContent.trim())) t.classList.add("zdc-num"); });
+      if(col){ // DT7: cards pair up and the lane ends evenly
+        col.querySelectorAll(":scope > .znd-slot[data-tall]").forEach(s=>s.removeAttribute("data-tall"));
+        const add=S("add"); if(add){ add.classList.add("zdc-full"); const sl=col.querySelectorAll(":scope > .znd-slot"); if(sl[1]&&sl[1]!==add&&sl[1].nextElementSibling!==add) sl[1].after(add); }
+        const pl=S("planline"), wkc=S("week")&&S("week").querySelector(".znd-week"); if(pl){ const ln=pl.querySelector(".znd-planline"); if(ln&&wkc){ ln.classList.add("zdc-foot"); wkc.append(ln); } if(!pl.firstElementChild) pl.classList.add("zdc-gone"); }
+        if(mode==="wk"){ const pk=S("pick"), rd=S("reads"), sh=S("shelf"); if(pk&&rd){ rd.removeAttribute("data-full"); rd.classList.add("zdc-half"); if(pk.nextElementSibling!==rd) pk.after(rd); if(sh){ sh.classList.add("zdc-full"); if(rd.nextElementSibling!==sh) rd.after(sh); } } }
+        else { const sh=S("shelf"), hd=S("heads"); if(sh&&hd&&sh.firstElementChild&&hd.firstElementChild){ sh.removeAttribute("data-full"); hd.removeAttribute("data-full"); sh.classList.add("zdc-half"); hd.classList.add("zdc-half"); if(sh.nextElementSibling!==hd) sh.after(hd); } } }
+      // colour pops: each top card takes its slot's colour; tracking takes the rainbow
+      root.querySelectorAll(".znd-slot[data-slot]").forEach(s=>{ const k=s.dataset.slot; if(k==="band"||k==="nband"||k==="zbuild") return; s.querySelectorAll(".znd-card,.zn-card").forEach(c=>{ if(c.parentElement.closest(".znd-card,.zn-card")) return;
+        const r=k==="track"; const v=r?"linear-gradient(100deg,#D6EC63,#AFD6F2 50%,#CDBEFA)":ZDC_POP[ZDC_SLOT[k]||"mint"]; c.dataset.pop=r?"rainbow":(ZDC_SLOT[k]||"mint"); c.style.setProperty("--zdc-pop",v); c.style.setProperty("--zdc-popc",r?"#B9A6F5":v); }); });
+      // the add / ask box: two equal buttons and a one-line hint
+      const ad=root.querySelector('.znd-slot[data-slot="add"] .zn-tadd'); if(ad&&!ad.querySelector(".zdc-addtag")){ const ta=ad.querySelector("textarea"); const ask=ad.querySelector(".zn-clinks .zn-asklink"); const bar=ad.querySelector(".zn-cbar");
+        if(ta){ ta.placeholder=ask?"Add a task, or ask Duet something…":"Add a task, note or idea…"; ta.setAttribute("aria-label",ask?"New task, or a question for Duet":"New task, note or idea"); }
+        const go=bar&&[...bar.querySelectorAll(".zn-pill")].find(b=>/^\s*Add\s*$/.test(b.textContent)); if(go) go.textContent="+ Add to list";
+        if(ask&&bar){ ask.classList.add("zdc-ask"); ask.replaceChildren(el("span",null,"✦")," Ask Duet"); bar.append(ask); }
+        const tg=el("span","zdc-addtag",ask?"Add or ask":"Add"); tg.setAttribute("aria-hidden","true"); ad.prepend(tg);
+        const h=el("p","zdc-hint"); h.innerHTML=ask?"<b>Add</b> puts it on your list · <b>Ask Duet</b> hands it to Duet to answer or sort out · try <i>#work</i> <i>30m</i> <i>!</i>":"<b>Add</b> puts it on your list · try <i>#work</i> <i>30m</i> <i>!</i>"; ad.append(h); }
+    }catch(e){ console.error("desk calm",e); } }
   function znD2Sync(full){ const v=$("#view-today"); if(!v) return; ZN_D2_WIDE=ZN_DESK(); const on=znD2Active(); v.classList.toggle("zn-d2",on); document.body.classList.toggle("zn-d2on",on&&!v.hidden);
     let root=$("#znD2"); const pn=$("#znDeskPanel");
     if(!on){ if(root) root.hidden=true; if(pn&&pn.parentElement!==v) v.append(pn); return; }
@@ -7261,7 +7377,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       { const s=S("needs"); if(s&&s.firstChild) znD2NeedsTrim(s.firstChild); }
     }finally{ ZN_D2_BUSY=false; }
     // phone-only pieces that may be left in #znToday stay out of sight (the whole #znToday is hidden on desktop)
-    znD2Watch(); }
+    znD2Calm(root,mode); znD2Watch(); }
   // the drawer: #znDeskPanel slides over column 3 when something is open; empty, it is hidden
   function znD2Drawer(){ const pn=$("#znDeskPanel"); if(!pn) return; const open=!!pn.querySelector(".zn-deskpanel:not(.zn-deskempty)"); if(!open&&pn.children.length) pn.replaceChildren(); pn.hidden=!open; pn.classList.toggle("znd-drawer",true); }
   // Your teams / Listening / Headlines out of the phone "Elsewhere" section, each as its own card
