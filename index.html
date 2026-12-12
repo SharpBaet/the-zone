@@ -4370,6 +4370,10 @@ body.zn-night .zn-sxlink{color:#d9c7ff}
 .bd3-cadd{display:flex;gap:6px;flex-wrap:wrap} .bd3-cadd input{flex:1 1 160px;min-width:0;border:1.5px solid rgba(31,35,64,.2);border-radius:999px;padding:9px 12px;font:500 14px 'Plus Jakarta Sans',sans-serif;background:#fff}
 .bd3-cadd select{border:1.5px solid rgba(31,35,64,.2);border-radius:999px;padding:9px 10px;font:500 14px 'Plus Jakarta Sans',sans-serif;background:#fff;color:#1F2340}
 
+/* Dec 12 desktop polish DR1 + DR2 (plain fixes, both Zones): Birdie's drawing never rises into the count line; Routines steps not done yet show as a light track by day (they were white on a white tile), and the done steps show at night (they were navy on navy) */
+body.zn-art #znD2 .znd-tt.znd-tmint > .zn-art-bd{height:min(88px,calc(100% - 66px))}
+body.zn:not(.zn-night) #znD2 .znd-seg i:not(.on){background:rgba(31,35,64,.14)}
+body.zn.zn-night #znD2 .znd-seg i.on{background:#c9b8ff}
 /* Dec 12 open-sky fold (A): a long open stretch is one short row with scalloped edges */
 body.zn #znD2 .zsky-when{font-weight:600;opacity:.75;white-space:nowrap}
 body.zn #znD2 .zsky-open.zsky-fold{border-style:solid !important;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(201,154,46,.13) 6px 8px),rgba(255,255,255,.55) !important}
