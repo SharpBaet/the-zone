@@ -4688,6 +4688,28 @@ html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 :is(.r6-dh b,.r6-advt b,.r6-e
 html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-n{white-space:normal;overflow:visible}
 /* graphics placed into open space (Claire, Dec 13: like Birdie's adventure, not tucked in a corner) */
 html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-books{display:flex;flex-direction:column}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-rit{display:flex;flex-direction:column;gap:10px;padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid rgba(31,35,64,.1)}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-rit .r5-k{margin:0}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-rd{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:start;background:var(--rbg);border:2px solid #1f2340;border-radius:14px;box-shadow:4px 4px 0 var(--rc);padding:14px 16px;position:relative;overflow:hidden}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-rd::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:var(--rc);opacity:.12}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-ring{position:relative;width:72px;height:72px;display:grid;place-items:center}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-ring svg{position:absolute;inset:0;width:72px;height:72px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-ring b{position:relative;font:400 24px/1 Fraunces,serif;color:#1f2340;margin-top:-6px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-ring small{position:absolute;bottom:17px;font:700 9px 'Plus Jakarta Sans',sans-serif;color:#5b5672;letter-spacing:.04em}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-rdtx{display:flex;flex-direction:column;gap:4px;min-width:0;position:relative;z-index:1}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-rdk{font:800 11px 'Plus Jakarta Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--rc)}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-rdtx > b{font:400 22px/1.15 Fraunces,serif;color:#1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-rdq{margin:2px 0 0;padding-left:12px;border-left:3px solid var(--rc);font:400 15px/1.45 Fraunces,serif;font-style:italic;color:#3a3550;max-width:62ch}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-rdm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-word{font:700 12px 'Plus Jakarta Sans',sans-serif;padding:3px 10px;border-radius:999px;background:#fffdf6;border:1.5px solid #1f2340;color:#1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-word::before{content:"today’s word · ";font-weight:600;color:#5b5672}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-try{font:600 13px 'Plus Jakarta Sans',sans-serif;color:#1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-rda{display:flex;gap:8px;align-items:center;margin-top:8px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-rda .r5-btn{padding:6px 12px;font-size:13px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-rda .r5-btn:not(.ghost){background:var(--rc);color:#fff}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-done{font:700 13px 'Plus Jakarta Sans',sans-serif;color:var(--rc)}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-rd.done .r7-rdq{display:none}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-rdlinks{display:flex;gap:14px}
 html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-books{display:flex;flex-direction:column;gap:6px}
 html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-now{display:grid;grid-template-columns:1fr;gap:18px;margin-bottom:8px}
 html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-now.two{grid-template-columns:1fr 1fr}
@@ -7709,9 +7731,29 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     if(next.length){ const n=next[0]; const r=el("div","r7-nrow"); r.append(cover(n,"r7-xs"),el("b",null,n.t),el("span",null,n.a||"")); nx.append(r); }
     else { nx.append(el("span","r7-empty","Nothing lined up yet.")); if(BK_SX_ON()){ const p=el("a","r5-btn ghost r7-pick","Pick one in Stacks ↗"); p.href=(BK_SX&&BK_SX.app_url)||BK_SX_APP; p.target="_blank"; p.rel="noopener"; nx.append(p); } }
     box.append(nx); return box; }
-  function zdcReading(root,mode){ if(mode==="night") return; const S=k=>root.querySelector(`.znd-slot[data-slot="${k}"]`); const shelf=S("shelf"), heads=S("heads")||S("reads"); const host=shelf||heads; if(!host||host.querySelector(":scope > .r5-read")) return;
-    const books=zdcBooks(), news=zdcStories(mode); if(!books&&!news) return; let nb=0; try{ nb=BOOKS.filter(bkMine).filter(bkGoing).length; }catch(e){}
-    const [c,b]=zdcCard("r5-read","Reading",[nb?`${nb} going`:"",news?"today’s stories":""].filter(Boolean).join(" · "),"lilac"); if(books) b.append(books); if(news) b.append(news); if(!(books&&news)) c.classList.add("r5-one");
+  // R7 readings (Dec 13, Claire: readings belong in the Reading card; their look felt dated). Today's daily readings (Gita and/or Recovery,
+  // whichever are on in Settings) as a page: a day ring, the title, the first lines of today's passage, today's word, then Read / Mark read.
+  function zdcRituals(){ let L=[]; try{ L=znReadingsList().filter(r=>r.k!=="prophet"); }catch(e){} if(!L.length) return null;
+    const box=el("div","r7-rit"); box.append(el("p","r5-k",L.length>1?"Today’s readings":"Today’s reading"));
+    L.forEach(r=>{ const S=RD_STYLE[r.k]||RD_STYLE.recovery; const R=r.src||{}; const card=el("div","r7-rd"+(r.read?" done":"")); card.style.setProperty("--rc",S.c); card.style.setProperty("--rbg",S.bg);
+      const pct=r.of?Math.max(2,Math.min(100,r.day/r.of*100)):0, C=2*Math.PI*30;
+      const ring=el("div","r7-ring"); ring.innerHTML=`<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" fill="#fffdf6" stroke="rgba(31,35,64,.12)" stroke-width="7"/><circle cx="36" cy="36" r="30" fill="none" stroke="${S.c}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(C*pct/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 36 36)"/></svg><b>${r.review?"✓":r.day}</b><small>${r.review?"week":"of "+r.of}</small>`;
+      const tx=el("div","r7-rdtx"); tx.append(el("span","r7-rdk",`${r.book||S.book}${r.review?" · the week in review":` · day ${r.day}`}`),el("b",null,r.title||""));
+      const first=r.k==="gita"?String(((R.verses||[])[0]||{}).t||""):String((R.paras||[])[0]||""); let ex=first.split(/(?<=[.!?])\s+/).slice(0,2).join(" "); if(ex.length>190) ex=ex.slice(0,185).replace(/\s+\S*$/,"")+"…";
+      if(ex){ const q=el("p","r7-rdq"); q.textContent=ex; tx.append(q); }
+      const meta=el("div","r7-rdm"); if(r.word) meta.append(el("span","r7-word",r.word)); if(r.read&&R.try) meta.append(el("span","r7-try",`Today, try: ${R.try}`)); if(meta.childNodes.length) tx.append(meta);
+      const acts=el("div","r7-rda"); const rd=el("button","r5-btn"+(r.read?" ghost":""),r.read?"Open again":`Read · ${r.min||5} min`); rd.type="button"; rd.addEventListener("click",()=>znOpenReadingRow(r,rd)); acts.append(rd);
+      if(!r.read&&!r.review&&R.n){ const mk=el("button","r5-btn ghost","Mark read"); mk.type="button"; mk.disabled=!mcp; mk.addEventListener("click",async()=>{ mk.disabled=true; mk.textContent="Saving…"; try{ await writeToday(r.k==="gita"?{"Gita Read":String(R.n)}:{"Recovery Read":String(R.n)}); RD.at=0; toast(R.try?"Read. Today, try it":"Read"); znRender(); }catch(e){ toast(writeErr(e)); mk.disabled=false; mk.textContent="Mark read"; } }); acts.append(mk); }
+      else if(r.read) acts.append(el("span","r7-done","Read ✓"));
+      tx.append(acts); card.append(ring,tx); box.append(card); });
+    { const m=el("div","r7-rdlinks"); const lk=(t,f)=>{ const x=el("button","r5-link",t); x.type="button"; x.addEventListener("click",()=>f(x)); m.append(x); }; if(readingOn("gita")) lk("The path so far",x=>znPathSheet(x)); lk("Past readings",x=>znPastSheet(x)); box.append(m); }
+    return box; }
+  function zdcReading(root,mode){ if(mode==="night") return; const S=k=>root.querySelector(`.znd-slot[data-slot="${k}"]`); const shelf=S("shelf"), heads=S("heads")||S("reads"); const host=shelf||heads;
+    // the daily readings live in this card now: their own slots stay empty
+    ["readings","gita","recov"].forEach(k=>{ const x=S(k); if(x&&x.childNodes.length){ x.replaceChildren(); x.classList.add("zdc-gone"); } });
+    if(!host||host.querySelector(":scope > .r5-read")) return;
+    const books=zdcBooks(), news=zdcStories(mode), rit=zdcRituals(); if(!books&&!news&&!rit) return; let nb=0; try{ nb=BOOKS.filter(bkMine).filter(bkGoing).length; }catch(e){}
+    const [c,b]=zdcCard("r5-read","Reading",[nb?`${nb} going`:"",news?"today’s stories":""].filter(Boolean).join(" · "),"lilac"); if(rit) b.append(rit); if(books) b.append(books); if(news) b.append(news); if(!(books&&news)) c.classList.add("r5-one");
     host.replaceChildren(c); host.classList.add("zdc-full"); host.classList.remove("zdc-half","zdc-gone"); host.removeAttribute("data-full"); [shelf,S("heads"),S("reads")].forEach(s=>{ if(s&&s!==host){ s.replaceChildren(); s.classList.add("zdc-gone"); } }); }
   // R5.3: one Sports card. Hero = today's game of hers (or the next one), scores hidden exactly as the game card hides them.
   const ZDC_JER='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 4l-8 6 4 8 4-2v20h16V16l4 2 4-8-8-6c-1 3-4 5-8 5s-7-2-8-5z"/></svg>';
