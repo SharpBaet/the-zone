@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-13.4"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-13.5"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -4459,6 +4459,237 @@ html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zsky{box-shadow:6px 6px 0 #AFD6F2,6px
 html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-bandcard{box-shadow:6px 6px 0 #F2B84B,6px 6px 0 2px #1f2340 !important}
 html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .zsky{box-shadow:6px 6px 0 #AFD6F2,6px 6px 0 2px #05060f !important}
 html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .znd-bandcard{box-shadow:6px 6px 0 #F2B84B,6px 6px 0 2px #05060f !important}
+/* Dec 13 desktop polish rounds 4 and 5, switch deskcalm (rule 18; Claire said build all of it): DT12 one strip, DT13 card meta on the top edge, DT14 Needs you rings, DT15 teams height, R5 Reading, Sports, Listening, stickers from the newer art, one link and button style. */
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-bandcard.zmt-band{display:block !important;padding:0 !important;min-height:0 !important;height:auto !important;overflow:visible !important;background:linear-gradient(100deg,#FFF1E6 0%,#FBEFF4 45%,#EFE8FF 100%) !important}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .znd-bandcard.zmt-band{background:linear-gradient(100deg,#2E2650 0%,#352a58 55%,#3D2B56 100%) !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-gone{display:none !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 132px minmax(0,1.45fr);align-items:stretch;min-height:158px;padding-right:96px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zmt-c{padding:18px 22px 18px;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zmt-c + .zmt-c{border-left:1.5px dashed rgba(31,35,64,.22)}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .zmt-P .zmt-c + .zmt-c{border-left-color:rgba(255,255,255,.16)}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zmt-k{margin:0 0 2px;font:800 11px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#a0690c}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .zmt-P .zmt-k{color:#FFC97A}
+/* the day */
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .znd-date{font:400 30px/1.05 Fraunces,serif !important;margin:0 0 4px !important;white-space:nowrap;color:#1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .znd-wxr{margin:0 !important;padding:0 !important;display:flex !important;flex-wrap:wrap !important;white-space:normal !important;gap:0 8px !important;align-items:center}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .znd-wxr img{width:34px !important;height:auto !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .znd-wxr b{font:400 22px Fraunces,serif !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .znd-wxr em{font-size:12.5px !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zn-bodyln{margin:2px 0 0 !important;font-size:14px !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .znd-wxpill{align-self:flex-start;margin-top:2px}
+/* now */
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .znd-title{font:400 27px/1.1 Fraunces,serif !important;padding:0 !important;margin:0 !important;background:none !important;border:0 !important;box-shadow:none !important;text-align:left;color:#1f2340 !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zsky-meta,html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .znd-line{margin:0 !important;font:600 13px 'Plus Jakarta Sans',sans-serif !important;color:#5b5672 !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zmt-barw{display:flex;align-items:center;gap:10px;margin:6px 0 8px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .znd-bar{flex:1 1 auto;max-width:220px;height:10px !important;margin:0 !important;border:2px solid #1f2340 !important;border-radius:6px !important;background:#fff !important;overflow:hidden}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .znd-bar i{background:#F2B84B !important;height:100% !important;border-radius:0 !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zmt-left{font:700 12px 'Plus Jakarta Sans',sans-serif;color:#5b5672;white-space:nowrap}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zsky-acts{display:flex !important;flex-wrap:nowrap !important;gap:8px !important;align-items:center;margin:0 !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zsky-acts button{height:32px !important;padding:0 14px !important;border:2px solid #1f2340 !important;border-radius:8px !important;background:#fff !important;color:#1f2340 !important;font:700 13px 'Plus Jakarta Sans',sans-serif !important;box-shadow:2px 2px 0 #1f2340 !important;opacity:1 !important;visibility:visible !important;text-transform:none !important;letter-spacing:0 !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zsky-acts button.zsky-go{background:#F2B84B !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zsky-acts .zsky-gh + .zsky-gh{border:0 !important;background:transparent !important;box-shadow:none !important;text-decoration:underline;text-underline-offset:3px;padding:0 2px !important;color:#4a4560 !important;font-weight:600 !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zmt-free{margin:0;font:400 24px Fraunces,serif;color:#1f2340}
+/* picks dial */
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zmt-pk{align-items:center;padding-left:6px;padding-right:6px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .znd-dial,html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .znd-dial svg{width:104px !important;height:104px !important;margin:0 !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .znd-dial svg text{display:none}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .znd-dial .znd-dc b{font:400 22px Fraunces,serif !important;white-space:nowrap}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .znd-dial .znd-dc span{display:none !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .znd-dial .znd-dc img{width:34px !important;height:auto !important}
+/* next */
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zmt-nx{justify-content:flex-start;gap:0}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zmt-nxh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zmt-all{border:0;background:none;padding:0;font:700 12px 'Plus Jakarta Sans',sans-serif;color:#3D2B56;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .zmt-P .zmt-all{color:#d9ccff}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zmt-li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid rgba(31,35,64,.1);font:600 14px 'Plus Jakarta Sans',sans-serif;color:#1f2340;min-height:38px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zmt-t{font:800 12.5px 'Plus Jakarta Sans',sans-serif;color:#5b5672}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zmt-n{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zmt-n .zsky-ic{flex:none;transform:scale(.85)}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zmt-li.open .zmt-n{flex-direction:column;align-items:flex-start;gap:0;background:repeating-linear-gradient(135deg,rgba(120,150,210,.12) 0 6px,transparent 6px 12px);border-radius:6px;padding:3px 8px;margin-left:-8px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zmt-li.open .zmt-n b{font:700 13px 'Plus Jakarta Sans',sans-serif}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zmt-li.open .zmt-n i{font:500 12px 'Plus Jakarta Sans',sans-serif;font-style:normal;color:#5b5672;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zsky-place{height:28px !important;padding:0 10px !important;font:700 12px 'Plus Jakarta Sans',sans-serif !important;border:2px solid #1f2340 !important;border-radius:7px !important;background:#fff !important;color:#1f2340 !important;box-shadow:2px 2px 0 #1f2340 !important;position:static !important}
+/* art as a sticker on the corner */
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zmt-art{position:absolute;right:6px;bottom:6px;width:96px !important;height:auto !important;filter:drop-shadow(2px 2px 0 rgba(31,35,64,.25))}
+/* night text */
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .zmt-P .znd-date,html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .zmt-P .znd-title,html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .zmt-P .zmt-free{color:#f6efe2 !important}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .zmt-P .zsky-meta,html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .zmt-P .znd-line,html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .zmt-P .zmt-t,html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .zmt-P .zmt-li.open .zmt-n i{color:#cfc5ea !important}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .zmt-P .zmt-li{color:#f3ead8;border-top-color:rgba(255,255,255,.12)}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .zmt-P .zn-bodyln{color:#e9e2ff}
+/* DT9 card meta sits on the top edge beside the label; the empty header row goes */
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-cols :is(.znd-card,.zn-card) > :is(.znd-h,.zn-h){min-height:0 !important;height:0 !important;padding:0 !important;margin:0 !important;border:0 !important;overflow:visible !important;position:static !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-cols :is(.znd-card,.zn-card){position:relative;padding-top:18px !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-cols :is(.znd-card,.zn-card) > :is(.znd-h,.zn-h) > :is(.znd-hr,.zn-hr){position:absolute !important;top:-13px;right:14px;z-index:2;background:#fffaf0;border:2px solid #1f2340;border-radius:5px;padding:2px 8px !important;font:700 11.5px/1.4 'Plus Jakarta Sans',sans-serif !important;color:#1f2340 !important;margin:0 !important;white-space:nowrap}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .znd-cols :is(.znd-card,.zn-card) > :is(.znd-h,.zn-h) > :is(.znd-hr,.zn-hr){background:#2a2346;border-color:#05060f;color:#f3ead8 !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-cols :is(.znd-card,.zn-card) > :is(.znd-h,.zn-h) > :is(.znd-hr,.zn-hr) :is(a,button){font:inherit !important;color:inherit !important;padding:0 !important;border:0 !important;background:none !important;box-shadow:none !important;height:auto !important;min-height:0 !important;text-decoration:underline}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-cols .znd-b{padding-top:2px !important}
+/* DT10 Needs you: an open ring, not a done check; "due today" goes when the Today tag says it */
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zn-needs .zn-mrow > :first-child{color:transparent !important;background:transparent !important;border:2px solid #FFA98C !important;box-shadow:none !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zn-needs .zmk-due{display:none !important}
+/* DT11 Your teams: as tall as its scores */
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-slot[data-slot="teams"] .znd-b{min-height:0 !important;height:auto !important;padding-bottom:12px !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-slot[data-slot="teams"] .zn-rail{min-height:0 !important;height:auto !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-slot[data-slot="teams"] :is(.znd-card,.zn-card){min-height:0 !important;height:auto !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .znd-dial,html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .znd-dial svg{width:112px !important;height:112px !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .znd-dial .znd-dc b{font-size:17px !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-slot[data-slot="teams"]{align-self:start !important;height:auto !important;flex:none !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-slot[data-slot="teams"] > *{height:auto !important;min-height:0 !important}
+@media (max-width:1359px){ html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 120px minmax(0,1.4fr);padding-right:80px} html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zmt-art{width:80px !important} html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .znd-date{font-size:26px !important} html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zmt-c{padding-left:16px;padding-right:16px} }
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .znd-dial{position:relative !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .znd-dial .znd-dc{position:absolute !important;inset:0 !important;left:0 !important;top:0 !important;width:100% !important;height:100% !important;display:flex !important;flex-direction:column;align-items:center !important;justify-content:center !important;transform:none !important;margin:0 !important;padding:0 !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5 .r5b{padding:14px 18px 16px !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-k{margin:0 0 8px;font:800 11px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#5b5672}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .r5-k{color:#cfc5ea}
+/* one link style everywhere */
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 :is(.r5-link,.zmt-all,.zn-more,.znd-more,.znd-link){border:0 !important;background:none !important;box-shadow:none !important;padding:0 !important;height:auto !important;font:700 13px 'Plus Jakarta Sans',sans-serif !important;color:#3D2B56 !important;text-decoration:underline !important;text-underline-offset:3px;cursor:pointer;text-transform:none !important;letter-spacing:0 !important}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 :is(.r5-link,.zmt-all,.zn-more,.znd-more,.znd-link){color:#d9ccff !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-prio .r5-link{display:block;margin:10px 0 0 44px}
+/* one button style: white ink, gold for the main action */
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 :is(.r5-btn,.znd-shacts .zn-pill,.zn-tt + * .zn-pill){height:32px;padding:0 14px;border:2px solid #1f2340;border-radius:8px;background:#fff;color:#1f2340;font:700 13px 'Plus Jakarta Sans',sans-serif;box-shadow:2px 2px 0 #1f2340;cursor:pointer}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-btn:first-child{background:#F2B84B}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-btn.ghost{background:#fff}
+/* Reading */
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-read .r5b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-news{border-left:1.5px dashed rgba(31,35,64,.2);padding-left:22px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-book{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:start;padding:0 0 12px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-book.sm{grid-template-columns:44px minmax(0,1fr);padding:8px 0;border-top:1px solid rgba(31,35,64,.1);align-items:center}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-cover{aspect-ratio:2/3;border:2px solid #1f2340;border-radius:3px 6px 6px 3px;box-shadow:3px 3px 0 #1f2340, inset 6px 0 0 rgba(0,0,0,.12);padding:8px 7px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-cover b{font:400 13px/1.15 Fraunces,serif}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-cover i{font:600 8.5px 'Plus Jakarta Sans',sans-serif;font-style:normal;opacity:.85}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-book.sm .r5-cover{padding:3px;box-shadow:2px 2px 0 #1f2340, inset 3px 0 0 rgba(0,0,0,.12)}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-book.sm .r5-cover *{display:none}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-bm{display:flex;flex-direction:column;gap:3px;min-width:0}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-bm > b{font:400 22px/1.15 Fraunces,serif;color:#1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-book.sm .r5-bm > b{font:700 14px 'Plus Jakarta Sans',sans-serif}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-bm > span{font:600 13px 'Plus Jakarta Sans',sans-serif;color:#5b5672}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-bm .r5-dim{font-weight:500;font-size:12px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-prog{height:8px;border:2px solid #1f2340;border-radius:5px;background:#fff;overflow:hidden;margin:6px 0 2px;max-width:220px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-prog i{display:block;height:100%;background:#CDBEFA}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-acts{display:flex;gap:8px;margin-top:10px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-story{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:2px;align-items:baseline;text-align:left;width:100%;border:0;background:none;padding:10px 0;border-top:1px solid rgba(31,35,64,.1);cursor:pointer;color:#1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-story:first-of-type{border-top:0;padding-top:0}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-tag{grid-row:1/4;align-self:start;font:800 10px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;border:2px solid #1f2340;border-radius:4px;padding:4px 6px;margin-top:2px;min-width:62px;text-align:center}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-story b{font:400 18px/1.2 Fraunces,serif}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-story span:not(.r5-tag){font:500 13px/1.4 'Plus Jakarta Sans',sans-serif;color:#4a4560}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-story em{font:700 12px 'Plus Jakarta Sans',sans-serif;font-style:normal;color:#3D2B56}
+/* Sports */
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-sport .r5b{padding:0 !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-hero{position:relative;background:#1f2340;color:#fff;padding:16px 18px 14px;border-bottom:2px solid #1f2340;overflow:hidden;background-image:radial-gradient(circle at 85% 120%,rgba(166,222,197,.35),transparent 55%),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 22px)}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-live{display:inline-block;font:800 10.5px 'Plus Jakarta Sans',sans-serif;letter-spacing:.09em;text-transform:uppercase;background:#A6DEC5;color:#1f2340;border-radius:4px;padding:3px 7px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-match{display:flex;align-items:center;gap:12px;margin:10px 0 6px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-jer{display:flex;align-items:center;gap:8px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-jer svg{width:34px;height:34px;fill:var(--c);stroke:#fff;stroke-width:2}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-jer b{font:400 24px Fraunces,serif}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-at{font:italic 400 16px Fraunces,serif;opacity:.7}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-sub{font:600 12px 'Plus Jakarta Sans',sans-serif;opacity:.8}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-cheer{position:absolute;right:-6px;bottom:-8px;width:92px;height:auto}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-res{padding:14px 18px 6px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-team{display:grid;grid-template-columns:12px auto auto minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;border:0;background:none;padding:8px 0;border-top:1px solid rgba(31,35,64,.1);text-align:left;font:600 13px 'Plus Jakarta Sans',sans-serif;color:#4a4560;cursor:pointer}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-team:first-of-type{border-top:0}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-team i{width:12px;height:12px;border-radius:50%;border:2px solid #1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-team b{font:700 14px 'Plus Jakarta Sans',sans-serif;color:#1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-team em{font:800 11px 'Plus Jakarta Sans',sans-serif;font-style:normal;background:#A6DEC5;border:2px solid #1f2340;border-radius:4px;padding:0 5px;color:#1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-team em.h{background:#fff}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-team small{font:600 11.5px 'Plus Jakarta Sans',sans-serif;color:#8a84a0}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-also{font:600 13px 'Plus Jakarta Sans',sans-serif;color:#4a4560;padding:0 0 6px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-foot{display:flex;justify-content:space-between;padding:8px 18px 14px;border-top:1px solid rgba(31,35,64,.1)}
+/* Listening */
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-ep{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid rgba(31,35,64,.1)}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-ep:first-child{border-top:0;padding-top:0}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-art{width:48px;height:48px;border:2px solid #1f2340;border-radius:8px;display:flex;align-items:center;justify-content:center;font:400 17px Fraunces,serif;color:#fff;box-shadow:2px 2px 0 #1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-em{display:flex;flex-direction:column;min-width:0}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-em b{font:700 14px 'Plus Jakarta Sans',sans-serif;color:#1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-em span{font:500 13px 'Plus Jakarta Sans',sans-serif;color:#4a4560;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-em small{font:600 11.5px 'Plus Jakarta Sans',sans-serif;color:#8a84a0}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-ep.rec .r5-em small{color:#a0690c}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-thumbs{display:flex;gap:6px;align-items:center}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-th{width:32px;height:32px;border:2px solid #1f2340;border-radius:8px;background:#fff;font-size:14px;cursor:pointer;padding:0}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-play{width:32px;height:32px;border:2px solid #1f2340;border-radius:50%;background:#FFC97A;font-size:11px;cursor:pointer;padding:0 0 0 2px;box-shadow:2px 2px 0 #1f2340;color:#1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-listen .r5-link{display:inline-block;margin-top:10px}
+/* night text for new cards */
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 :is(.r5-em b,.r5-team b,.r5-bm > b){color:#f6efe2}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 :is(.r5-em span,.r5-team,.r5-also,.r5-bm > span){color:#d9d0f0}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 :is(.r5-ep,.r5-team,.r5-foot){border-color:rgba(255,255,255,.12)}
+/* style continuity on existing cards */
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-cols :is(.znd-b,.zn-list){padding-left:18px !important;padding-right:18px !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-cols :is(.znd-pick,.zn-mrow,.zn-ep){border-top:1px solid rgba(31,35,64,.1) !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-trk .znd-tt .zn-pill,html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-trk button{border-radius:8px !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-hero{padding-right:96px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-cheer{width:84px;right:-4px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-jer b{font-size:21px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-slot:has(> .r5-sport){width:auto !important;max-width:none !important;justify-self:stretch !important;align-self:start}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-slot > .r5-sport{width:100% !important;max-width:none !important;box-sizing:border-box}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-slot[data-slot="needs"]{align-self:start !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-slot[data-slot="needs"] > *{height:auto !important;min-height:0 !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-slot:is([data-slot="teams"],[data-slot="game"]){width:100% !important;max-width:none !important;margin-left:0 !important;margin-right:0 !important;padding:0 !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-slot:is([data-slot="teams"],[data-slot="game"]) > .r5-sport{margin:0 !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zmt-none{margin:6px 0 0;font:500 13px 'Plus Jakarta Sans',sans-serif;color:#5b5672}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zmt-li[role="button"]{cursor:pointer}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-cover{position:relative;background:#CDBEFA;color:#1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-book.sm .r5-cover img{display:block}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 a.r5-btn{display:inline-flex;align-items:center;text-decoration:none}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-read.r5-one .r5b{grid-template-columns:1fr}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-read.r5-one .r5-news{border-left:0;padding-left:0}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-score{display:inline-block;margin-top:2px;border:2px solid #fff;border-radius:6px;background:transparent;color:#fff;font:700 12.5px 'Plus Jakarta Sans',sans-serif;padding:3px 9px;cursor:pointer}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-also{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid rgba(31,35,64,.1)}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-also small{font:600 11.5px 'Plus Jakarta Sans',sans-serif;color:#8a84a0;white-space:nowrap}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-also[role="button"]{cursor:pointer}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-team em.l{background:#FFB3D4}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-team em.h{visibility:hidden}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-team span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-art{overflow:hidden;flex:none}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-art.r5-img{background:#FFF3DC !important;padding:0}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-art img{width:100%;height:100%;object-fit:cover;display:block}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-art img.zn-art{object-fit:contain;padding:3px;box-sizing:border-box}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 a.r5-play{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-th.on{background:#FFC97A;box-shadow:2px 2px 0 #1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-ep.r5-down .r5-em{opacity:.5}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-none{margin:8px 0 0}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-hero .r5-cheer{position:absolute;right:-4px;bottom:-6px;width:84px;height:auto}
+/* stickers from the newer art: a small object on the card corner; the count tag moves left of it */
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zdc-hasstk{position:relative}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 img.zdc-stk{position:absolute;top:-26px;right:-10px;width:66px;height:auto;z-index:3;pointer-events:none;filter:drop-shadow(2px 2px 0 rgba(31,35,64,.22))}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-cols .zdc-hasstk > :is(.znd-h,.zn-h) > :is(.znd-hr,.zn-hr){right:64px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zmt-art{width:104px !important}
+@media (max-width:1359px){ html body.zn.zn-calm #znD2#znD2#znD2#znD2 img.zdc-stk{width:54px;top:-20px} html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zmt-P .zmt-art{width:84px !important} html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-read .r5b{grid-template-columns:1fr} html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-news{border-left:0;padding-left:0;border-top:1.5px dashed rgba(31,35,64,.2);padding-top:14px} }
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-team{grid-template-columns:12px auto auto minmax(0,1fr) !important;row-gap:1px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-team small{grid-column:2/-1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-res .r5-k + .r5-team{border-top:0}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-res .r5-team + .r5-k,html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-res .r5-also + .r5-k{margin-top:10px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-res .r5-k + .r5-also{border-top:0}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .r5-hero{background-color:#14162e}
+/* Round 6, weekend: This weekend and Birdie's adventure */
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-days{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-day + .r6-day{border-left:1.5px dashed rgba(31,35,64,.2);padding-left:18px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-dh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-dh b{font:400 22px Fraunces,serif;color:#1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-dh span{font:700 12.5px 'Plus Jakarta Sans',sans-serif;color:#5b5672}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-ev{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px solid rgba(31,35,64,.1);font:600 13.5px 'Plus Jakarta Sans',sans-serif;color:#1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-ev:first-child{border-top:0}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-ev.work{color:#8a84a0}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-t{font:800 12px 'Plus Jakarta Sans',sans-serif;color:#5b5672;padding-top:1px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-free{margin:4px 0 0;font:500 13px 'Plus Jakarta Sans',sans-serif;color:#5b5672}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-foot{margin-top:12px;padding-top:10px;border-top:1px solid rgba(31,35,64,.1)}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-advh{display:flex;gap:14px;align-items:center}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-advart{width:118px;height:auto;flex:none}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-advt{display:flex;flex-direction:column;gap:2px;min-width:0}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-advt b{font:400 24px/1.1 Fraunces,serif;color:#1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-advt span{font:600 13px 'Plus Jakarta Sans',sans-serif;color:#5b5672}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-also{margin:10px 0 0;font:600 13px 'Plus Jakarta Sans',sans-serif;color:#4a4560}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2.zdc-wk6 .znd-col[data-col="c1"] > .znd-slot:not(.zdc-gone){align-self:stretch}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2.zdc-wk6 .znd-col[data-col="c1"] > .znd-slot > :is(.znd-card,.zn-card){height:100%;box-sizing:border-box}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 :is(.r6-dh b,.r6-advt b,.r6-ev){color:#f6efe2}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-n{white-space:normal;overflow:visible}
+/* graphics placed into open space (Claire, Dec 13: like Birdie's adventure, not tucked in a corner) */
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-books{display:flex;flex-direction:column}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-books > img.r6-fill{align-self:center;width:150px;height:auto;margin:auto 0 0;padding-top:14px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-list > img.r6-ham{display:block;width:100%;max-width:200px;height:auto;margin:8px auto 0}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-trk > .znd-tt.znd-tsky > img.zdc-tileart{position:absolute;right:6px;bottom:4px;height:min(92px,calc(100% - 66px));width:auto;pointer-events:none}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-trk > .znd-tt.znd-tsky{position:relative}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-hero img.r5-sportart{right:6px;bottom:6px;width:auto;height:calc(100% - 12px);max-height:108px;max-width:120px;object-fit:contain}
+
 /* Dec 12 desktop polish DR1 + DR2 (plain fixes, both Zones): Birdie's drawing never rises into the count line; Routines steps not done yet show as a light track by day (they were white on a white tile), and the done steps show at night (they were navy on navy) */
 body.zn-art #znD2 .znd-tt.znd-tmint > .zn-art-bd{height:min(88px,calc(100% - 66px))}
 body.zn:not(.zn-night) #znD2 .znd-seg i:not(.on){background:rgba(31,35,64,.14)}
@@ -7352,7 +7583,156 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
         if(ask&&bar){ ask.classList.add("zdc-ask"); ask.replaceChildren(el("span",null,"✦")," Ask Duet"); bar.append(ask); }
         const tg=el("span","zdc-addtag",ask?"Add or ask":"Add"); tg.setAttribute("aria-hidden","true"); ad.prepend(tg);
         const h=el("p","zdc-hint"); h.innerHTML=ask?"<b>Add</b> puts it on your list · <b>Ask Duet</b> hands it to Duet to answer or sort out · try <i>#work</i> <i>30m</i> <i>!</i>":"<b>Add</b> puts it on your list · try <i>#work</i> <i>30m</i> <i>!</i>"; ad.append(h); }
+      zdcRound5(root,mode);
     }catch(e){ console.error("desk calm",e); } }
+  /* Dec 13 desktop polish rounds 4 and 5 (Claire: "build all of it", with the newer ElevenLabs art), still behind switch deskcalm.
+     Runs from znD2Calm after each desktop Today sync and only works on what znD2Sync drew, so every step is idempotent:
+     DT12 the band becomes one strip (day | now | picks dial | next), DT14 Needs you rows lose a repeated "due today",
+     R5.1/R5.2 one Reading card (covers + today's stories), R5.3 one Sports card (today's game, your teams, also on today),
+     R5.4 Listening with every new episode, show art and a thumbs up or down on the recommendation, R5.5 "+ Pick another" under the
+     priorities while there is room under the cap (the cap itself is znPickCap, owned by the task-tracking work). */
+  const ZDC_ART={claire:{work:"c-desk",task:"c-desk",birdie:"b-leash",us:"highfive",me:"c-shades",meet:"notebook",open:"b-frisbee",clear:"g-check",night:"c-couch"},
+    victoria:{work:"victoria-laptop",task:"victoria-laptop",birdie:"b-leash",us:"highfive",me:"victoria-cheer",meet:"notebook",open:"victoria-coffee",clear:"victoria-cheer",night:"victoria-asleep"}};
+  const zdcMe=()=>{ try{ return ME()==="victoria"?"victoria":"claire"; }catch(e){ return "claire"; } };
+  function zdcSticker(host,name,cls){ if(!host||host.querySelector(":scope > img.zdc-stk")) return; const i=znArtImg("zdc-stk "+(cls||""),name); i.loading="lazy"; host.classList.add("zdc-hasstk"); host.append(i); }
+  // DT12: one strip. Moves the band's own pieces (the buttons keep their handlers) into four columns.
+  function zdcStrip(root){ const B=root.querySelector(".znd-bandcard"); if(!B) return; const night=B.classList.contains("znd-bandnight"); const q=s=>B.querySelector(s);
+    const now=q(".znd-now"), dial=q(".znd-dial"), next=q(".znd-next"); if(!now||!dial||!next) return; if(B.querySelector(":scope > .zmt")) return;
+    const W=el("div","zmt zmt-P"+(night?" zmt-night":"")); const date=q(".znd-date"), body=q(".zn-bodyln"), wx=q(".znd-wxr")||q(".znd-wxpill");
+    const k=q(".znd-k"), title=q(".znd-title"), meta=q(".zsky-meta")||q(".znd-line"), bar=q(".znd-bar"), acts=q(".zsky-acts");
+    const c1=el("div","zmt-c zmt-day"); [date,wx,body].forEach(x=>x&&c1.append(x));
+    const c2=el("div","zmt-c zmt-nowc");
+    if(title){ c2.append(el("p","zmt-k",k?k.textContent:(night?"Tonight":"Now")),title); if(meta) c2.append(meta); if(bar){ const bw=el("div","zmt-barw"); bw.append(bar); const left=k&&k.textContent.match(/(\d+[hm][^·]*)left/i); if(left) bw.append(el("span","zmt-left",left[1].trim()+" left")); c2.append(bw); } if(acts) c2.append(acts); }
+    else c2.append(el("p","zmt-k","Now"),el("p","zmt-free","Nothing on right now"));
+    const c3=el("div","zmt-c zmt-pk"); c3.append(el("p","zmt-k",night?"Today":"Picks"),dial);
+    const c4=el("div","zmt-c zmt-nx"); const hd=el("div","zmt-nxh"); hd.append(el("p","zmt-k",night?"Tomorrow":"Next")); const all=el("button","zmt-all",night?"Tomorrow on Plan ›":"Whole day on Plan ›"); all.type="button"; all.addEventListener("click",()=>{ try{ show("ahead"); }catch(e){} }); hd.append(all); c4.append(hd);
+    const items=[]; next.querySelectorAll(".zsky-ev, .zsky-open").forEach(e=>{ if(!e.classList.contains("zsky-now")) items.push([e.offsetTop,e]); });
+    items.sort((a,b)=>a[0]-b[0]).slice(0,3).forEach(([,e])=>{ const open=e.classList.contains("zsky-open"); const r=el("div","zmt-li"+(open?" open":""));
+      if(open){ const w=e.querySelector(".zsky-when"), f=e.querySelector(".zsky-fit"), b=e.querySelector("b"); const nm=el("span","zmt-n"); nm.append(el("b",null,(b?b.textContent:"open").replace(" open sky"," open"))); if(f) nm.append(el("i",null,f.textContent)); r.append(el("span","zmt-t",w?w.textContent.split("–")[0]:""),nm); const pl=e.querySelector(".zsky-place"); r.append(pl||el("span")); }
+      else { const tx=e.querySelector(".zsky-tx"); const t=tx?tx.textContent:e.textContent; const m=t.match(/(\d{1,2}(?::\d\d)?)(am|pm)?[–-]\d{1,2}(?::\d\d)?(am|pm)/); const ic=e.querySelector(".zsky-ic"); const nm=el("span","zmt-n"); if(ic) nm.append(ic.cloneNode(true)); nm.append(t.replace(/\s*\d{1,2}(:\d\d)?(am|pm)?[–-].*$/,"")); r.append(el("span","zmt-t",m?m[1]+(m[2]||m[3]):""),nm,el("span")); r.setAttribute("role","button"); r.tabIndex=0; r.addEventListener("click",()=>e.click()); }
+      c4.append(r); });
+    if(items.length===0) c4.append(el("p","zmt-none",night?"Nothing on tomorrow yet":"Nothing else on today"));
+    W.append(c1,c2,c3,c4); const P=ZDC_ART[zdcMe()]; const art=znArtImg("zmt-art",P[now.dataset.art]||P.open); W.append(art);
+    [...B.children].forEach(c=>c.classList.add("zmt-gone")); B.classList.add("zmt-band"); B.append(W); }
+  // DT14: a row tagged Today doesn't also say "due today"
+  function zdcNeeds(root){ root.querySelectorAll(".zn-needs .zn-mrow").forEach(r=>{ const d=r.querySelector(".zn-due"); if(!d||d.textContent.trim()!=="Today") return; r.querySelectorAll(".zn-mt2 > span").forEach(s=>{ if(/^due today$/i.test(s.textContent.trim())) s.classList.add("zmk-due"); }); }); }
+  function zdcCard(cls,label,meta,pop){ const c=el("section","znd-card r5 "+cls); c.setAttribute("aria-label",label); c.dataset.pop=pop; c.style.setProperty("--zdc-pop",ZDC_POP[pop]); c.style.setProperty("--zdc-popc",ZDC_POP[pop]);
+    const h=el("div","znd-h"); h.append(el("span","znd-ht",label)); if(meta) h.append(el("span","znd-hr",meta)); const b=el("div","znd-b r5b"); c.append(h,b); return [c,b]; }
+  // R5.5: room for another pick
+  function zdcPrio(root){ const pr=root.querySelector(".znd-slot[data-slot=\"top3\"] .znd-card, .znd-slot[data-slot=\"pick\"] .znd-card"); if(!pr||pr.querySelector(".r5-link")) return; const b=pr.querySelector(".znd-b"); if(!b) return;
+    let cap=3, n=0; try{ cap=znPickCap(); }catch(e){} try{ n=((window.__znPicks||{}).picks||[]).length; }catch(e){} if(!n||n>=cap) return;
+    const a=el("button","r5-link",`+ Pick another (${n} of ${cap})`); a.type="button"; a.disabled=!mcp; a.addEventListener("click",()=>openPickToday(a)); b.append(a); }
+  // R5.2: the brief's World stories, each with a topic tag (guessed from its words), the headline and the rest of the story
+  const ZDC_TAGS=[["Politics",/\b(congress|senate|house|white house|president|election|vote|governor|trump|democrat|republican|court|supreme|law|bill|policy|tariff)/i,"#FFB3D4"],["World",/\b(ukraine|russia|china|israel|gaza|iran|europe|nato|un |united nations|minister|war|ceasefire|country|nations?)\b/i,"#AFD6F2"],["Money",/\b(market|stocks?|fed|inflation|economy|jobs|rates?|bank|prices?|dollar|earnings|company|billion)\b/i,"#D6EC63"],["Tech",/\b(ai|apple|google|openai|tech|app|software|chip|meta|microsoft|amazon|robot|data)\b/i,"#CDBEFA"],["Science",/\b(nasa|space|study|scientists?|research|climate|planet|health|vaccine|disease|medical|fda)\b/i,"#A6DEC5"],["Weather",/\b(storm|hurricane|snow|heat|flood|wildfire|tornado|weather)\b/i,"#AFD6F2"],["Culture",/\b(film|movie|album|music|book|novel|show|series|oscar|grammy|artist|museum|tv)\b/i,"#FFC97A"],["Texas",/\b(texas|austin|houston|dallas|san antonio)\b/i,"#FFA98C"]];
+  function zdcTag(t){ for(const [n,re,c] of ZDC_TAGS) if(re.test(t)) return [n,c]; return ["News","#FFE9A8"]; }
+  function zdcFirst(full){ const safe=full.replace(/\b(?:[A-Z]\.){2,}/g,x=>x.replace(/\./g,"․")).replace(/\b(Mr|Mrs|Ms|Dr|St|Jr|Sr|No|vs|Maj|Gen|Col|Lt|Capt|Cmdr|Sgt|Adm|Sen|Rep|Gov|Pres|Prof|Rev|Ft|Mt|Jan|Feb|Mar|Apr|Aug|Sept|Sep|Oct|Nov|Dec)\./g,"$1․"); return (safe.match(/^.*?[.!?](\s|$)/)||[safe])[0].trim().replace(/․/g,"."); }
+  function zdcStories(mode){ let L=[]; try{ L=split(ROW.World).rest; }catch(e){} const st=L.filter(l=>/^\d+\./.test(l)).slice(0,5); const watch=L.find(l=>/^🍿/u.test(l)); if(!st.length&&!watch) return null;
+    const box=el("div","r5-news"); box.append(el("p","r5-k",mode==="wk"?"Worth reading":"Today’s stories"));
+    st.forEach(l=>{ const full=l.replace(/^\d+\.\s*/,""); const first=zdcFirst(full); const rest=full.slice(first.length).trim(); const [tag,col]=zdcTag(full);
+      const r=el("button","r5-story"); r.type="button"; r.innerHTML=`<span class="r5-tag" style="background:${col}">${znEsc(tag)}</span><b>${znEsc(first)}</b>${rest?`<span>${znEsc(rest)}</span>`:""}<em>Read the story ›</em>`;
+      r.addEventListener("click",()=>openSheet({kicker:tag,title:first,body:[el("p",null,rest||full)],from:r})); box.append(r); });
+    if(watch){ const p=watch.replace(/^🍿\s*(Watch this\s*·\s*)?/iu,"").split(/\s+·\s+/); const r=el("button","r5-story"); r.type="button"; r.innerHTML=`<span class="r5-tag" style="background:#FFB3D4">Watch</span><b>${znEsc(p[0]||"")}</b><span>${znEsc(p.slice(1).join(" · "))}</span>`; r.addEventListener("click",()=>openSheet({kicker:"Watch this",title:p[0]||"",body:[el("p",null,p.slice(1).join(" · "))],from:r})); box.append(r); }
+    return box; }
+  // R5.1: what you're reading, with covers (Stacks or Open Library), progress, Log pages (opens Stacks) and Ask about it; then Up next
+  function zdcBooks(){ let going=[], next=[]; try{ going=BOOKS.filter(bkMine).filter(bkGoing).sort((x,y)=>((y.who===bkMe())-(x.who===bkMe()))||(y.st||"").localeCompare(x.st||"")); next=BOOKS.filter(b=>bkMine(b)&&b.s==="Next"); }catch(e){} if(!going.length&&!next.length) return null;
+    const box=el("div","r5-books"); box.append(el("p","r5-k",going.length?"On your nightstand":"Up next"));
+    const cover=b=>{ const cv=el("div","r5-cover"); if(b.cv){ const i=new Image(); i.src=b.cv; i.alt=""; i.loading="lazy"; i.onerror=()=>{ i.remove(); cv.classList.add("r5-nocv"); }; cv.append(i); } else cv.classList.add("r5-nocv"); cv.append(el("b",null,b.t||""),el("i",null,b.a||"")); return cv; };
+    [...going.slice(0,3),...next.slice(0,going.length?1:3)].forEach((b,i)=>{ const isNext=b.s==="Next"; const r=el("div","r5-book"+(i?" sm":"")); r.append(cover(b)); const m=el("div","r5-bm");
+      m.append(el("b",null,b.t||""),el("span",null,[b.a,b.who==="Both"?"together":"",isNext?"up next":""].filter(Boolean).join(" · ")));
+      if(!isNext&&b.p!=null&&!isNaN(+b.p)){ const pr=el("div","r5-prog"); const ii=el("i"); ii.style.width=Math.max(2,Math.min(100,+b.p))+"%"; pr.append(ii); m.append(pr,el("span","r5-dim",`${Math.round(+b.p)}% read`)); }
+      if(!i&&!isNext){ const a=el("div","r5-acts"); if(b.sx){ const lg=el("a","r5-btn","Log pages"); lg.href=b.sx; lg.target="_blank"; lg.rel="noopener"; a.append(lg); } const ak=el("button","r5-btn ghost","Ask about it"); ak.type="button"; ak.addEventListener("click",()=>bkAskSheet(b,ak)); a.append(ak); m.append(a); }
+      r.append(m); box.append(r); });
+    if(going.length+next.length<=2) box.append(znArtImg("r6-fill","notebook"));
+    return box; }
+  function zdcReading(root,mode){ if(mode==="night") return; const S=k=>root.querySelector(`.znd-slot[data-slot="${k}"]`); const shelf=S("shelf"), heads=S("heads")||S("reads"); const host=shelf||heads; if(!host||host.querySelector(":scope > .r5-read")) return;
+    const books=zdcBooks(), news=zdcStories(mode); if(!books&&!news) return; let nb=0; try{ nb=BOOKS.filter(bkMine).filter(bkGoing).length; }catch(e){}
+    const [c,b]=zdcCard("r5-read","Reading",[nb?`${nb} going`:"",news?"today’s stories":""].filter(Boolean).join(" · "),"lilac"); if(books) b.append(books); if(news) b.append(news); if(!(books&&news)) c.classList.add("r5-one");
+    host.replaceChildren(c); host.classList.add("zdc-full"); host.classList.remove("zdc-half","zdc-gone"); host.removeAttribute("data-full"); [shelf,S("heads"),S("reads")].forEach(s=>{ if(s&&s!==host){ s.replaceChildren(); s.classList.add("zdc-gone"); } }); }
+  // R5.3: one Sports card. Hero = today's game of hers (or the next one), scores hidden exactly as the game card hides them.
+  const ZDC_JER='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 4l-8 6 4 8 4-2v20h16V16l4 2 4-8-8-6c-1 3-4 5-8 5s-7-2-8-5z"/></svg>';
+  // the hero drawing follows the sport: the game's emoji, or its team line in Sports
+  function zdcSportArt(g,lines){ let e=String(g&&g.e||""); if(!e&&g){ const t=String(g.name).split(/\s+(?:at|vs\.?|v)\s+/i)[0].toLowerCase(); const l=lines.find(x=>x.toLowerCase().includes(t)); if(l) e=l.slice(0,2); }
+    if(!e&&lines[0]) e=lines[0].slice(0,2); return /🏀/u.test(e)?"sp-basketball":/🏈/u.test(e)?"sp-football":/⚽/u.test(e)?"sp-soccer":"sp-finger"; }
+  function zdcSports(root,mode){ const S=k=>root.querySelector(`.znd-slot[data-slot="${k}"]`); const tS=S("teams"), gS=S("game"); const host=tS||gS; if(!host||host.querySelector(":scope > .r5-sport")) return;
+    const T=TODAY(), n=nowH(); let W=null; try{ W=usWeek(); }catch(e){} const all=((W&&W.today===T&&Array.isArray(W.tonight))?W.tonight:[]).filter(x=>x.state!=="post"||n*60-x.s<240);
+    let g=all.find(znGMine)||null; if(!g&&!all.length){ try{ g=znNextGames()[0]||null; }catch(e){} } const others=all.filter(x=>x!==g).slice(0,3);
+    let lines=[]; try{ lines=split(ROW.Sports).rest.filter(l=>/^(🏀|🏈|⚽|⚾|🏒)/u.test(l)).slice(0,4); }catch(e){} if(!g&&!lines.length&&!others.length) return;
+    const hideAll=znSpoil(); const [c,b]=zdcCard("r5-sport","Sports",hideAll?"scores hidden":"","mint");
+    if(g){ const [a,bb]=String(g.name).split(/\s+(?:at|vs\.?|v)\s+/i); const home=/\bat\b/i.test(g.name); const c1=(znTeamCol(a)||["#1f2340"])[0], c2=(znTeamCol(bb||"")||["#6F86E0"])[0]; const key=`${T}:${g.name}`; const hid=znHide(key); const started=!g.up&&g.state!=="pre";
+      const lab=g.up?`Next game · ${g.when||"upcoming"}`:g.state==="in"?"Live now":g.state==="post"?"Final":`Today · ${znMins(g.s)}${g.tv?" · "+g.tv:""}`;
+      const hero=el("div","r5-hero"); hero.innerHTML=`<span class="r5-live">${znEsc(lab)}</span><div class="r5-match"><span class="r5-jer" style="--c:${c1}">${ZDC_JER}<b>${znEsc(a||g.name)}</b></span><span class="r5-at">${home?"at":"vs"}</span><span class="r5-jer" style="--c:${c2}">${ZDC_JER}<b>${znEsc(bb||"")}</b></span></div>`;
+      if(started){ const s=el("button","r5-score",hid?"Score hidden · tap to show":`${g.score||""}${g.state==="in"&&g.detail?" · "+g.detail:""}`); s.type="button"; s.addEventListener("click",()=>{ if(hid) znReveal(key); else { try{ localStorage.setItem("zone:hide:"+key,"1"); }catch(e){} znSpoilSave(key,true); znRender(); } }); hero.append(s); }
+      else if(g.lg) hero.append(el("span","r5-sub",g.lg));
+      hero.append(znArtImg("r5-cheer r5-sportart",zdcSportArt(g,lines))); b.append(hero); }
+    const res=el("div","r5-res");
+    if(lines.length){ res.append(el("p","r5-k","Your teams")); lines.forEach(l=>{ const p=l.replace(/^\p{Extended_Pictographic}️?\s*/u,"").split(/\s+·\s+/); const name=p.shift()||""; const rs=p.shift()||""; const rest=p.join(" · "); const tc=znTeamCol(name)||["#2A7FA8"]; const Wn=/\b(won|beat|win)\b/i.test(rs), Ls=/\b(lost|fell|loss|eliminated)\b/i.test(rs);
+      const r=el("button","r5-team"); r.type="button"; r.innerHTML=`<i style="background:${tc[0]}"></i><b>${znEsc(name)}</b>${(Wn||Ls)&&!hideAll?`<em class="${Wn?"w":"l"}">${Wn?"W":"L"}</em>`:"<em class=\"h\"></em>"}<span>${znEsc(hideAll?znMask(rs):rs)}</span><small>${znEsc(hideAll?znMask(rest):rest)}</small>`;
+      r.addEventListener("click",()=>openSheet({kicker:name,title:"",body:[el("p",null,hideAll?znMask(l):l.replace(/^\p{Extended_Pictographic}️?\s*/u,""))],from:r})); res.append(r); }); }
+    if(others.length){ res.append(el("p","r5-k","Also on today")); others.forEach(x=>{ const key=`${T}:${x.name}`, hid=znHide(key); const st=x.state==="in"?(hid?"live · tap for score":`live · ${x.score||""}`):x.state==="post"?(hid?"final · tap for score":`final · ${x.score||""}`):[znMins(x.s),x.tv].filter(Boolean).join(" · ");
+      const r=el("div","r5-also"); r.innerHTML=`<span>${znEsc(((x.e||"")+" "+x.name).trim())}</span><small>${znEsc(st)}</small>`; if(hid&&x.state!=="pre"){ r.setAttribute("role","button"); r.tabIndex=0; r.addEventListener("click",()=>znReveal(key)); } res.append(r); }); }
+    if(res.childNodes.length) b.append(res);
+    const ft=el("div","r5-foot"); const sw=el("button","r5-link",hideAll?"Show all scores":"Hide all scores"); sw.type="button"; sw.addEventListener("click",()=>{ znSpoilSet(!hideAll); znSpoilSave(`${T}|all`,!hideAll); znRender(); }); ft.append(sw); b.append(ft);
+    host.replaceChildren(c); host.classList.remove("zdc-gone"); [tS,gS].forEach(s=>{ if(s&&s!==host){ s.replaceChildren(); s.classList.add("zdc-gone"); } }); }
+  // R5.4: Listening. Every new episode the brief lists (up to 6), Zone Radio first, the day's ✨ pick with a thumbs up or down.
+  const ZDC_ARTW={}; function zdcShowArt(show,box){ const k=String(show).toLowerCase(); if(!ZDC_ARTW[k]) ZDC_ARTW[k]=fetch(`https://itunes.apple.com/search?media=podcast&entity=podcast&limit=1&term=${encodeURIComponent(show)}`).then(r=>r.json()).then(j=>(j.results&&j.results[0]&&(j.results[0].artworkUrl100||j.results[0].artworkUrl60))||"").catch(()=>"");
+    ZDC_ARTW[k].then(u=>{ if(!u||!box.isConnected&&!box.parentElement) return; const i=new Image(); i.alt=""; i.src=u; i.onload=()=>{ box.textContent=""; box.append(i); box.classList.add("r5-img"); }; }); }
+  const zdcVoteKey=s=>"zone:listenvote:"+String(s).toLowerCase().slice(0,80);
+  async function zdcVote(show,why,v){ try{ localStorage.setItem(zdcVoteKey(show),v); }catch(e){} toast(v==="up"?`Noted. More like ${show}.`:`Noted. Fewer like ${show}.`);
+    try{ if(ZB_DESK&&mcp){ const who=zskPerson(); await mcp.callTool("Supabase","execute_sql",{project_id:"mzofmpbkmwnpabtwhytk",query:`insert into zone_listen_votes(person,show,note,vote,day) values(${zskQ(who)},${zskQ(String(show).slice(0,200))},${zskQ(String(why||"").slice(0,400))},${zskQ(v)},${zskQ(TODAY())}) on conflict (person,show) do update set vote=excluded.vote, note=excluded.note, day=excluded.day, at=now()`}); } }catch(e){ console.warn("listen vote",e); } }
+  function zdcListen(root,mode){ const ls=root.querySelector('.znd-slot[data-slot="listen"]'); if(!ls||ls.querySelector(":scope > .r5-listen")) return; let L=[]; try{ L=split(ROW.Episodes).rest; }catch(e){}
+    const eps=L.filter(l=>/^🎧/u.test(l)), disc=L.find(l=>/^✨/u.test(l)); const radio=clean(ROW.Radio||"").trim(); const up=/✅|🔁/.test(radio);
+    const [c,b]=zdcCard("r5-listen",mode==="wk"?"Weekend listening":"Listening",`${eps.length+(disc?1:0)} new`,"amber"); const COLS=["#E8A33D","#6B8F71","#C0533A","#6F86E0","#3D2B56","#B23A22"];
+    const row=(o)=>{ const r=el("div","r5-ep"+(o.rec?" rec":"")+(o.voted==="down"?" r5-down":"")); const art=el("span","r5-art"); if(o.img){ art.classList.add("r5-img"); art.append(znArtImg("",o.img)); } else { art.style.background=o.col; art.textContent=String(o.show).replace(/^the\s+/i,"").split(/\s+/).slice(0,2).map(w=>w[0]||"").join("").toUpperCase(); if(o.look) zdcShowArt(o.show,art); }
+      const em=el("span","r5-em"); em.append(el("b",null,o.show),el("span",null,o.title)); if(o.small) em.append(el("small",null,o.small)); r.append(art,em); const a=el("span","r5-thumbs");
+      if(o.rec){ ["up","down"].forEach(v=>{ const t=el("button","r5-th"+(o.voted===v?" on":""),v==="up"?"👍":"👎"); t.type="button"; t.setAttribute("aria-label",v==="up"?`More like ${o.show}`:`Fewer like ${o.show}`); t.title=v==="up"?"More like this: tomorrow’s pick learns from it":"Fewer like this: tomorrow’s pick learns from it"; t.setAttribute("aria-pressed",String(o.voted===v)); t.addEventListener("click",()=>{ zdcVote(o.show,o.title,v); r.classList.toggle("r5-down",v==="down"); a.querySelectorAll(".r5-th").forEach(x=>{ const on=x===t; x.classList.toggle("on",on); x.setAttribute("aria-pressed",String(on)); }); }); a.append(t); }); }
+      const p=el("a","r5-play","▶"); p.href=o.href; p.setAttribute("aria-label",`Open ${o.show}`); if(/^https/.test(o.href)){ p.target="_blank"; p.rel="noopener"; if(o.search) znEpLink(o.show,o.title).then(u=>{ if(u) p.href=u; }); } a.append(p); r.append(a); return r; };
+    b.append(row({show:"Zone Radio",title:up?"Today’s episode is up":"Today’s episode is on its way",small:"15 min · made for you",img:"radio",href:"podcasts://"}));
+    const rows=eps.map((l,i)=>{ const p=l.replace(/^🎧\s*/u,"").split(/\s+·\s+/); const show=p[0]||""; const title=p[1]||""; const dur=p.find(x=>/^\d+\s*(m|min|h)\b/i.test(x))||""; const blurb=p.slice(2).filter(x=>x!==dur).join(" · ");
+      return row({show,title,small:[dur,blurb].filter(Boolean).join(" · "),col:COLS[i%COLS.length],look:true,search:true,href:`https://podcasts.apple.com/search?term=${encodeURIComponent(show)}`}); });
+    rows.slice(0,5).forEach(r=>b.append(r));
+    let dr=null; if(disc){ const p=disc.replace(/^✨\s*(Try this\s*·\s*)?/iu,"").split(/\s+·\s+/); const show=(p[0]||"").split(/,\s*/)[0]; const why=p.slice(1).join(" · ")||p[0]; let v=""; try{ v=localStorage.getItem(zdcVoteKey(show))||""; }catch(e){}
+      dr=row({show,title:why,small:"✨ New to you",rec:true,voted:v,col:"#3D2B56",look:true,href:`https://podcasts.apple.com/search?term=${encodeURIComponent(show)}`}); b.append(dr); }
+    if(rows.length>5){ const more=el("button","r5-link",`${rows.length-5} more`); more.type="button"; more.addEventListener("click",()=>{ rows.slice(5).forEach(r=>(dr||more).before(r)); more.remove(); }); b.append(more); }
+    if(!eps.length&&!disc) b.append(el("p","r5-dim r5-none","Nothing new from your shows today."));
+    ls.replaceChildren(c); }
+  // small object stickers on a few cards (the newer ElevenLabs set): an alarm clock on the priorities, a key on Needs you, weights on recovery
+  function zdcStickers(root){ const P=(k,n)=>{ const c=root.querySelector(`.znd-slot[data-slot="${k}"] > :is(.znd-card,.zn-card,section)`); if(c) zdcSticker(c,n,"zdc-stk-r"); };
+    P("top3","alarm"); P("pick","alarm"); P("needs","key"); P("recov","weights"); P("tom3","alarm"); }
+  function zdcTiles(root){ root.querySelectorAll(".znd-trk > .znd-tt.znd-tsky").forEach(t=>{ const cap=(t.querySelector(".znd-ttc")||{}).textContent||""; if(/water/i.test(cap)&&!t.querySelector(":scope > img.zdc-tileart")){ t.append(znArtImg("zdc-tileart","water")); } }); }
+  function zdcRound5(root,mode){ const run=(n,f)=>{ try{ f(root,mode); }catch(e){ console.error("desk calm "+n,e); } };
+    run("strip",zdcStrip); run("needs",zdcNeeds); run("prio",zdcPrio); run("reading",zdcReading); run("sports",zdcSports); run("listen",zdcListen); run("weekend",zdcWeekend); run("tiles",zdcTiles);
+  }
+  /* Dec 13 (Claire: "the weekend page needs some help"): Round 6, weekend only. The left lane gets the weekend itself: Today's pick beside
+     This weekend (today's rest and tomorrow, each with weather), Reading across, then Birdie's adventure beside Listening; the rail keeps
+     tracking, Sports and the boundary line. Both Zones. */
+  function zdcWkSlot(root,k,after,cls){ let s=root.querySelector(`.znd-slot[data-slot="${k}"]`); const col=root.querySelector('.znd-col[data-col="c1"]'); if(!col) return null; if(!s){ s=el("div","znd-slot"); s.dataset.slot=k; } if(cls) s.classList.add(cls); if(after&&after.parentElement===col){ if(after.nextElementSibling!==s) after.after(s); } else if(s.parentElement!==col) col.append(s); return s; }
+  function zdcDayList(items,from,maxN){ const ul=el("div","r6-list"); const L=items.filter(x=>x.e>from).sort((a,b)=>a.s-b.s).slice(0,maxN);
+    L.forEach(x=>{ const r=el("div","r6-ev"+(x.k==="work"?" work":"")); r.append(el("span","r6-t",hToLabel(Math.max(x.s,from)).replace(":00","")),el("span","r6-n",String(x.name||"").replace(/^💼\s*/,""))); ul.append(r); });
+    if(!L.length){ ul.append(el("p","r6-free","Wide open. Nothing on the calendar.")); ul.append(znArtImg("r6-fill r6-ham","t-hammock")); } return ul; }
+  function zdcWeekendCard(){ const T=TODAY(), T1=addDays(T,1), n=nowH(); const d0=new Date(T+"T12:00:00Z"), d1=new Date(T1+"T12:00:00Z"); const wd1=d1.getUTCDay(); let items=[], tom=[]; try{ items=risoItems(); }catch(e){} try{ tom=risoTomItems(); }catch(e){}
+    const workTom=wd1>=1&&wd1<=5; const [c,b]=zdcCard("r6-wknd",workTom?"Today and tomorrow":"This weekend",workTom?"back to work tomorrow":"","sky");
+    const col=(lab,sub,list)=>{ const x=el("div","r6-day"); const h=el("div","r6-dh"); h.append(el("b",null,lab)); if(sub) h.append(el("span",null,sub)); x.append(h,list); return x; };
+    const hi=num(ROW.High), lo=num(ROW.Low); const tw=clean(ROW["Tomorrow Weather"]||""); const th=(tw.match(/high\s*(\d+)/i)||[])[1], tl=(tw.match(/low\s*(\d+)/i)||[])[1];
+    const g=el("div","r6-days"); g.append(col(DAYS_LONG[d0.getUTCDay()],hi!=null?`${Math.round(hi)}° / ${lo!=null?Math.round(lo)+"°":""}`:"",zdcDayList(items.filter(x=>x.k!=="focus"),n,4)));
+    const tl2=workTom?tom.filter(x=>x.k!=="work"):tom; const wk=tom.filter(x=>x.k==="work").length;
+    const tc=col(DAYS_LONG[wd1],th?`${th}° / ${tl?tl+"°":""}`:"",zdcDayList(tl2,0,4)); if(workTom&&wk) tc.append(el("p","r6-free",`${wk} work ${wk===1?"meeting":"meetings"}, saved for tomorrow.`)); g.append(tc); b.append(g);
+    const ft=el("div","r6-foot"); const pl=el("button","r5-link","Plan the week ›"); pl.type="button"; pl.addEventListener("click",()=>{ try{ show("ahead"); }catch(e){} }); ft.append(pl); b.append(ft);
+    return c; }
+  function zdcAdventure(){ let B=null; try{ B=bdParse(); if(bdAway&&bdAway()) return null; }catch(e){ return null; } const S=bdSpotsSorted(B); if(!S.length) return null; const top=S[0]; let walks=0; try{ walks=walksTodayAll().length; }catch(e){}
+    const [c,b]=zdcCard("r6-adv","Birdie’s adventure",walks?`${walks} ${walks===1?"walk":"walks"} today`:"no walk yet","mint");
+    const hero=el("div","r6-advh"); hero.append(znArtImg("r6-advart","b-frisbee")); const t=el("div","r6-advt"); t.append(el("p","r5-k","Try today"),el("b",null,top.sp),el("span",null,top.last?`Last there ${znbDay?znbDay(top.last):top.last}`:"Somewhere she hasn’t been lately")); hero.append(t); b.append(hero);
+    if(S.length>1){ const o=el("p","r6-also"); o.textContent="Or: "+S.slice(1,4).map(x=>x.sp).join(" · "); b.append(o); }
+    const go=el("button","r5-btn","Pick a walk"); go.type="button"; go.disabled=!mcp; go.addEventListener("click",()=>{ try{ znWalkPicker2(go); }catch(e){ console.error(e); } }); const a=el("div","r5-acts"); a.append(go); b.append(a); return c; }
+  function zdcWeekend(root,mode){ if(mode!=="wk") return; root.classList.add("zdc-wk6"); const col=root.querySelector('.znd-col[data-col="c1"]'); if(!col) return; const S=k=>root.querySelector(`.znd-slot[data-slot="${k}"]`);
+    const pick=S("pick"); if(pick){ pick.classList.remove("zdc-full"); pick.removeAttribute("data-full"); }
+    const ws=zdcWkSlot(root,"wkplan",pick); if(ws){ const c=zdcWeekendCard(); ws.replaceChildren(c); }
+    const rd=S("shelf"); const host=(rd&&rd.firstElementChild)?rd:S("reads"); if(host&&ws&&ws.nextElementSibling!==host) ws.after(host);
+    const adv=zdcWkSlot(root,"wkadv",null); if(adv){ const c=zdcAdventure(); if(c) adv.replaceChildren(c); else adv.replaceChildren(); adv.classList.toggle("zdc-gone",!c); }
+    const ls=S("listen"); if(ls&&adv&&adv.nextElementSibling!==ls) adv.after(ls);
+    if(adv&&!adv.firstElementChild&&ls) ls.classList.add("zdc-full"); else if(ls) ls.classList.remove("zdc-full");
+    // gita and recovery pair under Reading when they are there
+    ["gita","recov"].forEach(k=>{ const s=S(k); if(s&&s.firstElementChild){ s.classList.remove("zdc-full"); s.removeAttribute("data-full"); } });
+    if(pick&&!pick.firstElementChild&&ws) ws.classList.add("zdc-full"); }
   function znD2Sync(full){ const v=$("#view-today"); if(!v) return; ZN_D2_WIDE=ZN_DESK(); const on=znD2Active(); v.classList.toggle("zn-d2",on); document.body.classList.toggle("zn-d2on",on&&!v.hidden);
     let root=$("#znD2"); const pn=$("#znDeskPanel");
     if(!on){ if(root) root.hidden=true; if(pn&&pn.parentElement!==v) v.append(pn); return; }
@@ -10564,11 +10944,11 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function znArtKey(k,work){ return k==="birdie"?"birdie":k==="us"?"us":(k==="focus"||k==="work"||work)?"work":"me"; }
   function znArtImg(cls,name){ const i=new Image(); i.className="zn-art "+cls; i.alt=""; i.setAttribute("aria-hidden","true"); i.decoding="async"; i.draggable=false; i.dataset.n=name; i.src=ZN_ART+name+".webp"; return i; }
   function znArtPut(host,cls,name,first){ if(!host) return; let i=host.querySelector(":scope > img."+cls); if(i&&i.dataset.n===name) return; if(i) i.remove(); i=znArtImg(cls,name); if(first) host.prepend(i); else host.append(i); }
-  function znArtPaint(){ let me="claire"; try{ me=ME(); }catch(e){} const ZN_ART_PICK=ZN_ART_PICKS[me]||ZN_ART_PICKS.claire; document.body.classList.add("zn-art"); document.body.dataset.znme=me;
+  function znArtPaint(){ let me="claire"; try{ me=ME(); }catch(e){} const zcalm=document.body.classList.contains("zn-calm"); /* Dec 13: the newer ElevenLabs art on desktop Today while deskcalm is on */ const ZN_ART_PICK=(zcalm?ZDC_ART:ZN_ART_PICKS)[me]||ZN_ART_PICKS.claire; document.body.classList.add("zn-art"); document.body.dataset.znme=me;
     document.querySelectorAll(".znd-now[data-art]").forEach(c=>znArtPut(c,"zn-art-now",ZN_ART_PICK[c.dataset.art]||ZN_ART_PICK.open));
     document.querySelectorAll(".zn-timer[data-art]").forEach(c=>{ const nh=c.dataset.art==="night"&&c.closest(".zn-hero-night"); znArtPut(nh||c,nh?"zn-art-nite":"zn-art-tim",ZN_ART_PICK[c.dataset.art]||ZN_ART_PICK.open); });
-    document.querySelectorAll("#znD2 .znd-tt.znd-tmint").forEach(t=>znArtPut(t,"zn-art-bd","birdie-leash"));
-    document.querySelectorAll("#znD2 .znd-empty").forEach(p=>znArtPut(p,"zn-art-empty","birdie-sleep",true));
+    document.querySelectorAll("#znD2 .znd-tt.znd-tmint").forEach(t=>znArtPut(t,"zn-art-bd",zcalm?"b-portrait":"birdie-leash"));
+    document.querySelectorAll("#znD2 .znd-empty").forEach(p=>znArtPut(p,"zn-art-empty",zcalm?"b-back":"birdie-sleep",true));
     document.querySelectorAll("#znD2 .zbs-n.zbs-clear").forEach(n=>{ const p=n.previousElementSibling; if(!(p&&p.classList.contains("zn-art-ok"))) n.before(znArtImg("zn-art-ok","g-check")); });
     document.querySelectorAll("#znD2.znd-night .znd-dc").forEach(d=>{ znArtPut(d,"zn-art-moon","g-moon",true); const bb=d.querySelector(":scope > b"); d.classList.toggle("zn-art-star",!!bb&&bb.textContent.trim()==="✦"); }); }
   let znArtQ=0; function znArtSoon(){ if(znArtQ) return; znArtQ=requestAnimationFrame(()=>{ znArtQ=0; try{ znArtPaint(); }catch(e){} }); }
