@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-13.7"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-13.8"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -10774,6 +10774,32 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   /* Dec 13 (Claire asked on desktop Today polish): more than three priorities a day. With tasks1 on the cap is five, off it stays three. The Daily Log field keeps its name "Top 3". */
   function znPickCap(){ return znTasks1()?5:3; }
   function znCapWord(){ return znPickCap()===5?"Five":"Three"; }
+  /* Dec 13 TE6 (task round 2, switch tasks1, both Zones): live task reads. Once a minute while the app is open (and when it comes back
+     into view) the app asks for the person's own To-dos and Reminders that are Open or done since yesterday (not Zone build) and merges
+     them into LIST, so a tick or a new task on the phone shows on the desktop within a minute instead of at the next 15-minute index.
+     Desktop app: the Notion connector's rows query. Phone and web: zone-api tool zone-list-tasks (30s cache). The index stays the
+     source for everything else and for the brief and radio. An edit made on this device in the last two minutes is never overwritten,
+     and nothing is dropped from LIST unless the answer was complete. */
+  var ZN_LIVE={at:0,busy:false,err:0,rows:null,complete:false};
+  function znLiveApply(){ const L=ZN_LIVE; if(!L.rows||!Array.isArray(LIST)) return false; let loc={}; try{ loc=loadLocal().items||{}; }catch(e){}
+    const mine=id=>loc[id]&&loc[id].at>L.at-5000; const got=new Map(); let ch=false;
+    for(const n of L.rows){ got.set(n.id,n); if(mine(n.id)||znIsGone(n.id)) continue; const o=LIST.find(x=>x.id===n.id);
+      if(!o){ LIST.unshift(n); ch=true; continue; } for(const k of Object.keys(n)){ if(k==="url"||k==="created") continue; if(JSON.stringify(n[k])!==JSON.stringify(o[k])){ o[k]=n[k]; ch=true; } } }
+    if(L.complete){ const before=LIST.length; LIST=LIST.filter(o=>!(isTask(o)&&o.area!=="Zone build"&&o.status==="Open"&&o.id&&!String(o.id).startsWith("tmp")&&!got.has(o.id)&&!mine(o.id))); if(LIST.length!==before) ch=true; }
+    return ch; }
+  function znLiveLoad(force){ if(!znTasks1()||!mcp||!LIST_LOADED||!LIST_DSID) return; const now=Date.now(); const L=ZN_LIVE; if(L.busy) return; if(!force&&now-L.at<55000) return; if(L.err>=3&&now-L.at<600000) return;
+    L.busy=true; const t0=now; const API=!ZB_DESK&&typeof APP!=="undefined"&&!!APP.sb;
+    const sel=(p,v)=>({type:"property",property:p,propertyType:"select",operator:"enum_is",value:{type:"exact",value:v}});
+    const q={data:{mode:"rows",data_source_url:"collection://"+LIST_DSID,filter:{type:"group",operator:"and",filters:[{type:"property",property:"Kind",propertyType:"select",operator:"enum_is",value:[{type:"exact",value:"To-do"},{type:"exact",value:"Reminder"}]},{type:"property",property:"Area",propertyType:"select",operator:"enum_is_not",value:{type:"exact",value:"Zone build"}},{type:"group",operator:"or",filters:[sel("Status","Open"),{type:"property",property:"Done On",propertyType:"date",operator:"date_is_on_or_after",value:{type:"relative",value:"yesterday"}}]}]},limit:100}};
+    const parse=r=>{ const p=r&&r.payload!==undefined?r.payload:r; let d=p&&Array.isArray(p.results)?p:null; if(!d){ const t=zbPayloadText(p); const m=t.match(/\{[\s\S]*\}/); d=m?JSON.parse(m[0]):null; } if(!d||!Array.isArray(d.results)) throw new Error("no rows"); return d; };
+    const ask=async()=>{ if(API){ const d=parse(await mcp.callTool(SERVER,"zone-list-tasks",{data_source_id:LIST_DSID})); return {rows:d.results,complete:d.complete!==false}; }
+      let rows=[], cur=null, done=false; for(let i=0;i<3;i++){ const qq=cur?{data:{...q.data,start_cursor:cur}}:q; const d=parse(await mcp.callTool(SERVER,"notion-query-data-sources",qq)); rows=rows.concat(d.results); if(!d.has_more||!d.next_cursor){ done=true; break; } cur=d.next_cursor; } return {rows,complete:done}; };
+    ask().then(a=>{ L.err=0; L.at=t0; L.complete=a.complete; L.rows=a.rows.map(r=>{ const x={...r}; if(x.Steps) x.Steps=clean(x.Steps); return listItem(x); }).filter(it=>it.id&&it.name&&isTask(it)&&it.area!=="Zone build"); return znLiveApply(); })
+      .catch(e=>{ L.err++; L.at=t0; console.warn("live list",e&&(e.code||e.message)); return false; })
+      .then(ch=>{ L.busy=false; if(ch){ try{ znRender(); }catch(e){} try{ if(typeof znPlanRender==="function") znPlanRender(); }catch(e){} } }); }
+  setInterval(()=>{ try{ if(document.visibilityState==="visible") znLiveLoad(); }catch(e){} },60000);
+  document.addEventListener("visibilitychange",()=>{ try{ if(document.visibilityState==="visible") znLiveLoad(); }catch(e){} });
+  setTimeout(()=>{ try{ znLiveLoad(true); }catch(e){} },6000);
   function znFocusPicks(seen){ const T=TODAY(); if(!Array.isArray(LIST)) return []; const moved=new Set(listOf("Top 3 Moved").map(x=>bareTitle(x).toLowerCase()));
     const fresh=it=>it.status==="Open"||(it.status==="Done"&&(!it.doneOn||String(it.doneOn).slice(0,10)>=T));
     const taken=new Set(seen.map(t=>znPickFind(bareTitle(t).toLowerCase(),T)).filter(Boolean).map(x=>x.id));
@@ -11644,7 +11670,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     unsub.push(mcp.watchTool(SERVER,"notion-fetch",{id:INDEX_ID},ev=>{
       if(ev.type!=="data"){ handleError(ev.error,{part:"Tasks",retry:ev.retry,storedAt:ev.storedAt}); return; } if(ALERT_PART==="Tasks") showAlert(); const pr=parseProps(ev.result.payload); let idx=null; try{ idx=JSON.parse(clean(pr&&pr.Value)); }catch(e){}
       if(!idx||!Array.isArray(idx.rows)){ if(PERSON.person!=="claire"){ showAlert(`Welcome, ${PERSON.name}`,"Your Zone is being built. Your first morning brief will show up here soon."); } else showAlert("Setting things up","The dashboard index is being built. Refresh in a minute."); return; }
-      INDEX_AT=Date.parse(idx.at)||0; if(idx.duet) ZN_DUET_AT=idx.duet; try{ znDuetPing(); }catch(e){} INDEX_ROWS=idx.rows||[]; BOOKS=Array.isArray(idx.books)?bkOverlay(idx.books,INDEX_AT):BOOKS; try{ BOOKS=bkSxApply(BOOKS); bkSxLoad(); }catch(e){ console.warn("stacks",e); } INDEX_REC=Array.isArray(idx.rec)?idx.rec:[];  try{ primeSettings(); }catch(e){} LIST=mergeLocal(idx.list.map(x=>listItem({url:"https://www.notion.so/"+x.id,Name:x.n,Kind:x.k,Area:x.a,Status:x.s,Star:x.star?"__YES__":"__NO__","date:Due:start":x.due||null,Created:x.c,"date:Done On:start":x.done||null,"date:Focus:start":x.f||null,Source:x.src,Owner:x.own||"","Alice Status":x.as||"","Alice Notes":Array.isArray(x.an)?x.an.join("\n"):(x.an||""),"date:Alice Updated:start":x.au||null,"Job Type":x.jt||"","Alice Options":Array.isArray(x.ao)?x.ao.join("\n"):"","Claire Reply":Array.isArray(x.cr)?x.cr.join("\n"):"",Outcome:x.out||"",Repeat:x.rp||"","date:Snooze Until:start":x.sz||null,"Waiting On":x.wo||"","date:Waiting Since:start":x.ws||null,Project:x.pj||"",Estimate:x.est||null,Energy:x.en||"","Estimate Source":x.es||"",Private:x.pv?"__YES__":"__NO__",Actual:x.ac||null,Steps:Array.isArray(x.st)?x.st.join("\n"):"","date:Last Done:start":x.ld||null,"date:Scheduled:start":x.sc||null,__hp:x.hp||"",__hpx:x.hpx||0,"date:Handoff Used:start":x.hu||null}))).filter(it=>it.id&&it.name); LIST=LIST.filter(x=>!znIsGone(x.id)); LIST_LOADED=true; try{ if(typeof znAutoSize==="function") setTimeout(znAutoSize,9000); if(typeof znCheckDot==="function"){ setTimeout(znCheckDot,8000); setTimeout(znCheckDot,45000); } }catch(e){}
+      INDEX_AT=Date.parse(idx.at)||0; if(idx.duet) ZN_DUET_AT=idx.duet; try{ znDuetPing(); }catch(e){} INDEX_ROWS=idx.rows||[]; BOOKS=Array.isArray(idx.books)?bkOverlay(idx.books,INDEX_AT):BOOKS; try{ BOOKS=bkSxApply(BOOKS); bkSxLoad(); }catch(e){ console.warn("stacks",e); } INDEX_REC=Array.isArray(idx.rec)?idx.rec:[];  try{ primeSettings(); }catch(e){} LIST=mergeLocal(idx.list.map(x=>listItem({url:"https://www.notion.so/"+x.id,Name:x.n,Kind:x.k,Area:x.a,Status:x.s,Star:x.star?"__YES__":"__NO__","date:Due:start":x.due||null,Created:x.c,"date:Done On:start":x.done||null,"date:Focus:start":x.f||null,Source:x.src,Owner:x.own||"","Alice Status":x.as||"","Alice Notes":Array.isArray(x.an)?x.an.join("\n"):(x.an||""),"date:Alice Updated:start":x.au||null,"Job Type":x.jt||"","Alice Options":Array.isArray(x.ao)?x.ao.join("\n"):"","Claire Reply":Array.isArray(x.cr)?x.cr.join("\n"):"",Outcome:x.out||"",Repeat:x.rp||"","date:Snooze Until:start":x.sz||null,"Waiting On":x.wo||"","date:Waiting Since:start":x.ws||null,Project:x.pj||"",Estimate:x.est||null,Energy:x.en||"","Estimate Source":x.es||"",Private:x.pv?"__YES__":"__NO__",Actual:x.ac||null,Steps:Array.isArray(x.st)?x.st.join("\n"):"","date:Last Done:start":x.ld||null,"date:Scheduled:start":x.sc||null,__hp:x.hp||"",__hpx:x.hpx||0,"date:Handoff Used:start":x.hu||null}))).filter(it=>it.id&&it.name); LIST=LIST.filter(x=>!znIsGone(x.id)); LIST_LOADED=true; try{ if(ZN_LIVE.rows&&ZN_LIVE.at>INDEX_AT) znLiveApply(); }catch(e){} try{ if(typeof znAutoSize==="function") setTimeout(znAutoSize,9000); if(typeof znCheckDot==="function"){ setTimeout(znCheckDot,8000); setTimeout(znCheckDot,45000); } }catch(e){}
       watchRows(idx.rows.slice(0,7)); 
     },{cache:{staleTime:60000},refetchInterval:600000}));
     unsub.push(mcp.watchTool(SERVER,"notion-fetch",{id:SET_IDS.SideB},ev=>{ if(ev.type==="data"){ const pr=parseProps(ev.result.payload); if(pr){ SET.SideB={value:clean(pr.Value),check:clean(pr.Check)}; if(ROW) renderSideB(); } } },{cache:{staleTime:300000},refetchInterval:1800000}));
