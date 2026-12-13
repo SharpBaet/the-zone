@@ -4659,6 +4659,29 @@ html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-res .r5-k + .r5-team{border-top:0}
 html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-res .r5-team + .r5-k,html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-res .r5-also + .r5-k{margin-top:10px}
 html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-res .r5-k + .r5-also{border-top:0}
 html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .r5-hero{background-color:#14162e}
+/* Round 6, weekend: This weekend and Birdie's adventure */
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-days{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-day + .r6-day{border-left:1.5px dashed rgba(31,35,64,.2);padding-left:18px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-dh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-dh b{font:400 22px Fraunces,serif;color:#1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-dh span{font:700 12.5px 'Plus Jakarta Sans',sans-serif;color:#5b5672}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-ev{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px solid rgba(31,35,64,.1);font:600 13.5px 'Plus Jakarta Sans',sans-serif;color:#1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-ev:first-child{border-top:0}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-ev.work{color:#8a84a0}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-t{font:800 12px 'Plus Jakarta Sans',sans-serif;color:#5b5672;padding-top:1px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-free{margin:4px 0 0;font:500 13px 'Plus Jakarta Sans',sans-serif;color:#5b5672}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-foot{margin-top:12px;padding-top:10px;border-top:1px solid rgba(31,35,64,.1)}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-advh{display:flex;gap:14px;align-items:center}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-advart{width:118px;height:auto;flex:none}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-advt{display:flex;flex-direction:column;gap:2px;min-width:0}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-advt b{font:400 24px/1.1 Fraunces,serif;color:#1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-advt span{font:600 13px 'Plus Jakarta Sans',sans-serif;color:#5b5672}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-also{margin:10px 0 0;font:600 13px 'Plus Jakarta Sans',sans-serif;color:#4a4560}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2.zdc-wk6 .znd-col[data-col="c1"] > .znd-slot:not(.zdc-gone){align-self:stretch}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2.zdc-wk6 .znd-col[data-col="c1"] > .znd-slot > :is(.znd-card,.zn-card){height:100%;box-sizing:border-box}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 :is(.r6-dh b,.r6-advt b,.r6-ev){color:#f6efe2}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-n{white-space:normal;overflow:visible}
 
 /* Dec 12 desktop polish DR1 + DR2 (plain fixes, both Zones): Birdie's drawing never rises into the count line; Routines steps not done yet show as a light track by day (they were white on a white tile), and the done steps show at night (they were navy on navy) */
 body.zn-art #znD2 .znd-tt.znd-tmint > .zn-art-bd{height:min(88px,calc(100% - 66px))}
@@ -7665,8 +7688,39 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function zdcStickers(root){ const P=(k,n)=>{ const c=root.querySelector(`.znd-slot[data-slot="${k}"] > :is(.znd-card,.zn-card,section)`); if(c) zdcSticker(c,n,"zdc-stk-r"); };
     P("top3","alarm"); P("pick","alarm"); P("needs","key"); P("recov","weights"); P("tom3","alarm"); }
   function zdcRound5(root,mode){ const run=(n,f)=>{ try{ f(root,mode); }catch(e){ console.error("desk calm "+n,e); } };
-    run("strip",zdcStrip); run("needs",zdcNeeds); run("prio",zdcPrio); run("reading",zdcReading); run("sports",zdcSports); run("listen",zdcListen); run("stickers",zdcStickers);
+    run("strip",zdcStrip); run("needs",zdcNeeds); run("prio",zdcPrio); run("reading",zdcReading); run("sports",zdcSports); run("listen",zdcListen); run("stickers",zdcStickers); run("weekend",zdcWeekend);
   }
+  /* Dec 13 (Claire: "the weekend page needs some help"): Round 6, weekend only. The left lane gets the weekend itself: Today's pick beside
+     This weekend (today's rest and tomorrow, each with weather), Reading across, then Birdie's adventure beside Listening; the rail keeps
+     tracking, Sports and the boundary line. Both Zones. */
+  function zdcWkSlot(root,k,after,cls){ let s=root.querySelector(`.znd-slot[data-slot="${k}"]`); const col=root.querySelector('.znd-col[data-col="c1"]'); if(!col) return null; if(!s){ s=el("div","znd-slot"); s.dataset.slot=k; } if(cls) s.classList.add(cls); if(after&&after.parentElement===col){ if(after.nextElementSibling!==s) after.after(s); } else if(s.parentElement!==col) col.append(s); return s; }
+  function zdcDayList(items,from,maxN){ const ul=el("div","r6-list"); const L=items.filter(x=>x.e>from).sort((a,b)=>a.s-b.s).slice(0,maxN);
+    L.forEach(x=>{ const r=el("div","r6-ev"+(x.k==="work"?" work":"")); r.append(el("span","r6-t",hToLabel(Math.max(x.s,from)).replace(":00","")),el("span","r6-n",String(x.name||"").replace(/^💼\s*/,""))); ul.append(r); });
+    if(!L.length) ul.append(el("p","r6-free","Wide open. Nothing on the calendar.")); return ul; }
+  function zdcWeekendCard(){ const T=TODAY(), T1=addDays(T,1), n=nowH(); const d0=new Date(T+"T12:00:00Z"), d1=new Date(T1+"T12:00:00Z"); const wd1=d1.getUTCDay(); let items=[], tom=[]; try{ items=risoItems(); }catch(e){} try{ tom=risoTomItems(); }catch(e){}
+    const workTom=wd1>=1&&wd1<=5; const [c,b]=zdcCard("r6-wknd",workTom?"Today and tomorrow":"This weekend",workTom?"back to work tomorrow":"","sky");
+    const col=(lab,sub,list)=>{ const x=el("div","r6-day"); const h=el("div","r6-dh"); h.append(el("b",null,lab)); if(sub) h.append(el("span",null,sub)); x.append(h,list); return x; };
+    const hi=num(ROW.High), lo=num(ROW.Low); const tw=clean(ROW["Tomorrow Weather"]||""); const th=(tw.match(/high\s*(\d+)/i)||[])[1], tl=(tw.match(/low\s*(\d+)/i)||[])[1];
+    const g=el("div","r6-days"); g.append(col(DAYS_LONG[d0.getUTCDay()],hi!=null?`${Math.round(hi)}° / ${lo!=null?Math.round(lo)+"°":""}`:"",zdcDayList(items.filter(x=>x.k!=="focus"),n,4)));
+    const tl2=workTom?tom.filter(x=>x.k!=="work"):tom; const wk=tom.filter(x=>x.k==="work").length;
+    const tc=col(DAYS_LONG[wd1],th?`${th}° / ${tl?tl+"°":""}`:"",zdcDayList(tl2,0,4)); if(workTom&&wk) tc.append(el("p","r6-free",`${wk} work ${wk===1?"meeting":"meetings"}, saved for tomorrow.`)); g.append(tc); b.append(g);
+    const ft=el("div","r6-foot"); const pl=el("button","r5-link","Plan the week ›"); pl.type="button"; pl.addEventListener("click",()=>{ try{ show("ahead"); }catch(e){} }); ft.append(pl); b.append(ft);
+    zdcSticker(c,"suitcase","zdc-stk-r"); return c; }
+  function zdcAdventure(){ let B=null; try{ B=bdParse(); if(bdAway&&bdAway()) return null; }catch(e){ return null; } const S=bdSpotsSorted(B); if(!S.length) return null; const top=S[0]; let walks=0; try{ walks=walksTodayAll().length; }catch(e){}
+    const [c,b]=zdcCard("r6-adv","Birdie’s adventure",walks?`${walks} ${walks===1?"walk":"walks"} today`:"no walk yet","mint");
+    const hero=el("div","r6-advh"); hero.append(znArtImg("r6-advart","b-frisbee")); const t=el("div","r6-advt"); t.append(el("p","r5-k","Try today"),el("b",null,top.sp),el("span",null,top.last?`Last there ${znbDay?znbDay(top.last):top.last}`:"Somewhere she hasn’t been lately")); hero.append(t); b.append(hero);
+    if(S.length>1){ const o=el("p","r6-also"); o.textContent="Or: "+S.slice(1,4).map(x=>x.sp).join(" · "); b.append(o); }
+    const go=el("button","r5-btn","Pick a walk"); go.type="button"; go.disabled=!mcp; go.addEventListener("click",()=>{ try{ znWalkPicker2(go); }catch(e){ console.error(e); } }); const a=el("div","r5-acts"); a.append(go); b.append(a); return c; }
+  function zdcWeekend(root,mode){ if(mode!=="wk") return; root.classList.add("zdc-wk6"); const col=root.querySelector('.znd-col[data-col="c1"]'); if(!col) return; const S=k=>root.querySelector(`.znd-slot[data-slot="${k}"]`);
+    const pick=S("pick"); if(pick){ pick.classList.remove("zdc-full"); pick.removeAttribute("data-full"); }
+    const ws=zdcWkSlot(root,"wkplan",pick); if(ws){ const c=zdcWeekendCard(); ws.replaceChildren(c); }
+    const rd=S("shelf"); const host=(rd&&rd.firstElementChild)?rd:S("reads"); if(host&&ws&&ws.nextElementSibling!==host) ws.after(host);
+    const adv=zdcWkSlot(root,"wkadv",null); if(adv){ const c=zdcAdventure(); if(c) adv.replaceChildren(c); else adv.replaceChildren(); adv.classList.toggle("zdc-gone",!c); }
+    const ls=S("listen"); if(ls&&adv&&adv.nextElementSibling!==ls) adv.after(ls);
+    if(adv&&!adv.firstElementChild&&ls) ls.classList.add("zdc-full"); else if(ls) ls.classList.remove("zdc-full");
+    // gita and recovery pair under Reading when they are there
+    ["gita","recov"].forEach(k=>{ const s=S(k); if(s&&s.firstElementChild){ s.classList.remove("zdc-full"); s.removeAttribute("data-full"); } });
+    if(pick&&!pick.firstElementChild&&ws) ws.classList.add("zdc-full"); }
   function znD2Sync(full){ const v=$("#view-today"); if(!v) return; ZN_D2_WIDE=ZN_DESK(); const on=znD2Active(); v.classList.toggle("zn-d2",on); document.body.classList.toggle("zn-d2on",on&&!v.hidden);
     let root=$("#znD2"); const pn=$("#znDeskPanel");
     if(!on){ if(root) root.hidden=true; if(pn&&pn.parentElement!==v) v.append(pn); return; }
