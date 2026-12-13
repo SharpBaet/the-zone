@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-13.18"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-13.19"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -1437,6 +1437,24 @@ body.zn .zn-sgx{flex:none;background:none;border:0;padding:4px;font:500 12px/1 s
 body.zn .zn-sgb{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px}
 body.zn .zn-sgown{background:none;border:0;padding:4px 0;font:600 13px/1 system-ui,-apple-system,sans-serif;color:#1d1b2e!important;text-decoration:underline;cursor:pointer}
 body.zn.zn-night .zn-sgl,body.zn.zn-night .zn-sgm,body.zn.zn-night .zn-sgz{color:#cfc8e6}
+/* TP3 (Dec 13, behind tasks1): Sunday review step 2 */
+.zn-sweep{display:flex;flex-direction:column;gap:12px;flex:none}
+.zn-sweepp{display:flex;gap:4px}.zn-sweepp i{flex:1;height:6px;border-radius:3px;background:rgba(29,27,46,.12)}.zn-sweepp i.on{background:#9ED3F0}
+.zn-sweepc{border:2px solid #1d1b2e;border-radius:10px;background:#fff;padding:14px 16px;box-shadow:3px 3px 0 #1d1b2e}
+.zn-sweepk{font:600 12px/1.3 system-ui,-apple-system,sans-serif;color:#5b5670;letter-spacing:.02em;margin-bottom:6px}
+.zn-sweepn{display:block;font:600 19px/1.3 system-ui,-apple-system,sans-serif;color:#1d1b2e}
+.zn-sweep .zn-sgm{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center;font:500 12px/1 system-ui,-apple-system,sans-serif;color:#5b5670}
+.zn-sweep .zn-sgtag{border:1px solid #E58F5E;background:#FFE1D6;color:#7a2e0a;border-radius:3px;padding:3px 6px;font-weight:600}
+.zn-sweepb{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.zn-sweepbtn{font:700 14px/1 system-ui,-apple-system,sans-serif;padding:10px 14px;border:2px solid #1d1b2e;border-radius:6px;background:#fff;box-shadow:3px 3px 0 #1d1b2e;color:#1d1b2e;white-space:nowrap;cursor:pointer}
+.zn-sweepbtn.gold{background:#F2B544}.zn-sweepbtn.plum{background:#3a2553;color:#fff}.zn-sweepbtn.warn{box-shadow:none;border-color:#E58F5E;color:#a3401a}
+.zn-sweeppick{position:relative;display:inline-flex;align-items:center}.zn-sweeppick .zn-sweepdate{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.zn-sweepsp{flex:1}
+.zn-sweep .zn-sgown{background:none;border:0;padding:4px 0;font:600 13px/1 system-ui,-apple-system,sans-serif;color:#1d1b2e;text-decoration:underline;cursor:pointer}
+.zn-sweepdone{font:500 15px/1.4 system-ui,-apple-system,sans-serif;margin:4px 0}
+body.zn .sheet.read .litem.zn-rvli{flex-wrap:wrap!important;align-items:center;gap:8px}
+body.zn .sheet.read .litem.zn-rvli>.ln{flex:1 1 100%!important;width:100%;min-width:0;word-break:normal;overflow-wrap:anywhere}
+.r6-foot:has(.r6-rv){display:flex;align-items:center;gap:16px}
 /* Nov 1: close out today, in place on Tonight */
 body.zn .zn-co{margin:2px 0 6px 52px;display:flex;flex-direction:column;gap:10px}
 body.zn .zn-coit{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px}
@@ -8489,7 +8507,9 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const g=el("div","r6-days"); g.append(col(DAYS_LONG[d0.getUTCDay()],hi!=null?`${Math.round(hi)}° / ${lo!=null?Math.round(lo)+"°":""}`:"",zdcDayList(items.filter(x=>x.k!=="focus"),n,4)));
     const tl2=workTom?tom.filter(x=>x.k!=="work"):tom; const wk=tom.filter(x=>x.k==="work").length;
     const tc=col(DAYS_LONG[wd1],th?`${th}° / ${tl?tl+"°":""}`:"",zdcDayList(tl2,0,4)); if(workTom&&wk) tc.append(el("p","r6-free",`${wk} work ${wk===1?"meeting":"meetings"}, saved for tomorrow.`)); g.append(tc); b.append(g);
-    const ft=el("div","r6-foot"); const pl=el("button","r5-link","Plan the week ›"); pl.type="button"; pl.addEventListener("click",()=>{ try{ show("ahead"); }catch(e){} }); ft.append(pl); b.append(ft);
+    const ft=el("div","r6-foot"); const pl=el("button","r5-link","Plan the week ›"); pl.type="button"; pl.addEventListener("click",()=>{ try{ show("ahead"); }catch(e){} }); ft.append(pl);
+    if(znTasks1()&&d0.getUTCDay()===0&&n>=12){ const rv=el("button","r5-btn r6-rv","Sunday review"); rv.type="button"; rv.addEventListener("click",()=>openSundayReview(rv)); ft.prepend(rv); } /* TP3: Sunday review on desktop */
+    b.append(ft);
     return c; }
   function zdcAdventure(){ let B=null; try{ B=bdParse(); if(bdAway&&bdAway()) return null; }catch(e){ return null; } const S=bdSpotsSorted(B); if(!S.length) return null; const top=S[0]; let walks=0; try{ walks=walksTodayAll().length; }catch(e){}
     const [c,b]=zdcCard("r6-adv","Birdie’s adventure",walks?`${walks} ${walks===1?"walk":"walks"} today`:"no walk yet","mint");
@@ -11760,6 +11780,37 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     openSheet({kicker:`🗓️ ${DAYS_LONG[new Date(L.d+"T12:00:00Z").getUTCDay()]} won't fit`,title:"",body:[wrap],color:"var(--plan)",from}); }
   
   // ---------- Sunday review ----------
+  /* TP3 (Dec 13, tasks plan round 3, behind tasks1): Sunday review step 2. The oldest open tasks with no date, one at a time.
+     Each answer saves through listUpdate (zone-tasks act for a move or a drop). An item she has seen (answered or skipped) is left
+     alone for 28 days, kept in localStorage zone:sweep, so "Stop for now" picks up where she left off next Sunday. */
+  const ZN_SWEEP_K="zone:sweep";
+  function znSweepSeen(){ try{ return JSON.parse(localStorage.getItem(ZN_SWEEP_K)||"{}")||{}; }catch(e){ return {}; } }
+  function znSweepMark(id){ const m=znSweepSeen(); const cut=addDays(TODAY(),-28); Object.keys(m).forEach(k=>{ if(m[k]<cut) delete m[k]; }); m[id]=TODAY(); try{ localStorage.setItem(ZN_SWEEP_K,JSON.stringify(m)); }catch(e){} }
+  function znSweepList(){ const T=TODAY(); const seen=znSweepSeen(); const cut=addDays(T,-28);
+    return LIST.filter(it=>it.status==="Open"&&isTask(it)&&forClaire(it)&&it.owner!=="Alice"&&!it.due&&!it.repeat&&!isSnoozed(it)&&!it.waiting&&it.area!=="Zone build"&&it.project!=="House Boy"&&it.id&&!/^tmp/.test(String(it.id))&&!(it.focus&&it.focus>=T)&&!(seen[it.id]&&seen[it.id]>=cut))
+      .sort((a,b)=>String(a.created||"9999").localeCompare(String(b.created||"9999"))).slice(0,10); }
+  function openSweep(from){ const Q=znSweepList(); const N=Q.length; let i=0, close=null; const box=el("div","zn-sweep");
+    const next=()=>{ i++; draw(); };
+    const draw=()=>{ box.replaceChildren(); const T=TODAY();
+      const pr=el("div","zn-sweepp"); for(let k=0;k<N;k++) pr.append(el("i",k<i?"on":null)); box.append(pr);
+      if(i>=N){ box.append(el("p","zn-sweepdone",N?"That’s all of them. Nice and tidy.":"Nothing old and undated. Clean list.")); const d=el("button","zn-btn","Done"); d.type="button"; d.addEventListener("click",()=>close&&close()); box.append(d); return; }
+      const it=Q[i]; const made=String(it.created||"").slice(0,10); const age=made?dayDiff(T,made):0;
+      const card=el("div","zn-sweepc"); card.append(el("div","zn-sweepk",[`${i+1} of ${N}`,it.area||"",made?`added ${new Date(made+"T12:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"})}`:""].filter(Boolean).join(" · ")),el("b","zn-sweepn",it.name));
+      const mt=el("div","zn-sgm"); if(age>=7) mt.append(el("span","zn-sgtag zn-sg-warn",`No date for ${age} days`)); if(it.est) mt.append(el("span",null,`about ${znDur(it.est)}`)); card.append(mt); box.append(card);
+      const go=async(props,patch,msg,b)=>{ b.disabled=true; const ok=await listUpdate(it,props,patch,msg); b.disabled=false; if(ok){ znSweepMark(it.id); next(); } };
+      const row1=el("div","zn-sweepb"), row2=el("div","zn-sweepb");
+      const mk=(row,t,cls,fn)=>{ const b=el("button","zn-sweepbtn"+(cls?" "+cls:""),t); b.type="button"; b.disabled=!mcp; b.addEventListener("click",()=>fn(b)); row.append(b); return b; };
+      mk(row1,"This week","gold",b=>{ const d=znFriday(); go({"date:Due:start":d},{due:d},`Due ${dueLabel(d)}`,b); });
+      const pd=el("input","field zn-sweepdate"); pd.type="date"; pd.min=T; pd.setAttribute("aria-label",`Pick a day for ${it.name}`); pd.addEventListener("change",async()=>{ if(!pd.value) return; pd.disabled=true; const ok=await listUpdate(it,{"date:Due:start":pd.value},{due:pd.value},`Due ${dueLabel(pd.value)}`); pd.disabled=false; if(ok){ znSweepMark(it.id); next(); } });
+      const pl=el("label","zn-sweepbtn zn-sweeppick"); pl.append("Pick a day",pd); row1.append(pl);
+      mk(row1,"Someday","",b=>go({Status:"Someday"},{status:"Someday"},"Moved to Someday",b));
+      if(!(PERSON.features&&PERSON.features.alice===false)) mk(row2,"✦ Give to Duet","plum",b=>go({Owner:"Alice","Alice Status":"Assigned","date:Alice Updated:start":T},{owner:"Alice",astat:"Assigned",aupd:T},"Handed to Duet",b));
+      mk(row2,"Drop","warn",b=>go({Status:"Dropped"},{status:"Dropped"},"Dropped",b));
+      row2.append(el("span","zn-sweepsp"));
+      const sk=el("button","zn-sgown","Skip"); sk.type="button"; sk.addEventListener("click",()=>{ znSweepMark(it.id); next(); }); row2.append(sk);
+      const st=el("button","zn-sgown","Stop for now"); st.type="button"; st.addEventListener("click",()=>close&&close()); row2.append(st);
+      box.append(row1,row2); };
+    draw(); close=openSheet({kicker:"🗒️ Sunday review · step 2 of 2",title:"Old and undated",body:[el("p","muted","The oldest tasks with no date, one at a time. About two minutes."),box],color:"var(--plan)",from}); }
   function openSundayReview(from){ const T=TODAY(); const mine=LIST.filter(it=>forClaire(it)&&isTask(it));
     const done=mine.filter(it=>it.status==="Done"&&it.doneOn&&dayDiff(T,it.doneOn)<=7).length+mine.filter(it=>it.repeat&&it.lastDone&&dayDiff(T,it.lastDone)<=7).length;
     const slipped=mine.filter(it=>it.status==="Open"&&!isSnoozed(it)&&((it.due&&it.due<T)||(it.focus&&it.focus<T&&dayDiff(T,it.focus)<=7)));
@@ -11767,7 +11818,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const wrap=el("div","schd"); const tiles=el("div","rs-tiles"); [["Done",done,"var(--sun)"],["Slipped",slipped.length,"color-mix(in srgb, var(--red) 18%, var(--card))"],["Next wk",nextWk.length,"var(--card)"]].forEach(([k,v,bg])=>{ const d=el("div","rs-tile"); d.style.background=bg; d.append(el("span",null,k),el("b",null,String(v))); tiles.append(d); }); wrap.append(tiles);
     const mon=(()=>{ let d=addDays(T,1); while(new Date(d+"T12:00:00Z").getUTCDay()!==1) d=addDays(d,1); return d; })();
     if(slipped.length){ wrap.append(el("div","label","What slipped")); const ul=el("ul","litems");
-      slipped.forEach(it=>{ const li=el("li","litem frow"); li.append(el("span","ln",`${it.name}${it.due?` · was due ${dueLabel(it.due)}`:""}`)); const a=el("div","wacts");
+      slipped.forEach(it=>{ const li=el("li","litem frow zn-rvli"); li.append(el("span","ln",`${it.name}${it.due?` · was due ${new Date(it.due+"T12:00:00Z").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",timeZone:"UTC"})}`:""}`)); const a=el("div","wacts");
         const mk=(t,props,patch,msg,cls)=>{ const b=el("button","btn sm"+(cls||""),t); b.type="button"; b.disabled=!mcp; b.addEventListener("click",async()=>{ if(await listUpdate(it,props,patch,msg)) li.remove(); }); a.append(b); };
         mk("Monday",{"date:Due:start":mon,"date:Focus:start":null},{due:mon,focus:""},"Moved to Monday");
         const pd=el("input","field"); pd.type="date"; pd.setAttribute("aria-label",`New day for ${it.name}`); pd.addEventListener("change",async()=>{ if(pd.value&&await listUpdate(it,{"date:Due:start":pd.value},{due:pd.value},`Moved to ${dueLabel(pd.value)}`)) li.remove(); }); a.append(pd);
@@ -11776,6 +11827,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
         li.append(a); ul.append(li); }); wrap.append(ul); }
     else wrap.append(el("p","muted","Nothing slipped this week. Clean landing."));
     const rep=mine.filter(it=>it.status==="Open"&&it.repeat&&it.due&&dayDiff(it.due,T)<=7&&it.due>=T); if(rep.length){ wrap.append(el("div","label","Coming back next week")); const cl=el("div","schseg"); rep.forEach(it=>cl.append(el("span","lchip rep",`↻ ${it.name} · ${dayWord(it.due)}`))); wrap.append(cl); }
+    if(znTasks1()){ const n2=znSweepList().length; if(n2){ wrap.append(el("div","label","Step 2 · old and undated")); const sb=el("button","btn",`Go through ${n2} old ${n2===1?"task":"tasks"} with no date`); sb.type="button"; sb.addEventListener("click",()=>openSweep(sb)); wrap.append(sb); } }
     openSheet({kicker:"🗒️ Sunday review",title:"Your week, landed",body:[wrap],color:"var(--plan)",from}); }
 
   function openListItem(it,from){ // Nov 16 (planning polish, direction B): the task sheet as three cards — When + Size, Kind + Area, then Steps · Repeats · Snooze or waiting on · Prep.
