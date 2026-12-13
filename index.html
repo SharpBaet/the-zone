@@ -4413,6 +4413,7 @@ html body.zn.zn-calm #znD2 .zdc-pill i{width:8px;height:8px;border-radius:50%;ba
 html body.zn.zn-calm #znD2 .zdc-pill:focus-visible{outline:3px solid #F2B84B;outline-offset:2px}
 html body.zn.zn-calm.zn-night #znD2 .zdc-pill{background:#32294f;color:#f3ead8;border-color:#05060f;box-shadow:3px 3px 0 #05060f}
 html body.zn.zn-calm #znD2:not(.zdc-clear) .zdc-pill{display:none}
+html body.zn.zn-calm #znD2.zdc-wait .zdc-pill i{background:#b8b3c8}
 @media (min-width:1200px){
  html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zsky-band{grid-template-columns:240px minmax(0,1fr) !important}
  html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zsky-band > .znd-dial{width:240px !important;height:240px !important}
@@ -7627,8 +7628,9 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function znD2Calm(root,mode){ let on=false; try{ on=!!(window.znOn&&window.znOn("deskcalm")); }catch(e){} document.body.classList.toggle("zn-calm",on); if(!on||!root) return;
     try{ const col=root.querySelector('.znd-col[data-col="c1"]'); const S=k=>col&&col.querySelector(`:scope > .znd-slot[data-slot="${k}"]`);
       // DT5: the strip folds into a pill when nothing needs Claire; the pill opens it again for this visit
-      const clear=!!root.querySelector(".znd-zbrow .zbs-n.zbs-clear")&&!root.dataset.zdcOpen; root.classList.toggle("zdc-clear",clear);
+      const wait=!!root.querySelector(".znd-zbrow .zbs-n.zbs-wait"); const clear=(wait||!!root.querySelector(".znd-zbrow .zbs-n.zbs-clear"))&&!root.dataset.zdcOpen; root.classList.toggle("zdc-clear",clear); root.classList.toggle("zdc-wait",wait);
       if(root.querySelector(".znd-zbrow .zbs")&&!root.querySelector(":scope > .zdc-pill")){ const p=el("button","zdc-pill"); p.type="button"; p.setAttribute("aria-label","Build: nothing for you. Show the build strip"); p.append(el("i"),document.createTextNode("Build · nothing for you")); p.addEventListener("click",()=>{ root.dataset.zdcOpen="1"; root.classList.remove("zdc-clear"); }); root.append(p); }
+      { const pl=root.querySelector(":scope > .zdc-pill"); if(pl&&pl.lastChild){ const t=wait?"Build · checking…":"Build · nothing for you"; if(pl.lastChild.textContent!==t) pl.lastChild.textContent=t; } }
       // DT6: four dial labels (noon, 6p, midnight, 6a)
       root.querySelectorAll(".znd-dial svg text").forEach(t=>{ if(/^(3|9)$/.test(t.textContent.trim())) t.classList.add("zdc-num"); });
       if(col){ // DT7: cards pair up and the lane ends evenly
@@ -7964,7 +7966,9 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const folded=zbFolded(mode,busy);
     const hd=el("button","zbs-h"); hd.type="button"; hd.setAttribute("aria-expanded",String(!folded));
     const chatNeed=(ZB_CHATS.rows||[]).filter(r=>r.state==="Needs you"); const mine=(ZB_LOOK!=="C"&&ZB_CHATS.rows?0:yours.length)+review.length+chatNeed.length;
-    hd.append(el("span","zbs-t","Build"), el("span","zbs-n"+(mine?"":" zbs-clear"), mine?`${mine} for you`:"Nothing for you"));
+    // Dec 13 fix (Claire: the pill showed, then the strip jumped in): until Zone chats has loaded, "nothing for you" isn't known yet
+    const zbWait=ZB_LOOK!=="C"&&!ZB_CHATS.rows&&!ZB_CHATS.err&&!mine;
+    hd.append(el("span","zbs-t","Build"), el("span","zbs-n"+(mine?"":zbWait?" zbs-wait":" zbs-clear"), mine?`${mine} for you`:zbWait?"Checking…":"Nothing for you"));
     if(chip){ const c=el("span","zbs-chip zbs-chip-"+chip.cls); c.append(el("i","zbs-dot"),document.createTextNode(chip.text)); hd.append(c); }
     const when=mode==="night"?"Last run of the day 8:10pm":`Next run ${zbNext()}`;
     const sub=chip&&chip.cls!=="on"?chip.sub:[when, chip&&chip.sub, !chip&&mine?(mode==="night"?"they'll keep until morning":mode==="wk"?"it'll keep till Monday if you'd rather":""):"", !chip&&mode==="day"?"runs at 10 past, 8am to 2pm and 8pm":""].filter(Boolean).join(" · ");
