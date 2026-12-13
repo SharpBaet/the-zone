@@ -4044,20 +4044,6 @@ body.zn #znMe.znm4-on > .zn-mast{display:none !important}
 .znm4{display:flex;flex-direction:column;gap:16px;margin-bottom:16px;font-family:'Plus Jakarta Sans',sans-serif;color:#1f2340}
 .znm4-hero{display:flex;align-items:center;gap:14px;color:#fff;text-shadow:0 1px 8px rgba(20,20,50,.55);padding:0 4px 230px} /* Dec 9: Claire asked to drop the cards a little */
 .znm4-hero svg{flex:none}
-/* Dec 13: Victoria's picture on her phone Me page (znm4Vic) */
-#znMe.znm4-vA .znm4-hero,#znMe.znm4-vC .znm4-hero{position:relative}
-#znMe .znm4-hero .znm4-vimg{position:absolute;right:2px;bottom:8px;height:210px;width:auto;max-width:96%;object-fit:contain;object-position:right bottom;pointer-events:none;filter:drop-shadow(0 6px 12px rgba(20,20,50,.35))}
-#znMe.znm4-vA::before{background-position:center bottom !important}
-.znm4-vbadge{margin-left:auto;align-self:flex-start;width:62px;height:62px;border-radius:50%;overflow:hidden;flex:none;border:2.5px solid #1f2340;background:#fffbf3;box-shadow:3px 3px 0 #1f2340}
-#znMe .znm4-vbadge .znm4-vimg{position:static;filter:none;max-width:none;width:100%;height:auto;transform:scale(2.3);transform-origin:56% 9%}
-body.zn #znMe.znm4-vC::before{background:radial-gradient(rgba(31,35,64,.10) 1px,transparent 1.4px) 0 0/9px 9px,linear-gradient(#f7efe0,#f3e6d6) !important;-webkit-mask-image:none;mask-image:none}
-body.zn.zn-night #znMe.znm4-vC::before{background:radial-gradient(rgba(253,246,232,.07) 1px,transparent 1.4px) 0 0/9px 9px,linear-gradient(#2e2852,#241f42) !important}
-#znMe.znm4-vC .znm4-hero{color:#1f2340;text-shadow:none}
-#znMe.znm4-vC .znm4-hero svg circle:first-child{fill:rgba(255,251,243,.9);stroke:rgba(31,35,64,.15)}
-#znMe.znm4-vC .znm4-hero svg text{fill:#1f2340}
-body.zn.zn-night #znMe.znm4-vC .znm4-hero{color:#fdf6e8}
-body.zn.zn-night #znMe.znm4-vC .znm4-hero svg circle:first-child{fill:rgba(36,38,72,.8);stroke:rgba(253,246,232,.15)}
-body.zn.zn-night #znMe.znm4-vC .znm4-hero svg text{fill:#fdf6e8}
 .znm4-me{font:400 32px/1 'Fraunces',serif}
 .znm4-date{font-size:11px;font-weight:700;margin-top:4px}
 .znm4-line{margin:6px 0 0;font:italic 400 15px/1.35 'Fraunces',serif}
@@ -8558,18 +8544,9 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     jb.addEventListener("click",()=>show(true)); fr.addEventListener("click",e=>{ const b=e.target.closest(".zn-chip"); if(b&&b!==jb) show(false); });
     if(hint) hint.innerHTML="Write here with the Journal tag, or capture with <b>Idea:</b>, <b>Note:</b> or <b>Thought:</b> from +."; show(ZNM4_NBJ);
     const h=nb.querySelector(":scope > .zn-h .zn-hr"); if(h&&pr) h.textContent=(h.textContent?h.textContent+" · ":"")+"journal prompts today"; }
-  /* Dec 13: Victoria's own picture on her phone Me page. Off until picked: ?vme=a|b|c tries a look (a her own sky, b badge on the porch, c paper page). */
-  function znm4VicMode(){ try{ const q=/[?&]vme=(a|b|c|off)\b/.exec(location.search); if(q) return q[1]; }catch(e){} return window.ZNM4_VME||"off"; }
-  const ZNM4_VPOSE={morning:"lean",midday:"desk",golden:"walk",night:"cozy"} /* also v-camera, v-couch */;
-  function znm4Vic(host,hero,tod,desk){ host.classList.remove("znm4-vA","znm4-vB","znm4-vC"); if(desk||ME()!=="victoria") return; const m=znm4VicMode(); if(m==="off") return;
-    const img=f=>`<img class="znm4-vimg" src="art/zone/v-${f}.webp" alt="" onerror="this.remove()">`;
-    if(m==="b"){ host.classList.add("znm4-vB"); hero.insertAdjacentHTML("beforeend",`<span class="znm4-vbadge">${img("lean")}</span>`); return; }
-    host.classList.add(m==="a"?"znm4-vA":"znm4-vC");
-    if(m==="a") host.style.setProperty("--znm4bg",`url("art/zone/${tod==="night"?"bg-night":"bg-day"}.webp")`);
-    hero.insertAdjacentHTML("beforeend",img(ZNM4_VPOSE[tod]||"lean")); }
   function znm4DeskMode(){ try{ const q=/[?&]mede=(a|b|old)\b/.exec(location.search); if(q) return q[1]; return window.ZNM4_DESK||"b"; }catch(e){ return "b"; } }
   function znMeA4(host,fold){ if(!host||!ROW) return; const DESK=ZN_DESK()||!!(window.matchMedia&&window.matchMedia("(min-width:1000px)").matches); /* 1000-1199 is a wide two-column page too */ const DM=DESK?znm4DeskMode():""; host.querySelectorAll(":scope > .znm4").forEach(x=>x.remove()); const T=TODAY(), n=nowH(), dt=new Date(T+"T12:00:00Z"); const tod=znm4Tod(n);
-    host.classList.add("znm4-on"); host.style.setProperty("--znm4bg",`url("art/zone/scene-${tod}.webp")`); host.dataset.tod=tod;
+    host.classList.add("znm4-on"); host.style.setProperty("--znm4bg",`url("art/zone/scene-${ME()==="victoria"?"v-":""}${tod}.webp")`); /* Dec 13: Victoria has her own four scenes (Claire picked) */ host.dataset.tod=tod;
     const box=el("div","znm4"); const ok=!!(mcp&&LIVE);
     const redraw=()=>{ try{ znMe(); }catch(e){} try{ znRender(); }catch(e){} };
     const act=async(b,fn)=>{ if(b) b.disabled=true; try{ await fn(); }catch(e){ toast(writeErr(e)); } redraw(); };
@@ -8606,7 +8583,6 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const r=42, cc=2*Math.PI*r, frac=total?done/total:0; const hero=el("div","znm4-hero");
     const gapLine=G.mins>=10&&n<G.wind?`${G.mins>=60?znDur(G.mins):G.mins+" minutes"} ${G.nx?"before "+znm4Short(String(G.nx.name).replace(/^💼\s*/,"")):"open this evening"}.`:(n>=G.wind?"Wind-down time.":"");
     hero.innerHTML=`<svg width="84" height="84" viewBox="0 0 104 104" role="img" aria-label="${done} of ${total} done today"><circle cx="52" cy="52" r="${r}" fill="rgba(20,22,50,.35)" stroke="rgba(255,255,255,.35)" stroke-width="10"/>${frac>0?`<circle cx="52" cy="52" r="${r}" fill="none" stroke="#f2c14e" stroke-width="10" stroke-dasharray="${(cc*frac).toFixed(1)} ${cc.toFixed(1)}" transform="rotate(-90 52 52)" stroke-linecap="round"/>`:""}<text x="52" y="50" text-anchor="middle" font-family="Fraunces,serif" font-size="30" fill="#fff">${done}</text><text x="52" y="68" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11" font-weight="700" fill="#fff">of ${total}</text></svg><div><div class="znm4-me">Me</div><div class="znm4-date">${znEsc(DAYS_LONG[dt.getUTCDay()].slice(0,3))} ${dt.getUTCDate()} ${znEsc(WD_MONTHS[dt.getUTCMonth()].slice(0,3))} · ${{morning:"morning",midday:"midday",golden:"golden hour",night:"tonight"}[tod]}</div><p class="znm4-line">${znEsc(left?`${left===1?"One":left<10?["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine"][left]:left} left.`:"All done.")} ${znEsc(gapLine)}</p></div>`;
-    try{ znm4Vic(host,hero,tod,DESK); }catch(e){ console.error("me vic art",e); }
     box.append(hero,lab("1","Today","#f2c14e"));
     // ---------- the inked Now card ----------
     const now=el("div","znm4-now"); const pick=[]; let fill=Math.min(G.mins,room);
