@@ -7992,7 +7992,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const hd=el("button","zbs-h"); hd.type="button"; hd.setAttribute("aria-expanded",String(!folded));
     const chatNeed=(ZB_CHATS.rows||[]).filter(r=>r.state==="Needs you"); const mine=(ZB_LOOK!=="C"&&ZB_CHATS.rows?0:yours.length)+review.length+chatNeed.length;
     // Dec 13 fix (Claire: the pill showed, then the strip jumped in): until Zone chats has loaded, "nothing for you" isn't known yet
-    const zbWait=ZB_LOOK!=="C"&&!ZB_CHATS.rows&&!ZB_CHATS.err&&!mine;
+    let zbWait=false; try{ zbWait=!!(window.znOn&&window.znOn("deskcalm"))&&ZB_LOOK!=="C"&&!ZB_CHATS.rows&&!ZB_CHATS.err&&!mine&&performance.now()<15000; }catch(e){} /* only in the first seconds after opening, and only with deskcalm */
     hd.append(el("span","zbs-t","Build"), el("span","zbs-n"+(mine?"":zbWait?" zbs-wait":" zbs-clear"), mine?`${mine} for you`:zbWait?"Checking…":"Nothing for you"));
     if(chip){ const c=el("span","zbs-chip zbs-chip-"+chip.cls); c.append(el("i","zbs-dot"),document.createTextNode(chip.text)); hd.append(c); }
     const when=mode==="night"?"Last run of the day 8:10pm":`Next run ${zbNext()}`;
