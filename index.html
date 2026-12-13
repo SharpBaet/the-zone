@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-12.2"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-12.3"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -250,7 +250,7 @@ header{ display:flex; align-items:center; justify-content:space-between; gap:12p
 .litem .ln{ line-height:1.35; overflow-wrap:anywhere; } .litem.done .ln{ text-decoration:line-through; color:var(--muted); }
 
 .ledit{ display:flex; flex-direction:column; gap:12px; margin:8px 0 14px; } .ledit label{ display:flex; flex-direction:column; gap:6px; }
-.lgrid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; } .lacts{ flex-wrap:wrap; gap:8px; }
+.lgrid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; } 
 
 .mealedit{ display:flex; flex-direction:column; gap:12px; margin:8px 0 14px; } .mealedit label{ display:flex; flex-direction:column; gap:6px; }
 
@@ -684,10 +684,10 @@ body.riso.riso-night{ --bg:#0E333B; --card:#123E47; --tile:#1A4A55; --line:rgba(
 body.riso.riso-wk:not(.riso-night){ --us:#FF6FA5; --birdie:#2A7FA8; --quest:#C6E24A; --game:#E2583E; --rest:#2FA27A; --plan-n:#B49CF2; --on-c:#0F3B44; }
 
 /* List v2 (Oct 22): steps and the new chips */
-.lsteps{ display:flex; flex-direction:column; gap:4px; margin:6px 0 4px; }
-.lstep{ display:grid; grid-template-columns:24px 1fr 32px; gap:10px; align-items:center; min-height:44px; font-weight:600; }
-.lstep input{ width:22px; height:22px; accent-color:var(--green); } .lstep.done span{ text-decoration:line-through; color:var(--muted); }
-.lsrm{ width:32px; height:32px; border-radius:10px; border:0; background:transparent; color:var(--muted); font-size:17px; cursor:pointer; }
+
+
+ 
+
 .lchip.rep{ font-weight:700; } .lchip.wait{ background:color-mix(in srgb, var(--lav) 22%, transparent); } 
 
 /* List v2 step 2: Schedule it and Add an event */
@@ -829,30 +829,30 @@ body.zn #view-ahead > *:not(#znPlan){ display:none !important; } body.zn #view-l
 .zn-evedot{ width:10px; height:10px; border-radius:5px; background:rgba(31,35,64,.15); display:block; } .zn-evedot.together{ background:#FFA3CB; } .zn-evedot.both-free{ background:#A6DEC5; } .zn-evedot.both-busy{ background:rgba(31,35,64,.3); } .zn-evedot.claire-busy, .zn-evedot.victoria-busy{ background:#FFE27A; }
 .zn-duec{ border:1.5px dashed rgba(224,69,123,.5) !important; text-align:left; font-family:inherit; width:100%; cursor:pointer; }
 .zn-rc[type="button"]{ border:0; text-align:left; font-family:inherit; width:100%; cursor:pointer; }
-.zn-tray{ background:linear-gradient(170deg,#E7F59A,#D6EC63); } .zn-trow{ display:grid; grid-template-columns:auto 1fr auto auto; gap:10px; align-items:center; padding:8px 0; border-top:1px solid rgba(31,35,64,.08); } .zn-tray .zn-trow:first-of-type, .zn-pcard .zn-trow:first-of-type, .zn-wait .zn-trow:first-of-type{ border-top:0; }
-.zn-cb2{ width:26px; height:26px; border-radius:13px; border:2px solid #1F2340; background:rgba(255,255,255,.7); cursor:pointer; } .zn-tt2{ border:0; background:transparent; text-align:left; display:flex; flex-direction:column; gap:2px; color:#1F2340; font-family:inherit; cursor:pointer; min-width:0; padding:0; min-height:40px; justify-content:center; } .zn-tt2 b{ font:700 13px 'Plus Jakarta Sans',sans-serif; } .zn-tt2 span{ font:600 11px 'Plus Jakarta Sans',sans-serif; opacity:.65; }
-.zn-proj{ padding:12px !important; } .zn-proj b{ font:700 13px 'Plus Jakarta Sans',sans-serif; display:block; } .zn-proj span{ font:600 11px 'Plus Jakarta Sans',sans-serif; opacity:.7; display:block; padding:0; } .zn-pbar{ display:block; height:6px; border-radius:3px; background:rgba(31,35,64,.12); margin:8px 0 6px; overflow:hidden; } .zn-pbar > i{ display:block; height:100%; background:#1F2340; border-radius:3px; }
-.zn-pcard{ margin-bottom:0; }
+ .zn-trow{ display:grid; grid-template-columns:auto 1fr auto auto; gap:10px; align-items:center; padding:8px 0; border-top:1px solid rgba(31,35,64,.08); } .zn-tray .zn-trow:first-of-type, .zn-pcard .zn-trow:first-of-type, .zn-wait .zn-trow:first-of-type{ border-top:0; }
+ .zn-tt2{ border:0; background:transparent; text-align:left; display:flex; flex-direction:column; gap:2px; color:#1F2340; font-family:inherit; cursor:pointer; min-width:0; padding:0; min-height:40px; justify-content:center; } .zn-tt2 b{ font:700 13px 'Plus Jakarta Sans',sans-serif; } .zn-tt2 span{ font:600 11px 'Plus Jakarta Sans',sans-serif; opacity:.65; }
+.zn-proj{ padding:12px !important; } .zn-proj b{ font:700 13px 'Plus Jakarta Sans',sans-serif; display:block; } .zn-proj span{ font:600 11px 'Plus Jakarta Sans',sans-serif; opacity:.7; display:block; padding:0; }  
+
 
 /* the shelf (phase 3a) */
 .zn-seclab{ font:600 11px 'Plus Jakarta Sans',sans-serif; letter-spacing:.12em; text-transform:uppercase; opacity:.55; padding:6px 4px 0; }
 .zn-bcover{ flex:none; width:72px; height:104px; border-radius:6px 10px 10px 6px; background:linear-gradient(160deg,#B9A6F5,#FFC9B0); background-size:cover; background-position:center; box-shadow:inset 3px 0 0 rgba(0,0,0,.18), 0 8px 18px rgba(31,35,64,.18); display:flex; align-items:flex-end; padding:8px; box-sizing:border-box; color:#fff; overflow:hidden; }
 .zn-bcover b{ font:700 11px/1.15 'Plus Jakarta Sans',sans-serif; } .zn-bcover.has b{ display:none; } .zn-bcover.sm{ width:40px; height:58px; padding:5px; } .zn-bcover.sm b{ font-size:11px; } .zn-bcover.lg{ width:90px; height:130px; } .zn-bcover.plus{ align-items:center; justify-content:center; font:400 32px 'Plus Jakarta Sans',sans-serif; background:rgba(31,35,64,.08); color:#1F2340; box-shadow:none; }
-.zn-bbar{ display:block; height:6px; border-radius:6px; background:rgba(31,35,64,.12); overflow:hidden; margin:6px 0 4px; } .zn-bbar > span{ display:block; height:100%; border-radius:6px; }
-.zn-readnow{ background:linear-gradient(165deg,#FFF3EA 0%,#F6EEFF 100%); box-shadow:0 10px 26px rgba(130,100,220,.12); } .zn-rnrow{ display:grid; grid-template-columns:72px 1fr; gap:14px; align-items:stretch; } .zn-rntx{ display:flex; flex-direction:column; gap:4px; min-width:0; } .zn-rntx b{ font:400 20px/1.1 'Fraunces',Georgia,serif; } .zn-rnsub{ font:600 11px 'Plus Jakarta Sans',sans-serif; opacity:.7; } .zn-rnpct{ font:600 11px 'Plus Jakarta Sans',sans-serif; opacity:.7; }
+ 
+.zn-readnow{ background:linear-gradient(165deg,#FFF3EA 0%,#F6EEFF 100%); box-shadow:0 10px 26px rgba(130,100,220,.12); } .zn-rnrow{ display:grid; grid-template-columns:72px 1fr; gap:14px; align-items:stretch; } .zn-rntx{ display:flex; flex-direction:column; gap:4px; min-width:0; } .zn-rntx b{ font:400 20px/1.1 'Fraunces',Georgia,serif; }  
 .zn-rnact{ display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
   .zn-pill.zn-gold{ background:#FFE27A; color:#1F2340; } 
-.zn-hows{ display:flex; gap:6px; flex-wrap:wrap; } .zn-slider{ display:flex; align-items:center; gap:12px; margin:8px 0 14px; } .zn-slider input{ flex:1; accent-color:#1F2340; } .zn-slider b{ font:400 20px 'Fraunces',Georgia,serif; min-width:52px; text-align:right; }
-.zn-stars{ display:flex; gap:4px; margin:6px 0 14px; } .zn-star{ width:44px; height:44px; border:0; border-radius:12px; background:rgba(31,35,64,.06); color:rgba(31,35,64,.25); font-size:24px; cursor:pointer; } .zn-star.on{ color:#C46A3E; background:rgba(255,226,122,.5); }
-.zn-bgrid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:6px; } .zn-bcell{ display:flex; flex-direction:column; gap:8px; align-items:flex-start; border:0; background:transparent; text-align:left; color:#1F2340; font-family:inherit; padding:0; cursor:pointer; min-width:0; } .zn-bcell > div{ display:flex; flex-direction:column; min-width:0; width:100%; } .zn-bcell b{ font:700 13px 'Plus Jakarta Sans',sans-serif; } .zn-bcell span{ font:600 11px 'Plus Jakarta Sans',sans-serif; opacity:.7; }
-.zn-shelfnow{ background:linear-gradient(165deg,#FFF3EA 0%,#F6EEFF 100%); box-shadow:0 10px 26px rgba(130,100,220,.12); }
-.zn-rings{ display:grid; grid-template-columns:repeat(3,1fr); margin-top:8px; } .zn-rings > div{ display:flex; flex-direction:column; align-items:center; gap:4px; } .zn-rings b{ font:400 20px 'Fraunces',Georgia,serif; } .zn-rings span{ font:700 11px 'Plus Jakarta Sans',sans-serif; opacity:.65; }
-.zn-next{ background:linear-gradient(170deg,#E7F59A,#D6EC63); } .zn-brow{ display:grid; grid-template-columns:40px 1fr auto; gap:10px; align-items:center; padding:8px 0; border-top:1px solid rgba(31,35,64,.07); } .zn-brow > div{ display:flex; flex-direction:column; min-width:0; } .zn-brow b{ font:700 13px 'Plus Jakarta Sans',sans-serif; } .zn-brow > div > span{ font:500 11px 'Plus Jakarta Sans',sans-serif; opacity:.7; } .zn-rating{ font:700 11px 'Plus Jakarta Sans',sans-serif; color:#C46A3E; }
+.zn-hows{ display:flex; gap:6px; flex-wrap:wrap; }   
+ .zn-star{ width:44px; height:44px; border:0; border-radius:12px; background:rgba(31,35,64,.06); color:rgba(31,35,64,.25); font-size:24px; cursor:pointer; } .zn-star.on{ color:#C46A3E; background:rgba(255,226,122,.5); }
+.zn-bgrid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:6px; }    
+
+   
+.zn-next{ background:linear-gradient(170deg,#E7F59A,#D6EC63); }     
 .zn-quote{ padding:10px 0; border-top:1px solid rgba(31,35,64,.08); } .zn-quote div{ font:italic 400 17px/1.4 'Fraunces',Georgia,serif; } .zn-quote span{ font:600 11px 'Plus Jakarta Sans',sans-serif; opacity:.55; }
 .zn-side{ background:linear-gradient(165deg,#FFE0CF 0%,#FFD3E3 50%,#E9DDFF 100%); box-shadow:0 12px 30px rgba(224,120,150,.14); }
    
-.zn-tgnote{ margin-top:10px; padding:10px 12px; border-radius:16px; background:rgba(185,166,245,.22); } .zn-tgnote div{ font:italic 400 15px/1.35 'Fraunces',Georgia,serif; } 
-  .zn-crail{ display:flex; gap:10px; overflow-x:auto; margin-top:6px; padding-bottom:4px; } .zn-crail .zn-bcover{ width:64px; height:92px; padding:6px; } .zn-crail .zn-bcover b{ font-size:11px; }
+  
+    
 .zn-wkread{ }
 
 /* Me, Us, Triage (phase 3b) */
@@ -878,16 +878,16 @@ body.zn #view-us{ display:flex; flex-direction:column; } body.zn #view-us > #znU
 .zn-reading .zn-btn{ background:#2B2A33; color:#F3EEE4; }
    
 .zn-readnow{ background:linear-gradient(180deg,#FBF6EC,#F6F0FA); box-shadow:0 10px 26px rgba(120,100,120,.12); } .zn-rnrow{ grid-template-columns:84px 1fr; } .zn-bcover.md{ width:84px; height:120px; } .zn-rntx b{ font:400 20px/1.1 'Fraunces',Georgia,serif; } .zn-rnau{ font:500 13px 'Plus Jakarta Sans',sans-serif; opacity:.7; }
-.zn-rnbar{ display:flex; align-items:center; gap:8px; margin-top:4px; } .zn-rnbar .zn-bbar{ flex:1; margin:0; height:5px; } .zn-rnpct{ opacity:.7; } .zn-pill.zn-quiet{ background:transparent; color:#1F2340; opacity:.75; padding:0 8px; }
-.zn-rnmore{ display:grid; grid-template-columns:40px 1fr auto; gap:10px; align-items:center; margin-top:12px; padding-top:12px; border-top:1px solid rgba(31,35,64,.08); } .zn-rnmore > div{ display:flex; flex-direction:column; min-width:0; } .zn-rnmore b{ font:700 13px 'Plus Jakarta Sans',sans-serif; } .zn-rnmore > div > span{ font:600 11px 'Plus Jakarta Sans',sans-serif; opacity:.7; } .zn-rnmore .zn-bbar{ margin:4px 0 0; height:4px; }
+   .zn-pill.zn-quiet{ background:transparent; color:#1F2340; opacity:.75; padding:0 8px; }
+.zn-rnmore{ display:grid; grid-template-columns:40px 1fr auto; gap:10px; align-items:center; margin-top:12px; padding-top:12px; border-top:1px solid rgba(31,35,64,.08); } .zn-rnmore > div{ display:flex; flex-direction:column; min-width:0; } .zn-rnmore b{ font:700 13px 'Plus Jakarta Sans',sans-serif; } .zn-rnmore > div > span{ font:600 11px 'Plus Jakarta Sans',sans-serif; opacity:.7; } 
 .zn-cover.zn-epic, .zn-cover.zn-radioic{ background:rgba(31,35,64,.06); color:#1F2340; } .zn-epradio{ border-top:0 !important; } .zn-listen .zn-ep:nth-of-type(2){ border-top:1px solid rgba(31,35,64,.07); }
 .zn-sw{ display:inline-block; width:10px; height:10px; border-radius:5px; margin-right:7px; vertical-align:middle; } .zn-tt{ padding-top:12px; } 
 
 /* Oct 24 notes, round 2: two widgets, one Birdie card, the next game, better sheets */
 .zn-wids2{ grid-template-columns:repeat(2,minmax(0,1fr)) !important; } .zn-wids2 .zn-wid{ min-height:132px; }
-.zn-birdie{ background:linear-gradient(180deg,#F1FBF5,#DDF3E8); box-shadow:0 8px 22px rgba(47,143,110,.12); } .zn-brdrow{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin:8px 0 12px; }
-.zn-paws{ display:flex; gap:6px; } .zn-paws i{ display:inline-flex; width:30px; height:30px; border-radius:15px; align-items:center; justify-content:center; background:rgba(255,255,255,.7); color:rgba(47,143,110,.3); } .zn-paws i.on{ color:#2F8F6E; background:#fff; }
-.zn-bowls{ display:flex; gap:10px; } .zn-bowl{ display:flex; flex-direction:column; align-items:center; gap:3px; border:0; background:transparent; color:#1F2340; font:700 11px 'Plus Jakarta Sans',sans-serif; cursor:pointer; min-height:44px; padding:0; } .zn-bowl i{ display:block; width:40px; height:20px; border-radius:0 0 20px 20px; background:#fff; border:1.5px solid rgba(31,35,64,.25); box-sizing:border-box; } .zn-bowl.full i{ background:#2F8F6E; border-color:#2F8F6E; } .zn-bowl:disabled{ cursor:default; }
+ 
+  
+    
 
 body.zn .ov{ background:rgba(23,27,54,.45) !important; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
 body.zn .sheet.read{ border-radius:28px 28px 0 0 !important; background:#FBF8FF !important; color:#1F2340 !important; border:0 !important; box-shadow:0 -12px 40px rgba(23,27,54,.25) !important; padding:12px 20px calc(24px + env(safe-area-inset-bottom,0px)) !important; gap:12px !important; animation:znUp .28s cubic-bezier(.2,.9,.3,1.1); font-family:'Plus Jakarta Sans',system-ui,sans-serif; }
@@ -921,7 +921,7 @@ body.zn #view-you > *:not(#znMe){ display:none !important; }
 .zn-jacket{ cursor:pointer; } .zn-jacket.lg{ margin-top:-10px; box-shadow:inset 3px 0 0 rgba(0,0,0,.18), 0 20px 28px rgba(31,35,64,.22) !important; } .zn-jacket.md{ width:74px; height:108px; } .zn-jnext{ opacity:.85; }
 .zn-jadd{ width:40px; height:58px; border:1.5px dashed rgba(43,42,51,.3); border-radius:4px 7px 7px 4px; background:rgba(255,255,255,.4); color:#2B2A33; font:400 24px 'Plus Jakarta Sans',sans-serif; cursor:pointer; }
 .zn-wood{ position:absolute; left:0; right:0; bottom:-6px; height:10px; border-radius:3px; background:linear-gradient(180deg,#D9C7A3,#C4AE86); box-shadow:0 6px 10px rgba(120,100,70,.22); display:block; }
-.zn-shrow{ display:grid; grid-template-columns:1fr auto; gap:12px; align-items:start; } .zn-shtitle{ font:400 20px/1.15 'Fraunces',Georgia,serif; } .zn-shinfo .zn-bbar{ margin:8px 0 6px; } .zn-shdots{ display:flex; flex-direction:column; align-items:center; gap:2px; } .zn-shdots span{ display:flex; gap:3px; } .zn-shdots i{ width:8px; height:8px; border-radius:4px; background:rgba(43,42,51,.12); } .zn-shdots i.on{ background:#C9A66B; } .zn-shdots em{ font:600 11px 'Plus Jakarta Sans',sans-serif; font-style:normal; opacity:.55; }
+.zn-shrow{ display:grid; grid-template-columns:1fr auto; gap:12px; align-items:start; } .zn-shtitle{ font:400 20px/1.15 'Fraunces',Georgia,serif; }      
 .zn-shquote{ margin:10px 0 0; padding-left:10px; border-left:2px solid #C9B98A; font:italic 400 15px/1.45 'Fraunces',Georgia,serif; opacity:.85; } .zn-shelfcard .zn-hows{ margin-top:10px; } .zn-shus{ margin-top:10px; padding-top:8px; border-top:1px solid rgba(43,42,51,.1); font:600 11px 'Plus Jakarta Sans',sans-serif; opacity:.65; cursor:pointer; }
 .zn-projs{ display:flex; flex-direction:column; gap:8px; } .zn-proj{ border-radius:18px; background:rgba(255,255,255,.82); } .zn-proj.open{ background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,#fff),#fff); box-shadow:0 10px 26px rgba(31,35,64,.08); border-radius:24px; }
 
@@ -964,8 +964,8 @@ body.zn #view-you > *:not(#znMe){ display:none !important; }
 .zn-betw{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.zn-betw li{line-height:1.35}.zn-match{display:flex;align-items:center;gap:10px;margin:10px 0 6px;flex-wrap:wrap}.zn-team{display:inline-flex;align-items:center;gap:7px;font:700 15px "Plus Jakarta Sans",sans-serif}.zn-team i{width:14px;height:14px;border-radius:5px;display:inline-block;flex:none}.zn-match em{font:italic 400 17px "Fraunces",Georgia,serif;opacity:.6}.zn-gstat{font:600 13px/1.4 "Plus Jakarta Sans",sans-serif;opacity:.75}.zn-gstat.zn-gscore{font:400 24px "Fraunces",Georgia,serif;opacity:1}.zn-grow2{font:600 13px/1.5 "Plus Jakarta Sans",sans-serif;opacity:.8;gap:12px}.zn-grow2 span:last-child{opacity:.75;white-space:nowrap}.zn-also .zn-k{display:block;margin-bottom:4px}.zn-also0{margin-top:6px;padding-top:0;border-top:0}.zn-wind .zn-bedrow{display:flex;width:100%;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.1);padding:8px 0;color:inherit;text-align:left;cursor:pointer;font:inherit}.zn-wind .zn-bedrow:last-of-type{border-bottom:0}.zn-wind .zn-done{opacity:.55}.zn-wind .zn-done span:first-child{text-decoration:line-through}.zn-wind .zn-bedrow:disabled{cursor:default}.zn-else .zn-h{margin:4px 0 8px}.zn-headlines .zn-k{display:block;margin-bottom:6px}.zn-hline{display:flex;gap:10px;width:100%;background:none;border:0;padding:8px 0;border-top:1px solid rgba(31,35,64,.08);text-align:left;color:inherit;font:600 13px/1.4 "Plus Jakarta Sans",sans-serif;cursor:pointer}.zn-hline .zn-num{font:400 13px "Fraunces",Georgia,serif;opacity:.6;flex:none;padding-top:2px}.zn-else>.zn-card{margin-top:10px}body.zn-night .zn-hline{border-color:rgba(255,255,255,.1)}.zn-discic{display:inline-flex;align-items:center;justify-content:center;font-size:20px;background:linear-gradient(135deg,#D6EC63,#FF9CC8)}.zn-epdisc .zn-open{color:#1F2340;font-weight:700}.zn-routines .zn-rslot{font:600 11px 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin:12px 0 4px}.zn-rrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(31,35,64,.08)}.zn-rrow.on .zn-rtx b{text-decoration:line-through;opacity:.6}.zn-rchk{width:26px;height:26px;border-radius:50%;border:2px solid rgba(31,35,64,.35);background:none;flex:none;font:700 13px 'Plus Jakarta Sans',sans-serif;color:#1F2340;padding:0}.zn-rrow.on .zn-rchk{background:#1F2340;color:#FFE27A;border-color:#1F2340}.zn-rchk:disabled{opacity:.5}.zn-ric{font-size:17px;flex:none}.zn-rtx{flex:1;display:flex;flex-direction:column;min-width:0}.zn-rtx b{font:700 15px 'Plus Jakarta Sans',sans-serif}.zn-rtx span{font:500 13px 'Plus Jakarta Sans',sans-serif;opacity:.7}.zn-rgo{flex:none}
 .zn-side .zn-qcard{display:flex;flex-direction:column;background:rgba(255,255,255,.62);border-radius:20px;padding:12px 12px 6px;box-shadow:0 1px 3px rgba(31,35,64,.08);backdrop-filter:blur(6px)}.zn-side:has(.zn-qcard){background:none !important;box-shadow:none !important;padding:0 !important;border:0 !important}
 .zn-qcard .zn-k{margin:0 2px 4px;font:600 11px 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8C7AE6}
-.zn-qrow2{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;padding:9px 2px;border-top:1px solid rgba(31,35,64,.08);color:#1F2340;font:700 13px 'Plus Jakarta Sans',sans-serif;text-align:left;cursor:pointer}.zn-qrow2:first-of-type{border-top:0}.zn-qrow2 .zn-qi{width:22px;text-align:center;font-size:15px}.zn-qrow2 span:nth-child(2){flex:1}.zn-qrow2 em{font:600 11px 'Plus Jakarta Sans',sans-serif;font-style:normal;opacity:.55;white-space:nowrap}.zn-qrow2:disabled{opacity:.55;cursor:default}
-.zn-tfield{display:flex;gap:8px}.zn-tfield input{flex:1;min-width:0;border:0;border-radius:16px;background:rgba(31,35,64,.06);padding:12px 14px;font:500 15px 'Plus Jakarta Sans',sans-serif;color:#1F2340}.zn-tsep{width:1px;height:22px;background:rgba(31,35,64,.15);margin:0 4px;align-self:center}.zn-tadd .zn-hows{margin-top:8px}.zn-trow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(31,35,64,.08)}.zn-ttx{flex:1;display:flex;flex-direction:column;min-width:0}.zn-ttx b{font:600 15px/1.3 'Plus Jakarta Sans',sans-serif}.zn-ttx span{font:500 11px 'Plus Jakarta Sans',sans-serif;opacity:.65}.zn-tdue{font:700 11px 'Plus Jakarta Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:rgba(31,35,64,.07);flex:none}.zn-tdue.late{background:rgba(224,69,123,.14);color:#B0244F}.zn-tstar{border:0;background:none;color:rgba(31,35,64,.25);font-size:17px;padding:4px;flex:none;cursor:pointer}.zn-tstar.on{color:#E0B33A}.zn-trow.on .zn-ttx b{text-decoration:line-through;opacity:.55}.zn-tasks>.zn-card{margin-top:10px}
+
+.zn-tfield{display:flex;gap:8px}.zn-tfield input{flex:1;min-width:0;border:0;border-radius:16px;background:rgba(31,35,64,.06);padding:12px 14px;font:500 15px 'Plus Jakarta Sans',sans-serif;color:#1F2340}.zn-tadd .zn-hows{margin-top:8px}.zn-trow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(31,35,64,.08)}.zn-ttx{flex:1;display:flex;flex-direction:column;min-width:0}.zn-ttx b{font:600 15px/1.3 'Plus Jakarta Sans',sans-serif}.zn-ttx span{font:500 11px 'Plus Jakarta Sans',sans-serif;opacity:.65}.zn-tstar{border:0;background:none;color:rgba(31,35,64,.25);font-size:17px;padding:4px;flex:none;cursor:pointer}.zn-tstar.on{color:#E0B33A}.zn-trow.on .zn-ttx b{text-decoration:line-through;opacity:.55}.zn-tasks>.zn-card{margin-top:10px}
 .zn-proj{background:color-mix(in srgb, var(--c) 16%, #FFFFFF) !important;border:0}.zn-proj.open{background:color-mix(in srgb, var(--c) 24%, #FFFFFF) !important}.zn-proj .zn-pic{width:36px;height:36px;border-radius:12px;background:color-mix(in srgb, var(--c) 32%, #FFFFFF);display:inline-flex;align-items:center;justify-content:center;font-size:20px;flex:none;margin-right:10px}.zn-pbig b{color:color-mix(in srgb, var(--c) 70%, #1F2340)}.zn-proj .zn-chip.on{background:color-mix(in srgb, var(--c) 85%, #1F2340);color:#FFF}.zn-seclab2{display:flex;align-items:center;justify-content:space-between}.zn-chipx{opacity:.6}.zn-rnew{padding:4px 12px;font-size:17px;line-height:1}.zn-rpract{cursor:pointer}.zn-rgoto{border-style:dashed;font-size:17px}.zn-npsheet .zn-hows{flex-wrap:wrap}
 .zn-proj .zn-pic{margin-right:0}.zn-wk7{display:flex;justify-content:space-between;margin-top:8px}.zn-wk7 span{display:flex;flex-direction:column;align-items:center;gap:2px}.zn-wk7 b{font:600 11px "Plus Jakarta Sans",sans-serif;opacity:.6}.zn-wk7 .today b{opacity:1}
 .zn-ptiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.zn-ptile{position:relative;border-radius:22px;background:color-mix(in srgb, var(--c) 22%, #FFFFFF);box-shadow:0 1px 3px rgba(31,35,64,.06);min-height:150px}.zn-ptmain{width:100%;height:100%;border:0;background:none;text-align:left;padding:14px 14px 12px;display:flex;flex-direction:column;gap:4px;color:#1F2340;font-family:inherit;cursor:pointer;border-radius:22px}.zn-ptile .zn-pic{width:34px;height:34px;border-radius:11px;background:color-mix(in srgb, var(--c) 38%, #FFFFFF);display:inline-flex;align-items:center;justify-content:center;font-size:20px;margin:0 0 4px}.zn-ptmain b{font:700 13px "Plus Jakarta Sans",sans-serif}.zn-pbigv{font:400 32px/1 "Fraunces",Georgia,serif;color:color-mix(in srgb, var(--c) 70%, #1F2340);margin-top:2px}.zn-pbigv small{font-size:15px;opacity:.6}.zn-ptsub{font:500 11px "Plus Jakarta Sans",sans-serif;opacity:.65;margin-top:auto;padding-right:40px}.zn-ptile .zn-pq{position:absolute;right:10px;top:10px}.zn-ptile .zn-pq .zn-chip{background:color-mix(in srgb, var(--c) 80%, #1F2340);color:#fff;font-weight:700}.zn-psheet .zn-pbig b{color:color-mix(in srgb, var(--c) 70%, #1F2340)}.zn-psheet .zn-chip.on{background:color-mix(in srgb, var(--c) 85%, #1F2340);color:#fff}
@@ -981,13 +981,13 @@ body.zn.zn-skyon{background:#0E0C24 !important}body.zn.zn-skyon #main,body.zn.zn
 @media (prefers-reduced-motion: reduce){.zn-sky .zn-star{animation:none;opacity:.7}.zn-sky .zn-shoot{display:none}}
 body.zn-night .zn-hero-night{background:linear-gradient(160deg,rgba(185,166,245,.18),rgba(255,180,138,.08)) !important;color:#F3EEFF}
 body.zn-night .zn-hero-night .zn-date,body.zn-night .zn-hero-night .zn-vibe{color:#F3EEFF}body.zn-night .zn-hero-night .zn-pill{background:rgba(255,255,255,.14);color:#fff}
-body.zn-night .zn-hero-night .zn-qcard{background:rgba(255,255,255,.1)}body.zn-night .zn-hero-night .zn-qrow2{color:#F3EEFF;border-color:rgba(255,255,255,.12)}body.zn-night .zn-hero-night .zn-qcard .zn-k{color:#C9B8F0}
+body.zn-night .zn-hero-night .zn-qcard{background:rgba(255,255,255,.1)}body.zn-night .zn-hero-night .zn-qcard .zn-k{color:#C9B8F0}
 .zn-tonight2 .zn-bedrow{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);color:inherit;text-align:left;cursor:pointer;font:inherit}.zn-tonight2 .zn-bedrow:last-of-type{border-bottom:0}.zn-tonight2 .zn-ric2{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.1);display:inline-flex;align-items:center;justify-content:center;font-size:20px;flex:none}.zn-tonight2 .zn-rtx{flex:1;display:flex;flex-direction:column;min-width:0}.zn-tonight2 .zn-rtx b{font:700 15px "Plus Jakarta Sans",sans-serif;color:#F3EEFF}.zn-tonight2 .zn-rtx span{font:500 13px "Plus Jakarta Sans",sans-serif;opacity:.7;color:#F3EEFF;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.zn-tonight2 .zn-rgo{flex:none;font-size:11px;padding:7px 12px}.zn-tonight2 .zn-bedrow:disabled{opacity:.6;cursor:default}
 .zn-prep .zn-rslot{font:600 11px "Plus Jakarta Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin:12px 0 4px}.zn-prow2{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(31,35,64,.08);width:100%;background:none;border-left:0;border-right:0;border-bottom:0;color:inherit;text-align:left;font:inherit}.zn-glass .zn-prow2{border-top-color:rgba(255,255,255,.1)}.zn-pic2{width:30px;height:30px;border-radius:10px;background:rgba(31,35,64,.07);display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:none;font-weight:700}.zn-glass .zn-pic2{background:rgba(255,255,255,.1)}.zn-prep .zn-rtx b{font:700 13px "Plus Jakarta Sans",sans-serif}.zn-prep .zn-rtx span{font:500 11px "Plus Jakarta Sans",sans-serif;opacity:.65}.zn-ptime{font:600 11px "Plus Jakarta Sans",sans-serif;opacity:.75;white-space:nowrap;flex:none}.zn-prep .zn-pill{margin-top:10px}
 .zn-plans{margin-top:14px;border-top:1px solid color-mix(in srgb, currentColor 18%, transparent);padding-top:6px}.zn-plan{padding:10px 0;border-bottom:1px solid color-mix(in srgb, currentColor 12%, transparent)}.zn-plan:last-child{border-bottom:0}.zn-planrow{display:flex;align-items:center;gap:12px}.zn-plantx{flex:1;display:flex;flex-direction:column;gap:2px;color:inherit}.zn-plantx b{font:700 15px "Plus Jakarta Sans",sans-serif}.zn-plantx span{font:500 13px "Plus Jakarta Sans",sans-serif;opacity:.75}.zn-plan:not(.on) .zn-plantx{opacity:.55}.zn-switch{width:50px;height:30px;border-radius:999px;border:0;background:color-mix(in srgb, currentColor 22%, transparent);position:relative;flex:none;cursor:pointer}.zn-switch i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}.zn-switch[aria-checked="true"]{background:#D6EC63}.zn-switch[aria-checked="true"] i{left:23px}.zn-switch:disabled{opacity:.5}.zn-planbooks{margin-top:8px}
 
 @media (min-width:1000px){ body.zn #view-today.spread:not([hidden]){ display:block !important } body.zn #main.wrap{ max-width:640px; padding-left:16px; padding-right:16px } } /* Oct 29: the zn pages are one centered column on wide screens until there is a desktop design */
-.zn-sofar{font:italic 500 13px/1.45 'Plus Jakarta Sans',sans-serif;color:#F3EEFF;opacity:.85;margin:6px 0 10px}.zn-qlogs .zn-chip.on{opacity:.6}
+.zn-qlogs .zn-chip.on{opacity:.6}
 @media (min-width:1000px){ body.zn #main.wrap{ max-width:1040px } body.zn #znToday,body.zn #znPlan,body.zn #znUs,body.zn #znMe{ display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start } body.zn #znToday > *,body.zn #znPlan > *,body.zn #znUs > *,body.zn #znMe > *{ margin:0 !important } body.zn #znToday > .zn-mast,body.zn #znToday > .zn-hero,body.zn #znToday > .zn-else,body.zn #znPlan > .zn-mast,body.zn #znPlan > .zn-seg,body.zn #znUs > .zn-mast,body.zn #znMe > .zn-mast,body.zn #znMe > .zn-seclab,body.zn #znMe > .zn-ptiles,body.zn #znMe > .zn-empty{ grid-column:1 / -1 } body.zn #znToday > .zn-wids{ grid-column:1 / -1 } body.zn .zn-else{ display:grid; grid-template-columns:1fr 1fr; gap:14px } body.zn .zn-else > .zn-seclab{ grid-column:1 / -1 } body.zn #znMe > .zn-ptiles{ grid-template-columns:repeat(4,1fr) } }
 /* Oct 29: night reaches every tab. Under body.zn-night every zn card is dark glass; colored cards keep a whisper of their tint; text goes light. */
 body.zn.zn-night #znPlan .zn-card:not(.zn-glass), body.zn.zn-night #znUs .zn-card:not(.zn-glass), body.zn.zn-night #znMe .zn-card:not(.zn-glass), body.zn.zn-night #znToday .zn-card:not(.zn-glass):not(.zn-hero):not(.zn-mast){ background:rgba(255,255,255,.08) !important; border:1px solid rgba(255,255,255,.12); color:#F3EEFF !important; box-shadow:none !important; }
@@ -1006,8 +1006,8 @@ body.zn.zn-night .zn-ptile{ background:color-mix(in srgb, var(--c) 26%, #15122E)
 body.zn.zn-night .zn-wk7 svg circle[stroke="#1F2340"]{ stroke:#F3EEFF; } body.zn.zn-night .zn-wk7 b{ color:#F3EEFF; }
 body.zn.zn-night .zn-mini i, body.zn.zn-night .zn-s30 i{ filter:brightness(1.2); }
 body.zn.zn-night .zn-wkrow i:not(.on):not(.half){ background:rgba(255,255,255,.12); }
-body.zn.zn-night .zn-tdue{ background:rgba(255,255,255,.14); } body.zn.zn-night .zn-tdue.late{ background:rgba(255,120,160,.3); color:#FFD1E0; }
-body.zn.zn-night .zn-pbar{ background:rgba(255,255,255,.12); }
+ 
+
 body.zn.zn-night .zn-why{ color:#F3EEFF; opacity:.8; }
 body.zn.zn-night .zn-empty, body.zn.zn-night .zn-evs{ color:#F3EEFF; opacity:.75; }
 body.zn.zn-night #znOurShelf .zn-card, body.zn.zn-night [id^="zn"] .zn-card.zn-side{ background:linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.06)) !important; border:1px solid rgba(255,255,255,.12); color:#F3EEFF !important; box-shadow:none !important; } body.zn.zn-night #znOurShelf .zn-card *{ color:inherit; }
@@ -1041,8 +1041,8 @@ body.zn.zn-night .set .zn-switch{ background:rgba(255,255,255,.2); } body.zn.zn-
 /* Oct 30: the hero's quick-link card keeps a sane width on desktop */
 @media (min-width:1000px){ body.zn .zn-hero .zn-hgrid{ grid-template-columns:minmax(260px,320px) minmax(0,1fr); } body.zn .zn-hero .zn-side{ max-width:360px; } }
 body.zn .set .err{ color:#B0244F; } body.zn.zn-night .set .err{ color:#FFD1E0; } body.zn .set .top .btn{ width:auto; }
-.zn-wkrows{display:flex;flex-direction:column}.zn-wkrow2{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:8px 0;border-top:1px solid rgba(31,35,64,.08);color:inherit;text-align:left;font:inherit;cursor:pointer;border-radius:0}.zn-wkrow2:first-child{border-top:0}.zn-wkrow2.sel{background:rgba(31,35,64,.05);border-radius:14px;padding-left:6px;padding-right:6px}.zn-wkd{width:40px;height:40px;border-radius:12px;background:rgba(31,35,64,.06);display:inline-flex;flex-direction:column;align-items:center;justify-content:center;flex:none;line-height:1}.zn-wkd b{font:700 15px 'Plus Jakarta Sans',sans-serif}.zn-wkd span{font:600 11px 'Plus Jakarta Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-top:2px}.zn-wkrow2.sel .zn-wkd{background:#1F2340;color:#FFE27A}.zn-wkrow2.sel .zn-wkd span{opacity:.8}.zn-wkrow2 .zn-rtx b{font:700 13px 'Plus Jakarta Sans',sans-serif}.zn-wkrow2 .zn-rtx span{font:500 11px 'Plus Jakarta Sans',sans-serif;opacity:.65}.zn-wkmeter{width:46px;height:6px;border-radius:999px;background:rgba(31,35,64,.08);overflow:hidden;flex:none}.zn-wkmeter i{display:block;height:100%;background:#B9A6F5;border-radius:999px}.zn-wkrow2.heavy .zn-wkmeter i{background:#FFD25A}.zn-wkrow2 .zn-evedot{flex:none}
-body.zn.zn-night .zn-wkrow2{border-color:rgba(255,255,255,.12)}body.zn.zn-night .zn-wkrow2.sel{background:rgba(255,255,255,.08)}body.zn.zn-night .zn-wkd{background:rgba(255,255,255,.1)}body.zn.zn-night .zn-wkrow2.sel .zn-wkd{background:#F3EEFF}body.zn.zn-night .zn-wkrow2.sel .zn-wkd b,body.zn.zn-night .zn-wkrow2.sel .zn-wkd span{color:#1F2340 !important}body.zn.zn-night .zn-wkmeter{background:rgba(255,255,255,.14)}
+
+
 .zn-usbig{margin:8px 0 12px}.zn-usbig b{display:block;font:400 32px/1.1 'Fraunces',Georgia,serif}.zn-usbig span{font:600 13px 'Plus Jakarta Sans',sans-serif;opacity:.75}.zn-userail{display:flex;justify-content:space-between;margin:6px 0 10px}.zn-userail span{display:flex;flex-direction:column;align-items:center;gap:6px;font:600 11px 'Plus Jakarta Sans',sans-serif;opacity:.7}.zn-userail span.today{opacity:1}.zn-userail .zn-evedot{width:14px;height:14px;border-radius:7px;display:block}
 .zn-herline{font:italic 400 17px/1.35 'Fraunces',Georgia,serif;margin:6px 0 8px}
 .zn-feedrow{display:flex;gap:10px;padding:10px 0;border-top:1px solid rgba(31,35,64,.08)}.zn-who{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:700 13px 'Plus Jakarta Sans',sans-serif;flex:none}.zn-who.v{background:#FFA3CB;color:#1F2340}.zn-who.c{background:#B9A6F5;color:#1F2340}.zn-feedtx{display:flex;flex-direction:column;gap:2px}.zn-feedtx b{font:500 15px/1.35 'Plus Jakarta Sans',sans-serif}.zn-feedtx span{font:500 11px 'Plus Jakarta Sans',sans-serif;opacity:.6}
@@ -1118,8 +1118,8 @@ body.zn:not(.zn-night) #znUs .zn-ideas{ background:rgba(255,255,255,.86) !import
 body.zn #znOurShelf > .zn-seclab{ display:none; }
 .zn-shrow{ display:flex; align-items:center; gap:12px; padding:9px 0; border-top:1px solid rgba(31,35,64,.08); } .zn-ourshelf .zn-h + .zn-shrow{ border-top:0; }
 .zn-shrow .zn-bcover.sm{ width:38px; height:54px; flex:none; border-radius:6px; } .zn-shnone{ background:rgba(31,35,64,.06); }
-.zn-shtx{ flex:1; min-width:0; display:flex; flex-direction:column; gap:4px; } .zn-shtx b{ font:700 15px 'Plus Jakarta Sans',sans-serif; } .zn-shtx span{ font:400 13px 'Plus Jakarta Sans',sans-serif; color:var(--zn-muted); } .zn-shtx .zn-bbar{ margin-top:2px; }
-.zn-ourshelf .zn-crail{ margin-top:8px; }
+.zn-shtx{ flex:1; min-width:0; display:flex; flex-direction:column; gap:4px; } .zn-shtx b{ font:700 15px 'Plus Jakarta Sans',sans-serif; } .zn-shtx span{ font:400 13px 'Plus Jakarta Sans',sans-serif; color:var(--zn-muted); } 
+
 body.zn.zn-night .zn-shrow{ border-color:rgba(255,255,255,.12); } body.zn.zn-night .zn-shnone{ background:rgba(255,255,255,.1); }
 /* Nov 14 (bookshelf step 2): the finish sheet and the Year in books wall */
 .zn-bcover.fin{ width:64px; height:92px; padding:7px; } .zn-bcover.fin b{ font-size:11px; }
@@ -1252,7 +1252,7 @@ body.zn #znToday .zn-recov, body.zn #znToday > .zn-reading, body.zn #znMe > .zn-
 .zn-wordhi{ background:var(--rbg); color:inherit; font-weight:700; border-radius:4px; padding:0 3px; box-shadow:inset 0 -2px 0 var(--rc); }
 .zn-arcsit{ font:400 15px/1.5 'Plus Jakarta Sans',sans-serif; color:#5F5B78; margin:4px 0 0; } .zn-arcsit span{ font-weight:700; color:color-mix(in srgb, var(--rc) 80%, #1F2340); margin-right:4px; }
 .zn-arctry{ font:600 17px/1.5 'Plus Jakarta Sans',sans-serif; color:#1F2340; margin:0; background:var(--rbg); border-radius:14px; padding:10px 12px; }
-.zn-rsjq{ font:italic 400 17px/1.5 'Fraunces',Georgia,serif; margin:0 0 8px; color:#1F2340; } .zn-arcstep.later .zn-rsjq{ color:#5F5B78; } .zn-arclater{ font:400 13px 'Plus Jakarta Sans',sans-serif; color:#6B6880; margin:6px 0 0; }
+  
 .zn-rsta{ width:100%; margin-top:10px; border:1px solid rgba(31,35,64,.14); border-radius:12px; padding:10px 12px; font:400 15px 'Plus Jakarta Sans',sans-serif; background:rgba(255,255,255,.85); box-sizing:border-box; color:#1F2340; }
 .zn-arc .zn-chip.on{ background:var(--rc) !important; color:#fff !important; }
 .zn-rsfoot{ position:sticky; bottom:0; padding:12px 0 4px; background:linear-gradient(rgba(251,248,255,0), #FBF8FF 35%); display:flex; gap:10px; z-index:2; } .zn-rsfoot .zn-btn{ flex:1; }
@@ -1353,17 +1353,17 @@ body.zn.zn-night .zn-rdrow2{ background:rgba(255,255,255,.08); color:#F3EEFF; } 
   .zn-shbtn{ min-height:44px; padding:0 14px; border-radius:22px; border:0; background:color-mix(in srgb, currentColor 10%, transparent); color:inherit; font:700 11px 'Plus Jakarta Sans',sans-serif; cursor:pointer; flex:none; }
   .zn-shbtn.on{ background:#1F2340; color:#FFE27A; }
 /* Oct 31: Birdie, reworked */
-body.zn #znToday .zn-birdie{ display:none !important; } /* Oct 31 / Nov 1: weekends nest it too */
+ /* Oct 31 / Nov 1: weekends nest it too */
 .zn-bd2{ --bc:#A8642C; --bbg:#FBEDE0; }
-.bd2-meals{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
-.bd2-bowl{ display:flex; align-items:center; gap:10px; border:0; border-radius:16px; padding:12px; background:rgba(255,255,255,.6); text-align:left; font:inherit; color:#1F2340; box-shadow:inset 0 0 0 1.5px rgba(168,100,44,.25); cursor:pointer; }
-.bd2-bowl.full{ background:var(--bbg); box-shadow:none; } .bd2-bowl.due{ box-shadow:inset 0 0 0 2px var(--bc); background:#FFF6EC; }
-.bd2-bi{ font-size:20px; width:30px; text-align:center; color:var(--bc); flex:none; } .bd2-bowl b{ display:block; font:700 15px 'Plus Jakarta Sans',sans-serif; } .bd2-bowl small{ font:500 13px 'Plus Jakarta Sans',sans-serif; color:#5F5B78; }
-.bd2-bowl.due small{ color:#8A4F1E; font-weight:700; }
-.bd2-walks{ display:flex; flex-direction:column; gap:6px; margin-top:12px; } .bd2-walk{ display:flex; align-items:center; gap:10px; } .bd2-wi{ width:30px; text-align:center; font-size:17px; color:var(--bc); flex:none; }
-.bd2-walk b{ display:block; font:700 15px 'Plus Jakarta Sans',sans-serif; } .bd2-walk small{ font:500 13px 'Plus Jakarta Sans',sans-serif; color:#5F5B78; } .bd2-walk.next b{ color:#5F5B78; }
-.bd2-adv{ margin-top:12px; background:var(--bbg); border-radius:18px; padding:14px; } .bd2-adv .zn-k{ color:#8A4F1E; } .bd2-adv b{ display:block; font:600 20px 'Fraunces',Georgia,serif; margin:4px 0 2px; } .bd2-adv small{ display:block; font:500 13px 'Plus Jakarta Sans',sans-serif; color:#5F5B78; margin-bottom:6px; }
-.bd2-lines{ display:flex; flex-direction:column; gap:4px; margin-top:12px; } .bd2-line{ font:600 13px 'Plus Jakarta Sans',sans-serif; color:#3F3B5C; } .bd2-line a{ color:#8A4F1E; text-underline-offset:3px; }
+
+
+ 
+  
+
+  
+  
+   
+ .bd2-line{ font:600 13px 'Plus Jakarta Sans',sans-serif; color:#3F3B5C; } .bd2-line a{ color:#8A4F1E; text-underline-offset:3px; }
 .bd2-camp{ display:flex; align-items:center; gap:14px; margin-top:10px; background:linear-gradient(135deg,#E3EEDB,#F4E7D5); border-radius:18px; padding:16px; } .bd2-tent{ font-size:32px; }
 .bd2-camp b{ display:block; font:600 20px 'Fraunces',Georgia,serif; color:#1F2340; } .bd2-camp div span{ font:500 13px 'Plus Jakarta Sans',sans-serif; color:#3F3B5C; }
 .bd2-note{ font:400 13px/1.5 'Plus Jakarta Sans',sans-serif; color:#5F5B78; margin:10px 0 0; }
@@ -1373,7 +1373,7 @@ body.zn #znToday .zn-birdie{ display:none !important; } /* Oct 31 / Nov 1: weeke
 .bd2-spots{ display:flex; flex-wrap:wrap; gap:8px; } .bd2-spot{ border:0; border-radius:14px; padding:10px 12px; background:rgba(31,35,64,.05); text-align:left; font:inherit; color:#1F2340; } button.bd2-spot{ cursor:pointer; } .bd2-spot b{ display:block; font:700 15px 'Plus Jakarta Sans',sans-serif; } .bd2-spot small{ font:500 11px 'Plus Jakarta Sans',sans-serif; color:#5F5B78; }
 .bd2-spot.sug{ background:#FBEDE0; box-shadow:inset 0 0 0 1.5px #A8642C; } .bd2-spot.add{ background:none; box-shadow:inset 0 0 0 1.5px rgba(31,35,64,.15); font:700 15px 'Plus Jakarta Sans',sans-serif; }
 .bd2-rows{ display:flex; flex-direction:column; } .bd2-rows > div{ padding:9px 0; border-top:1px solid rgba(31,35,64,.08); } .bd2-rows b{ display:block; font:700 15px 'Plus Jakarta Sans',sans-serif; } .bd2-rows small{ font:500 13px 'Plus Jakarta Sans',sans-serif; color:#5F5B78; }
-.bd2-care{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+
 .bd2-new{ display:flex; gap:8px; } .bd2-new input{ flex:1; border:1px solid rgba(31,35,64,.14); border-radius:999px; padding:10px 14px; font:400 15px 'Plus Jakarta Sans',sans-serif; background:rgba(255,255,255,.85); color:#1F2340; min-width:0; }
 .bd2-sheet .zn-field{ display:flex; flex-direction:column; gap:4px; } .bd2-sheet .zn-field input{ border:1px solid rgba(31,35,64,.14); border-radius:12px; padding:10px 12px; font:400 15px 'Plus Jakarta Sans',sans-serif; background:rgba(255,255,255,.85); color:#1F2340; }
 .bd2-sheet .zn-chip.on{ background:#1F2340 !important; color:#FFE27A !important; }
@@ -1450,16 +1450,16 @@ body.zn .zn-fitnone { font-size:13px; opacity:.75; margin:4px 0 0 }
 
 /* Nov 2: sizing at capture */
 body.zn .zn-size{margin-top:8px}
-body.zn .zn-sizeline{display:flex;align-items:center;gap:8px;width:100%;padding:10px 12px;border:0;border-radius:14px;background:rgba(31,35,64,.05);font:inherit;color:inherit;text-align:left;cursor:pointer}
-body.zn .zn-sizeline b{font-size:13px;font-weight:700}
-body.zn .zn-sizeline span{font-size:11px;opacity:.75}
-body.zn .zn-sizeline em{margin-left:auto;font-style:normal;font-size:11px;opacity:.6;white-space:nowrap}
-body.zn .zn-sizerow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
-body.zn .zn-sizerow .zn-chip{min-width:44px;justify-content:center}
+
+
+
+
+
+
 body.zn .zn-tog{display:inline-flex;border:1.5px solid rgba(31,35,64,.2);border-radius:999px;overflow:hidden}
 body.zn .zn-tog button{padding:7px 12px;font-size:13px;font-weight:700;border:0;background:transparent;color:inherit;font-family:inherit;cursor:pointer}
 body.zn .zn-tog button.on{background:#1F2340;color:#fff}
-body.zn .zn-sizerow .zn-priv{margin-left:auto}
+
 
 /* Nov 2: Plan · Work and a segment bar that scrolls */
 body.zn #znPlan .zn-seg{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
@@ -1471,14 +1471,14 @@ body.zn .zn-wcap b{display:block;font-size:13px}
 body.zn .zn-wcap small{font-size:11px;opacity:.65;text-transform:uppercase;letter-spacing:.06em}
 body.zn .zn-wcap i{display:block;height:4px;border-radius:4px;margin-top:6px;background:rgba(31,35,64,.12)}
 body.zn .zn-wcap i em{display:block;height:100%;border-radius:4px;background:#1F2340}
-body.zn .zn-wsec{display:flex;gap:8px;align-items:baseline;margin:12px 0 2px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
-body.zn .zn-wsec span{font-weight:600;letter-spacing:0;text-transform:none}
-body.zn .zn-wrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(31,35,64,.08)}
-body.zn .zn-wrow .zn-tt2{flex:1;min-width:0}
-body.zn .zn-wsz{font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;background:rgba(31,35,64,.07);white-space:nowrap}
-body.zn .zn-wsz.zn-deep{background:rgba(217,200,255,.6)}
+
+
+
+
+
+
 body.zn.zn-night .zn-wcap div{background:rgba(255,255,255,.08)}
-body.zn.zn-night .zn-wsz{background:rgba(255,255,255,.12)}
+
 
 /* Nov 2: the agent's reply sheet */
 .zn-draft .zn-dta{width:100%;box-sizing:border-box;font:inherit;font-size:15px;line-height:1.45;padding:10px 12px;border-radius:12px;border:1px solid rgba(31,35,64,.2);background:#fff;color:#1F2340;resize:vertical}
@@ -1501,30 +1501,30 @@ body.zn.zn-night .zn-prepchip{background:rgba(217,200,255,.25);color:#F3EEFF}
 .zn-psheet .zn-psum{font-size:15px;line-height:1.45;margin:0}
 .zn-psheet .zn-plink{font-size:13px;color:#4B3FA0;text-decoration:underline}
 .zn-psheet .zn-pacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.zn-prepthis{margin:0 0 10px}
+
 
 /* Nov 2: task sheet additions */
-.ledit .lchk{display:flex;align-items:center;gap:8px;grid-column:1/-1;font-size:13px}
-.ledit .lchk input{width:20px;height:20px;accent-color:#1F2340}
-.ledit .lsrc{display:block;font-size:11px;opacity:.65;margin-top:2px}
-body.zn .zn-wrow .zn-rchk{flex:none}
+
+
+
+
 
 /* Nov 2: the task sheet, round two */
-.zn-ts .zn-tsstat{display:flex;align-items:center;gap:10px;margin:2px 0 10px}
-.zn-ts .zn-tsbig{width:30px;height:30px;border-radius:50%;border:2.5px solid rgba(31,35,64,.5);background:transparent;cursor:pointer;flex:none}
-.zn-ts .zn-tsbig.on{background:#1F2340;border-color:#1F2340}
-.zn-ts .zn-tslab{font-size:13px;opacity:.75}.zn-ts .zn-tssp{flex:1}
-.zn-ts .zn-tsico{border:0;background:transparent;font-size:17px;opacity:.45;cursor:pointer;padding:4px}.zn-ts .zn-tsico.on{opacity:1;color:#C9A227}
-.zn-ts .zn-tstitle{width:100%;box-sizing:border-box;font-family:Fraunces,Georgia,serif;font-size:20px;font-weight:600;line-height:1.25;border:0;border-bottom:1.5px dashed rgba(31,35,64,.2);background:transparent;padding:2px 0 6px;margin:0 0 6px;resize:none;color:inherit}
-.zn-ts .zn-tssec{margin:12px 0 0}.zn-ts .zn-tsk{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin:0 0 6px}
-.zn-ts .zn-tschips{display:flex;flex-wrap:wrap;gap:6px}.zn-ts .zn-tschips .zn-chip{min-height:34px}.zn-ts .zn-tschips .zn-chip.on{background:#1F2340!important;color:#fff!important}
+
+
+
+
+
+
+
+
 .zn-ts .zn-tsdate{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 .zn-ts .zn-tsproj-pick{display:flex;flex-wrap:wrap;gap:6px;width:100%;margin-top:6px}
-.zn-ts .zn-tsfold{display:flex;justify-content:space-between;align-items:center;width:100%;padding:11px 0;border:0;border-top:1px solid rgba(31,35,64,.1);background:transparent;font:inherit;font-size:13px;color:inherit;text-align:left;cursor:pointer;margin-top:4px}
-.zn-ts .zn-tsfold small{opacity:.6;font-size:11px;margin-left:4px}.zn-ts .zn-tsfold.open span:last-child{transform:rotate(90deg);display:inline-block}
-.zn-ts .zn-tsfoldbody{padding:4px 0 10px}.zn-ts .zn-tsfoldbody label.note{display:block;margin:8px 0 4px}
+
+
+
 .zn-ts .zn-tsacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.zn-ts .zn-tsacts .zn-pill{min-height:40px}.zn-ts .zn-tsacts .zn-warn{color:#B03A2E}
-.zn-ts .zn-tsauto{font-size:11px;opacity:.55;margin:10px 0 0}
+
 
 /* Nov 3: Plan → Tasks */
 body.zn .zn-tsearch{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.7);border-radius:12px;padding:6px 12px;margin:0 0 8px}
@@ -1535,7 +1535,7 @@ body.zn .zn-tfil::-webkit-scrollbar{display:none}
 body.zn .zn-tfil .zn-chip{flex:none;min-height:34px}
 body.zn .zn-tfil .zn-chip.on{background:#1F2340!important;color:#fff!important}
 body.zn .zn-trow .zn-ttx{flex:1;min-width:0;border:0;background:transparent;text-align:left;font:inherit;color:inherit;padding:0;cursor:pointer}
-body.zn .zn-trow .zn-wsz{flex:none}
+
 body.zn .zn-swipe{position:relative;touch-action:pan-y;transition:transform .15s ease;background:inherit}
 body.zn .zn-swipe.sw-r::before,body.zn .zn-swipe.sw-l::before{content:"Done";position:absolute;left:-110px;top:50%;transform:translateY(-50%);font:700 11px inherit;color:#1F2340;opacity:.8}
 body.zn .zn-swipe.sw-l::before{content:"Tomorrow";left:auto;right:-110px}
@@ -1620,12 +1620,12 @@ body.zn .zn-sky .zn-way{opacity:.6}
 
 /* Nov 9: Today as the spine */
 body.zn #znToday .zn-card.zn-nextup{background:linear-gradient(135deg,#FFF4C2,#FFD9E6 55%,#D9E8FF)!important;color:#1F2340!important;box-shadow:0 10px 30px rgba(31,35,64,.12)}
-body.zn .zn-nextup .zn-nuk{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.65;margin:0 0 6px}
-body.zn .zn-nextup .zn-nut{font:600 20px/1.2 Fraunces,Georgia,serif;margin:0 0 4px;color:#1F2340}
-body.zn .zn-nextup .zn-nus,body.zn .zn-nextup .zn-numore{margin:0;font-size:13px;opacity:.8;line-height:1.4}
-body.zn .zn-nextup .zn-numore{margin-top:6px;font-weight:600}
-body.zn .zn-nextup .zn-nuacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-body.zn .zn-nextup .zn-nuacts:empty{display:none}
+
+
+
+
+
+
 body.zn .zn-nextup .zn-pill{min-height:40px}
 body.zn .zn-nextup .zn-pill:not(.zn-dark){background:rgba(31,35,64,.08);color:#1F2340}
 body.zn .zn-spine .zn-rcflat{background:transparent!important;color:inherit!important;padding:2px 0;border-radius:0}
@@ -1942,13 +1942,13 @@ body.zn .zn-picklink{cursor:pointer}
 body.zn .zn-picklink:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 body.zn .zn-picklink:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:4px}
 body.zn .zn-prowgo{cursor:pointer}
-body.zn .zn-tdonehd{display:block;width:100%;border:0;background:none;padding:0;margin:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
-body.zn .zn-tdonehd .zn-h{margin:0}
-body.zn .zn-tdonehd .zn-hr{display:inline-flex;align-items:center;gap:8px}
-body.zn .zn-tdonech{font-style:normal;font-size:17px;line-height:1;display:inline-block;transition:transform .2s ease}
-body.zn .zn-tdonehd[aria-expanded="true"] .zn-tdonech{transform:rotate(90deg)}
-body.zn .zn-tdonebody{margin-top:8px}
-body.zn .zn-tdonehd:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:8px}
+
+
+
+
+
+
+
 html:not(.kbd) button:focus-visible,html:not(.kbd) [role="tab"]:focus-visible{outline:none}
 /* Nov 12 (desktop pass, Claire's picks): no big column headings on the three-column Today; the add box is one line with Add always showing;
    the open-hours strip is seven days; sheets that open in the side panel */
@@ -1982,14 +1982,14 @@ body.zn.zn-night #znDeskPanel .zn-dpfoot{border-top-color:rgba(255,255,255,.14)}
 .sheet.read .sfoot .zn-tsacts{margin-top:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 .sheet.read .sfoot .zn-tsacts::-webkit-scrollbar{display:none}
 .sheet.read .sfoot .zn-tsacts .zn-pill{flex:none}
-.zn-ts .zn-tsrow{display:flex;align-items:center;gap:10px;margin-top:0;padding:13px 0}
-.zn-ts .zn-tsrow .zn-tsrk{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
-.zn-ts .zn-tsrow .zn-tsval{margin-left:auto;font-size:15px;font-weight:700;text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.zn-ts .zn-tsrow .zn-tsgo{opacity:.45;transition:transform .15s}
-.zn-ts .zn-tsrow.open .zn-tsgo{transform:rotate(90deg)}
-.zn-ts .zn-tsrowbody{margin:0 0 10px}
-.zn-ts .zn-tsrowbody .zn-tsk:empty{display:none}
-.zn-ts .zn-tsfold span small{float:right}
+
+
+
+
+
+
+
+
 
 /* Nov 10: Plan as one screen */
 body.zn .zn-wstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:0 0 12px}
@@ -2075,8 +2075,8 @@ body.zn.zn-night .zn-wcap > div{background:rgba(255,255,255,.08)}
 body.zn.zn-night .zn-wcap i{background:rgba(255,255,255,.18)}
 body.zn.zn-night .zn-wcap i em{background:#F3EEFF}
 body.zn.zn-night #znDeskPanel .zn-tsbig,body.zn.zn-night #znDeskPlan .zn-rchk,body.zn.zn-night #znDeskPanel .zn-rchk{border-color:rgba(243,238,255,.6)}
-body.zn.zn-night #znDeskPanel .zn-tsbig.on{background:#F3EEFF;border-color:#F3EEFF}
-body.zn.zn-night #znDeskPanel .zn-tstitle{border-bottom-color:rgba(255,255,255,.25)}
+
+
 body.zn.zn-night #znDeskPanel .zn-tsfold,body.zn.zn-night #znDeskPanel .zn-more{border-top-color:rgba(255,255,255,.14)}
 body.zn.zn-night #znDeskPanel .zn-dpx{background:rgba(255,255,255,.14);color:#F3EEFF}
 body.zn.zn-night #znDeskPlan .zn-trow.zn-sel{background:rgba(243,238,255,.14)}
@@ -3517,7 +3517,7 @@ body.zn .zn-zbtick:disabled{opacity:.5}
 @media (max-width:1199px){ body.zn .zn-routines>.zn-h{height:0;min-height:0;margin:0;padding:0;overflow:visible;align-items:flex-start} body.zn .zn-routines>.zn-h .zn-rnew{transform:translateY(-6px)} }
 body.zn .zn-needs>.zn-h{gap:10px}
 body.zn .zn-rc .zn-alsonow{display:block;font-size:11px;font-weight:600;opacity:.85;margin-top:2px;line-height:1.3}
-body.zn .bd2-bowl small{display:block;line-height:1.25;margin-top:2px}
+
 body.zn .zn-gap.zn-gapf{display:flex;align-items:center;gap:8px;text-align:left;min-width:0;max-width:100%}
 body.zn .zn-gapf .zn-gapt{flex:1;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal}
 body.zn .zn-gapf .zn-gapp{flex:none;font-weight:800}
@@ -4068,8 +4068,8 @@ body.zn #znMe.znm4-on > .zn-mast{display:none !important}
 .znm4-dk{background:#3c4070;color:#fdf6e8}
 .znm4-more{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;align-items:center}
 .znm4-more > span{font-size:11px;color:#c9c6e0}
-.znm4-later{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1.5px dashed #6a6d98;font-size:13px}
-.znm4-later img{width:34px;height:34px;object-fit:contain}
+
+
 .znm4-sample{margin:10px 0 0;font-size:11px;color:#c9c6e0;font-style:italic}
 .znm4-g{background:rgba(255,251,243,.86) !important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.7) !important;border-radius:22px !important;padding:16px;box-shadow:0 8px 24px rgba(31,35,64,.12) !important;position:relative}
 body.zn.zn-night .znm4-g{background:rgba(36,38,72,.82) !important;border-color:rgba(255,255,255,.12) !important;color:#fdf6e8}
@@ -4082,9 +4082,9 @@ body.zn.zn-night .znm4-g{background:rgba(36,38,72,.82) !important;border-color:r
 .znm4-done{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-top:10px;border-top:1px solid rgba(31,35,64,.1)}
 .znm4-dl{font-size:11px;font-weight:800;letter-spacing:.08em;color:#5f6278}
 .znm4-dc{border-radius:999px;padding:3px 9px;font:700 11px 'Plus Jakarta Sans',sans-serif;background:#dcefe2;color:#1f2340}
-.znm4-ah{display:flex;justify-content:space-between;align-items:baseline;margin:2px 4px -6px}
-.znm4-ah span{font:400 20px 'Fraunces',serif}
-.znm4-ah small{font-size:11px;color:#5f6278}
+
+
+
 .znm4-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 12px;scrollbar-width:none}
 .znm4-rail::-webkit-scrollbar{display:none}
 .znm4-area{min-width:170px;flex:none;overflow:hidden;scroll-snap-align:start}
@@ -4147,7 +4147,7 @@ body.zn.zn-night .znm4-labt{background:color-mix(in srgb,var(--lc) 55%,#2b2e52);
 .znm4-in{width:100%;box-sizing:border-box}
 .znm4-ck.on{background:#b9d54a}
 .znm4-lnk{border:0;background:none;padding:0;font:inherit;color:#1f2340;text-decoration:underline;cursor:pointer}
-.znm4-wr .zn-merow .zn-meic{background:color-mix(in srgb,var(--ic,#f1ece2) 50%,#fffbf3) !important;border-radius:10px}
+
 .znm4-pjb{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:10px;border:0;border-top:1px solid rgba(31,35,64,.1);background:none;padding:10px 0;font:inherit;color:inherit;cursor:pointer;text-align:left;width:100%}
 .znm4-pjb i{grid-row:1/3;width:30px;height:30px;border-radius:9px;background:var(--pjc);border:2px solid #1f2340}
 .znm4-pjb b{font-size:15px}.znm4-pjb small{font-size:11px;color:#5f6278;grid-column:2}
@@ -4370,6 +4370,98 @@ body.zn-night .zn-sxlink{color:#d9c7ff}
 .bd3-cadd{display:flex;gap:6px;flex-wrap:wrap} .bd3-cadd input{flex:1 1 160px;min-width:0;border:1.5px solid rgba(31,35,64,.2);border-radius:999px;padding:9px 12px;font:500 14px 'Plus Jakarta Sans',sans-serif;background:#fff}
 .bd3-cadd select{border:1.5px solid rgba(31,35,64,.2);border-radius:999px;padding:9px 10px;font:500 14px 'Plus Jakarta Sans',sans-serif;background:#fff;color:#1F2340}
 
+/* Dec 12 desktop polish DT1-DT4 (Claire picked B, which includes these; both Zones, day, night and weekend): the top card wears one frame,
+   each thing is said once, every card uses one recipe (2px ink, 4px offset, 8px corners) without the jumping 01-07 numbers, and short open
+   gaps use the same quiet hatch as the long fold. The 4x #znD2 beats the stacked older layers until DR4 folds them. */
+html body.zn #znD2#znD2#znD2#znD2 .zsky-band > .znd-now{border:0 !important;box-shadow:none !important;border-radius:6px !important;outline:0 !important}
+html body.zn #znD2#znD2#znD2#znD2 .znd-bandcard{padding:16px 20px !important}
+html body.zn #znD2#znD2#znD2#znD2 .znd-wxr{flex-wrap:nowrap !important;white-space:nowrap;border:0 !important;box-shadow:none !important;background:transparent !important;padding:4px 0 !important;display:flex !important;align-items:center;gap:2px 10px;height:auto !important;min-height:0 !important}
+html body.zn #znD2#znD2#znD2#znD2 .znd-wxr em{border:0 !important;background:transparent !important;padding:0 !important;font:600 13px 'Plus Jakarta Sans',sans-serif !important;color:#4a4560 !important;font-style:normal !important;text-transform:none !important;box-shadow:none !important}
+html body.zn #znD2#znD2#znD2#znD2 .znd-wxr b{font:400 24px Fraunces,serif !important}
+html body.zn #znD2#znD2#znD2#znD2 .znd-wxr em::before{content:"·";margin-right:8px;color:#a59fb8}
+@media (max-width:1359px){ html body.zn #znD2#znD2#znD2#znD2 .znd-wxr{flex-wrap:wrap !important;white-space:normal} }
+html body.zn.zn-night #znD2#znD2#znD2#znD2 .znd-wxr em{color:#d9d0f0 !important}
+html body.zn #znD2#znD2#znD2#znD2 .zsky-acts{display:flex !important;flex-wrap:nowrap !important;gap:10px !important;align-items:center;margin-top:12px !important}
+html body.zn #znD2#znD2#znD2#znD2 .zsky-acts button{text-transform:none !important;letter-spacing:0 !important;font:700 13px 'Plus Jakarta Sans',sans-serif !important;height:34px !important;white-space:nowrap}
+html body.zn #znD2#znD2#znD2#znD2 .zsky-acts .zsky-gh + .zsky-gh{border:0 !important;background:transparent !important;box-shadow:none !important;text-decoration:underline;text-underline-offset:3px;padding:0 4px !important;color:#4a4560 !important}
+html body.zn #znD2#znD2#znD2#znD2 .zcu-tally,html body.zn #znD2#znD2#znD2#znD2 .zcu-r.open{display:none !important}
+html body.zn #znD2#znD2#znD2#znD2 .znd-tomwx{display:none !important}
+html body.zn #znD2#znD2#znD2#znD2 :is(.znd-card,.zn-card,.znd-bandcard,.zbs){border-width:2px !important;box-shadow:4px 4px 0 #1f2340 !important;border-radius:8px !important}
+html body.zn.zn-night #znD2#znD2#znD2#znD2 :is(.znd-card,.zn-card,.znd-bandcard,.zbs){box-shadow:4px 4px 0 #05060f !important}
+html body.zn #znD2#znD2#znD2#znD2 .znd-ht::before,html body.zn #znD2#znD2#znD2#znD2 .zn-ht::before,html body.zn #znD2#znD2#znD2#znD2 .zn-k::before{content:none !important;display:none !important}
+html body.zn #znD2#znD2#znD2#znD2 :is(.znd-card,.zn-card) > :is(.znd-h,.zn-h) > :is(.znd-ht,.zn-ht)::before{content:none !important;display:none !important}
+html body.zn #znD2#znD2#znD2#znD2 .zn-card.zn-headlines > .zn-k::before{content:none !important}
+html body.zn #znD2#znD2#znD2#znD2 :is(.znd-ht,.zn-ht){border-width:2px !important}
+html body.zn #znD2#znD2#znD2#znD2 .zn-card.zn-readnow::before{content:"Reading now" !important;border-width:2px !important}
+html body.zn #znD2#znD2#znD2#znD2 .zn-card.zn-ptom::before{content:"Tomorrow" !important;border-width:2px !important}
+html body.zn #znD2#znD2#znD2#znD2 .zn-needs > .zn-h{background:transparent !important}
+html body.zn #znD2#znD2#znD2#znD2 .zsky{border-width:2px !important;box-shadow:4px 4px 0 #1f2340 !important;border-radius:8px !important}
+html body.zn.zn-night #znD2#znD2#znD2#znD2 .zsky{box-shadow:4px 4px 0 #05060f !important}
+html body.zn #znD2#znD2#znD2#znD2 .zsky-open:not(.zsky-fold){border-style:solid !important;border-width:1px !important;border-color:rgba(31,35,64,.25) !important;background:repeating-linear-gradient(135deg,rgba(120,150,210,.10) 0 6px,transparent 6px 12px) !important}
+html body.zn #znD2#znD2#znD2#znD2 .znd-planline{box-shadow:4px 4px 0 #1f2340 !important}
+/* Dec 12 desktop polish, switch deskcalm (rule 18; Claire picked B with P3 pop shadows): DT5 build strip folds to a top-bar pill when nothing
+   needs Claire, DT6/DT8 smaller dial with four labels, DT7 cards pair up and end evenly, colour pops (each card's offset shadow and label in its
+   colour), tracking tiles get their pastel fills back, and the add box becomes "Add or ask" with two equal buttons. Body class zn-calm. */
+html body.zn.zn-calm #znD2#znD2#znD2#znD2.zdc-clear .znd-zbrow{display:none !important}
+html body.zn.zn-calm #znD2 .zdc-pill{position:fixed;top:20px;right:118px;z-index:60;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border:2px solid #1f2340;border-radius:8px;background:#fbf6ec;box-shadow:3px 3px 0 #1f2340;font:700 13px 'Plus Jakarta Sans',sans-serif;color:#1f2340;cursor:pointer}
+html body.zn.zn-calm #znD2 .zdc-pill i{width:8px;height:8px;border-radius:50%;background:#3fae74;display:inline-block}
+html body.zn.zn-calm #znD2 .zdc-pill:focus-visible{outline:3px solid #F2B84B;outline-offset:2px}
+html body.zn.zn-calm.zn-night #znD2 .zdc-pill{background:#32294f;color:#f3ead8;border-color:#05060f;box-shadow:3px 3px 0 #05060f}
+html body.zn.zn-calm #znD2:not(.zdc-clear) .zdc-pill{display:none}
+@media (min-width:1200px){
+ html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zsky-band{grid-template-columns:240px minmax(0,1fr) !important}
+ html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zsky-band > .znd-dial{width:240px !important;height:240px !important}
+ html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zsky-band > .znd-dial svg{width:240px !important;height:240px !important}
+ html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-dial .znd-dc b{font-size:40px !important;white-space:nowrap}
+ html body.zn.zn-calm #znD2#znD2#znD2#znD2.znd-night .zsky-band{grid-template-columns:200px minmax(0,1fr) !important}
+ html body.zn.zn-calm #znD2#znD2#znD2#znD2.znd-night .zsky-band > .znd-dial,html body.zn.zn-calm #znD2#znD2#znD2#znD2.znd-night .zsky-band > .znd-dial svg{width:200px !important;height:200px !important}
+ html body.zn.zn-calm #znD2#znD2#znD2#znD2.znd-night .zsky-band > .znd-dial .znd-dc img{width:60px !important;height:auto !important}
+}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-dial svg text.zdc-num,html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-dial svg text:nth-of-type(n+5){display:none}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2.znd-lanes .znd-col[data-col="c1"] > .znd-slot[data-tall]{grid-row:auto !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2.znd-lanes .znd-col[data-col="c1"] > .znd-slot.zdc-full{grid-column:1 / -1 !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2.znd-lanes .znd-col[data-col="c1"] > .znd-slot.zdc-half{grid-column:auto !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2.znd-lanes .znd-col[data-col="c1"] > .znd-slot.zdc-gone{display:none !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-planline.zdc-foot{border:0 !important;box-shadow:none !important;border-top:1px dashed rgba(31,35,64,.25) !important;border-radius:0 !important;background:transparent !important;margin:0 16px !important;width:calc(100% - 32px) !important;padding:10px 0 2px !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zdc-full .znd-shelf .znd-b{display:flex;align-items:center;justify-content:space-between;gap:16px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-slot[data-slot="boundary"] .zn-boundary{border:2px solid #1f2340 !important;border-radius:8px !important;box-shadow:4px 4px 0 #1f2340 !important;background:rgba(251,246,236,.97) !important}
+/* the add / ask box */
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zdc-full .zn-tadd{position:relative;display:flex !important;flex-wrap:wrap !important;align-items:center;gap:8px 12px;padding:22px 18px 12px !important;overflow:visible !important;margin-top:10px;min-height:0 !important;height:auto !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zdc-full .zn-tadd > *{margin:0 !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zdc-full .zn-tadd textarea{flex:1 1 300px;width:auto !important;height:46px !important;padding:11px 14px !important;line-height:20px !important;overflow:hidden;resize:none;font-size:16px !important;border:2px solid #1f2340 !important;border-radius:8px !important;background:#fff !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zdc-full .zn-tadd .zn-cread{flex:1 1 100%;order:8}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zdc-full .zn-tadd .zn-clinks{display:none !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zn-tadd .zn-cbar{flex:none;position:static !important;display:flex !important;gap:10px;margin:0 !important;order:2}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zn-tadd .zn-cbar .zn-pill{height:46px !important;padding:0 18px !important;font:800 14px 'Plus Jakarta Sans',sans-serif !important;border:2px solid #1f2340 !important;border-radius:8px !important;background:#F2B84B !important;color:#1f2340 !important;box-shadow:3px 3px 0 #1f2340 !important;white-space:nowrap}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zn-tadd .zn-cbar .zn-pill:disabled{opacity:.55}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zn-tadd .zn-cbar .zn-asklink.zdc-ask{width:auto !important;height:46px;padding:0 18px !important;margin:0 !important;font:800 14px 'Plus Jakarta Sans',sans-serif !important;border:2px solid #1f2340 !important;border-radius:8px;background:#3D2B56 !important;color:#fff !important;box-shadow:3px 3px 0 #1f2340;white-space:nowrap;cursor:pointer;text-align:center}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zdc-ask span{color:#FFC9A8}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zdc-hint{flex:1 1 100%;order:9;margin:0;font:500 13px 'Plus Jakarta Sans',sans-serif;color:#5b5672}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zdc-hint i{font-style:normal;font-weight:700;background:rgba(31,35,64,.08);border-radius:4px;padding:0 5px;margin-left:2px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zdc-addtag{position:absolute;top:-14px;left:14px;background:#F2B84B;border:2px solid #1f2340;padding:3px 10px 2px;font:800 11px/1.35 'Plus Jakarta Sans',sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#1f2340}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .zdc-hint{color:#c9c0e6}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .zn-tadd textarea{background:#2a2346 !important;border-color:#05060f !important;color:#f3ead8 !important}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .zn-tadd .zn-cbar .zn-asklink.zdc-ask{background:#FFC9A8 !important;color:#1f2340 !important;border-color:#05060f !important;box-shadow:3px 3px 0 #05060f}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .zdc-ask span{color:#3D2B56}
+/* tracking tiles get their own colours back */
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-trk > .znd-tsky{background:#DCEEFB !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-trk > .znd-tmint{background:#D5F0E3 !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-trk > .znd-tlil{background:#E7DFFD !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-trk > .znd-tpeach{background:#FFE2D2 !important}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .znd-trk > *{background:rgba(255,255,255,.06) !important}
+/* P3 pop shadows */
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 [data-pop]{box-shadow:6px 6px 0 var(--zdc-popc),6px 6px 0 2px #1f2340 !important}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 [data-pop]{box-shadow:6px 6px 0 var(--zdc-popc),6px 6px 0 2px #05060f !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 [data-pop] > :is(.znd-h,.zn-h) > :is(.znd-ht,.zn-ht){background:var(--zdc-pop) !important;color:#1f2340 !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 [data-pop].zn-headlines > .zn-k{background:var(--zdc-pop) !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zsky{box-shadow:6px 6px 0 #AFD6F2,6px 6px 0 2px #1f2340 !important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-bandcard{box-shadow:6px 6px 0 #F2B84B,6px 6px 0 2px #1f2340 !important}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .zsky{box-shadow:6px 6px 0 #AFD6F2,6px 6px 0 2px #05060f !important}
+html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 .znd-bandcard{box-shadow:6px 6px 0 #F2B84B,6px 6px 0 2px #05060f !important}
+/* Dec 12 desktop polish DR1 + DR2 (plain fixes, both Zones): Birdie's drawing never rises into the count line; Routines steps not done yet show as a light track by day (they were white on a white tile), and the done steps show at night (they were navy on navy) */
+body.zn-art #znD2 .znd-tt.znd-tmint > .zn-art-bd{height:min(88px,calc(100% - 66px))}
+body.zn:not(.zn-night) #znD2 .znd-seg i:not(.on){background:rgba(31,35,64,.14)}
+body.zn.zn-night #znD2 .znd-seg i.on{background:#c9b8ff}
 /* Dec 12 open-sky fold (A): a long open stretch is one short row with scalloped edges */
 body.zn #znD2 .zsky-when{font-weight:600;opacity:.75;white-space:nowrap}
 body.zn #znD2 .zsky-open.zsky-fold{border-style:solid !important;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(201,154,46,.13) 6px 8px),rgba(255,255,255,.55) !important}
@@ -6283,20 +6375,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   async function znWorkPlace(it,btn){ const T=TODAY(); const days=[T,...Array.from({length:13},(_,i)=>addDays(T,i+1))]; const pref=it.due&&it.due>=T?it.due:""; const order=pref?[pref,...days.filter(x=>x!==pref)]:days; let d=null,slot=null;
     for(const x of order){ const s0=znWorkSlot(x,it); if(s0){ d=x; slot=s0; break; } } if(!slot){ toast("No open work time in the next two weeks"); return; }
     btn.disabled=true; try{ await queueCal("me",d,slot.s,slot.e,10,it.name); const iso=`${d}T${hm(slot.s)}:00`; await listUpdate(it,{"date:Scheduled:start":iso},{sched:iso}); toast(`Placed ${d===T?"today":dueLabel(d)} at ${hLabel(slot.s)} · on your calendar in a few minutes`); znPlanRender(); }catch(e){ btn.disabled=false; toast(writeErr(e)); } }
-  function znWork(host){ const T=TODAY(); const wk=[...Array(7)].map((_,i)=>addDays(T,i)).filter(d=>{ const wd=new Date(d+"T12:00:00Z").getUTCDay(); return wd>=1&&wd<=5; }).slice(0,5);
-    const open=LIST.filter(it=>it.status==="Open"&&isTask(it)&&forClaire(it)&&it.area==="Work"&&!isSnoozed(it)&&!it.waiting);
-    const c=znCard("zn-work",""); c.innerHTML=znH("Work this week","9–5 · Time Off honored");
-    const cap=el("div","zn-wcap"); wk.forEach(d=>{ const o=znWorkOpen(d); const off=offFor(d); const used=Math.max(0,8-o); const t=el("div"); t.innerHTML=`<small>${new Date(d+"T12:00:00Z").toLocaleDateString("en-US",{weekday:"short",timeZone:"UTC"})}</small><b>${off?"off":(o%1?o.toFixed(1):o)+"h open"}</b><i><em style="width:${Math.min(100,Math.round(used/8*100))}%"></em></i>`; cap.append(t); }); c.append(cap);
-    const whenOf=it=>[it.due?(it.due===T?"due today":"due "+dueLabel(it.due)):"", it.project||"", it.priv?"private: not in the brief":""].filter(Boolean).join(" · ")||"no date";
-    const row=it=>{ const r=el("div","zn-wrow"); const chk=el("button","zn-rchk"); chk.type="button"; chk.setAttribute("aria-label",`Done: ${it.name}`); chk.disabled=!mcp||!LIVE; chk.addEventListener("click",async()=>{ chk.disabled=true; try{ await setDone(it,true); znPlanRender(); }catch(e){ toast(writeErr(e)); chk.disabled=false; } }); r.append(chk); const tx=el("button","zn-tt2"); tx.type="button"; tx.append(el("b",null,it.name+(it.priv?" 🔒":"")),el("span",null,whenOf(it))); tx.addEventListener("click",()=>openListItem(it,tx)); r.append(tx);
-      r.append(el("span","zn-wsz"+(it.energy==="Deep"?" zn-deep":""),`${znDur(it.est||30)}${it.energy==="Deep"?" · Deep":""}`));
-      if(it.sched&&it.sched.slice(0,10)>=T){ const [h,m]=it.sched.slice(11,16).split(":").map(Number); r.append(el("span","zn-pill zn-dark",(it.sched.slice(0,10)===T?"":dueLabel(it.sched.slice(0,10))+" ")+hLabel(h+(m||0)/60))); }
-      else { const b=el("button","zn-pill zn-dark","Place"); b.type="button"; b.disabled=!mcp||!LIVE||!calOK(); b.addEventListener("click",()=>znWorkPlace(it,b)); r.append(b); } return r; };
-    const sec=(lab,its)=>{ if(!its.length) return; const h=el("div","zn-wsec"); h.append(el("b",null,lab),el("span",null,`· ${its.length} ${its.length===1?"task":"tasks"} · ${znDur(its.reduce((a,x)=>a+(x.est||30),0))}`)); c.append(h); its.forEach(it=>c.append(row(it))); };
-    const end=wk[wk.length-1]||T; const today=open.filter(it=>it.focus===T||(it.sched&&it.sched.slice(0,10)===T)||it.due===T); const week=open.filter(it=>!today.includes(it)&&((it.due&&it.due<=end)||(it.sched&&it.sched.slice(0,10)<=end))); const later=open.filter(it=>!today.includes(it)&&!week.includes(it));
-    sec("Picked for today",today); sec("This week",week.sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999"))); sec("Later",later.sort((a,b)=>(b.star?1:0)-(a.star?1:0)));
-    if(!open.length) c.append(el("p","zn-empty","No work tasks yet. Add one with #work, or set the area to Work when you capture it."));
-    host.append(c); }
+  
   const NB_IC={Note:"📝",Idea:"💡",Thought:"💭",Reminder:"⏰","To-do":"☐"}; const nbDate=d=>d?new Date(String(d).slice(0,10)+"T12:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"}):"";
   function znProjectsOf(){ const pj={}; LIST.filter(it=>forClaire(it)&&it.project&&it.status!=="Dropped").forEach(it=>{ (pj[it.project]=pj[it.project]||[]).push(it); }); return pj; }
   function znProjectStat(its){ const T=TODAY(); const tasks=its.filter(isTask); const open=tasks.filter(x=>x.status==="Open"); const done=tasks.filter(x=>x.status==="Done"); const notes=its.filter(x=>!isTask(x)); const nextDue=open.map(x=>x.due||(x.sched||"").slice(0,10)).filter(Boolean).sort()[0]||"";
@@ -6720,15 +6799,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   // Oct 27: the hero's side card. The dial already says what's next, so this one says how much open time there is and what fits in it:
   // up to four quick links that change with the day (meds early, the sit and the mobility routine until they're done, a bottle once
   // the morning's on, a task any time). Replaces the Now / Next cards, which repeated the dial.
-  function znQuickLinks(n){ const L=[]; const P=practiceDefs(), R=routineDefs().filter(rtDays);
-    // Oct 29: from the person's definitions. Early: the first morning routine not yet ticked. Then the sit, the guided routine, the featured count, a task.
-    if(n<9){ const m=R.find(d=>d.slot==="morning"&&!d.action&&!rtDone(ROW,d)); if(m) L.push({q:"routine",rt:m,ic:m.icon,name:m.name,em:""}); }
-    const sit=P.find(d=>d.type==="sit"); if(sit&&!(num(ROW.Meditated)||0)) L.push({q:"sit",ic:sit.icon,name:sit.name,em:`${(SIT&&SIT.min)||7} min`});
-    const gd=R.find(d=>d.action==="guided"&&!rtDone(ROW,d)); if(gd){ let focus=znMobilityFocus(); try{ const {rest}=split(ROW.Rituals); const ml=rest.find(l=>iconOf(l)[0]==="🤸"); if(ml) focus=parts(iconOf(ml)[1])[0]||focus; }catch(e){} const RT=routineFor(focus,(ROW["date:Date:start"])||TODAY()); L.push({q:"mobility",ic:gd.icon,name:gd.name,em:`${RT.moves.length*2+1} min`,moves:RT.moves}); }
-    const F=(()=>{ const k=prGet("feature"); return P.find(x=>x.k===k&&x.type==="count")||P.find(x=>x.k==="water")||P.find(x=>x.type==="count")||null; })();
-    if(F&&n>=9){ const v=pval(ROW,F)||0, tg=pTarget(F)||1; if(v<tg){ if(F.k==="water"){ const bs=Math.max(1,Number(prGet("bottle","water"))||4); L.push({q:"bottle",ic:"💧",name:"Bottle",em:`${Math.floor(v/bs)} of ${Math.ceil(tg/bs)}`}); } else L.push({q:"feat",f:F,ic:F.icon,name:F.name,em:`${v} of ${tg}`}); } }
-    L.push({q:"task",ic:"✚",name:"Task",em:""});
-    return L.slice(0,4); }
+  
   // Nov 1: the side card says what fits the open time (Claire chose option B): the next open stretch on the dial, up to two List tasks
   // whose estimates fit it (no estimate = 30 min; the same picks and order as "place a task here"), and Place, which schedules them back to
   // back from the start of the stretch (calendar + Scheduled, like znPlace). Replaces the Sit / Bottle / Task quick links.
@@ -7176,22 +7247,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const anchor=box.querySelector(":scope > .zn-review")||box.querySelector(":scope > .zn-hero"); if(anchor) anchor.after(c); else box.append(c); }
   // Nov 9 (Today as the spine): "Next up" — the one next thing, with one action. A picked task in progress ("Now"), else the next thing on
   // the clock (a meeting with its prep, a placed task, an event), else the first picked task with no slot. Nothing to show = no card.
-  function znNextUp(){ const n=nowH(), T=TODAY(); const PK=(()=>{ const D3=parseDay(); const done3=znDone3(); const picks=[...D3.tasks.map(t=>({title:t.title})),...D3.untimed.map(u=>({title:u.title})),...D3.unplaced.map(u=>({title:u.replace(/\s*\(it comes after a step that didn't fit\)$/i,"")})),...(typeof extraPicks==="function"?extraPicks(D3):[]).map(x=>({title:x}))]; return {picks,done3}; })();
-    const isD=t=>PK.done3.has(String(t||"").toLowerCase()); const items=risoItems().filter(x=>x.e>n).sort((a,b)=>a.s-b.s);
-    const cur=items.find(x=>x.k==="focus"&&x.s<=n&&!isD(x.name)); const nxt=items.find(x=>x.s>n&&!(x.k==="focus"&&isD(x.name))); const loose=PK.picks.find(p=>!isD(p.title)&&!items.some(x=>x.k==="focus"&&String(x.name).toLowerCase()===p.title.toLowerCase()));
-    const c=znCard("zn-nextup",""); const k=el("p","zn-nuk"); const h=el("h2","zn-nut"); const sub=el("p","zn-nus"); const acts=el("div","zn-nuacts"); c.append(k,h,sub,acts);
-    const btn=(t,dark,fn)=>{ const b=el("button","zn-pill"+(dark?" zn-dark":""),t); b.type="button"; b.addEventListener("click",()=>fn(b)); acts.append(b); return b; };
-    const twin=t=>znPickTask(t);
-    const done=async(title,b)=>{ b.disabled=true; try{ await setInList("Top 3 Done",title,true,"\n"); syncListDone(title,true); renderWeekday(); znRender(); }catch(e){ toast(writeErr(e)); b.disabled=false; } };
-    if(cur){ k.textContent=`Now · until ${hToLabel(cur.e)}`; h.textContent=cur.name; const it=twin(cur.name); sub.textContent=[`${znDur(Math.max(1,Math.round((cur.e-n)*60)))} left`,it&&it.energy==="Deep"?"Deep work":"",it&&it.project?it.project:""].filter(Boolean).join(" · "); btn("Done",true,b=>done(cur.name,b)); btn("Open",false,b=>znOpenPick(cur.name,b)); return c; }
-    if(nxt){ const mins=Math.round((nxt.s-n)*60); k.textContent=`Next up · in ${znDur(mins)}`; const nm=String(nxt.name).replace(/^💼\s*/,""); h.textContent=nm;
-      if(nxt.k==="work"){ const p=znPrepFor(T,nm); sub.textContent=[hToLabel(nxt.s),znDur(Math.round((nxt.e-nxt.s)*60)),p&&p.prep&&p.prep.summary?"Alice’s prep: "+p.prep.summary.split(/(?<=\.)\s/)[0]:""].filter(Boolean).join(" · "); if(p) btn("Open the prep",true,b=>znPrepSheet(p,b,`Today ${hToLabel(nxt.s)}`)); }
-      else if(nxt.k==="focus"){ const it=twin(nxt.name); sub.textContent=[`${hRange(nxt.s,nxt.e)}`,it&&it.est?znDur(it.est):"",it&&it.energy==="Deep"?"Deep":""].filter(Boolean).join(" · "); btn("Open",true,b=>znOpenPick(nxt.name,b)); btn("Done already",false,b=>done(nxt.name,b)); }
-      else sub.textContent=[hToLabel(nxt.s),nxt.e-nxt.s>=0.5?`until ${hToLabel(nxt.e)}`:""].filter(Boolean).join(" · "); if(nxt.k!=="focus"){ try{ const zv=zmEvOf(T,nxt.name,nxt.s,nxt.e,nxt.k); if(!zv.task) btn(zmFor(T,zv.n)?"Notes":"Open",false,b=>zmOpen(zv,b)); zmLoad(); }catch(e){} }
-      if(loose&&mins>=30){ const it=twin(loose.title); const m=el("p","zn-numore"); m.textContent=`Until then: ${loose.title}${it&&it.est?" · "+znDur(it.est):""}`; c.insertBefore(m,acts); if(it&&calOK()) btn("Place it",false,b=>openScheduleSheet(it,b)); }
-      return c; }
-    if(loose){ const it=twin(loose.title); k.textContent="Next up"; h.textContent=loose.title; sub.textContent=[it&&it.est?znDur(it.est):"",it&&it.energy==="Deep"?"Deep":"","no slot yet"].filter(Boolean).join(" · "); btn("Done",true,b=>done(loose.title,b)); if(it&&calOK()) btn("Place it",false,b=>openScheduleSheet(it,b)); btn("Open",false,b=>znOpenPick(loose.title,b)); return c; }
-    return null; }
+  
   // Nov 9 (phase 3, desktop phase one): at 1200px and wider the Today tab is three columns — the spine, the Plan list (capacity strip,
   // search, filters, groups), and whatever is selected as a side panel instead of a sheet. Narrower screens are untouched.
   const ZN_DESK=()=>!!(window.matchMedia&&window.matchMedia("(min-width:1200px)").matches);
@@ -7266,6 +7322,34 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   var ZN_D2_LAYOUT={ night:{lane:true,band:["nband"],strip:["zbuild"],c1:["closeout","tom3","wind","tonight","add","needsline"],c2:[],c3:["track","prep","game","tomwx"],full:["add","needsline"]}, wk:{lane:true,band:["band"],strip:["zbuild"],c1:["pick","game","gita","recov","reads","shelf"],c2:[],c3:["track","teams","listen","boundary"],full:["reads","shelf"]}, day:{lane:true,band:["band"],strip:["zbuild"],c1:["top3","needs","add","week","planline","readings","shelf","heads"],c2:[],c3:["track","teams","listen"],full:["week","planline","heads"],tall:["needs"]} };
   // which phone card fills which slot (taken fresh from #znToday after every render)
   var ZN_D2_TAKE={ wind:":scope > .zn-tonight2 > .znd-wind", tonight:":scope > .zn-tonight2 > .znd-fortonight", gita:":scope > .zn-reading", recov:":scope > .zn-recov", game:":scope > .zn-game", needs:":scope > .zn-needs", readings:":scope > .zn-readings2" };
+  /* Dec 12 desktop polish, switch deskcalm (rule 18): Claire picked B with P3 pop shadows. Runs after each desktop Today sync and only
+     rearranges what znD2Sync drew (idempotent): strip pill, dial labels, paired lanes, plan line into This week, colours, the add / ask box. */
+  const ZDC_POP={lime:"#D6EC63",peach:"#FFA98C",sky:"#AFD6F2",lilac:"#CDBEFA",pink:"#FFB3D4",amber:"#FFC97A",mint:"#A6DEC5",gold:"#F2B84B"};
+  const ZDC_SLOT={top3:"lime",pick:"lime",closeout:"lime",tom3:"lime",needs:"peach",needsline:"peach",week:"sky",shelf:"lilac",wind:"lilac",heads:"pink",reads:"pink",tonight:"pink",listen:"amber",prep:"amber",add:"gold"};
+  function znD2Calm(root,mode){ let on=false; try{ on=!!(window.znOn&&window.znOn("deskcalm")); }catch(e){} document.body.classList.toggle("zn-calm",on); if(!on||!root) return;
+    try{ const col=root.querySelector('.znd-col[data-col="c1"]'); const S=k=>col&&col.querySelector(`:scope > .znd-slot[data-slot="${k}"]`);
+      // DT5: the strip folds into a pill when nothing needs Claire; the pill opens it again for this visit
+      const clear=!!root.querySelector(".znd-zbrow .zbs-n.zbs-clear")&&!root.dataset.zdcOpen; root.classList.toggle("zdc-clear",clear);
+      if(root.querySelector(".znd-zbrow .zbs")&&!root.querySelector(":scope > .zdc-pill")){ const p=el("button","zdc-pill"); p.type="button"; p.setAttribute("aria-label","Build: nothing for you. Show the build strip"); p.append(el("i"),document.createTextNode("Build · nothing for you")); p.addEventListener("click",()=>{ root.dataset.zdcOpen="1"; root.classList.remove("zdc-clear"); }); root.append(p); }
+      // DT6: four dial labels (noon, 6p, midnight, 6a)
+      root.querySelectorAll(".znd-dial svg text").forEach(t=>{ if(/^(3|9)$/.test(t.textContent.trim())) t.classList.add("zdc-num"); });
+      if(col){ // DT7: cards pair up and the lane ends evenly
+        col.querySelectorAll(":scope > .znd-slot[data-tall]").forEach(s=>s.removeAttribute("data-tall"));
+        const add=S("add"); if(add){ add.classList.add("zdc-full"); const sl=col.querySelectorAll(":scope > .znd-slot"); if(sl[1]&&sl[1]!==add&&sl[1].nextElementSibling!==add) sl[1].after(add); }
+        const pl=S("planline"), wkc=S("week")&&S("week").querySelector(".znd-week"); if(pl){ const ln=pl.querySelector(".znd-planline"); if(ln&&wkc){ ln.classList.add("zdc-foot"); wkc.append(ln); } if(!pl.firstElementChild) pl.classList.add("zdc-gone"); }
+        if(mode==="wk"){ const pk=S("pick"), rd=S("reads"), sh=S("shelf"); if(pk&&rd){ rd.removeAttribute("data-full"); rd.classList.add("zdc-half"); if(pk.nextElementSibling!==rd) pk.after(rd); if(sh){ sh.classList.add("zdc-full"); if(rd.nextElementSibling!==sh) rd.after(sh); } } }
+        else { const sh=S("shelf"), hd=S("heads"); if(sh&&hd&&sh.firstElementChild&&hd.firstElementChild){ sh.removeAttribute("data-full"); hd.removeAttribute("data-full"); sh.classList.add("zdc-half"); hd.classList.add("zdc-half"); if(sh.nextElementSibling!==hd) sh.after(hd); } } }
+      // colour pops: each top card takes its slot's colour; tracking takes the rainbow
+      root.querySelectorAll(".znd-slot[data-slot]").forEach(s=>{ const k=s.dataset.slot; if(k==="band"||k==="nband"||k==="zbuild") return; s.querySelectorAll(".znd-card,.zn-card").forEach(c=>{ if(c.parentElement.closest(".znd-card,.zn-card")) return;
+        const r=k==="track"; const v=r?"linear-gradient(100deg,#D6EC63,#AFD6F2 50%,#CDBEFA)":ZDC_POP[ZDC_SLOT[k]||"mint"]; c.dataset.pop=r?"rainbow":(ZDC_SLOT[k]||"mint"); c.style.setProperty("--zdc-pop",v); c.style.setProperty("--zdc-popc",r?"#B9A6F5":v); }); });
+      // the add / ask box: two equal buttons and a one-line hint
+      const ad=root.querySelector('.znd-slot[data-slot="add"] .zn-tadd'); if(ad&&!ad.querySelector(".zdc-addtag")){ const ta=ad.querySelector("textarea"); const ask=ad.querySelector(".zn-clinks .zn-asklink"); const bar=ad.querySelector(".zn-cbar");
+        if(ta){ ta.placeholder=ask?"Add a task, or ask Duet something…":"Add a task, note or idea…"; ta.setAttribute("aria-label",ask?"New task, or a question for Duet":"New task, note or idea"); }
+        const go=bar&&[...bar.querySelectorAll(".zn-pill")].find(b=>/^\s*Add\s*$/.test(b.textContent)); if(go) go.textContent="+ Add to list";
+        if(ask&&bar){ ask.classList.add("zdc-ask"); ask.replaceChildren(el("span",null,"✦")," Ask Duet"); bar.append(ask); }
+        const tg=el("span","zdc-addtag",ask?"Add or ask":"Add"); tg.setAttribute("aria-hidden","true"); ad.prepend(tg);
+        const h=el("p","zdc-hint"); h.innerHTML=ask?"<b>Add</b> puts it on your list · <b>Ask Duet</b> hands it to Duet to answer or sort out · try <i>#work</i> <i>30m</i> <i>!</i>":"<b>Add</b> puts it on your list · try <i>#work</i> <i>30m</i> <i>!</i>"; ad.append(h); }
+    }catch(e){ console.error("desk calm",e); } }
   function znD2Sync(full){ const v=$("#view-today"); if(!v) return; ZN_D2_WIDE=ZN_DESK(); const on=znD2Active(); v.classList.toggle("zn-d2",on); document.body.classList.toggle("zn-d2on",on&&!v.hidden);
     let root=$("#znD2"); const pn=$("#znDeskPanel");
     if(!on){ if(root) root.hidden=true; if(pn&&pn.parentElement!==v) v.append(pn); return; }
@@ -7293,7 +7377,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       { const s=S("needs"); if(s&&s.firstChild) znD2NeedsTrim(s.firstChild); }
     }finally{ ZN_D2_BUSY=false; }
     // phone-only pieces that may be left in #znToday stay out of sight (the whole #znToday is hidden on desktop)
-    znD2Watch(); }
+    znD2Calm(root,mode); znD2Watch(); }
   // the drawer: #znDeskPanel slides over column 3 when something is open; empty, it is hidden
   function znD2Drawer(){ const pn=$("#znDeskPanel"); if(!pn) return; const open=!!pn.querySelector(".zn-deskpanel:not(.zn-deskempty)"); if(!open&&pn.children.length) pn.replaceChildren(); pn.hidden=!open; pn.classList.toggle("znd-drawer",true); }
   // Your teams / Listening / Headlines out of the phone "Elsewhere" section, each as its own card
@@ -7620,27 +7704,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   // open stretches of 30 minutes or more between now and 9pm (waking hours from 8), across both lanes
   function znD2Gaps(items,a0,b0){ const out=[]; let cur=Math.max(a0,8); items.filter(x=>x.e>cur).sort((a,b)=>a.s-b.s).forEach(x=>{ if(x.s>cur&&x.s-cur>=.5) out.push({a:cur,b:Math.min(x.s,b0)}); cur=Math.max(cur,x.e); }); if(b0-cur>=.5) out.push({a:cur,b:b0}); return out.filter(g=>g.b-g.a>=.5&&g.a<b0); }
   // the strip: hours h0..h0+8, calendar lane on top, tasks below
-  function znD2Strip(items,n,h0,o){ o=o||{}; const H=8; const X=h=>((h-h0)/H*100); const wrap=el("div","znd-strip"); const lane=(cls)=>{ const d=el("div","znd-lane "+cls); wrap.append(d); return d; };
-    const ticks=el("div","znd-ticks"); for(let i=0;i<=H;i++){ const h=h0+i; const t=el("span","znd-tick"); t.style.left=X(h)+"%"; t.append(el("small",null,znbT(h%24).replace(/:00$/,"")+((h%24)<12?"a":"p"))); ticks.append(t); } wrap.append(ticks);
-    const eve=Math.max(h0,18); if(eve<h0+H){ const e=el("div","znd-eve"); e.style.left=X(eve)+"%"; e.style.width=(X(h0+H)-X(eve))+"%"; if(o.eveLabel) e.append(el("span",null,o.eveLabel)); wrap.append(e); }
-    const W0=o.width||680; const bare=t=>String(t).replace(/^💼\s*/,"");
-    // Nov 18 (night hybrid, desktop): an event that overlaps one already in the calendar lane drops into its own lane with a coral outline
-    // (was one merged block with "+1 more"), day and night, the way the phone puts overlaps side by side. With that lane the strip is three lanes of 30px.
-    const calIt=[], lapIt=[]; { let ce=-1; items.filter(x=>x.k!=="focus").slice().sort((a,b)=>a.s-b.s||a.e-b.e).forEach(x=>{ if(x.s<ce-1e-6) lapIt.push(x); else { calIt.push(x); ce=x.e; } }); }
-    const s3=!!o.night||lapIt.some(x=>x.e>h0&&x.s<h0+H); if(s3) wrap.classList.add("znd-s3"); if(o.night) wrap.classList.add("znd-sn");
-    (o.backs||[]).forEach(b=>{ const a=Math.max(b.s,h0), z=Math.min(b.e,h0+H); if(z<=a) return; const i=el("i","znd-back"); i.style.left=X(a)+"%"; i.style.width=(X(z)-X(a))+"%"; i.title=`${bare(b.name)} · ${hRange(b.s,b.e)} · planned around`; wrap.append(i); });
-    const cal=lane("znd-lcal"), lap=s3?lane("znd-llap"):null, tsk=lane("znd-ltask");
-    const blk=(host,x,cls,label,sub,title,onClick,minPx)=>{ const a=Math.max(x.s,h0), b=Math.min(x.e,h0+H); if(b<=a) return null; const left=X(a), wd=X(b)-X(a); const px=wd/100*W0; const t=el(onClick?"button":"div","znd-blk "+(cls||"")); if(onClick){ t.type="button"; t.addEventListener("click",()=>onClick(t)); }
-      t.style.left=left+"%"; t.style.width=`calc(${wd}% - 3px)`; t.title=title||label; if(x.col&&!o.night) t.style.background=x.col; if(px>=(minPx||50)){ t.append(el("b",null,label)); if(sub) t.append(el("small",null,sub)); } else { t.classList.add("znd-tiny"); t.setAttribute("aria-label",title||label); } host.append(t); return t; };
-    calIt.forEach(x=>{ const nm=bare(x.name); const now=x.s<=n&&x.e>n;
-      blk(cal,{s:x.s,e:x.e,col:znD2Col(x)},"znd-k-"+(x.k||"you")+(now?" znd-now":"")+(x.e<=n?" znd-past":"")+(x.k==="work"?" znd-work":""),nm,now?"now":znDur(Math.round((x.e-x.s)*60)),`${nm} · ${hRange(x.s,x.e)}`,(t=>zmOpen(zmEvOf(o.date||TODAY(),x.name,x.s,x.e,x.k),t))); });
-    if(lap) znD2Merge(lapIt).forEach(m=>{ const one=m.all.length===1; const nm=bare(m.name); const now=m.s<=n&&m.e>n; const title=m.all.map(x=>`${bare(x.name)} · ${hRange(x.s,x.e)}`).join("\n")+"\noverlaps another event";
-      blk(lap,{s:m.s,e:m.e,col:znD2Col(m)},"znd-lap znd-k-"+(m.k||"you")+(now?" znd-now":"")+(m.e<=n?" znd-past":"")+(m.k==="work"?" znd-work":""),one?nm:`${nm} +${m.all.length-1}`,"overlaps",title); });
-    items.filter(x=>x.k==="focus").forEach(x=>{ const now=x.s<=n&&x.e>n; const done=o.isDone&&o.isDone(x.name); const st=x.over?"overdue":done?"done":now?"now":`${znbT(x.s)} · ${znDur(Math.round((x.e-x.s)*60))}`;
-      blk(tsk,{s:x.s,e:x.e,col:x.over?ZC.cor:ZC.lim},"znd-k-focus"+(now?" znd-now":"")+(done?" znd-done":"")+(x.e<=n?" znd-past":""),x.name,st,`${x.name} · ${hRange(x.s,x.e)}`,x.it?(t=>openListItem(x.it,t)):o.openPick?(t=>o.openPick(x.name,t)):null); });
-    (o.gaps||[]).forEach(g=>{ const m=Math.round((g.b-g.a)*60); blk(tsk,{s:g.a,e:g.b},"znd-open",s3?znHM(m).replace(/\s+/g,""):`${znDur(m)} open`,"place one",`${znDur(m)} open · place a task here`,o.place?(t=>o.place(g.a,g.b,t)):null,s3?30:50); });
-    if(n!=null&&n>=h0&&n<=h0+H){ const nl=el("div","znd-nowl"); nl.style.left=X(n)+"%"; nl.append(el("i",o.night?"znd-moon":"znd-sun")); wrap.append(nl); }
-    return wrap; }
+  
   // ---- Dec 3 (round 3 C; Claire picked the Day column in the "Sky through the day" look, board R3C3 v2). The band's "Next 8 hours" is a
   // vertical column painted as the sky at each hour (morning blue, noon pale, afternoon gold, evening rose, night violet). Events float on
   // it as frosted cards with a little icon for what they are; open time is "open sky" with a Place button; now is a glowing sun on a line.
@@ -7861,9 +7925,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const b=el("button","znd-card znd-planline znd-needsline"); b.type="button"; b.innerHTML=`<span class="znd-cap">Needs you</span><span class="znd-plm"><b>${n}</b> · they’ll keep until morning</span>`; b.setAttribute("aria-label",`Needs you: ${n}. Triage`); b.addEventListener("click",()=>znTriage(b)); return b; }
   // Done today, and tomorrow's weather
   function znWB(){ return Math.max(1,Number(prGet("bottle","water"))||4); }
-  function znD2DoneNight(){ const P=znD2PicksNow(); const dn=P.picks.filter(t=>P.done3.has(String(t).toLowerCase())).length; let walks=0; try{ walks=walksTodayAll().length; }catch(e){} const g=num(ROW.Water)||0, tg=Number(prGet("target","water"))||8;
-    const chips=[P.picks.length?`${dn} of ${P.picks.length} picks`:"",walks?`Birdie · ${walks} walk${walks===1?"":"s"}`:"",`Water · ${Math.floor(g/znWB())} of ${Math.max(1,Math.ceil(tg/znWB()))} bottles`].filter(Boolean); /* Dec 8 W2 */
-    const c=znD2Card("mint","Done today",String(chips.length)); const w=el("div","znd-chips"); chips.forEach(t=>w.append(el("span","znd-chip",t))); c.querySelector(".znd-b").append(w); return c; }
+  
   function znD2TomWx(){ const tw=clean(ROW["Tomorrow Weather"]||"").trim(); if(!tw) return null; const th=(tw.match(/high\s*(\d+)/i)||[])[1], tl=(tw.match(/low\s*(\d+)/i)||[])[1], tr=(tw.match(/(\d+)%/)||[])[1]; if(!th) return null;
     const c=el("div","znd-card znd-tomwx"); c.append(el("p","znd-cap","Tomorrow’s weather"),el("p","znd-wxl",[`${th}°${tl?` / ${tl}°`:""}`,tr?(+tr===0?"no rain":`${tr}% rain`):""].filter(Boolean).join(" · "))); c.title=tw; return c; }
   // Nov 18 (night hybrid, desktop): Prep for tomorrow lists every meeting with its time. Open where Alice's prep exists, Ask Alice where it
@@ -7889,7 +7951,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       const bt=el("button","zn-pill znd-sm",lab); bt.type="button"; bt.setAttribute("aria-label",`${lab}: ${cd.k}, ${cd.t}`); if(!LIVE) bt.disabled=true; bt.addEventListener("click",()=>{ try{ cd.go(bt); }catch(e){} }); r.append(tx,bt); b.append(r); });
     return c; }
   // prep for tomorrow: the night Tomorrow card, trimmed to four rows then "N more"
-  function znD2PrepTrim(card){ if(!card||card.dataset.trim) return; card.dataset.trim="1"; const rows=[...card.querySelectorAll(":scope > .zn-prow2")]; if(rows.length<=4) return; const extra=rows.slice(4); extra.forEach(r=>r.hidden=true); const b=el("button","znd-link znd-more",`${extra.length} more`); b.type="button"; b.addEventListener("click",()=>{ extra.forEach(r=>r.hidden=false); b.remove(); }); extra[extra.length-1].after(b); }
+  
   // Nov 10 (phone pass, part 4): shorter pages.
   // Today (where the spine is): every card under the timeline folds into a small tile showing its title and status; tap a tile and that
   // card opens right under the tiles, tap again to close. The weather / water tiles and the Done-today strip stay as they are.
@@ -9697,9 +9759,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
 
   // ---------- weather + paw ----------
   // the hourly live-weather snapshot: plain JSON (or base64-encoded JSON, as a safety net); only today's and under 2 hours old
-  function liveWx(maxAgeMs){ try{ let raw=clean(ROW&&ROW["Weather Now"]).trim(); if(!raw) return null;
-      if(raw[0]!=="{"){ try{ const bin=atob(raw.replace(/\s+/g,"")); raw=new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))); }catch(e){ return null; } }
-      const j=JSON.parse(raw); if(!j||j.date!==TODAY()) return null; if(Date.now()-Date.parse(j.at)>(maxAgeMs||2*3600e3)) return null; return j; }catch(e){ return null; } }
+  
   
   
   
