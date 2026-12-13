@@ -85,7 +85,7 @@ def day_props(D, weekend):
         "Tomorrow": "1. Finish the template folder<br />2. Add a summary card to the deck",
         "Tomorrow Weather": "High 64° · low 45° · 24% rain",
         "World": "<b>A quiet news day.</b><br />1. A made-up headline for testing.<br />2. Another made-up headline.",
-        "Sports": "<b>No games today.</b>",
+        "Sports": "<b>The Comets play tonight.</b><br />🏀 Comets · won 81-74 over the Pilots · next at Harbor tonight 7:30pm",
         "Episodes": "<b>Queue the short one first.</b><br />🎧 Example Show · Episode 5 · 32m · A test episode.",
         "Readiness": 67, "Sleep Score": 67, "HRV": 57, "Steps": 5947, "Walks": 1,
         "Birdie Walks": "6:56am|Park loop", "High": 56, "Low": 39, "Card": "tree",
@@ -95,10 +95,16 @@ for D, we in ((WEEKDAY, dt.date.fromisoformat(WEEKDAY).weekday() >= 5),):
     cache["Notion|notion-fetch|" + fid("day", D)] = page(day_props(D, we), "Day")
 
 d0 = dt.date.fromisoformat(WEEKDAY)
+# made-up games for the game card and the Us page (scores: hidden on the day in Claire's Zone, tap to show)
+GAMES = [
+    {"name": "Comets at Harbor", "e": "🏀", "state": "in", "s": 1170, "score": "Comets 41, Harbor 38", "detail": "Q3 4:12", "tv": "Channel 5", "lg": "League One", "mc": True, "mv": False, "mine": True},
+    {"name": "Lanterns vs Pilots", "e": "⚽", "state": "post", "s": 1200, "score": "Lanterns 2, Pilots 1", "tv": "", "lg": "League Two", "mc": False, "mv": True, "mine": False},
+    {"name": "Foxes at Juniper", "e": "🏈", "state": "pre", "s": 1380, "score": "", "tv": "Channel 9", "lg": "League Three", "mc": False, "mv": False, "mine": False},
+]
 sts = ["both free", "together", "claire busy", "both free", "both busy", "victoria busy", "both free"]
 days = [{"date": (d0 + dt.timedelta(days=i)).isoformat(), "label": (d0 + dt.timedelta(days=i)).strftime("%a"), "status": sts[i],
          "shared": ([{"title": "Dinner with friends", "s": 1140}] if sts[i] == "together" else [])} for i in range(7)]
-cache["Notion|notion-fetch|" + USWEEK_PAGE] = page({"Value": json.dumps({"days": days, "list": []}), "Check": ""})
+cache["Notion|notion-fetch|" + USWEEK_PAGE] = page({"Value": json.dumps({"days": days, "list": [], "today": WEEKDAY, "tonight": GAMES}, ensure_ascii=False), "Check": ""})
 d3 = (d0 + dt.timedelta(days=3)).isoformat()
 cache["Notion|notion-fetch|" + IDEAS_PAGE] = page({"Value": "\n".join([
     f"IDEA|{d3}|event|Holiday lights walk|City park|7:00pm|$10|Easy and close|https://example.invalid",
