@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-13.5"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-13.6"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -8546,7 +8546,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const h=nb.querySelector(":scope > .zn-h .zn-hr"); if(h&&pr) h.textContent=(h.textContent?h.textContent+" · ":"")+"journal prompts today"; }
   function znm4DeskMode(){ try{ const q=/[?&]mede=(a|b|old)\b/.exec(location.search); if(q) return q[1]; return window.ZNM4_DESK||"b"; }catch(e){ return "b"; } }
   function znMeA4(host,fold){ if(!host||!ROW) return; const DESK=ZN_DESK()||!!(window.matchMedia&&window.matchMedia("(min-width:1000px)").matches); /* 1000-1199 is a wide two-column page too */ const DM=DESK?znm4DeskMode():""; host.querySelectorAll(":scope > .znm4").forEach(x=>x.remove()); const T=TODAY(), n=nowH(), dt=new Date(T+"T12:00:00Z"); const tod=znm4Tod(n);
-    host.classList.add("znm4-on"); host.style.setProperty("--znm4bg",`url("art/zone/scene-${tod}.webp")`); host.dataset.tod=tod;
+    host.classList.add("znm4-on"); host.style.setProperty("--znm4bg",`url("art/zone/scene-${ME()==="victoria"?"v-":""}${tod}.webp")`); /* Dec 13: Victoria has her own four scenes (Claire picked) */ host.dataset.tod=tod;
     const box=el("div","znm4"); const ok=!!(mcp&&LIVE);
     const redraw=()=>{ try{ znMe(); }catch(e){} try{ znRender(); }catch(e){} };
     const act=async(b,fn)=>{ if(b) b.disabled=true; try{ await fn(); }catch(e){ toast(writeErr(e)); } redraw(); };
