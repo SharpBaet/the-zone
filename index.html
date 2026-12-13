@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-13.11"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-13.12"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -8159,7 +8159,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     else c2.append(el("p","zmt-k","Now"),el("p","zmt-free","Nothing on right now"));
     const c3=el("div","zmt-c zmt-pk"); c3.append(el("p","zmt-k",night?"Today":"Picks"),dial);
     const c4=el("div","zmt-c zmt-nx"); const hd=el("div","zmt-nxh"); hd.append(el("p","zmt-k",night?"Tomorrow":"Next")); const all=el("button","zmt-all",night?"Tomorrow on Plan ›":"Whole day on Plan ›"); all.type="button"; all.addEventListener("click",()=>{ try{ show("ahead"); }catch(e){} }); hd.append(all); c4.append(hd);
-    const items=[]; next.querySelectorAll(".zsky-ev, .zsky-open").forEach(e=>{ if(!e.classList.contains("zsky-now")) items.push([e.offsetTop,e]); });
+    const items=[]; next.querySelectorAll(".zsky-ev, .zsky-open").forEach(e=>{ if(!e.classList.contains("zsky-now")) items.push([isNaN(parseFloat(e.style.top))?e.offsetTop:parseFloat(e.style.top),e]); });
     items.sort((a,b)=>a[0]-b[0]).slice(0,3).forEach(([,e])=>{ const open=e.classList.contains("zsky-open"); const r=el("div","zmt-li"+(open?" open":""));
       if(open){ const w=e.querySelector(".zsky-when"), f=e.querySelector(".zsky-fit"), b=e.querySelector("b"); const nm=el("span","zmt-n"); nm.append(el("b",null,(b?b.textContent:"open").replace(" open sky"," open"))); if(f) nm.append(el("i",null,f.textContent)); r.append(el("span","zmt-t",w?w.textContent.split("–")[0]:""),nm); const pl=e.querySelector(".zsky-place"); r.append(pl||el("span")); }
       else { const tx=e.querySelector(".zsky-tx"); const t=tx?tx.textContent:e.textContent; const m=t.match(/(\d{1,2}(?::\d\d)?)(am|pm)?[–-]\d{1,2}(?::\d\d)?(am|pm)/); const ic=e.querySelector(".zsky-ic"); const nm=el("span","zmt-n"); if(ic) nm.append(ic.cloneNode(true)); nm.append(t.replace(/\s*\d{1,2}(:\d\d)?(am|pm)?[–-].*$/,"")); r.append(el("span","zmt-t",m?m[1]+(m[2]||m[3]):""),nm,el("span")); r.setAttribute("role","button"); r.tabIndex=0; r.addEventListener("click",()=>e.click()); }
@@ -9021,11 +9021,11 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const has=k=>box.querySelector(`:scope > .zph-${k}`);
     // the one strip, rebuilt whenever the app redraws its Now card
     run("strip",()=>{ const hero=box.querySelector(":scope > .zn-hero")||box.querySelector(":scope > .zn-mast"); let s=has("strip"); if(s&&s._hero===hero&&s._mode===mode) return; if(s) s.remove();
-      const band=night?znD2BandNight():znD2BandDay(); const w=el("div","zph-w zph-strip"); w.append(band); zdcStrip(w);
+      const band=night?znD2BandNight():znD2BandDay(); const w=el("div","zph-w zph-strip"); w.append(band); if(hero) hero.before(w); else box.prepend(w); zdcStrip(w); /* in the page first, so the next rows sort by their real position */
       { /* Claire (Dec 13): a different drawing in the phone's Today card than the desktop's laptop desk; an object, sized to the Now part */
         const a=w.querySelector(".zmt-art"), nc=w.querySelector(".zmt-nowc"), k=(w.querySelector(".znd-now")||{dataset:{}}).dataset.art||"open";
         if(a&&nc){ const nm=night?(ZDC_ART[zdcMe()].night||"c-couch"):k==="birdie"?"b-leash":k==="us"?"highfive":"alarm"; a.dataset.n=nm; a.src=ZN_ART+nm+".webp"; a.classList.add("zph-art"); nc.append(a); } }
-      w._hero=hero; w._mode=mode; if(hero) hero.before(w); else box.prepend(w); });
+      w._hero=hero; w._mode=mode; });
     // pop colours for the phone's own cards
     run("pops",()=>{ [...box.children].forEach(c=>{ if(!c.classList.contains("zn-card")) return; const k=Object.keys(ZPH_POP).find(x=>c.classList.contains(x)); c.style.setProperty("--zph-pop",ZDC_POP[k?ZPH_POP[k]:"mint"]); });
       box.querySelectorAll(":scope > .zn-night3 > .zn-card").forEach(c=>c.style.setProperty("--zph-pop",ZDC_POP[c.classList.contains("zn-wind3")?"lime":"pink"])); });
