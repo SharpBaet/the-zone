@@ -7843,9 +7843,11 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const pick=S("pick"); if(pick){ pick.classList.remove("zdc-full"); pick.removeAttribute("data-full"); }
     const ws=zdcWkSlot(root,"wkplan",pick); if(ws){ const c=zdcWeekendCard(); ws.replaceChildren(c); }
     const rd=S("shelf"); const host=(rd&&rd.firstElementChild)?rd:S("reads"); if(host&&ws&&ws.nextElementSibling!==host) ws.after(host);
-    const adv=zdcWkSlot(root,"wkadv",null); if(adv){ const c=zdcAdventure(); if(c) adv.replaceChildren(c); else adv.replaceChildren(); adv.classList.toggle("zdc-gone",!c); }
-    const ls=S("listen"); if(ls&&adv&&adv.nextElementSibling!==ls) adv.after(ls);
-    if(adv&&!adv.firstElementChild&&ls) ls.classList.add("zdc-full"); else if(ls) ls.classList.remove("zdc-full");
+    // Dec 13 (Claire): Birdie's adventure sits in the right column under Today's tracking; listening gets the lane's full width
+    const c3=root.querySelector('.znd-col[data-col="c3"]'); let adv=S("wkadv"); if(!adv&&c3){ adv=el("div","znd-slot"); adv.dataset.slot="wkadv"; }
+    if(adv&&c3){ const tr=S("track"); if(tr&&tr.parentElement===c3){ if(tr.nextElementSibling!==adv) tr.after(adv); } else if(adv.parentElement!==c3) c3.prepend(adv);
+      const c=zdcAdventure(); if(c) adv.replaceChildren(c); else adv.replaceChildren(); adv.classList.toggle("zdc-gone",!c); adv.classList.remove("zdc-full","zdc-half"); }
+    const ls=S("listen"); if(ls&&ls.parentElement===col){ ls.classList.add("zdc-full"); ls.classList.remove("zdc-half"); }
     // gita and recovery pair under Reading when they are there
     ["gita","recov"].forEach(k=>{ const s=S(k); if(s&&s.firstElementChild){ s.classList.remove("zdc-full"); s.removeAttribute("data-full"); } });
     if(pick&&!pick.firstElementChild&&ws) ws.classList.add("zdc-full"); }
