@@ -10797,7 +10797,37 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       const ids=(JSON.stringify(r||{}).match(/[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}/g)||[]).map(x=>x.replace(/-/g,"")).filter(x=>x!==LIST_DSID.replace(/-/g,""));
       if(ids.length){ temp.id=ids[0]; temp.url="https://www.notion.so/"+temp.id; rememberLocal(temp,{},true); }
       return true; }catch(e){ LIST=LIST.filter(x=>x!==temp);  toast(writeErr(e)); return false; } }
+  /* TE7 (Dec 13, tasks plan round 2, behind tasks1): one write path. A tick, untick, move, drop or pick is written by Supabase
+     zone-tasks ?part=act, the same door the iPhone Shortcuts and other tools use: repeats roll by one copy of the rules, a moved or
+     dropped task leaves the calendar (the installed desktop app could not do that before) and Focus is cleared the same way
+     everywhere. Every change is recorded in zone_task_acts. The app still writes its own pick lines on the day's row (day:false),
+     because it knows the Forecast picks. Phone and web call it with the sign-in; the desktop app through Supabase SQL with the job
+     key, which never leaves the database. If the call fails, the old direct write runs, so nothing is lost. */
+  async function znActCall(body){
+    if(typeof APP!=="undefined"&&APP.sb){ const tk=await zmTok(); if(tk){ const r=await fetch(APP.url+"/functions/v1/zone-tasks?part=act",{method:"POST",headers:{"Content-Type":"application/json",Authorization:`Bearer ${tk}`},body:JSON.stringify(body)}); const j=await r.json().catch(()=>null); if(!r.ok||!j||!j.ok) throw new Error((j&&j.error)||("zone-tasks "+r.status)); return j; } }
+    if(ZB_DESK&&mcp){ const b=JSON.stringify({...body,person:zskPerson()}); const q=`select (extensions.http(('POST','https://mzofmpbkmwnpabtwhytk.supabase.co/functions/v1/zone-tasks?part=act',array[extensions.http_header('x-zone-key',(select value from zone_config where key='zone_job_key'))],'application/json',${zskQ(b)})::extensions.http_request)).content as zs`;
+      const r=await mcp.callTool("Supabase","execute_sql",{project_id:"mzofmpbkmwnpabtwhytk",query:q}); const j=zskRows(r); if(!j||!j.ok) throw new Error((j&&j.error)||"zone-tasks"); return j; }
+    throw new Error("Not connected"); }
+  const ZN_ACT_ON=it=>{ try{ return znTasks1()&&!!it&&!!it.id&&!/^tmp/.test(String(it.id))&&isTask(it)&&LIST.includes(it); }catch(e){ return false; } };
+  async function znAct(action,it,extra,opt){ if(!ZN_ACT_ON(it)) return null; const prev={...it}; if(opt) Object.assign(it,opt);
+    try{ const j=await znActCall({action,id:it.id,day:false,...(extra||{})}); const patch=j.item||{}; Object.assign(it,patch); rememberLocal(it,{...(opt||{}),...patch});
+      if(j.cal==="removed"&&prev.sched){ try{ ZN_STALE.add(prev.sched.slice(0,10)+"|"+it.name); }catch(e){} }
+      return j; }
+    catch(e){ Object.assign(it,prev); console.warn("zone-tasks act",action,e&&(e.message||e)); return null; } }
+  function znActOf(it,props){ if(!ZN_ACT_ON(it)) return null; const ks=Object.keys(props||{}); if(ks.length!==1) return null; const k=ks[0], v=props[k];
+    if(k==="Status"&&v==="Dropped") return {action:"drop",extra:{}};
+    if(k==="date:Due:start"&&/^\d{4}-\d{2}-\d{2}$/.test(String(v||""))) return {action:"move",extra:{date:v}};
+    if(k==="date:Focus:start"&&/^\d{4}-\d{2}-\d{2}$/.test(String(v||""))) return {action:"pick",extra:{date:v}};
+    return null; }
+  async function znActDone(it,on){ if(!ZN_ACT_ON(it)) return null;
+    if(on&&it.repeat&&repeatNext(it.repeat,TODAY())){ const was={due:it.due||"",lastDone:it.lastDone||""}; const j=await znAct("done",it); if(!j) return null;
+      toast(`Done. Back ${dueLabel(it.due)}`,async()=>{ if(!(await znAct("undo",it,{prev:was}))) await listUpdate(it,{"date:Due:start":was.due||null,"date:Last Done:start":was.lastDone||null},{due:was.due,lastDone:was.lastDone}); try{ znRender(); }catch(e){} }); return true; }
+    const ex={}; if(on&&it.sched&&it.sched.slice(0,10)===TODAY()){ try{ const [h,m]=it.sched.slice(11,16).split(":").map(Number); const mins=Math.round((nowH()-(h+(m||0)/60))*60); const est=it.est||30;
+      if(mins>=5&&mins<=480&&mins<=est*3){ ex.actual=mins; if(it.estSource==="Guessed"||!it.estSource) ex.learned=true; } }catch(e){} }
+    if(!on&&it.actual) ex.clearActual=true;
+    return (await znAct(on?"done":"undo",it,ex,on?{status:"Done",doneOn:TODAY()}:{status:"Open",doneOn:""}))?true:null; }
   async function listUpdate(it,props,patch,msg,undoProps,undoPatch){ if(!mcp||!it.id||it.id.startsWith("tmp")){ toast("Still saving, try again in a second"); return false; }
+    { const a=znActOf(it,props); if(a){ const prev={...it}; const j=await znAct(a.action,it,a.extra,patch); if(j){ if(msg) toast(msg,undoProps?async()=>{ await listUpdate(it,undoProps,undoPatch||prev); }:null); return true; } } }
     const prev={...it}; Object.assign(it,patch); 
     try{ await mcp.callTool(SERVER,"notion-update-page",{page_id:it.id,command:"update_properties",properties:props,allow_async:false}); rememberLocal(it,patch);
       if(msg) toast(msg,undoProps?async()=>{ await listUpdate(it,undoProps,undoPatch||prev); }:null); return true; }
@@ -10812,7 +10842,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     if(!on&&it.actual){ unlearn.Actual=null; unlearn.actual=0; }
     const nP=o=>Object.fromEntries(Object.entries(o).filter(([k])=>/^[A-Z]/.test(k))), nL=o=>Object.fromEntries(Object.entries(o).filter(([k])=>/^[a-z]/.test(k)));
     return listUpdate(it,on?{Status:"Done","date:Done On:start":TODAY(),...nP(learn)}:{Status:"Open","date:Done On:start":null,...nP(unlearn)},on?{status:"Done",doneOn:TODAY(),...nL(learn)}:{status:"Open",doneOn:"",...nL(unlearn)}); };
-  const setDone=async(it,on)=>{ const r=await setDone0(it,on); if(r) znPickSync(it,on); return r; }; /* Nov 16: a task checked off anywhere checks off its pick */
+  const setDone=async(it,on)=>{ const r=(await znActDone(it,on))||await setDone0(it,on); if(r) znPickSync(it,on); return r; }; /* Nov 16: a task checked off anywhere checks off its pick */
   // a top 3 task checked off on Today also checks off its twin on the list
   function syncListDone(title,on){ const it=znPickTask(title)||twinOf(title); if(it&&(it.status==="Open"||it.status==="Done")&&(it.status==="Done")!==on) setDone(it,on); }
   // ---- task model (Oct 16): every top 3 line has a twin on the Zone List, with Focus = the day it's on her top 3 ----
