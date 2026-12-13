@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-13.16"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-13.17"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -1418,6 +1418,25 @@ body.zn.zn-night .zn-ahh b{ color:#F3EEFF; } body.zn.zn-night .zn-ahh span{ colo
 .znd-codrop,.zn-codrop{border-color:#E58F5E!important}
 .zn-coq{margin:4px 0 6px;font-size:13px;line-height:1.35}
 .zn-coq b{color:#FFB199}
+/* TP1 (Dec 13, behind tasks1): suggested priorities when nothing is picked */
+body.zn .zn-sg{margin:4px 0 2px}
+body.zn .zn-sgl{font:400 13px/1.4 system-ui,-apple-system,sans-serif;color:#4a4660;margin:2px 0 8px}
+body.zn .zn-sgl b{color:#1d1b2e}
+body.zn .zn-sgr{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(29,27,46,.12)}
+body.zn .zn-sgr:first-of-type{border-top:0}
+body.zn .zn-sgo{flex:none;width:18px;height:18px;border-radius:50%;border:2px dashed #9a94a8;box-sizing:border-box}
+body.zn .zn-sgt{flex:1;min-width:0}
+body.zn .zn-sgn{display:block;background:none;border:0;padding:0;margin:0;text-align:left;font:600 15px/1.3 system-ui,-apple-system,sans-serif;color:#1d1b2e!important;cursor:pointer}
+body.zn .zn-sgm{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;align-items:center;font:500 12px/1 system-ui,-apple-system,sans-serif;color:#5b5670}
+body.zn .zn-sgtag{border:1px solid #b9cc5a;background:#EEF6C8;color:#3d4a0a;border-radius:3px;padding:3px 6px;font-weight:600}
+body.zn .zn-sg-due{background:#FCE3B5;border-color:#E2A43A;color:#6b4300}
+body.zn .zn-sg-star{background:#E9E0FF;border-color:#a28be0;color:#3d2a80}
+body.zn .zn-sg-warn{background:#FFE1D6;border-color:#E58F5E;color:#7a2e0a}
+body.zn .zn-sgz{flex:none;font:600 12px/1 system-ui,-apple-system,sans-serif;color:#5b5670}
+body.zn .zn-sgx{flex:none;background:none;border:0;padding:4px;font:500 12px/1 system-ui,-apple-system,sans-serif;color:#7d7891!important;text-decoration:underline;cursor:pointer}
+body.zn .zn-sgb{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px}
+body.zn .zn-sgown{background:none;border:0;padding:4px 0;font:600 13px/1 system-ui,-apple-system,sans-serif;color:#1d1b2e!important;text-decoration:underline;cursor:pointer}
+body.zn.zn-night .zn-sgl,body.zn.zn-night .zn-sgm,body.zn.zn-night .zn-sgz{color:#cfc8e6}
 /* Nov 1: close out today, in place on Tonight */
 body.zn .zn-co{margin:2px 0 6px 52px;display:flex;flex-direction:column;gap:10px}
 body.zn .zn-coit{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px}
@@ -8789,7 +8808,9 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       ZN_D2_BUSY=true; try{ const n=znD2Build(); s.replaceChildren(); if(n) s.append(n); zbStamp(); }finally{ ZN_D2_BUSY=false; } }catch(e){ console.error("desk zbuild",e); } }
   // Top 3: the picks with one label each; an overdue or slipped pick gets Place it. Checking one off writes Top 3 Done, same as the day spine.
   function znD2Top3(){ const PK=window.__znPicks||{picks:[],done3:new Set()}; const picks=(PK.picks||[]).slice(0,5); const done3=PK.done3||new Set(); const dn=picks.filter(p=>done3.has(String(p.title).toLowerCase())).length;
-    const c=znD2Card("lime","Today’s priorities",picks.length?`${dn} of ${picks.length} done`:"nothing picked yet"); const b=c.querySelector(".znd-b"); c.classList.add("znd-prio");
+    const SG=picks.length?null:znSugEl(true);
+    const c=znD2Card("lime","Today’s priorities",picks.length?`${dn} of ${picks.length} done`:SG?"suggested":"nothing picked yet"); const b=c.querySelector(".znd-b"); c.classList.add("znd-prio");
+    if(SG){ const EN=znEaseNote(); if(EN) b.append(el("p","znd-empty",EN)); b.append(SG); return c; }
     if(!picks.length){ b.append(el("p","znd-empty",znEaseNote()||"Nothing picked for today.")); const pb=el("button","zn-pill zn-dark","Pick today’s priorities"); pb.type="button"; pb.disabled=!mcp; pb.addEventListener("click",()=>openPickToday(pb)); b.append(pb); return c; }
     const slots={}; try{ parseDay().tasks.forEach(t=>{ if(t&&t.r&&t.title) slots[String(t.title).toLowerCase()]={s:t.r.start,e:t.r.end}; }); }catch(e){}
     picks.forEach(p=>{ const title=p.title, key=String(title).toLowerCase(), isD=done3.has(key); const it=znPickTask(title); const sl=slots[key]||null;
@@ -9007,7 +9028,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   // ---- Nov 16 (A+B 2, stage 4): the weekend board ----
   // Today's pick: on a weekend nothing is scheduled unless she marks it. With picks it is the Top 3 card under this name.
   function znD2Pick(){ const PK=window.__znPicks||{picks:[]}; if((PK.picks||[]).length){ const c=znD2Top3(); const h=c.querySelector(".znd-ht"); if(h) h.textContent="Today’s pick"; c.setAttribute("aria-label","Today’s pick"); return c; }
-    const c=znD2Card("plain","Today’s pick","rest day"); const b=c.querySelector(".znd-b"); b.append(el("p","znd-empty","Nothing is scheduled unless you mark it. Pick one if you want one.")); const pb=el("button","zn-pill","Pick from your list"); pb.type="button"; pb.disabled=!mcp; pb.addEventListener("click",()=>openPickToday(pb)); b.append(pb); return c; }
+    const SG=znSugEl(true); const c=znD2Card(SG?"lime":"plain","Today’s pick",SG?"suggested":"rest day"); const b=c.querySelector(".znd-b"); if(SG){ c.classList.add("znd-prio"); b.append(SG); return c; } b.append(el("p","znd-empty","Nothing is scheduled unless you mark it. Pick one if you want one.")); const pb=el("button","zn-pill","Pick from your list"); pb.type="button"; pb.disabled=!mcp; pb.addEventListener("click",()=>openPickToday(pb)); b.append(pb); return c; }
   // Headlines from the brief's World section (the weekend page never drew them); the weekday takes them from the phone card
   function znD2Heads(){ let heads=[]; try{ heads=split(ROW.World).rest.filter(l=>/^\d+\./.test(l)).slice(0,3); }catch(e){} if(!heads.length) return null; const c=znD2Card("plain","Headlines",String(heads.length)); const b=c.querySelector(".znd-b");
     heads.forEach((l,i)=>{ const full=l.replace(/^\d+\.\s*/,""); const safe=full.replace(/\b(?:[A-Z]\.){2,}/g,x=>x.replace(/\./g,"․")).replace(/\b(Mr|Mrs|Ms|Dr|St|Jr|Sr|No|vs|Maj|Gen|Col|Lt|Capt|Cmdr|Sgt|Adm|Sen|Rep|Gov|Pres|Prof|Rev|Ft|Mt|Jan|Feb|Mar|Apr|Aug|Sept|Sep|Oct|Nov|Dec)\./g,"$1․"); const first=(safe.match(/^.*?[.!?](\s|$)/)||[safe])[0].trim().replace(/․/g,".");
@@ -9135,10 +9156,37 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     return {todo:open3+needs+zb}; }
   // To do: Today's 3 (picks or what's due), drawn from the same picks as Your day; tapping a row opens its task
   /* Dec 8: the suggested tasks in Today's priorities when nothing is picked (Needs you skips these on the phone) */
+  /* TP1 (Dec 13, tasks plan round 3, behind tasks1): nothing picked yet, so the priorities card suggests some.
+     Score: carried (Focus day passed, or slipped in the last two weeks) 300, due today or before 200, starred 100,
+     due in the next three days 50. Fill the open work time left today, biggest score first. Three on a workday,
+     two on a weekend, off day, heavy or low day. "Not today" hides one for today only (localStorage). Computed here,
+     from the List the app already has, so it follows what she ticks during the day. */
+  const ZN_SUG_K="zone:sugskip:";
+  function znSugSkip(){ try{ return JSON.parse(localStorage.getItem(ZN_SUG_K+TODAY())||"[]"); }catch(e){ return []; } }
+  function znSugSkipAdd(id){ const s=znSugSkip(); if(!s.includes(id)) s.push(id); try{ localStorage.setItem(ZN_SUG_K+TODAY(),JSON.stringify(s)); }catch(e){} }
+  function znSuggest(){ if(!znTasks1()||NIGHT||!Array.isArray(LIST)) return null; const T=TODAY(); const wd=new Date(T+"T12:00:00Z").getUTCDay(); const off=wd===0||wd===6||!!offFor(T);
+    const skip=new Set(znSugSkip()); const why=it=>{ const cn=znCarried(it); if(cn||(it.focus&&it.focus<T)) return {s:300+Math.min(cn,9)*10,k:"warn",t:cn>=2?`Carried ${cn} times`:"Carried over"};
+      if(it.due&&it.due<=T) return {s:200+(it.star?100:0),k:"due",t:it.due<T?"Overdue":"Due today"}; if(it.star) return {s:100+(it.due&&it.due<=addDays(T,3)?50:0),k:"star",t:"★ Starred"};
+      if(it.due&&it.due<=addDays(T,3)) return {s:50,k:"soon",t:dueLabel(it.due)}; return null; };
+    const cand=LIST.filter(it=>it.status==="Open"&&isTask(it)&&forClaire(it)&&!isSnoozed(it)&&!it.waiting&&!it.repeat&&it.area!=="Zone build"&&it.project!=="House Boy"&&it.owner!=="Alice"&&!skip.has(it.id))
+      .map(it=>({it,w:why(it)})).filter(x=>x.w).sort((a,b)=>(b.w.s-a.w.s)||((a.it.due||"9999").localeCompare(b.it.due||"9999"))||((a.it.est||30)-(b.it.est||30)));
+    const ease=!!znEaseNote(); const n=off||ease?2:3; const M=off?0:Math.round(znWorkOpen(T)*60); const out=[]; let used=0;
+    for(const x of cand){ if(out.length>=n) break; const m=x.it.est||30; if(M&&out.length&&used+m>M) continue; out.push(x); used+=m; }
+    if(!out.length) return null; return {rows:out,open:M,off,ease}; }
+  function znSugEl(desk){ const S=znSuggest(); if(!S) return null; const W=["","One","Two","Three"][S.rows.length];
+    const box=el("div","zn-sg"+(desk?" zn-sgd":"")); const lead=el("p","zn-sgl"); lead.append("Nothing picked yet. "); lead.append(el("b",null,S.off?`${W} for today:`:S.open?`${W} that fit your ${znDur(S.open)} open:`:`${W} for today:`)); box.append(lead);
+    S.rows.forEach(({it,w})=>{ const r=el("div","zn-sgr"); r.append(el("i","zn-sgo")); const tx=el("div","zn-sgt"); const nm=el("button","zn-sgn",it.name); nm.type="button"; nm.addEventListener("click",()=>znEditTask(it,nm)); tx.append(nm);
+      const mt=el("div","zn-sgm"); mt.append(el("span","zn-sgtag zn-sg-"+w.k,w.t)); if(desk&&it.area) mt.insertAdjacentHTML("beforeend",znbAreaHTML(it.area)); tx.append(mt); r.append(tx);
+      if(it.est) r.append(el("span","zn-sgz",znDur(it.est))); const x=el("button","zn-sgx",desk?"Not today":"✕"); x.type="button"; x.setAttribute("aria-label",`Not today: ${it.name}`); x.addEventListener("click",()=>{ znSugSkipAdd(it.id); znRender(); }); r.append(x); box.append(r); });
+    const bt=el("div","zn-sgb"); const tk=el("button",desk?"zn-pill zn-dark":"zn-btn",S.rows.length===1?"Take it":`Take these ${W.toLowerCase()}`); tk.type="button"; tk.disabled=!mcp;
+    tk.addEventListener("click",async()=>{ tk.disabled=true; const T=TODAY(); for(const {it} of S.rows){ if(ROW&&LIVE) await pickToday(it.name); else await znAct("pick",it,{date:T},{focus:T}); } try{ znRender(); }catch(e){} });
+    const own=el("button","zn-sgown","Pick my own"); own.type="button"; own.disabled=!mcp; own.addEventListener("click",()=>openPickToday(own)); bt.append(tk,own); box.append(bt); return box; }
   function znT3Due(){ const T=TODAY(); return LIST.filter(it=>it.status==="Open"&&isTask(it)&&forClaire(it)&&it.project!=="House Boy"&&it.due&&it.due<=addDays(T,2)&&!(it.snooze&&it.snooze>T)).sort((a,b)=>(a.due||"").localeCompare(b.due||"")||(b.star-a.star)).slice(0,3); }
   function znT3Card(){ const PK=window.__znPicks||{picks:[],done3:new Set()}; const T=TODAY(); const c=znCard("zn-t3","","Today’s priorities");
     const pk=new Set(PK.picks.map(p=>p.title.toLowerCase())); const dn=PK.picks.filter(p=>PK.done3.has(p.title.toLowerCase())).length;
-    c.innerHTML=znH("Today’s priorities",PK.picks.length?`${dn} of ${PK.picks.length} done`:"nothing picked yet"); const lst=el("div","zn-t3l");
+    const SG=PK.picks.length?null:znSugEl(false);
+    c.innerHTML=znH("Today’s priorities",PK.picks.length?`${dn} of ${PK.picks.length} done`:SG?"suggested":"nothing picked yet"); const lst=el("div","zn-t3l");
+    if(SG){ const EN=znEaseNote(); if(EN) c.append(el("p","zn-t3n",EN)); c.append(SG); return c; }
     const row=(title,sub,cls,it)=>{ const b=el("button","zn-t3r"+(cls?" "+cls:"")); b.type="button"; b.append(el("b",null,title)); if(sub) b.append(el("span",null,sub)); { const hw=znHpEl(it); if(hw) b.append(hw); } if(it) b.addEventListener("click",()=>znEditTask(it,b)); else b.disabled=true; lst.append(b); };
     if(PK.picks.length) PK.picks.forEach(p=>{ const d=PK.done3.has(p.title.toLowerCase()); row(p.title,d?"Done":p.sub||"",d?"zn-done":"",znPickTask(p.title)); });
     else { const due=znT3Due();
