@@ -6211,8 +6211,13 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
      Victoria's books and the shared layer of together books stay in Zone Books; when Stacks says Claire finished a together book, her
      verdict line is written to that Zone Books row once, so Victoria's Zone sees it. Last feed kept in localStorage zone:stacks. */
   let BK_SX=null, BK_SX_AT=0, BK_SX_RUN=false; const BK_SX_SHARED=new Set(); const BK_SX_APP="https://stacks-by-claire.netlify.app";
-  const BK_SX_ON=()=>typeof PERSON!=="undefined"&&!!PERSON&&PERSON.person==="claire";
-  try{ const c0=JSON.parse(localStorage.getItem("zone:stacks")||"null"); if(c0&&c0.feed&&Date.now()-c0.at<3*86400000){ BK_SX=c0.feed; } }catch(e){}
+  const BK_SX_KEY=p=>p==="victoria"?"zone:stacks:victoria":"zone:stacks";
+  const BK_SX_FROM=p=>{ try{ const c=JSON.parse(localStorage.getItem(BK_SX_KEY(p))||"null"); if(c&&c.feed&&Date.now()-c.at<3*86400000&&(c.feed.reader||"claire")===p) return c.feed; }catch(e){} return null; };
+  /* Dec 13 ("Give Victoria her own Stacks"): both people. Victoria's feed is null (her Zone Books as before) until Stacks has her as a reader.
+     A feed only ever shows to its own reader: a feed with no reader field is Claire's. */
+  const BK_SX_ON=()=>{ if(typeof PERSON==="undefined"||!PERSON) return false; const p=PERSON.person; if(p!=="claire"&&p!=="victoria") return false;
+    if(BK_SX&&(BK_SX.reader||"claire")!==p){ BK_SX=BK_SX_FROM(p); BK_SX_AT=0; } return true; };
+  try{ BK_SX=BK_SX_FROM("claire")||BK_SX_FROM("victoria"); }catch(e){}
   const bkSxNorm=x=>String(x||"").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g,"").replace(/[’']/g,"").replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim().replace(/^(the|a|an) /,"");
   const bkSxSame=(a,b)=>{ const x=bkSxNorm(a), y=bkSxNorm(b); if(!x||!y) return false; return x===y||x.startsWith(y+" ")||y.startsWith(x+" "); };
   const bkSxOne=x=>String(x||"").replace(/\|/g,"/").replace(/\s+/g," ").trim();
@@ -6235,9 +6240,9 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     try{ let feed=null;
       if(typeof APP!=="undefined"&&APP.sb){ try{ const ss=await APP.sb.auth.getSession(); const tk=ss&&ss.data&&ss.data.session&&ss.data.session.access_token;
         if(tk){ const r=await fetch(APP.url+"/functions/v1/zone-books?part=stacks",{method:"POST",headers:{"Content-Type":"application/json",Authorization:`Bearer ${tk}`},body:"{}"}); const j=await r.json(); if(j&&j.ok) feed=j.feed; } }catch(e){ console.warn("stacks fetch",e); } }
-      if(!feed&&mcp){ const q=`select (extensions.http(('POST','https://mzofmpbkmwnpabtwhytk.supabase.co/functions/v1/zone-books?part=stacks',array[extensions.http_header('x-zone-key',(select value from zone_config where key='zone_job_key'))],'application/json','{"person":"claire"}')::extensions.http_request)).content::json->'feed' as zs`;
+      if(!feed&&mcp){ const q=`select (extensions.http(('POST','https://mzofmpbkmwnpabtwhytk.supabase.co/functions/v1/zone-books?part=stacks',array[extensions.http_header('x-zone-key',(select value from zone_config where key='zone_job_key'))],'application/json','{"person":"${ME()}"}')::extensions.http_request)).content::json->'feed' as zs`;
         const r=await mcp.callTool("Supabase","execute_sql",{project_id:"mzofmpbkmwnpabtwhytk",query:q}); feed=zskRows(r); }
-      if(feed&&Array.isArray(feed.reading)){ BK_SX=feed; BK_SX_AT=Date.now(); try{ localStorage.setItem("zone:stacks",JSON.stringify({at:BK_SX_AT,feed})); }catch(e){} BOOKS=bkSxApply(BOOKS); bkRefresh(); }
+      if(feed&&Array.isArray(feed.reading)&&(feed.reader||"claire")===ME()){ BK_SX=feed; BK_SX_AT=Date.now(); try{ localStorage.setItem(BK_SX_KEY(ME()),JSON.stringify({at:BK_SX_AT,feed})); }catch(e){} BOOKS=bkSxApply(BOOKS); bkRefresh(); }
     }catch(e){ console.warn("stacks",e); } finally{ BK_SX_RUN=false; } }
   function bkSxOpen(u){ const a=document.createElement("a"); a.href=u||(BK_SX&&BK_SX.app_url)||BK_SX_APP; a.target="_blank"; a.rel="noopener"; document.body.append(a); a.click(); a.remove(); }
   function bkSxTag(card){ if(!BK_SX_ON()||!BK_SX) return; const hr=card.querySelector(":scope > .zn-h .zn-hr"); if(!hr||hr.querySelector(".zn-sxlink")) return; const l=el("button","zn-sxlink","Stacks ›"); l.type="button"; l.addEventListener("click",ev=>{ ev.stopPropagation(); bkSxOpen(BK_SX.app_url); }); hr.append(document.createTextNode(hr.textContent.trim()?" · ":""),l); }
