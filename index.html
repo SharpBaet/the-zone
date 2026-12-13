@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-12.3"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-13.1"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -3460,6 +3460,7 @@ body.zn:not([data-zt="forme"]) #znMid[data-zt="forme"],body.zn:not([data-zt="tod
 body.zn .zn-ztabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(31,35,64,.07);margin:0 0 12px}
 body.zn .zn-ztab{flex:1;min-height:42px;border:0;border-radius:999px;background:transparent;color:#1F2340;font:700 13px 'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 body.zn .zn-ztab.on{background:#fff;box-shadow:0 2px 8px rgba(31,35,64,.10)}
+body.zn-notasks .zn-ztab[data-k=todo],body.zn-notasks .zn-card.zn-t3,body.zn-notasks .znd-card.znd-prio,body.zn-notasks .zsky-place,body.zn-notasks .zn-gap:not(.zn-gapf),body.zn-notasks .zn-ppick,body.zn-notasks #znPlan .znb-tasks,body.zn-notasks .znd-slot:has(> .znd-card.znd-prio){display:none!important} /* Dec 13 TS1: Victoria with no tasks */
 body.zn .zn-ztab i{font-style:normal;font-size:11px;line-height:1;padding:3px 7px;border-radius:999px;background:rgba(185,166,245,.45);color:#2E2470}
 body.zn.zn-night .zn-ztabs{background:rgba(255,255,255,.08)}
 body.zn.zn-night .zn-ztab{color:#F3EEFF} body.zn.zn-night .zn-ztab.on{background:rgba(255,255,255,.2);box-shadow:none} body.zn.zn-night .zn-ztab i{background:rgba(255,255,255,.22);color:#fff}
@@ -6337,7 +6338,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     try{ zmLooseRows(d,riv); }catch(e){} L.due.forEach(it=>{ const rw=el("div","zn-rr"); const ln=el("span","zn-rl"); const di=el("i"); di.style.background=ZC.cor; ln.append(di); const cd=el("button","zn-rc zn-duec"); cd.type="button"; cd.style.background="rgba(255,142,112,.25)"; cd.append(el("b",null,it.name),el("span",null,`due · ${it.est||30} min · not placed`)); cd.addEventListener("click",()=>openScheduleSheet(it,cd)); rw.append(el("span","zn-rt","due"),ln,cd); riv.append(rw); });
     znSharedPlans().filter(x=>x.due===d).forEach(x=>{ const rw=el("div","zn-rr"); const ln=el("span","zn-rl"); const di=el("i"); di.style.background="#FFA3CB"; ln.append(di); const cd=el("button","zn-rc"); cd.type="button"; cd.style.background="rgba(255,163,203,.3)"; cd.append(el("b",null,x.n),el("span",null,"together · a shared plan")); cd.addEventListener("click",()=>znEditPlan(x,cd)); rw.append(el("span","zn-rt","♡"),ln,cd); riv.append(rw); });
     if(!riv.children.length) riv.append(el("p","zn-empty","Nothing on this day yet."));
-    dc.append(riv); { const ev=znEveFor(d); if(ev){ const E=znEveSummary(d); const sub=E.top||(ev==="both free"?"you’re both free":ev==="both busy"?"you’re both busy":ev==="claire busy"?"Claire is busy":ev==="victoria busy"?"Victoria is busy":""); const b=el("button","zn-chip zn-evechip",`♡ Our evening · ${sub}`); b.type="button"; b.addEventListener("click",()=>znEveningSheet(d,b)); const w=el("div","zn-hows"); w.append(b); dc.append(w); } } { const acts=el("div","zn-pdacts"); if(d===T){ const b=el("button","zn-pill zn-dark","Pick today’s priorities"); b.type="button"; b.disabled=!mcp; b.addEventListener("click",()=>openPickToday(b)); acts.append(b); } else if(d===addDays(T,1)){ const b=el("button","zn-pill zn-dark",`Plan ${DAYS_LONG[dd.getUTCDay()]}`); b.type="button"; b.disabled=!mcp; b.addEventListener("click",()=>znPlanTomorrow(b)); acts.append(b); } if(L.tight){ const nb=el("button","zn-pill","Won’t fit · even it out"); nb.type="button"; nb.addEventListener("click",()=>openFixDay(L,nb)); acts.append(nb); } if(acts.children.length) dc.append(acts); } host.append(dc);
+    dc.append(riv); { const ev=znEveFor(d); if(ev){ const E=znEveSummary(d); const sub=E.top||(ev==="both free"?"you’re both free":ev==="both busy"?"you’re both busy":ev==="claire busy"?"Claire is busy":ev==="victoria busy"?"Victoria is busy":""); const b=el("button","zn-chip zn-evechip",`♡ Our evening · ${sub}`); b.type="button"; b.addEventListener("click",()=>znEveningSheet(d,b)); const w=el("div","zn-hows"); w.append(b); dc.append(w); } } { const acts=el("div","zn-pdacts"); if(d===T){ const b=el("button","zn-pill zn-dark zn-ppick","Pick today’s priorities"); b.type="button"; b.disabled=!mcp; b.addEventListener("click",()=>openPickToday(b)); acts.append(b); } else if(d===addDays(T,1)){ const b=el("button","zn-pill zn-dark zn-ppick",`Plan ${DAYS_LONG[dd.getUTCDay()]}`); b.type="button"; b.disabled=!mcp; b.addEventListener("click",()=>znPlanTomorrow(b)); acts.append(b); } if(L.tight){ const nb=el("button","zn-pill","Won’t fit · even it out"); nb.type="button"; nb.addEventListener("click",()=>openFixDay(L,nb)); acts.append(nb); } if(acts.children.length) dc.append(acts); } host.append(dc);
     }
     try{ host.append(znTasksView(host)); }catch(e){ console.error("tasks",e); }
   }
@@ -7650,7 +7651,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       ZN_D2_BUSY=true; try{ const n=znD2Build(); s.replaceChildren(); if(n) s.append(n); zbStamp(); }finally{ ZN_D2_BUSY=false; } }catch(e){ console.error("desk zbuild",e); } }
   // Top 3: the picks with one label each; an overdue or slipped pick gets Place it. Checking one off writes Top 3 Done, same as the day spine.
   function znD2Top3(){ const PK=window.__znPicks||{picks:[],done3:new Set()}; const picks=(PK.picks||[]).slice(0,5); const done3=PK.done3||new Set(); const dn=picks.filter(p=>done3.has(String(p.title).toLowerCase())).length;
-    const c=znD2Card("lime","Today’s priorities",picks.length?`${dn} of ${picks.length} done`:"nothing picked yet"); const b=c.querySelector(".znd-b");
+    const c=znD2Card("lime","Today’s priorities",picks.length?`${dn} of ${picks.length} done`:"nothing picked yet"); const b=c.querySelector(".znd-b"); c.classList.add("znd-prio");
     if(!picks.length){ b.append(el("p","znd-empty",znEaseNote()||"Nothing picked for today.")); const pb=el("button","zn-pill zn-dark","Pick today’s priorities"); pb.type="button"; pb.disabled=!mcp; pb.addEventListener("click",()=>openPickToday(pb)); b.append(pb); return c; }
     const slots={}; try{ parseDay().tasks.forEach(t=>{ if(t&&t.r&&t.title) slots[String(t.title).toLowerCase()]={s:t.r.start,e:t.r.end}; }); }catch(e){}
     picks.forEach(p=>{ const title=p.title, key=String(title).toLowerCase(), isD=done3.has(key); const it=znPickTask(title); const sl=slots[key]||null;
@@ -10015,6 +10016,11 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   const AREAS=["Work","Personal","Home","Birdie","Us"], KINDS=["To-do","Reminder","Note","Thought","Idea"];
   const AREA_IC={Work:"💼",Personal:"🌱",Home:"🏠",Birdie:"🐕",Us:"💕"}, KIND_IC={"To-do":"☐",Reminder:"🔔",Note:"🗒️",Thought:"💭",Idea:"✨"};
   const isTask=it=>it.kind==="To-do"||it.kind==="Reminder";
+  /* Dec 13 (tasks plan TS1, Victoria's Zone only): her task cards stay hidden while her list has no open to-do or reminder and nothing is picked for today; they come back the moment she adds one. The add box stays. */
+  function znNoTasksSync(){ try{ const vic=typeof PERSON!=="undefined"&&PERSON&&PERSON.person==="victoria"; const PK=window.__znPicks; const none=vic&&LIST_LOADED&&!LIST.some(it=>isTask(it)&&it.status!=="Done"&&it.status!=="Dropped")&&!(PK&&PK.picks&&PK.picks.length);
+    if(document.body.classList.contains("zn-notasks")!==none) document.body.classList.toggle("zn-notasks",none);
+    if(none){ const z=document.querySelector("#znToday.zt-todo"); const d=z&&z.querySelector(".zn-ztab[data-k=day]"); if(d) d.click(); } }catch(e){} }
+  setInterval(znNoTasksSync,1500);
   // Claire's own day leaves out anything handed to Alice, unless Alice flagged it back with Needs Claire
   const forClaire=it=>it.owner!=="Alice"||alNeedsYou(it);
   function listItem(r){ const yes=v=>v===true||v==="__YES__"; return { id:pageId(r.url), url:r.url, name:(r.Area==="Zone build"?clean(r.Name).trim().replace(/\s*\([a-z][a-z0-9]{3,15}\)\s*$/,""):clean(r.Name).trim()), kind:r.Kind||"To-do", area:r.Area||"", status:r.Status||"Open",
