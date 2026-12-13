@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-13.6"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-13.7"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -3648,6 +3648,10 @@ body.zn.zn-art .zn-daysky{background:#f2d6c2 url(art/zone/bg-day.webp) center 10
 body.zn.zn-art .zn-sky{background:#1d1a3a url(art/zone/bg-night.webp) center 100%/cover no-repeat !important}
 body.zn.zn-art .zn-daysky > *, body.zn.zn-art .zn-sky > *{display:none !important}
 body.zn.zn-art #znD2:not(.znd-night) .znd-card, body.zn.zn-art #znD2:not(.znd-night) .zbs{background-color:rgba(255,253,250,.94) !important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+/* Dec 13 the cats (switch cats): Jack and Gus drawings are wider than Birdie's, so they get a width cap */
+body.zn-cats img.zn-art[data-n^="jack-"],body.zn-cats img.zn-art[data-n^="gus-"]{max-width:150px !important;object-fit:contain}
+body.zn-cats .zn-hero-night > img.zn-art-nite[data-n^="jack-"]{max-width:104px !important}
+body.zn-cats #znD2 .znd-empty > img.zn-art-empty[data-n^="jack-"],body.zn-cats #znD2 .znd-empty > img.zn-art-empty[data-n^="gus-"]{max-width:104px !important}
 body.zn-art img.zn-art{pointer-events:none;user-select:none;-webkit-user-select:none;width:auto;max-width:none;display:block}
 body.zn-art .znd-now, body.zn-art .zn-timer, body.zn-art #znD2 .znd-tt.znd-tmint{position:relative}
 body.zn-art #znD2 .znd-now > .zn-art-now{position:absolute;right:4px;bottom:8px;height:122px;z-index:1}
@@ -10944,11 +10948,19 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function znArtKey(k,work){ return k==="birdie"?"birdie":k==="us"?"us":(k==="focus"||k==="work"||work)?"work":"me"; }
   function znArtImg(cls,name){ const i=new Image(); i.className="zn-art "+cls; i.alt=""; i.setAttribute("aria-hidden","true"); i.decoding="async"; i.draggable=false; i.dataset.n=name; i.src=ZN_ART+name+".webp"; return i; }
   function znArtPut(host,cls,name,first){ if(!host) return; let i=host.querySelector(":scope > img."+cls); if(i&&i.dataset.n===name) return; if(i) i.remove(); i=znArtImg(cls,name); if(first) host.prepend(i); else host.append(i); }
-  function znArtPaint(){ let me="claire"; try{ me=ME(); }catch(e){} const zcalm=document.body.classList.contains("zn-calm"); /* Dec 13: the newer ElevenLabs art on desktop Today while deskcalm is on */ const ZN_ART_PICK=(zcalm?ZDC_ART:ZN_ART_PICKS)[me]||ZN_ART_PICKS.claire; document.body.classList.add("zn-art"); document.body.dataset.znme=me;
-    document.querySelectorAll(".znd-now[data-art]").forEach(c=>znArtPut(c,"zn-art-now",ZN_ART_PICK[c.dataset.art]||ZN_ART_PICK.open));
+  /* Dec 13 the cats (switch cats, both Zones): Jack and Gus join Birdie. Jack has the night (belly-up or the chaise; the coupe on Friday and Saturday
+     nights and on date night), Gus packs on a vacation day and the day before it, and empty cards take turns between Birdie, Gus and Jack. On the vacation day itself Gus is in every daytime spot. */
+  function znCatsOn(){ try{ return !!(window.znOn&&window.znOn("cats")); }catch(e){ return false; } }
+  function znCatPick(base){ const p=Object.assign({},base); let T=""; try{ T=TODAY(); }catch(e){ return p; } const dow=new Date(T+"T12:00:00").getDay(), doy=Math.round(Date.parse(T+"T12:00:00Z")/864e5);
+    const fri=dow===5||dow===6; p.night=fri?"jack-coupe":(doy%2?"jack-belly":"jack-chaise"); if(fri&&new Date().getHours()>=17) p.open="jack-coupe";
+    let o=null, pre=false; try{ o=offFor(T); if(!(o&&o.kind==="vacation")){ o=offFor(addDays(T,1)); pre=true; } }catch(e){} if(o&&o.kind==="vacation"){ for(const k of pre?["open","me","clear"]:["work","task","birdie","us","me","meet","open","clear"]) p[k]="gus-suitcase"; }
+    return p; }
+  const ZN_CAT_EMPTY=["gus-map","jack-dish","gus-window"];
+  function znArtPaint(){ let me="claire"; try{ me=ME(); }catch(e){} const zcalm=document.body.classList.contains("zn-calm"); /* Dec 13: the newer ElevenLabs art on desktop Today while deskcalm is on */ const zcats=znCatsOn(); let ZN_ART_PICK=(zcalm?ZDC_ART:ZN_ART_PICKS)[me]||ZN_ART_PICKS.claire; if(zcats) ZN_ART_PICK=znCatPick(ZN_ART_PICK); document.body.classList.toggle("zn-cats",zcats); document.body.classList.add("zn-art"); document.body.dataset.znme=me;
+    document.querySelectorAll(".znd-now[data-art]").forEach(c=>{ let k=c.dataset.art; if(zcats&&k==="us"){ const t=c.querySelector(".znd-title"); if(t&&/\bdate\b/i.test(t.textContent)) k="night"; } znArtPut(c,"zn-art-now",zcats&&k==="night"&&/\bdate\b/i.test(c.textContent)?"jack-coupe":(ZN_ART_PICK[k]||ZN_ART_PICK.open)); });
     document.querySelectorAll(".zn-timer[data-art]").forEach(c=>{ const nh=c.dataset.art==="night"&&c.closest(".zn-hero-night"); znArtPut(nh||c,nh?"zn-art-nite":"zn-art-tim",ZN_ART_PICK[c.dataset.art]||ZN_ART_PICK.open); });
     document.querySelectorAll("#znD2 .znd-tt.znd-tmint").forEach(t=>znArtPut(t,"zn-art-bd",zcalm?"b-portrait":"birdie-leash"));
-    document.querySelectorAll("#znD2 .znd-empty").forEach(p=>znArtPut(p,"zn-art-empty",zcalm?"b-back":"birdie-sleep",true));
+    document.querySelectorAll("#znD2 .znd-empty").forEach((p,i)=>znArtPut(p,"zn-art-empty",zcats&&i%4?ZN_CAT_EMPTY[(i-1)%3]:(zcalm?"b-back":"birdie-sleep"),true));
     document.querySelectorAll("#znD2 .zbs-n.zbs-clear").forEach(n=>{ const p=n.previousElementSibling; if(!(p&&p.classList.contains("zn-art-ok"))) n.before(znArtImg("zn-art-ok","g-check")); });
     document.querySelectorAll("#znD2.znd-night .znd-dc").forEach(d=>{ znArtPut(d,"zn-art-moon","g-moon",true); const bb=d.querySelector(":scope > b"); d.classList.toggle("zn-art-star",!!bb&&bb.textContent.trim()==="✦"); }); }
   let znArtQ=0; function znArtSoon(){ if(znArtQ) return; znArtQ=requestAnimationFrame(()=>{ znArtQ=0; try{ znArtPaint(); }catch(e){} }); }
