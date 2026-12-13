@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-13.9"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-13.10"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -4413,6 +4413,9 @@ html body.zn.zn-calm #znD2 .zdc-pill i{width:8px;height:8px;border-radius:50%;ba
 html body.zn.zn-calm #znD2 .zdc-pill:focus-visible{outline:3px solid #F2B84B;outline-offset:2px}
 html body.zn.zn-calm.zn-night #znD2 .zdc-pill{background:#32294f;color:#f3ead8;border-color:#05060f;box-shadow:3px 3px 0 #05060f}
 html body.zn.zn-calm #znD2:not(.zdc-clear) .zdc-pill{display:none}
+html body.zn.zn-calm #znD2.zdc-wait .zdc-pill i{background:#b8b3c8}
+html body.zn.zn-calm #znD2.zdc-need .zdc-pill{background:#FFA98C;color:#1f2340}
+html body.zn.zn-calm #znD2.zdc-need .zdc-pill i{background:#C0392B}
 @media (min-width:1200px){
  html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zsky-band{grid-template-columns:240px minmax(0,1fr) !important}
  html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zsky-band > .znd-dial{width:240px !important;height:240px !important}
@@ -4688,14 +4691,81 @@ html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 :is(.r6-dh b,.r6-advt b,.r6-e
 html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-n{white-space:normal;overflow:visible}
 /* graphics placed into open space (Claire, Dec 13: like Birdie's adventure, not tucked in a corner) */
 html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-books{display:flex;flex-direction:column}
-html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-bwrap.r5-hasart{display:grid;grid-template-columns:minmax(0,1fr) 140px;column-gap:18px;align-items:center}
-html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-bwrap > img.r6-fill{width:140px;height:auto;margin:0;padding:0;transform:rotate(-4deg)}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-rit{display:flex;flex-direction:column;gap:10px;padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid rgba(31,35,64,.1)}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-rit .r5-k{margin:0}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-rd{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:start;background:var(--rbg);border:2px solid #1f2340;border-radius:14px;box-shadow:4px 4px 0 var(--rc);padding:14px 16px;position:relative;overflow:hidden}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-rd::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:var(--rc);opacity:.12}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-ring{position:relative;width:72px;height:72px;display:grid;place-items:center}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-ring svg{position:absolute;inset:0;width:72px;height:72px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-ring b{position:relative;font:400 24px/1 Fraunces,serif;color:#1f2340;margin-top:-6px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-ring small{position:absolute;bottom:17px;font:700 9px 'Plus Jakarta Sans',sans-serif;color:#5b5672;letter-spacing:.04em}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-rdtx{display:flex;flex-direction:column;gap:4px;min-width:0;position:relative;z-index:1}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-rdk{font:800 11px 'Plus Jakarta Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--rc)}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-rdtx > b{font:400 22px/1.15 Fraunces,serif;color:#1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-rdq{margin:2px 0 0;padding-left:12px;border-left:3px solid var(--rc);font:400 15px/1.45 Fraunces,serif;font-style:italic;color:#3a3550;max-width:62ch}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-rdm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-word{font:700 12px 'Plus Jakarta Sans',sans-serif;padding:3px 10px;border-radius:999px;background:#fffdf6;border:1.5px solid #1f2340;color:#1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-word::before{content:"today’s word · ";font-weight:600;color:#5b5672}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-try{font:600 13px 'Plus Jakarta Sans',sans-serif;color:#1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-rda{display:flex;gap:8px;align-items:center;margin-top:8px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-rda .r5-btn{padding:6px 12px;font-size:13px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-rda .r5-btn:not(.ghost){background:var(--rc);color:#fff}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-done{font:700 13px 'Plus Jakarta Sans',sans-serif;color:var(--rc)}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-rd.done .r7-rdq{display:none}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-rdlinks{display:flex;gap:14px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-read .r5b > .r7-rit{grid-column:1/-1}
+@media (min-width:1360px){html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-read:not(.r5-one) .r7-now.two{grid-template-columns:1fr}html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-read:not(.r5-one) .r7-yb{grid-template-columns:1fr}html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-read:not(.r5-one) .r7-take::before{display:none}}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r8-news{display:flex;flex-direction:column;gap:8px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r8-st{border:2px solid transparent;border-radius:12px;transition:background .15s,border-color .15s,box-shadow .15s}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r8-st:hover{background:rgba(255,255,255,.55);border-color:rgba(31,35,64,.15)}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r8-st.open{background:#fffdf6;border-color:#1f2340;box-shadow:4px 4px 0 var(--tc)}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r8-sh{display:grid;grid-template-columns:34px auto minmax(0,1fr) 18px;column-gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:8px 10px;cursor:pointer;color:#1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r8-num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--tc);border:2px solid #1f2340;box-shadow:2px 2px 0 #1f2340;font:400 17px/1 Fraunces,serif;color:#1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r8-tag{font:800 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1.5px solid #1f2340;background:var(--tc);align-self:center}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r8-sh > b{font:400 17px/1.25 Fraunces,serif;color:#1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r8-chev{width:10px;height:10px;border-right:2.5px solid #1f2340;border-bottom:2.5px solid #1f2340;transform:rotate(45deg);margin-top:-4px;transition:transform .15s;justify-self:center}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r8-st.open .r8-chev{transform:rotate(-135deg);margin-top:4px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r8-sb{padding:0 14px 12px 54px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r8-sb p{margin:0;font:500 14px/1.5 'Plus Jakarta Sans',sans-serif;color:#3a3550}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-books{display:flex;flex-direction:column;gap:6px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-now{display:grid;grid-template-columns:1fr;gap:18px;margin-bottom:8px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-now.two{grid-template-columns:1fr 1fr}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-tile{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:start}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-tile .r5-bm > b{font:400 20px/1.15 Fraunces,serif}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-meta{font:700 12px 'Plus Jakarta Sans',sans-serif!important;color:#6d4fc4!important;letter-spacing:.02em}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-tile .r5-acts{margin-top:6px;display:flex;gap:8px;flex-wrap:wrap}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-tile .r5-btn{padding:6px 12px;font-size:13px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-year{border-top:1px solid rgba(31,35,64,.1);padding-top:12px;margin-top:4px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-yh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-yh .r5-k{margin:0}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-chip{font:700 11px 'Plus Jakarta Sans',sans-serif;padding:3px 9px;border:1.5px solid #1f2340;border-radius:999px;background:#CDBEFA;color:#1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-chip.hot{background:#F6B48A}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-yb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-shelf{display:flex;gap:10px;align-items:flex-end}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-fin{display:block;text-decoration:none;transition:transform .15s;background:none;border:0;padding:0;cursor:pointer}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-fin.on{transform:translateY(-6px)}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-take figcaption a{color:#6d4fc4;font-weight:700}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-fin:hover{transform:translateY(-4px) rotate(-2deg)}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-sm{width:58px;padding:3px!important;box-shadow:2px 2px 0 #1f2340, inset 3px 0 0 rgba(0,0,0,.12)!important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-sm > b,html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-sm > i{display:none}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-sm > em{display:flex;align-items:center;justify-content:center;height:100%;font:400 22px/1 Fraunces,serif;font-style:normal}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-take{margin:0;background:#FFF6DA;border:2px solid #1f2340;border-radius:12px;box-shadow:3px 3px 0 #1f2340;padding:12px 14px;position:relative}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-take::before{content:"";position:absolute;left:-9px;top:50%;width:14px;height:14px;background:#FFF6DA;border-left:2px solid #1f2340;border-bottom:2px solid #1f2340;transform:translateY(-50%) rotate(45deg)}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-take blockquote{margin:0;font:400 17px/1.3 Fraunces,serif;font-style:italic;color:#1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-take figcaption{margin-top:5px;font:600 11.5px 'Plus Jakarta Sans',sans-serif;color:#5b5672}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-next{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid rgba(31,35,64,.1);padding-top:10px;margin-top:10px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-next .r5-k{margin:0}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-empty{font:500 13px 'Plus Jakarta Sans',sans-serif;color:#5b5672}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-pick{padding:5px 11px;font-size:12.5px;margin-left:auto;text-decoration:none}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-nrow{display:flex;align-items:center;gap:8px;font:600 13px 'Plus Jakarta Sans',sans-serif}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-xs{width:26px;padding:2px!important;box-shadow:1px 1px 0 #1f2340!important}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-xs > *{display:none}
+@media (max-width:1180px){html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-now.two{grid-template-columns:1fr}html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-yb{grid-template-columns:1fr}html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-take::before{display:none}}
 html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-cover{background:var(--bk,#CDBEFA)}
 html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-cover.has{background-size:cover;background-position:center}
 html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-cover.has > *{display:none!important}
 html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-cover > em{display:none}
 html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-book.sm .r5-cover > em{display:flex;align-items:center;justify-content:center;height:100%;font:400 22px/1 Fraunces,serif;font-style:normal;color:#1f2340}
-@media (max-width:1100px){html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-bwrap.r5-hasart{grid-template-columns:minmax(0,1fr) 100px}html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-bwrap > img.r6-fill{width:100px}}
 html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-list > img.r6-ham{display:block;width:100%;max-width:200px;height:auto;margin:8px auto 0}
 html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-trk > .znd-tt.znd-tsky > img.zdc-tileart{position:absolute;right:6px;bottom:4px;height:min(92px,calc(100% - 66px));width:auto;pointer-events:none}
 html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-trk > .znd-tt.znd-tsky{position:relative}
@@ -6151,13 +6221,13 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const out=list.filter(b=>!mineNow(b)); const used=new Set();
     const put=(e,s)=>{ const k=e&&e.book; if(!k||!k.title) return;
       const both=out.find(b=>b.who==="Both"&&b.s!=="Dropped"&&!used.has(b)&&bkSxSame(b.t,k.title));
-      if(both){ used.add(both); both.sx=k.link||BK_SX_APP; if(!both.cv&&k.cover_url) both.cv=k.cover_url; if(e.percent!=null) both.p=e.percent;
+      if(both){ used.add(both); both.sx=k.link||BK_SX_APP; if(!both.cv&&k.cover_url) both.cv=k.cover_url; if(e.percent!=null) both.p=e.percent; if(e.current_page!=null) both.pg=e.current_page; both.sxt=k.title; if(e.started_on) both.sxs=e.started_on; if(!both.a&&k.authors&&k.authors.length) both.a=k.authors.join(", ");
         if(s==="Finished"&&e.finished_on&&!bkLine(both.vd,me)){ both.vd=[...(both.vd||[]),`${e.finished_on}|${me}|${bkSxOne(e.take)}`]; bkSxShare(both); } return; }
       const old=list.find(b=>b.who===me&&bkSxSame(b.t,k.title));
       const nb={i:old&&old.i?old.i:"sx-"+k.id,t:k.title,a:(k.authors||[]).join(", "),who:me,s,st:e.started_on||"",sx:k.link||BK_SX_APP,cv:k.cover_url||(old&&old.cv)||""};
       if(old){ ["ol","nt","ll","fmt","n"].forEach(f=>{ if(old[f]!=null) nb[f]=old[f]; }); }
       if(s==="Finished"){ nb.fn=e.finished_on||""; nb.vd=[`${nb.fn}|${me}|${bkSxOne(e.take)}`]; }
-      if(e.percent!=null) nb.p=e.percent; out.push(nb); };
+      if(e.percent!=null) nb.p=e.percent; if(e.current_page!=null) nb.pg=e.current_page; out.push(nb); };
     (F.reading||[]).forEach(e=>put(e,"Reading")); (F.up_next||[]).forEach(e=>put(e,"Next")); (F.finished_this_year||[]).forEach(e=>put(e,"Finished"));
     return out; }
   function bkSxShare(b){ if(!mcp||!b.i||String(b.i).startsWith("sx-")||BK_SX_SHARED.has(b.i)) return; BK_SX_SHARED.add(b.i); bkUpdate(b,{Verdict:(b.vd||[]).slice(-4).join("\n")},{vd:b.vd}).catch(e=>console.warn("stacks share",e)); }
@@ -7574,8 +7644,11 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function znD2Calm(root,mode){ let on=false; try{ on=!!(window.znOn&&window.znOn("deskcalm")); }catch(e){} document.body.classList.toggle("zn-calm",on); if(!on||!root) return;
     try{ const col=root.querySelector('.znd-col[data-col="c1"]'); const S=k=>col&&col.querySelector(`:scope > .znd-slot[data-slot="${k}"]`);
       // DT5: the strip folds into a pill when nothing needs Claire; the pill opens it again for this visit
-      const clear=!!root.querySelector(".znd-zbrow .zbs-n.zbs-clear")&&!root.dataset.zdcOpen; root.classList.toggle("zdc-clear",clear);
+      // Dec 13 (Claire picked "Pill with a count"): the strip always folds into the top pill; when chats need her it says how many, in peach
+      const zn=root.querySelector(".znd-zbrow .zbs-n"); const wait=!!(zn&&zn.classList.contains("zbs-wait")), need=zn&&!wait&&!zn.classList.contains("zbs-clear")?(parseInt(zn.textContent,10)||0):0;
+      const clear=!!zn&&!root.dataset.zdcOpen; root.classList.toggle("zdc-clear",clear); root.classList.toggle("zdc-wait",wait); root.classList.toggle("zdc-need",need>0);
       if(root.querySelector(".znd-zbrow .zbs")&&!root.querySelector(":scope > .zdc-pill")){ const p=el("button","zdc-pill"); p.type="button"; p.setAttribute("aria-label","Build: nothing for you. Show the build strip"); p.append(el("i"),document.createTextNode("Build · nothing for you")); p.addEventListener("click",()=>{ root.dataset.zdcOpen="1"; root.classList.remove("zdc-clear"); }); root.append(p); }
+      { const pl=root.querySelector(":scope > .zdc-pill"); if(pl&&pl.lastChild){ const t=wait?"Build · checking…":need?`Build · ${need} for you`:"Build · nothing for you"; if(pl.lastChild.textContent!==t){ pl.lastChild.textContent=t; pl.setAttribute("aria-label",`${t}. Show the build strip`); } } }
       // DT6: four dial labels (noon, 6p, midnight, 6a)
       root.querySelectorAll(".znd-dial svg text").forEach(t=>{ if(/^(3|9)$/.test(t.textContent.trim())) t.classList.add("zdc-num"); });
       if(col){ // DT7: cards pair up and the lane ends evenly
@@ -7637,33 +7710,75 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   const ZDC_TAGS=[["Politics",/\b(congress|senate|house|white house|president|election|vote|governor|trump|democrat|republican|court|supreme|law|bill|policy|tariff)/i,"#FFB3D4"],["World",/\b(ukraine|russia|china|israel|gaza|iran|europe|nato|un |united nations|minister|war|ceasefire|country|nations?)\b/i,"#AFD6F2"],["Money",/\b(market|stocks?|fed|inflation|economy|jobs|rates?|bank|prices?|dollar|earnings|company|billion)\b/i,"#D6EC63"],["Tech",/\b(ai|apple|google|openai|tech|app|software|chip|meta|microsoft|amazon|robot|data)\b/i,"#CDBEFA"],["Science",/\b(nasa|space|study|scientists?|research|climate|planet|health|vaccine|disease|medical|fda)\b/i,"#A6DEC5"],["Weather",/\b(storm|hurricane|snow|heat|flood|wildfire|tornado|weather)\b/i,"#AFD6F2"],["Culture",/\b(film|movie|album|music|book|novel|show|series|oscar|grammy|artist|museum|tv)\b/i,"#FFC97A"],["Texas",/\b(texas|austin|houston|dallas|san antonio)\b/i,"#FFA98C"]];
   function zdcTag(t){ for(const [n,re,c] of ZDC_TAGS) if(re.test(t)) return [n,c]; return ["News","#FFE9A8"]; }
   function zdcFirst(full){ const safe=full.replace(/\b(?:[A-Z]\.){2,}/g,x=>x.replace(/\./g,"․")).replace(/\b(Mr|Mrs|Ms|Dr|St|Jr|Sr|No|vs|Maj|Gen|Col|Lt|Capt|Cmdr|Sgt|Adm|Sen|Rep|Gov|Pres|Prof|Rev|Ft|Mt|Jan|Feb|Mar|Apr|Aug|Sept|Sep|Oct|Nov|Dec)\./g,"$1․"); return (safe.match(/^.*?[.!?](\s|$)/)||[safe])[0].trim().replace(/․/g,"."); }
-  function zdcStories(mode){ let L=[]; try{ L=split(ROW.World).rest; }catch(e){} const st=L.filter(l=>/^\d+\./.test(l)).slice(0,5); const watch=L.find(l=>/^🍿/u.test(l)); if(!st.length&&!watch) return null;
-    const box=el("div","r5-news"); box.append(el("p","r5-k",mode==="wk"?"Worth reading":"Today’s stories"));
-    st.forEach(l=>{ const full=l.replace(/^\d+\.\s*/,""); const first=zdcFirst(full); const rest=full.slice(first.length).trim(); const [tag,col]=zdcTag(full);
-      const r=el("button","r5-story"); r.type="button"; r.innerHTML=`<span class="r5-tag" style="background:${col}">${znEsc(tag)}</span><b>${znEsc(first)}</b>${rest?`<span>${znEsc(rest)}</span>`:""}<em>Read the story ›</em>`;
-      r.addEventListener("click",()=>openSheet({kicker:tag,title:first,body:[el("p",null,rest||full)],from:r})); box.append(r); });
-    if(watch){ const p=watch.replace(/^🍿\s*(Watch this\s*·\s*)?/iu,"").split(/\s+·\s+/); const r=el("button","r5-story"); r.type="button"; r.innerHTML=`<span class="r5-tag" style="background:#FFB3D4">Watch</span><b>${znEsc(p[0]||"")}</b><span>${znEsc(p.slice(1).join(" · "))}</span>`; r.addEventListener("click",()=>openSheet({kicker:"Watch this",title:p[0]||"",body:[el("p",null,p.slice(1).join(" · "))],from:r})); box.append(r); }
+  // Dec 13 (Claire): headlines only, each opens in place inside the card (no sheet repeating the same text). Numbered, colour by topic.
+  function zdcStories(mode){ let L=[]; try{ L=split(ROW.World).rest; }catch(e){} const st=L.filter(l=>/^\d+\./.test(l)).slice(0,6); const watch=L.find(l=>/^🍿/u.test(l)); if(!st.length&&!watch) return null;
+    const box=el("div","r5-news r8-news"); box.append(el("p","r5-k",mode==="wk"?"Worth reading":"Today’s stories"));
+    const items=st.map(l=>{ const full=l.replace(/^\d+\.\s*/,""); const first=zdcFirst(full); const [tag,col]=zdcTag(full); return {tag,col,head:first,body:full.slice(first.length).trim()}; });
+    if(watch){ const p=watch.replace(/^🍿\s*(Watch this\s*·\s*)?/iu,"").split(/\s+·\s+/); items.push({tag:"Watch",col:"#FFB3D4",head:p[0]||"",body:p.slice(1).join(" · "),watch:true}); }
+    const rows=[]; items.forEach((it,i)=>{ const r=el("div","r8-st"); r.style.setProperty("--tc",it.col); const pid="r8b-"+i;
+      const h=el("button","r8-sh"); h.type="button"; h.setAttribute("aria-expanded","false"); h.setAttribute("aria-controls",pid);
+      h.append(el("span","r8-num",it.watch?"🍿":String(i+1)),el("span","r8-tag",it.tag),el("b",null,it.head),el("i","r8-chev"));
+      const bd=el("div","r8-sb"); bd.id=pid; bd.hidden=true; bd.append(el("p",null,it.body||"That’s the whole story for today."));
+      h.addEventListener("click",()=>{ const open=h.getAttribute("aria-expanded")!=="true"; rows.forEach(x=>{ const on=x===r&&open; x.classList.toggle("open",on); x.firstChild.setAttribute("aria-expanded",String(on)); x.lastChild.hidden=!on; }); });
+      r.append(h,bd); rows.push(r); box.append(r); });
     return box; }
   // R5.1: what you're reading, with covers (Stacks or Open Library), progress, Log pages (opens Stacks) and Ask about it; then Up next
   const ZDC_BK=["#CDBEFA","#F6B48A","#A8D8B9","#9CCBEB","#F4A6C6","#F2C66D"];
-  function zdcBooks(){ let going=[], next=[]; try{ going=BOOKS.filter(bkMine).filter(bkGoing).sort((x,y)=>((y.who===bkMe())-(x.who===bkMe()))||(y.st||"").localeCompare(x.st||"")); next=BOOKS.filter(b=>bkMine(b)&&b.s==="Next"); }catch(e){} if(!going.length&&!next.length) return null;
-    const box=el("div","r5-books"); box.append(el("p","r5-k",going.length?"On your nightstand":"Up next"));
-    // Dec 13 fix: covers go through bkCover (the installed app blocks outside pictures; bkCover fetches them through the Zone's database
-    // and looks up missing ones). A book with no cover gets its own colour and a big first letter instead of a blank block.
-    const cover=b=>{ const cv=el("div","r5-cover"); const h=[...String(b.t||"")].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7); cv.style.setProperty("--bk",ZDC_BK[h%ZDC_BK.length]);
+  // R7 (Dec 13, Claire: "all of that open space ... something more fun and useful, now that there's Stacks"): the Reading card's book half.
+  // Nightstand tiles side by side with page and day count, the year so far from Stacks (covers + her latest take + a fun count), and Up next.
+  function zdcBooks(){ let going=[], next=[], fin=[]; const me=bkMe(); const Y=TODAY().slice(0,4);
+    try{ going=BOOKS.filter(bkMine).filter(bkGoing).sort((x,y)=>((y.who===me)-(x.who===me))||(y.st||"").localeCompare(x.st||"")); next=BOOKS.filter(b=>bkMine(b)&&b.s==="Next");
+      fin=BOOKS.filter(b=>bkMine(b)&&(b.s==="Finished"||bkFin(b,me))).map(b=>({b,d:String(b.fn||((bkFin(b,me)||{}).d)||"")})).filter(x=>x.d.startsWith(Y)).sort((x,y)=>y.d.localeCompare(x.d)); }catch(e){}
+    if(!going.length&&!next.length&&!fin.length) return null;
+    const box=el("div","r5-books r7-books"); const days=d=>{ const t=Date.parse(d+"T12:00:00Z"), n=Date.parse(TODAY()+"T12:00:00Z"); return isNaN(t)?0:Math.max(1,Math.round((n-t)/864e5)+1); };
+    const short=d=>{ const t=new Date(d+"T12:00:00Z"); return isNaN(t)?"":t.toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"}); };
+    const cover=(b,cls)=>{ const cv=el("div","r5-cover"+(cls?" "+cls:"")); const h=[...String(b.t||"")].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7); cv.style.setProperty("--bk",ZDC_BK[h%ZDC_BK.length]);
       cv.append(el("b",null,b.t||""),el("i",null,b.a||""),el("em",null,String(b.t||"?").replace(/^(the|a|an)\s+/i,"").charAt(0).toUpperCase())); try{ bkCover(b,cv); }catch(e){} return cv; };
-    const shown=[...going.slice(0,3),...next.slice(0,going.length?1:3)]; const list=el("div","r5-blist"); const wrap=el("div","r5-bwrap"); wrap.append(list); box.append(wrap);
-    shown.forEach((b,i)=>{ const isNext=b.s==="Next"; const r=el("div","r5-book"+(i?" sm":"")); r.append(cover(b)); const m=el("div","r5-bm");
-      m.append(el("b",null,b.t||""),el("span",null,[b.a,b.who==="Both"?"together":"",isNext?"up next":""].filter(Boolean).join(" · ")));
-      if(!isNext&&b.p!=null&&!isNaN(+b.p)){ const pr=el("div","r5-prog"); const ii=el("i"); ii.style.width=Math.max(2,Math.min(100,+b.p))+"%"; pr.append(ii); m.append(pr,el("span","r5-dim",`${Math.round(+b.p)}% read`)); }
-      if(!i&&!isNext){ const a=el("div","r5-acts"); if(b.sx){ const lg=el("a","r5-btn","Log pages"); lg.href=b.sx; lg.target="_blank"; lg.rel="noopener"; a.append(lg); } const ak=el("button","r5-btn ghost","Ask about it"); ak.type="button"; ak.addEventListener("click",()=>bkAskSheet(b,ak)); a.append(ak); m.append(a); }
-      r.append(m); list.append(r); });
-    // a short shelf leaves room beside the books: the notebook sits there, next to them, not floating below
-    if(shown.length<=2){ wrap.classList.add("r5-hasart"); wrap.append(znArtImg("r6-fill","notebook")); }
+    if(going.length){ box.append(el("p","r5-k","On your nightstand")); const g=el("div","r7-now"+(going.length>1?" two":""));
+      going.slice(0,2).forEach(b=>{ const r=el("div","r7-tile"); r.append(cover(b)); const m=el("div","r5-bm");
+        m.append(el("b",null,b.sxt||b.t||""),el("span",null,[b.a,b.who==="Both"?"with "+bkOther():""].filter(Boolean).join(" · ")));
+        const pg=b.pg!=null&&!isNaN(+b.pg)?+b.pg:null, pc=b.p!=null&&!isNaN(+b.p)?+b.p:null;
+        if(pc!=null){ const pr=el("div","r5-prog"); const ii=el("i"); ii.style.width=Math.max(2,Math.min(100,pc))+"%"; pr.append(ii); m.append(pr); }
+        const meta=[pc!=null?`${Math.round(pc)}% read`:pg?`Page ${pg}`:"", (b.sxs||b.st)?`day ${days(b.sxs||b.st)}`:""].filter(Boolean).join(" · "); if(meta) m.append(el("span","r7-meta",meta));
+        const a=el("div","r5-acts"); if(b.sx){ const lg=el("a","r5-btn","Log pages"); lg.href=b.sx; lg.target="_blank"; lg.rel="noopener"; a.append(lg); } const ak=el("button","r5-btn ghost","Ask about it"); ak.type="button"; ak.addEventListener("click",()=>bkAskSheet(b,ak)); a.append(ak); m.append(a);
+        r.append(m); g.append(r); }); box.append(g); }
+    if(fin.length){ const yr=el("div","r7-year"); const hd=el("div","r7-yh"); hd.append(el("p","r5-k",`${Y} so far`),el("span","r7-chip",`${fin.length} finished`));
+      const au={}; [...fin.map(x=>x.b),...going].forEach(b=>String(b.a||"").split(/,\s*/).filter(Boolean).forEach(a=>au[a]=(au[a]||0)+1)); const top=Object.entries(au).sort((a,b)=>b[1]-a[1])[0];
+      if(top&&top[1]>=3) hd.append(el("span","r7-chip hot",`${top[0]} ×${top[1]}`)); yr.append(hd);
+      // tap a cover: the bubble shows what she said about that one, with a link to it in Stacks
+      const takeOf=x=>{ try{ return ((bkFin(x.b,me)||{}).v||"").trim(); }catch(e){ return ""; } };
+      const q=el("figure","r7-take"); const bq=el("blockquote"), cap=el("figcaption");  q.append(bq,cap);
+      const show=x=>{ const t=takeOf(x); bq.textContent=t?`“${t}”`:"No take yet."; cap.replaceChildren(document.createTextNode(`you, on ${x.b.t} · ${short(x.d)} · `)); const o=el("a",null,"open in Stacks ↗"); o.href=x.b.sx||BK_SX_APP; o.target="_blank"; o.rel="noopener"; cap.append(o);
+        row.querySelectorAll(".r7-fin").forEach(f=>f.classList.toggle("on",f.dataset.i===String(x.b.i))); };
+      const row=el("div","r7-shelf"); fin.slice(0,7).forEach(x=>{ const t=el("button","r7-fin"); t.type="button"; t.dataset.i=String(x.b.i); t.title=`${x.b.t} · finished ${short(x.d)}`; t.setAttribute("aria-label",`${x.b.t}, finished ${short(x.d)}`); t.append(cover(x.b,"r7-sm")); t.addEventListener("click",()=>show(x)); row.append(t); });
+      const body=el("div","r7-yb"); body.append(row,q); show(fin.find(x=>takeOf(x))||fin[0]); yr.append(body); box.append(yr); }
+    const nx=el("div","r7-next"); nx.append(el("p","r5-k","Up next"));
+    if(next.length){ const n=next[0]; const r=el("div","r7-nrow"); r.append(cover(n,"r7-xs"),el("b",null,n.t),el("span",null,n.a||"")); nx.append(r); }
+    else { nx.append(el("span","r7-empty","Nothing lined up yet.")); if(BK_SX_ON()){ const p=el("a","r5-btn ghost r7-pick","Pick one in Stacks ↗"); p.href=(BK_SX&&BK_SX.app_url)||BK_SX_APP; p.target="_blank"; p.rel="noopener"; nx.append(p); } }
+    box.append(nx); return box; }
+  // R7 readings (Dec 13, Claire: readings belong in the Reading card; their look felt dated). Today's daily readings (Gita and/or Recovery,
+  // whichever are on in Settings) as a page: a day ring, the title, the first lines of today's passage, today's word, then Read / Mark read.
+  function zdcRituals(){ let L=[]; try{ L=znReadingsList().filter(r=>r.k!=="prophet"); }catch(e){} if(!L.length) return null;
+    const box=el("div","r7-rit"); box.append(el("p","r5-k",L.length>1?"Today’s readings":"Today’s reading"));
+    L.forEach(r=>{ const S=RD_STYLE[r.k]||RD_STYLE.recovery; const R=r.src||{}; const card=el("div","r7-rd"+(r.read?" done":"")); card.style.setProperty("--rc",S.c); card.style.setProperty("--rbg",S.bg);
+      const pct=r.of?Math.max(2,Math.min(100,r.day/r.of*100)):0, C=2*Math.PI*30;
+      const ring=el("div","r7-ring"); ring.innerHTML=`<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" fill="#fffdf6" stroke="rgba(31,35,64,.12)" stroke-width="7"/><circle cx="36" cy="36" r="30" fill="none" stroke="${S.c}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(C*pct/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 36 36)"/></svg><b>${r.review?"✓":r.day}</b><small>${r.review?"week":"of "+r.of}</small>`;
+      const tx=el("div","r7-rdtx"); tx.append(el("span","r7-rdk",`${r.book||S.book}${r.review?" · the week in review":` · day ${r.day}`}`),el("b",null,r.title||""));
+      const first=r.k==="gita"?String(((R.verses||[])[0]||{}).t||""):String((R.paras||[])[0]||""); let ex=first.split(/(?<=[.!?])\s+/).slice(0,2).join(" "); if(ex.length>190) ex=ex.slice(0,185).replace(/\s+\S*$/,"")+"…";
+      if(ex){ const q=el("p","r7-rdq"); q.textContent=ex; tx.append(q); }
+      const meta=el("div","r7-rdm"); if(r.word) meta.append(el("span","r7-word",r.word)); if(r.read&&R.try) meta.append(el("span","r7-try",`Today, try: ${R.try}`)); if(meta.childNodes.length) tx.append(meta);
+      const acts=el("div","r7-rda"); const rd=el("button","r5-btn"+(r.read?" ghost":""),r.read?"Open again":`Read · ${r.min||5} min`); rd.type="button"; rd.addEventListener("click",()=>znOpenReadingRow(r,rd)); acts.append(rd);
+      if(!r.read&&!r.review&&R.n){ const mk=el("button","r5-btn ghost","Mark read"); mk.type="button"; mk.disabled=!mcp; mk.addEventListener("click",async()=>{ mk.disabled=true; mk.textContent="Saving…"; try{ await writeToday(r.k==="gita"?{"Gita Read":String(R.n)}:{"Recovery Read":String(R.n)}); RD.at=0; toast(R.try?"Read. Today, try it":"Read"); znRender(); }catch(e){ toast(writeErr(e)); mk.disabled=false; mk.textContent="Mark read"; } }); acts.append(mk); }
+      else if(r.read) acts.append(el("span","r7-done","Read ✓"));
+      tx.append(acts); card.append(ring,tx); box.append(card); });
+    { const m=el("div","r7-rdlinks"); const lk=(t,f)=>{ const x=el("button","r5-link",t); x.type="button"; x.addEventListener("click",()=>f(x)); m.append(x); }; if(readingOn("gita")) lk("The path so far",x=>znPathSheet(x)); lk("Past readings",x=>znPastSheet(x)); box.append(m); }
     return box; }
-  function zdcReading(root,mode){ if(mode==="night") return; const S=k=>root.querySelector(`.znd-slot[data-slot="${k}"]`); const shelf=S("shelf"), heads=S("heads")||S("reads"); const host=shelf||heads; if(!host||host.querySelector(":scope > .r5-read")) return;
-    const books=zdcBooks(), news=zdcStories(mode); if(!books&&!news) return; let nb=0; try{ nb=BOOKS.filter(bkMine).filter(bkGoing).length; }catch(e){}
-    const [c,b]=zdcCard("r5-read","Reading",[nb?`${nb} going`:"",news?"today’s stories":""].filter(Boolean).join(" · "),"lilac"); if(books) b.append(books); if(news) b.append(news); if(!(books&&news)) c.classList.add("r5-one");
+  function zdcReading(root,mode){ if(mode==="night") return; const S=k=>root.querySelector(`.znd-slot[data-slot="${k}"]`); const shelf=S("shelf"), heads=S("heads")||S("reads"); const host=shelf||heads;
+    // the daily readings live in this card now: their own slots stay empty
+    ["readings","gita","recov"].forEach(k=>{ const x=S(k); if(x&&x.childNodes.length){ x.replaceChildren(); x.classList.add("zdc-gone"); } });
+    if(!host||host.querySelector(":scope > .r5-read")) return;
+    const books=zdcBooks(), news=zdcStories(mode), rit=zdcRituals(); if(!books&&!news&&!rit) return; let nb=0; try{ nb=BOOKS.filter(bkMine).filter(bkGoing).length; }catch(e){}
+    const [c,b]=zdcCard("r5-read","Reading",[nb?`${nb} going`:"",news?"today’s stories":""].filter(Boolean).join(" · "),"lilac");     if(rit) b.append(rit); if(books) b.append(books); if(news) b.append(news); c.classList.add("r5-one"); /* Dec 13: headlines are short now, so the card always stacks */
     host.replaceChildren(c); host.classList.add("zdc-full"); host.classList.remove("zdc-half","zdc-gone"); host.removeAttribute("data-full"); [shelf,S("heads"),S("reads")].forEach(s=>{ if(s&&s!==host){ s.replaceChildren(); s.classList.add("zdc-gone"); } }); }
   // R5.3: one Sports card. Hero = today's game of hers (or the next one), scores hidden exactly as the game card hides them.
   const ZDC_JER='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 4l-8 6 4 8 4-2v20h16V16l4 2 4-8-8-6c-1 3-4 5-8 5s-7-2-8-5z"/></svg>';
@@ -7744,9 +7859,11 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const pick=S("pick"); if(pick){ pick.classList.remove("zdc-full"); pick.removeAttribute("data-full"); }
     const ws=zdcWkSlot(root,"wkplan",pick); if(ws){ const c=zdcWeekendCard(); ws.replaceChildren(c); }
     const rd=S("shelf"); const host=(rd&&rd.firstElementChild)?rd:S("reads"); if(host&&ws&&ws.nextElementSibling!==host) ws.after(host);
-    const adv=zdcWkSlot(root,"wkadv",null); if(adv){ const c=zdcAdventure(); if(c) adv.replaceChildren(c); else adv.replaceChildren(); adv.classList.toggle("zdc-gone",!c); }
-    const ls=S("listen"); if(ls&&adv&&adv.nextElementSibling!==ls) adv.after(ls);
-    if(adv&&!adv.firstElementChild&&ls) ls.classList.add("zdc-full"); else if(ls) ls.classList.remove("zdc-full");
+    // Dec 13 (Claire): Birdie's adventure sits in the right column under Today's tracking; listening gets the lane's full width
+    const c3=root.querySelector('.znd-col[data-col="c3"]'); let adv=S("wkadv"); if(!adv&&c3){ adv=el("div","znd-slot"); adv.dataset.slot="wkadv"; }
+    if(adv&&c3){ const tr=S("track"); if(tr&&tr.parentElement===c3){ if(tr.nextElementSibling!==adv) tr.after(adv); } else if(adv.parentElement!==c3) c3.prepend(adv);
+      const c=zdcAdventure(); if(c) adv.replaceChildren(c); else adv.replaceChildren(); adv.classList.toggle("zdc-gone",!c); adv.classList.remove("zdc-full","zdc-half"); }
+    const ls=S("listen"); if(ls&&ls.parentElement===col){ ls.classList.add("zdc-full"); ls.classList.remove("zdc-half"); }
     // gita and recovery pair under Reading when they are there
     ["gita","recov"].forEach(k=>{ const s=S(k); if(s&&s.firstElementChild){ s.classList.remove("zdc-full"); s.removeAttribute("data-full"); } });
     if(pick&&!pick.firstElementChild&&ws) ws.classList.add("zdc-full"); }
@@ -7874,7 +7991,9 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const folded=zbFolded(mode,busy);
     const hd=el("button","zbs-h"); hd.type="button"; hd.setAttribute("aria-expanded",String(!folded));
     const chatNeed=(ZB_CHATS.rows||[]).filter(r=>r.state==="Needs you"); const mine=(ZB_LOOK!=="C"&&ZB_CHATS.rows?0:yours.length)+review.length+chatNeed.length;
-    hd.append(el("span","zbs-t","Build"), el("span","zbs-n"+(mine?"":" zbs-clear"), mine?`${mine} for you`:"Nothing for you"));
+    // Dec 13 fix (Claire: the pill showed, then the strip jumped in): until Zone chats has loaded, "nothing for you" isn't known yet
+    let zbWait=false; try{ zbWait=!!(window.znOn&&window.znOn("deskcalm"))&&ZB_LOOK!=="C"&&!ZB_CHATS.rows&&!ZB_CHATS.err&&!mine&&performance.now()<15000; }catch(e){} /* only in the first seconds after opening, and only with deskcalm */
+    hd.append(el("span","zbs-t","Build"), el("span","zbs-n"+(mine?"":zbWait?" zbs-wait":" zbs-clear"), mine?`${mine} for you`:zbWait?"Checking…":"Nothing for you"));
     if(chip){ const c=el("span","zbs-chip zbs-chip-"+chip.cls); c.append(el("i","zbs-dot"),document.createTextNode(chip.text)); hd.append(c); }
     const when=mode==="night"?"Last run of the day 8:10pm":`Next run ${zbNext()}`;
     const sub=chip&&chip.cls!=="on"?chip.sub:[when, chip&&chip.sub, !chip&&mine?(mode==="night"?"they'll keep until morning":mode==="wk"?"it'll keep till Monday if you'd rather":""):"", !chip&&mode==="day"?"runs at 10 past, 8am to 2pm and 8pm":""].filter(Boolean).join(" · ");
