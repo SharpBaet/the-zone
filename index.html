@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-13.12"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-13.13"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -1411,6 +1411,13 @@ body.zn.zn-night .zn-ahh b{ color:#F3EEFF; } body.zn.zn-night .zn-ahh span{ colo
 /* Nov 1: the old weekend Quests fragment */ 
 /* Nov 1: under the new screens Alice always lives in Plan ("With Alice"), never as her own tab */ html:has(body.zn) #tab-alice{ display:none !important; }
 
+/* TP2 (Dec 13): close-out choices behind tasks1 */
+.znd-coacts{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 12px 44px}
+.znd-coacts .zn-pill.znd-sm{padding:5px 11px!important;font-size:13px!important;min-height:0!important;line-height:1.2!important}
+.znd-coq{margin:-4px 0 8px 44px;font-size:13px;opacity:.9}
+.znd-codrop,.zn-codrop{border-color:#E58F5E!important}
+.zn-coq{margin:4px 0 6px;font-size:13px;line-height:1.35}
+.zn-coq b{color:#FFB199}
 /* Nov 1: close out today, in place on Tonight */
 body.zn .zn-co{margin:2px 0 6px 52px;display:flex;flex-direction:column;gap:10px}
 body.zn .zn-coit{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px}
@@ -7385,10 +7392,38 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   // Done (Top 3 Done + the List twin), Tomorrow (tomorrow's Top 3 via moveTasks, with its undo), Back to the List (Top 3 Moved; stays open, no date).
   // Every write goes through writeToday, which redraws Today, so a handled item leaves and the count drops.
   let ZN_CO_OPEN=false;
+  /* TP2 (Dec 13, tasks plan round 3, behind tasks1): Close out gets This week (Due = the coming Friday), Someday and Drop, and a task that
+     has slipped its Focus day twice in two weeks (zone_task_slips, written by the 2:45am tidy) asks to be made smaller or let go
+     instead of offering Tomorrow again. Moves, drops and Someday also go on Top 3 Moved, so the brief and Day Wrap see them. */
+  const ZN_SLIPS={at:0,busy:false,map:{}};
+  async function znSlipsLoad(){ if(ZN_SLIPS.busy||Date.now()-ZN_SLIPS.at<10*60000) return; ZN_SLIPS.busy=true; ZN_SLIPS.at=Date.now(); let m=null;
+    try{ if(typeof APP!=="undefined"&&APP.sb){ const r=await APP.sb.rpc("zone_my_slips"); if(r&&!r.error&&r.data) m=r.data; }
+      else if(ZB_DESK&&mcp){ const q=`select coalesce(jsonb_object_agg(page_id,n),'{}'::jsonb)::text as zs from (select page_id,count(*) n from zone_task_slips where person=${zskQ(zskPerson())} and kind='focus' and day>=(now() at time zone 'America/Chicago')::date-14 group by 1) x`;
+        const r=await mcp.callTool("Supabase","execute_sql",{project_id:"mzofmpbkmwnpabtwhytk",query:q}); m=zskRows(r); } }catch(e){ console.warn("slips",e&&(e.message||e)); }
+    ZN_SLIPS.busy=false; if(m&&typeof m==="object"){ const sig=JSON.stringify(m); if(sig!==JSON.stringify(ZN_SLIPS.map)){ ZN_SLIPS.map=m; try{ znRender(); }catch(e){} } } }
+  const znCarried=it=>{ if(!znTasks1()||!it||!it.id) return 0; try{ znSlipsLoad(); }catch(e){} return Number(ZN_SLIPS.map[String(it.id).replace(/-/g,"")]||0); };
+  const znFriday=()=>{ let d=addDays(TODAY(),1); while(new Date(d+"T12:00:00Z").getUTCDay()!==5) d=addDays(d,1); return d; };
+  async function znCoMove(kind,title){ const T=TODAY(); let it=znPickTask(title)||twinOf(title); if(!it&&kind==="week") it=await ensureTwin(title); let ok=true;
+    if(it&&!String(it.id).startsWith("tmp")){
+      if(kind==="week"){ const d=znFriday(); ok=await listUpdate(it,{"date:Due:start":d},{due:d}); }
+      else if(kind==="someday") ok=await listUpdate(it,{Status:"Someday","date:Focus:start":null},{status:"Someday",focus:""});
+      else if(kind==="drop") ok=await listUpdate(it,{Status:"Dropped"},{status:"Dropped"});
+      if(ok&&it.focus&&it.focus<=T) await listUpdate(it,{"date:Focus:start":null},{focus:""}); }
+    if(ok===false) return false;
+    await setInList("Top 3 Moved",title,true,"\n"); toast(kind==="week"?`Moved to ${dueLabel(znFriday())}`:kind==="someday"?"Moved to someday":"Dropped"); return true; }
+  function znCoNudge(it){ const n=znCarried(it); return n>=2?`Carried ${n+1} times. Make it smaller, or let it go?`:""; }
   function znCloseOut(){ const box=el("div","zn-co"); box.id="znCloseOut";
     for(const t of unfinishedTasks()){ const it=el("div","zn-coit"); it.append(znPickLabel(t)); const bs=el("div","zn-cobtns");
       const mk=(lab,aria,cls,fn)=>{ const b=el("button","zn-pill "+cls,lab); b.type="button"; b.setAttribute("aria-label",aria); b.disabled=!mcp||!LIVE;
         b.addEventListener("click",async()=>{ bs.querySelectorAll("button").forEach(x=>x.disabled=true); try{ await fn(); }catch(e){ toast(writeErr(e)); bs.querySelectorAll("button").forEach(x=>x.disabled=false); } }); return b; };
+      if(znTasks1()){ const tw=znPickTask(t)||twinOf(t); const nq=znCoNudge(tw);
+        if(nq){ const q=el("p","zn-coq"); q.innerHTML=`<b>${znEsc(nq.split(". ")[0])}.</b> ${znEsc(nq.split(". ").slice(1).join(". "))}`; it.append(q); }
+        bs.append(mk("✓ Done","Mark done: "+t,"zn-copri",async()=>{ await setInList("Top 3 Done",t,true,"\n"); syncListDone(t,true); }),
+          nq?mk("Break into steps","Make it smaller: "+t,"zn-coghost",async()=>{ znOpenPick(t,it); }):mk("→ Tomorrow","Pick for tomorrow: "+t,"zn-coghost",()=>moveTasks([t])),
+          ...(nq?[]:[mk("This week","Move to this week: "+t,"zn-coghost",()=>znCoMove("week",t))]),
+          mk("Someday","Someday: "+t,"zn-coghost",()=>znCoMove("someday",t)),
+          mk("Drop","Drop: "+t,"zn-coghost zn-codrop",()=>znCoMove("drop",t)));
+        it.append(bs); box.append(it); continue; }
       bs.append(mk("✓ Done","Mark done: "+t,"zn-copri",async()=>{ await setInList("Top 3 Done",t,true,"\n"); syncListDone(t,true); }),
         mk("→ Tomorrow","Pick for tomorrow: "+t,"zn-coghost",()=>moveTasks([t])),
         mk("↩ Back to List","Back to the List: "+t,"zn-coghost",async()=>{ await setInList("Top 3 Moved",t,true,"\n"); if(znTasks1()){ const it=znPickTask(t); if(it&&it.focus&&!String(it.id).startsWith("tmp")) await listUpdate(it,{"date:Focus:start":null},{focus:""}); } toast("Back on your List"); }));
@@ -8890,13 +8925,20 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     band.classList.add("zsky-band"); /* Dec 3 (round 3 C): tomorrow as the sky column, 8am to 4pm, in night colours */
     sw.append(znD2Sky(P.all,null,8,{night:true,gaps:znD2Gaps(P.all,8,16),date:T1,place:calOK()&&LIVE?(a,b,t)=>znPlaceOn(T1,a,b,t):null,openPick:(nm,b)=>znOpenPick(nm,b,T1)})); band.append(sw); return band; }
   // Close out today: each unfinished pick, with Tomorrow (the task sheet's own addToTomorrow) and Done
-  function znD2CloseOut(){ const P=znD2PicksNow(); const left=P.picks.filter(t=>!P.done3.has(String(t).toLowerCase())); const c=znD2Card("violet","Close out today",P.picks.length?`${P.picks.length-left.length} of ${P.picks.length} done`:""); const b=c.querySelector(".znd-b");
+  function znD2CloseOut(){ const P=znD2PicksNow(); const mv=znTasks1()?new Set(listOf("Top 3 Moved").map(x=>String(x).toLowerCase())):new Set(); const left=P.picks.filter(t=>!P.done3.has(String(t).toLowerCase())&&!mv.has(String(t).toLowerCase())); const c=znD2Card("violet","Close out today",P.picks.length?`${P.picks.length-left.length} of ${P.picks.length} done`:""); const b=c.querySelector(".znd-b");
     if(!left.length){ b.append(el("p","znd-empty",P.picks.length?"Every pick is done. Nothing to carry.":"Nothing was picked today.")); return c; }
     left.forEach(title=>{ const it=znPickTask(title); const r=el("div","znb-row znd-pick"); const chk=el("button","znb-chk",""); chk.type="button"; chk.disabled=!mcp; chk.setAttribute("aria-label","Done: "+title);
       chk.addEventListener("click",async e=>{ e.stopPropagation(); chk.disabled=true; try{ await setInList("Top 3 Done",title,true,"\n"); syncListDone(title,true); znRender(); }catch(err){ toast(writeErr(err)); chk.disabled=false; } });
       const tx=el("button","zn-ttx znb-tx"); tx.type="button"; tx.addEventListener("click",()=>znOpenPick(title,tx)); const st=it?znState(it):null; tx.innerHTML=`<strong class="znb-tn">${znEsc(it?it.name:title)}</strong><div class="znb-meta">${it?znbAreaHTML(it.area):""}${znbStHTML(st)}${it?znHpBadge(it):""}</div>`;
       const side=el("span","znb-size"); const tb=el("button","zn-pill znd-sm","Tomorrow"); tb.type="button"; tb.disabled=!mcp; tb.setAttribute("aria-label",`Move ${title} to tomorrow`); tb.addEventListener("click",async e=>{ e.stopPropagation(); tb.disabled=true; try{ await addToTomorrow([it?it.name:title],"On tomorrow’s picks"); znRender(); }catch(err){ toast(writeErr(err)); tb.disabled=false; } }); side.append(tb);
-      r.append(chk,tx,side); b.append(r); }); return c; }
+      r.append(chk,tx,side); b.append(r);
+      if(znTasks1()){ side.remove(); const nq=znCoNudge(it); const acts=el("div","znd-coacts");
+        if(nq){ const q=el("p","znd-coq"); q.textContent=nq; r.after(q); }
+        const pill=(lab,cls,fn)=>{ const x=el("button","zn-pill znd-sm"+(cls?" "+cls:""),lab); x.type="button"; x.disabled=!mcp; x.addEventListener("click",async e=>{ e.stopPropagation(); acts.querySelectorAll("button").forEach(y=>y.disabled=true); try{ if((await fn())!==false) znRender(); else acts.querySelectorAll("button").forEach(y=>y.disabled=false); }catch(err){ toast(writeErr(err)); acts.querySelectorAll("button").forEach(y=>y.disabled=false); } }); acts.append(x); };
+        if(nq) pill("Break into steps","",()=>{ znOpenPick(title,tx); return false; });
+        else { pill("Tomorrow","",()=>addToTomorrow([it?it.name:title],"On tomorrow’s picks")); pill("This week","",()=>znCoMove("week",title)); }
+        pill("Someday","",()=>znCoMove("someday",title)); pill("Drop","znd-codrop",()=>znCoMove("drop",title));
+        (b.lastElementChild&&b.lastElementChild.classList.contains("znd-coq")?b.lastElementChild:r).after(acts); } }); return c; }
   // Tomorrow's Top 3: what is lined up, and Choose for the empty slots (plan-tomorrow, in the drawer)
   function znD2Tom3(){ const T1=addDays(TODAY(),1); const D1=DAYS_LONG[new Date(T1+"T12:00:00Z").getUTCDay()]; const q=znD2TomPicks(); const c=znD2Card("violet",`Priorities for ${D1}`,q.length?`${q.length} of ${znPickCap()} chosen`:"not picked yet"); const b=c.querySelector(".znd-b");
     const slotOf=it=>{ try{ if(it&&it.sched&&it.status!=="Done"&&String(it.sched).slice(0,10)===T1){ const hh=String(it.sched).slice(11,16).split(":").map(Number); if(!isNaN(hh[0])) return hToLabel(hh[0]+(hh[1]||0)/60); } }catch(e){} return ""; };
