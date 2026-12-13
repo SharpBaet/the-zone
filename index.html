@@ -4715,6 +4715,18 @@ html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-rd.done .r7-rdq{display:none}
 html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-rdlinks{display:flex;gap:14px}
 html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-read .r5b > .r7-rit{grid-column:1/-1}
 @media (min-width:1360px){html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-read:not(.r5-one) .r7-now.two{grid-template-columns:1fr}html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-read:not(.r5-one) .r7-yb{grid-template-columns:1fr}html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-read:not(.r5-one) .r7-take::before{display:none}}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r8-news{display:flex;flex-direction:column;gap:8px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r8-st{border:2px solid transparent;border-radius:12px;transition:background .15s,border-color .15s,box-shadow .15s}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r8-st:hover{background:rgba(255,255,255,.55);border-color:rgba(31,35,64,.15)}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r8-st.open{background:#fffdf6;border-color:#1f2340;box-shadow:4px 4px 0 var(--tc)}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r8-sh{display:grid;grid-template-columns:34px auto minmax(0,1fr) 18px;column-gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:8px 10px;cursor:pointer;color:#1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r8-num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--tc);border:2px solid #1f2340;box-shadow:2px 2px 0 #1f2340;font:400 17px/1 Fraunces,serif;color:#1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r8-tag{font:800 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1.5px solid #1f2340;background:var(--tc);align-self:center}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r8-sh > b{font:400 17px/1.25 Fraunces,serif;color:#1f2340}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r8-chev{width:10px;height:10px;border-right:2.5px solid #1f2340;border-bottom:2.5px solid #1f2340;transform:rotate(45deg);margin-top:-4px;transition:transform .15s;justify-self:center}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r8-st.open .r8-chev{transform:rotate(-135deg);margin-top:4px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r8-sb{padding:0 14px 12px 54px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r8-sb p{margin:0;font:500 14px/1.5 'Plus Jakarta Sans',sans-serif;color:#3a3550}
 html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-books{display:flex;flex-direction:column;gap:6px}
 html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-now{display:grid;grid-template-columns:1fr;gap:18px;margin-bottom:8px}
 html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r7-now.two{grid-template-columns:1fr 1fr}
@@ -7698,12 +7710,17 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   const ZDC_TAGS=[["Politics",/\b(congress|senate|house|white house|president|election|vote|governor|trump|democrat|republican|court|supreme|law|bill|policy|tariff)/i,"#FFB3D4"],["World",/\b(ukraine|russia|china|israel|gaza|iran|europe|nato|un |united nations|minister|war|ceasefire|country|nations?)\b/i,"#AFD6F2"],["Money",/\b(market|stocks?|fed|inflation|economy|jobs|rates?|bank|prices?|dollar|earnings|company|billion)\b/i,"#D6EC63"],["Tech",/\b(ai|apple|google|openai|tech|app|software|chip|meta|microsoft|amazon|robot|data)\b/i,"#CDBEFA"],["Science",/\b(nasa|space|study|scientists?|research|climate|planet|health|vaccine|disease|medical|fda)\b/i,"#A6DEC5"],["Weather",/\b(storm|hurricane|snow|heat|flood|wildfire|tornado|weather)\b/i,"#AFD6F2"],["Culture",/\b(film|movie|album|music|book|novel|show|series|oscar|grammy|artist|museum|tv)\b/i,"#FFC97A"],["Texas",/\b(texas|austin|houston|dallas|san antonio)\b/i,"#FFA98C"]];
   function zdcTag(t){ for(const [n,re,c] of ZDC_TAGS) if(re.test(t)) return [n,c]; return ["News","#FFE9A8"]; }
   function zdcFirst(full){ const safe=full.replace(/\b(?:[A-Z]\.){2,}/g,x=>x.replace(/\./g,"․")).replace(/\b(Mr|Mrs|Ms|Dr|St|Jr|Sr|No|vs|Maj|Gen|Col|Lt|Capt|Cmdr|Sgt|Adm|Sen|Rep|Gov|Pres|Prof|Rev|Ft|Mt|Jan|Feb|Mar|Apr|Aug|Sept|Sep|Oct|Nov|Dec)\./g,"$1․"); return (safe.match(/^.*?[.!?](\s|$)/)||[safe])[0].trim().replace(/․/g,"."); }
-  function zdcStories(mode){ let L=[]; try{ L=split(ROW.World).rest; }catch(e){} const st=L.filter(l=>/^\d+\./.test(l)).slice(0,5); const watch=L.find(l=>/^🍿/u.test(l)); if(!st.length&&!watch) return null;
-    const box=el("div","r5-news"); box.append(el("p","r5-k",mode==="wk"?"Worth reading":"Today’s stories"));
-    st.forEach(l=>{ const full=l.replace(/^\d+\.\s*/,""); const first=zdcFirst(full); const rest=full.slice(first.length).trim(); const [tag,col]=zdcTag(full);
-      const r=el("button","r5-story"); r.type="button"; r.innerHTML=`<span class="r5-tag" style="background:${col}">${znEsc(tag)}</span><b>${znEsc(first)}</b>${rest?`<span>${znEsc(rest)}</span>`:""}<em>Read the story ›</em>`;
-      r.addEventListener("click",()=>openSheet({kicker:tag,title:first,body:[el("p",null,rest||full)],from:r})); box.append(r); });
-    if(watch){ const p=watch.replace(/^🍿\s*(Watch this\s*·\s*)?/iu,"").split(/\s+·\s+/); const r=el("button","r5-story"); r.type="button"; r.innerHTML=`<span class="r5-tag" style="background:#FFB3D4">Watch</span><b>${znEsc(p[0]||"")}</b><span>${znEsc(p.slice(1).join(" · "))}</span>`; r.addEventListener("click",()=>openSheet({kicker:"Watch this",title:p[0]||"",body:[el("p",null,p.slice(1).join(" · "))],from:r})); box.append(r); }
+  // Dec 13 (Claire): headlines only, each opens in place inside the card (no sheet repeating the same text). Numbered, colour by topic.
+  function zdcStories(mode){ let L=[]; try{ L=split(ROW.World).rest; }catch(e){} const st=L.filter(l=>/^\d+\./.test(l)).slice(0,6); const watch=L.find(l=>/^🍿/u.test(l)); if(!st.length&&!watch) return null;
+    const box=el("div","r5-news r8-news"); box.append(el("p","r5-k",mode==="wk"?"Worth reading":"Today’s stories"));
+    const items=st.map(l=>{ const full=l.replace(/^\d+\.\s*/,""); const first=zdcFirst(full); const [tag,col]=zdcTag(full); return {tag,col,head:first,body:full.slice(first.length).trim()}; });
+    if(watch){ const p=watch.replace(/^🍿\s*(Watch this\s*·\s*)?/iu,"").split(/\s+·\s+/); items.push({tag:"Watch",col:"#FFB3D4",head:p[0]||"",body:p.slice(1).join(" · "),watch:true}); }
+    const rows=[]; items.forEach((it,i)=>{ const r=el("div","r8-st"); r.style.setProperty("--tc",it.col); const pid="r8b-"+i;
+      const h=el("button","r8-sh"); h.type="button"; h.setAttribute("aria-expanded","false"); h.setAttribute("aria-controls",pid);
+      h.append(el("span","r8-num",it.watch?"🍿":String(i+1)),el("span","r8-tag",it.tag),el("b",null,it.head),el("i","r8-chev"));
+      const bd=el("div","r8-sb"); bd.id=pid; bd.hidden=true; bd.append(el("p",null,it.body||"That’s the whole story for today."));
+      h.addEventListener("click",()=>{ const open=h.getAttribute("aria-expanded")!=="true"; rows.forEach(x=>{ const on=x===r&&open; x.classList.toggle("open",on); x.firstChild.setAttribute("aria-expanded",String(on)); x.lastChild.hidden=!on; }); });
+      r.append(h,bd); rows.push(r); box.append(r); });
     return box; }
   // R5.1: what you're reading, with covers (Stacks or Open Library), progress, Log pages (opens Stacks) and Ask about it; then Up next
   const ZDC_BK=["#CDBEFA","#F6B48A","#A8D8B9","#9CCBEB","#F4A6C6","#F2C66D"];
@@ -7761,8 +7778,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     ["readings","gita","recov"].forEach(k=>{ const x=S(k); if(x&&x.childNodes.length){ x.replaceChildren(); x.classList.add("zdc-gone"); } });
     if(!host||host.querySelector(":scope > .r5-read")) return;
     const books=zdcBooks(), news=zdcStories(mode), rit=zdcRituals(); if(!books&&!news&&!rit) return; let nb=0; try{ nb=BOOKS.filter(bkMine).filter(bkGoing).length; }catch(e){}
-    const [c,b]=zdcCard("r5-read","Reading",[nb?`${nb} going`:"",news?"today’s stories":""].filter(Boolean).join(" · "),"lilac"); // wide windows: today's reading across the top, then books on the left and stories on the right
-    if(rit) b.append(rit); if(books) b.append(books); if(news) b.append(news); if(!(books&&news)) c.classList.add("r5-one");
+    const [c,b]=zdcCard("r5-read","Reading",[nb?`${nb} going`:"",news?"today’s stories":""].filter(Boolean).join(" · "),"lilac");     if(rit) b.append(rit); if(books) b.append(books); if(news) b.append(news); c.classList.add("r5-one"); /* Dec 13: headlines are short now, so the card always stacks */
     host.replaceChildren(c); host.classList.add("zdc-full"); host.classList.remove("zdc-half","zdc-gone"); host.removeAttribute("data-full"); [shelf,S("heads"),S("reads")].forEach(s=>{ if(s&&s!==host){ s.replaceChildren(); s.classList.add("zdc-gone"); } }); }
   // R5.3: one Sports card. Hero = today's game of hers (or the next one), scores hidden exactly as the game card hides them.
   const ZDC_JER='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 4l-8 6 4 8 4-2v20h16V16l4 2 4-8-8-6c-1 3-4 5-8 5s-7-2-8-5z"/></svg>';
