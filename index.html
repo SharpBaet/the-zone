@@ -4414,6 +4414,8 @@ html body.zn.zn-calm #znD2 .zdc-pill:focus-visible{outline:3px solid #F2B84B;out
 html body.zn.zn-calm.zn-night #znD2 .zdc-pill{background:#32294f;color:#f3ead8;border-color:#05060f;box-shadow:3px 3px 0 #05060f}
 html body.zn.zn-calm #znD2:not(.zdc-clear) .zdc-pill{display:none}
 html body.zn.zn-calm #znD2.zdc-wait .zdc-pill i{background:#b8b3c8}
+html body.zn.zn-calm #znD2.zdc-need .zdc-pill{background:#FFA98C;color:#1f2340}
+html body.zn.zn-calm #znD2.zdc-need .zdc-pill i{background:#C0392B}
 @media (min-width:1200px){
  html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zsky-band{grid-template-columns:240px minmax(0,1fr) !important}
  html body.zn.zn-calm #znD2#znD2#znD2#znD2 .zsky-band > .znd-dial{width:240px !important;height:240px !important}
@@ -7628,9 +7630,11 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function znD2Calm(root,mode){ let on=false; try{ on=!!(window.znOn&&window.znOn("deskcalm")); }catch(e){} document.body.classList.toggle("zn-calm",on); if(!on||!root) return;
     try{ const col=root.querySelector('.znd-col[data-col="c1"]'); const S=k=>col&&col.querySelector(`:scope > .znd-slot[data-slot="${k}"]`);
       // DT5: the strip folds into a pill when nothing needs Claire; the pill opens it again for this visit
-      const wait=!!root.querySelector(".znd-zbrow .zbs-n.zbs-wait"); const clear=(wait||!!root.querySelector(".znd-zbrow .zbs-n.zbs-clear"))&&!root.dataset.zdcOpen; root.classList.toggle("zdc-clear",clear); root.classList.toggle("zdc-wait",wait);
+      // Dec 13 (Claire picked "Pill with a count"): the strip always folds into the top pill; when chats need her it says how many, in peach
+      const zn=root.querySelector(".znd-zbrow .zbs-n"); const wait=!!(zn&&zn.classList.contains("zbs-wait")), need=zn&&!wait&&!zn.classList.contains("zbs-clear")?(parseInt(zn.textContent,10)||0):0;
+      const clear=!!zn&&!root.dataset.zdcOpen; root.classList.toggle("zdc-clear",clear); root.classList.toggle("zdc-wait",wait); root.classList.toggle("zdc-need",need>0);
       if(root.querySelector(".znd-zbrow .zbs")&&!root.querySelector(":scope > .zdc-pill")){ const p=el("button","zdc-pill"); p.type="button"; p.setAttribute("aria-label","Build: nothing for you. Show the build strip"); p.append(el("i"),document.createTextNode("Build · nothing for you")); p.addEventListener("click",()=>{ root.dataset.zdcOpen="1"; root.classList.remove("zdc-clear"); }); root.append(p); }
-      { const pl=root.querySelector(":scope > .zdc-pill"); if(pl&&pl.lastChild){ const t=wait?"Build · checking…":"Build · nothing for you"; if(pl.lastChild.textContent!==t) pl.lastChild.textContent=t; } }
+      { const pl=root.querySelector(":scope > .zdc-pill"); if(pl&&pl.lastChild){ const t=wait?"Build · checking…":need?`Build · ${need} for you`:"Build · nothing for you"; if(pl.lastChild.textContent!==t){ pl.lastChild.textContent=t; pl.setAttribute("aria-label",`${t}. Show the build strip`); } } }
       // DT6: four dial labels (noon, 6p, midnight, 6a)
       root.querySelectorAll(".znd-dial svg text").forEach(t=>{ if(/^(3|9)$/.test(t.textContent.trim())) t.classList.add("zdc-num"); });
       if(col){ // DT7: cards pair up and the lane ends evenly
