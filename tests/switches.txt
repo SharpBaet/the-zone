@@ -1,2 +1,3 @@
 # Switches under test: one name per line (see README, Switches)
 deskcalm
+tasks1

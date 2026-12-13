@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-13.2"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-13.3"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -6610,7 +6610,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
         b.addEventListener("click",async()=>{ bs.querySelectorAll("button").forEach(x=>x.disabled=true); try{ await fn(); }catch(e){ toast(writeErr(e)); bs.querySelectorAll("button").forEach(x=>x.disabled=false); } }); return b; };
       bs.append(mk("✓ Done","Mark done: "+t,"zn-copri",async()=>{ await setInList("Top 3 Done",t,true,"\n"); syncListDone(t,true); }),
         mk("→ Tomorrow","Pick for tomorrow: "+t,"zn-coghost",()=>moveTasks([t])),
-        mk("↩ Back to List","Back to the List: "+t,"zn-coghost",async()=>{ await setInList("Top 3 Moved",t,true,"\n"); toast("Back on your List"); }));
+        mk("↩ Back to List","Back to the List: "+t,"zn-coghost",async()=>{ await setInList("Top 3 Moved",t,true,"\n"); if(znTasks1()){ const it=znPickTask(t); if(it&&it.focus&&!String(it.id).startsWith("tmp")) await listUpdate(it,{"date:Focus:start":null},{focus:""}); } toast("Back on your List"); }));
       it.append(bs); box.append(it); }
     return [box,el("p","zn-cohint","Anything you leave stays on your List.")]; }
   // Nov 18 (night hybrid, phone): layout A in hybrid colour, picked by Claire from the night view mockups. The phone Today page at
@@ -10369,7 +10369,15 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const br=board.getBoundingClientRect(), ar=anchor.getBoundingClientRect(); board.append(pop); const w=pop.offsetWidth||240; let left=ar.right-br.left+6; if(left+w>br.width) left=Math.max(0,ar.left-br.left-w-6); pop.style.left=left+"px"; pop.style.top=Math.max(0,ar.top-br.top)+"px";
     const close=()=>{ pop.remove(); document.removeEventListener("click",away,true); document.removeEventListener("keydown",esc,true); }; const away=e=>{ if(!pop.contains(e.target)&&e.target!==anchor) close(); }; const esc=e=>{ if(e.key==="Escape") close(); };
     x.addEventListener("click",close); pop.addEventListener("dragstart",()=>{ pop.style.visibility="hidden"; },true); pop.addEventListener("dragend",()=>close(),true); setTimeout(()=>{ document.addEventListener("click",away,true); document.addEventListener("keydown",esc,true); },0); }
-  function znPickTitles(){ try{ const D=parseDay(); return [...D.tasks.map(t=>t.title),...D.untimed.map(u=>u.title),...D.unplaced.map(u=>u.replace(/\s*\(it comes after a step that didn't fit\)$/i,"")),...extraPicks(D)].filter(Boolean); }catch(e){ return []; } }
+  function znPickTitles(){ try{ const D=parseDay(); const base=[...D.tasks.map(t=>t.title),...D.untimed.map(u=>u.title),...D.unplaced.map(u=>u.replace(/\s*\(it comes after a step that didn't fit\)$/i,"")),...extraPicks(D)].filter(Boolean); return base; }catch(e){ return []; } }
+  /* Dec 13 (tasks plan round 2, TE5, switch tasks1, both Zones): a task marked for today (Focus = today) is one of today's priorities even when the Top 3 text
+     doesn't name it (picked in Plan, renamed, or added after the brief). It joins after the named picks, through extraPicks, so every view that lists picks shows it.
+     Moved back to the List or to tomorrow (Top 3 Moved) keeps it out. The text fields are still written as before for the brief, radio and Day Wrap. */
+  function znTasks1(){ try{ return !!(window.znOn&&window.znOn("tasks1")); }catch(e){ return false; } }
+  function znFocusPicks(seen){ const T=TODAY(); if(!Array.isArray(LIST)) return []; const moved=new Set(listOf("Top 3 Moved").map(x=>bareTitle(x).toLowerCase()));
+    const fresh=it=>it.status==="Open"||(it.status==="Done"&&(!it.doneOn||String(it.doneOn).slice(0,10)>=T));
+    const taken=new Set(seen.map(t=>znPickFind(bareTitle(t).toLowerCase(),T)).filter(Boolean).map(x=>x.id));
+    return LIST.filter(it=>isTask(it)&&it.name&&it.focus===T&&it.area!=="Zone build"&&fresh(it)&&!taken.has(it.id)&&!moved.has(String(it.name).toLowerCase())).map(it=>it.name); }
   function znPickFind(nm,d){ if(!nm||!Array.isArray(LIST)) return null; const tasks=LIST.filter(x=>isTask(x)&&x.name); const low=x=>String(x.name).toLowerCase(); const onDay=tasks.filter(x=>x.focus===d);
     const near=x=>nm.length>=5&&(low(x).includes(nm)||nm.includes(low(x)));
     const fresh=x=>x.status!=="Done"||!x.doneOn||x.doneOn>=addDays(TODAY(),-1); /* an old finished task with the same name is not today's pick */
@@ -10397,7 +10405,8 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   const topField=()=>clean(ROW&&ROW["Top 3"]).split(/\n+/).map(x=>x.replace(/^\s*(\d+[.)]|[-•*])\s*/,"").trim()).filter(x=>x&&!/^none$/i.test(x));
   // today's picks made after the brief (the 6am fallback) live only in the Top 3 field, not the schedule
   function extraPicks(D){ const seen=[...D.tasks.map(t=>t.title),...D.untimed.map(u=>u.title),...D.unplaced].map(x=>bareTitle(x).toLowerCase());
-    return topField().map(bareTitle).filter(x=>!seen.some(s=>s===x.toLowerCase()||s.includes(x.toLowerCase())||x.toLowerCase().includes(s))); }
+    const ex=topField().map(bareTitle).filter(x=>!seen.some(s=>s===x.toLowerCase()||s.includes(x.toLowerCase())||x.toLowerCase().includes(s)));
+    if(!znTasks1()) return ex; try{ return [...ex,...znFocusPicks([...seen,...ex])]; }catch(e){ return ex; } }
   async function pickToday(name){ const cur=topField(); if(cur.length>=3){ toast("Today already has 3"); return; } cur.push(name);
     try{ await writeToday({"Top 3":cur.map((x,i)=>`${i+1}. ${x}`).join("\n")},{silent:true});  toast("On today's priorities"); ensureTwin(name,TODAY()).catch(()=>{}); }catch(e){ toast(writeErr(e)); } }
   

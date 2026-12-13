@@ -40,6 +40,7 @@ lst = [
     item("Add a summary card to the deck", "To-do", "Work", "Open", est=30),
     item("Ask four teammates to test the tool", "To-do", "Work", "Open", est=20, due=WEEKDAY),
     item("Book the furnace check", "To-do", "Home", "Open", est=15),
+    item("Call the plumber about the drip", "To-do", "Home", "Open", est=15, f=WEEKDAY),  # picked in Plan (Focus today), not in the Top 3 text: switch tasks1 adds it to the priorities
     item("Return the library books", "To-do", "Personal", "Open", due=WEEKDAY),
     item("Water the plants", "To-do", "Home", "Open", est=10, rp="Weekly"),
     item("Plan the weekend hike", "To-do", "Us", "Open", est=20),
