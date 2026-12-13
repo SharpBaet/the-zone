@@ -8560,7 +8560,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const h=nb.querySelector(":scope > .zn-h .zn-hr"); if(h&&pr) h.textContent=(h.textContent?h.textContent+" · ":"")+"journal prompts today"; }
   /* Dec 13: Victoria's own picture on her phone Me page. Off until picked: ?vme=a|b|c tries a look (a her own sky, b badge on the porch, c paper page). */
   function znm4VicMode(){ try{ const q=/[?&]vme=(a|b|c|off)\b/.exec(location.search); if(q) return q[1]; }catch(e){} return window.ZNM4_VME||"off"; }
-  const ZNM4_VPOSE={morning:"lean",midday:"desk",golden:"walk",night:"cozy"};
+  const ZNM4_VPOSE={morning:"lean",midday:"desk",golden:"walk",night:"cozy"} /* also v-camera, v-couch */;
   function znm4Vic(host,hero,tod,desk){ host.classList.remove("znm4-vA","znm4-vB","znm4-vC"); if(desk||ME()!=="victoria") return; const m=znm4VicMode(); if(m==="off") return;
     const img=f=>`<img class="znm4-vimg" src="art/zone/v-${f}.webp" alt="" onerror="this.remove()">`;
     if(m==="b"){ host.classList.add("znm4-vB"); hero.insertAdjacentHTML("beforeend",`<span class="znm4-vbadge">${img("lean")}</span>`); return; }
