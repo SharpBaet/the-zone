@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-13.11"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-13.12"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -4798,6 +4798,475 @@ body.zn #znD2 .zsky-open.zsky-fold::before{top:-6px} body.zn #znD2 .zsky-open.zs
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#1f2340">
 <meta name="robots" content="noindex,nofollow">
+<style id="zph-css">
+/* generated from the desktop card rules (gen_css.py), then the phone layout */
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-card{display:block;background:var(--znd-card);border-radius:22px;overflow:hidden;box-shadow:0 6px 18px rgba(31,35,64,.06);border:0;color:inherit;text-align:left;font:inherit;width:100%}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 16px;min-height:44px;font:700 13px/1.25 'Plus Jakarta Sans',sans-serif;background:rgba(31,35,64,.07)}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-hr{display:flex;align-items:center;gap:8px;font:600 11px/1.2 'Plus Jakarta Sans',sans-serif;text-align:right}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-hr .zn-pill{height:30px;min-height:30px;padding:0 12px;font-size:13px}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-b{padding:4px 16px 12px}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-lime > .znd-h{background:rgba(214,236,99,.7);color:#3F4A0B}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-sky > .znd-h{background:rgba(175,214,242,.6);color:#174A70}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-peach > .znd-h{background:rgba(255,194,161,.6);color:#7A3510}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-pink > .znd-h{background:rgba(255,163,203,.45);color:#9A2A5E}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-dial{position:relative;width:252px;height:252px;color:#1F2340}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-dial svg{display:block;overflow:visible}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 62px;pointer-events:none}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-dc b{font:400 32px/1 'Fraunces',Georgia,serif;letter-spacing:-.02em}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-dc span{font:600 11px/1.25 'Plus Jakarta Sans',sans-serif;opacity:.72;margin-top:5px}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-now{padding-top:4px;min-width:0}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-date{font:400 24px/1.1 'Fraunces',Georgia,serif}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-k{margin:28px 0 0;font:700 11px/1.3 'Plus Jakarta Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.72}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-title{display:block;margin:6px 0 0;padding:0;border:0;background:none;color:inherit;text-align:left;font:400 32px/1.06 'Fraunces',Georgia,serif;letter-spacing:-.02em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+body.zn.zn-pcalm #znToday#znToday .zph-w button.znd-title{cursor:pointer}
+body.zn.zn-pcalm #znToday#znToday .zph-w button.znd-title:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-bar{margin-top:14px;height:8px;border-radius:8px;background:rgba(255,255,255,.6);overflow:hidden}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-bar i{display:block;height:100%;background:#1F2340;border-radius:8px}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-blk.znd-now{box-shadow:inset 0 0 0 2px #1F2340}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-wxr{display:flex;align-items:center;flex-wrap:wrap;gap:8px;width:100%;margin-top:12px;padding:8px 12px;border:0;border-radius:14px;text-align:left;color:#1F2340;font:inherit;background:linear-gradient(90deg,rgba(175,214,242,.9),rgba(255,226,122,.8) 55%,rgba(255,194,161,.85));box-shadow:0 6px 16px rgba(240,170,60,.18)}
+body.zn.zn-pcalm #znToday#znToday .zph-w button.znd-wxr{cursor:pointer}
+body.zn.zn-pcalm #znToday#znToday .zph-w button.znd-wxr:hover{filter:brightness(1.03)}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-wxr b{font:400 20px/1 'Fraunces',Georgia,serif;margin-right:2px}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-wxr em{font:600 13px 'Plus Jakarta Sans',sans-serif;font-style:normal;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.62);white-space:nowrap}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-wxr + .znd-k{margin-top:16px}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-dial{transform:scale(.873);transform-origin:top left;width:220px;height:220px}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-title{font-size:32px}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-rainbow > .znd-h{background:linear-gradient(100deg,#D6EC63 0%,#AFD6F2 50%,#B9A6F5 100%);color:#1F2340}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-rainbow > .znd-b{padding:12px}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-trk{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-tt{position:relative;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px;color:#1F2340;min-height:122px;min-width:0}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-shelf .znd-b{padding:8px 16px 14px}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-card .zn-hline{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;width:100%;padding:9px 0;border:0;border-top:1px solid var(--znd-line);background:none;color:inherit;text-align:left;font:500 13px/1.4 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-card .zn-hline:first-child{border-top:0}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-violet > .znd-h{background:rgba(185,166,245,.38);color:#3D2F8C}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-amber > .znd-h{background:rgba(255,194,122,.6);color:#3D2304}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-magenta > .znd-h{background:rgba(229,155,255,.5);color:#3A0F4A}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-wxpill{display:inline-flex;align-items:center;height:34px;padding:0 13px;border-radius:999px;background:rgba(255,255,255,.18);font:600 13px 'Plus Jakarta Sans',sans-serif;white-space:nowrap;flex:none}
+body.zn.zn-pcalm #znToday#znToday .zph-w .zsky-band .znd-dial{align-self:center;width:330px;height:330px;transform:none}
+body.zn.zn-pcalm #znToday#znToday .zph-w .zsky-band .znd-dial svg{width:100%;height:100%}
+body.zn.zn-pcalm #znToday#znToday .zph-w .zsky-band .znd-dc{padding:0 82px}
+body.zn.zn-pcalm #znToday#znToday .zph-w .zsky-band .znd-dc b{font-size:44px}
+body.zn.zn-pcalm #znToday#znToday .zph-w .zsky-band .znd-dc span{font-size:13px}
+body.zn.zn-pcalm #znToday#znToday .zph-w .zsky-band .zsky-card .znd-title{font-size:24px}
+body.zn.zn-pcalm #znToday#znToday .zph-w .zsky-band .znd-dial{width:290px;height:290px}
+body.zn.zn-pcalm #znToday#znToday .zph-w .zsky-band .znd-dc{padding:0 72px}
+body.zn.zn-pcalm #znToday#znToday .zph-w .zsky-band .znd-dc b{font-size:32px}
+body.zn.zn-pcalm #znToday#znToday .zph-w .zsky-band .zsky-card .znd-title{font-size:24px}
+body.zn.zn-pcalm #znToday#znToday .zph-w .zsky-card .znd-k{margin-top:16px;opacity:.75;color:#FFE27A}
+body.zn.zn-pcalm #znToday#znToday .zph-w .zsky-card .znd-wxr + .znd-k{margin-top:14px}
+body.zn.zn-pcalm #znToday#znToday .zph-w .zsky-card .znd-title{color:#fff;font-size:32px}
+body.zn.zn-pcalm #znToday#znToday .zph-w .zsky-card .znd-bar{background:rgba(255,255,255,.16)}
+body.zn.zn-pcalm #znToday#znToday .zph-w .zsky-card .znd-bar i{background:#FFD23F}
+body.zn.zn-pcalm #znToday#znToday .zph-w .zsky-meta{margin:6px 0 0;font:600 13px/1.35 'Plus Jakarta Sans',sans-serif;opacity:.78}
+body.zn.zn-pcalm #znToday#znToday .zph-w .zsky-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+body.zn.zn-pcalm #znToday#znToday .zph-w .zsky-go,body.zn.zn-pcalm #znToday#znToday .zph-w .zsky-gh{border:0;border-radius:999px;min-height:36px;padding:0 14px;font:700 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+body.zn.zn-pcalm #znToday#znToday .zph-w .zsky-go{background:#FFE27A;color:#1F2340}
+body.zn.zn-pcalm #znToday#znToday .zph-w .zsky-gh{background:rgba(255,255,255,.12);color:#F7F3FF}
+body.zn.zn-pcalm #znToday#znToday .zph-w .zsky-go:hover,body.zn.zn-pcalm #znToday#znToday .zph-w .zsky-gh:hover{filter:brightness(1.08)}
+body.zn.zn-pcalm #znToday#znToday .zph-w .zsky-gh:disabled{opacity:.5;cursor:default}
+body.zn.zn-pcalm #znToday#znToday .zph-w .zsky-place{margin-left:auto;border:0;border-radius:999px;padding:4px 10px;background:#fff;color:#2E4F73;font:800 11px 'Plus Jakarta Sans',sans-serif;box-shadow:0 2px 6px rgba(46,79,115,.18);cursor:pointer;white-space:nowrap}
+body.zn.zn-pcalm #znToday#znToday .zph-w .zsky-place:hover{background:#FFF6C8}
+body.zn.zn-pcalm #znToday#znToday .zph-w .zsky-night .zsky-place{background:rgba(255,255,255,.9);color:#2B2F6B}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-wind > .znd-b{padding-top:12px}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-card > .znd-h{background:transparent !important;color:#1F2340 !important;border-bottom:1px solid rgba(31,35,64,.08)}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-card > .znd-h .znd-ht{display:inline-flex;align-items:center;gap:8px}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-card > .znd-h .znd-ht::before{content:"";width:8px;height:8px;border-radius:99px;flex:none;background:var(--zcd,transparent)}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-card.znd-plain > .znd-h .znd-ht::before{display:none}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-card.znd-rainbow{box-shadow:0 6px 18px rgba(31,35,64,.06)}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-trk .znd-tt{background:rgba(31,35,64,.045) !important}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-trk .znd-ttc{display:flex;align-items:center;justify-content:flex-start;gap:6px}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-trk .znd-ttc .znd-ttfix{margin-left:auto}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-trk .znd-ttc::before{content:"";width:7px;height:7px;border-radius:99px;flex:none;background:var(--ztd,#8C7AE6)}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-trk .znd-ttgo{background:#fff !important}
+body.zn-art.zn-pcalm #znToday#znToday .zph-w .znd-tt.znd-tmint{position:relative}
+body.zn-art.zn-pcalm #znToday#znToday .zph-w .znd-now > .zn-art-now{position:absolute;right:4px;bottom:8px;height:122px;z-index:1}
+body.zn-art.zn-pcalm #znToday#znToday .zph-w .znd-now:has(> .zn-art-now) > :is(.zsky-then,.zsky-prep){padding-right:128px}
+body.zn-art.zn-pcalm #znToday#znToday .zph-w .znd-now:has(> .zn-art-now) > .znd-bar{margin-right:128px}
+body.zn-art.zn-pcalm #znToday#znToday .zph-w .znd-tt.znd-tmint > .zn-art-bd{position:absolute;right:4px;bottom:2px;height:120px}
+body.zn-art.zn-pcalm #znToday#znToday .zph-w .znd-tt.znd-tmint > .zn-art-bd{right:0;height:88px}
+body.zn-art.zn-pcalm #znToday#znToday .zph-w .znd-dc > .zn-art-moon{height:74px;margin-bottom:2px}
+body.zn-art.zn-pcalm #znToday#znToday .zph-w .znd-dc.zn-art-star > b{display:none}
+body.zn-art.zn-pcalm #znToday#znToday .zph-w .znd-wxr img.zn-wxst{display:block;height:30px;width:auto;margin:-4px 0 -4px -2px}
+body.zn-art.zn-pcalm #znToday#znToday .zph-w .znd-wxr img.zn-wxst + svg{display:none}
+html body.zn.zn-pcalm #znToday#znToday#znToday .zph-w .zsky-band > .znd-dial{grid-area:dial;width:300px;height:300px;align-self:center}
+html body.zn.zn-pcalm #znToday#znToday#znToday .zph-w .zsky-band > .znd-now{grid-area:now;display:grid !important;grid-template-columns:260px minmax(240px,1fr) minmax(300px,1.35fr) 250px;grid-auto-rows:min-content;column-gap:26px;align-items:start;align-content:start;padding:18px 22px;min-height:0}
+html body.zn.zn-pcalm #znToday#znToday#znToday .zph-w .zsky-band > .znd-now > *{grid-column:2;margin-top:0}
+html body.zn.zn-pcalm #znToday#znToday#znToday .zph-w .zsky-band > .znd-now > .znd-nowtop{grid-column:1;grid-row:1 / span 2;flex-wrap:wrap;row-gap:8px;min-width:0}
+html body.zn.zn-pcalm #znToday#znToday#znToday .zph-w .zsky-band > .znd-now > .znd-wxr{grid-column:1;grid-row:3 / span 6;margin-top:10px}
+html body.zn.zn-pcalm #znToday#znToday#znToday .zph-w .zsky-band > .znd-now > .znd-k{grid-row:1;margin-top:4px}
+html body.zn.zn-pcalm #znToday#znToday#znToday .zph-w .zsky-band > .znd-now > .zsky-prep{grid-column:3;grid-row:1 / span 7;padding-right:12px !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday .zph-w .zsky-band > .znd-now > .zsky-then{grid-column:4;grid-row:1 / span 7;padding-right:0 !important;margin-top:4px}
+html body.zn.zn-pcalm #znToday#znToday#znToday .zph-w .zsky-band > .znd-now:not(:has(> .zsky-prep)) > .zsky-then{grid-column:3 / span 2;padding-right:150px !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday .zph-w .zsky-band > .znd-now > .znd-bar{margin:10px 0 0 !important;max-width:220px}
+html body.zn.zn-pcalm #znToday#znToday#znToday .zph-w .zsky-band > .znd-now > .zsky-acts{margin-top:14px;padding-right:0}
+html body.zn.zn-pcalm #znToday#znToday#znToday .zph-w .zsky-band > .znd-dial{width:260px;height:260px}
+html body.zn.zn-pcalm #znToday#znToday#znToday .zph-w .zsky-band > .znd-now{grid-template-columns:210px minmax(200px,1fr) minmax(240px,1.3fr) 190px;column-gap:20px}
+html body.zn.zn-pcalm #znToday#znToday#znToday .zph-w .zsky-band > .znd-now > .zsky-then.zcu{opacity:1;font:500 13px/1.35 'Plus Jakarta Sans',sans-serif;padding-bottom:64px}
+body.zn-art.zn-pcalm #znToday#znToday .zph-w .znd-tt.znd-tmint > :not(.zn-art){position:relative;z-index:1}
+body.zn-art.zn-pcalm #znToday#znToday .zph-w .znd-tt.znd-tmint > .znd-tts{padding-right:96px}
+body.zn-art.zn-pcalm #znToday#znToday .zph-w .znd-tt.znd-tmint > .znd-tts{padding-right:74px}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-now .znd-nowtop{flex-wrap:wrap}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-now .znd-nowtop > .zn-bodyln{flex:0 0 100%;margin:4px 0 0}
+body.zn.zn-pcalm #znToday#znToday .zph-w .znd-now .zn-bodyln b{color:#F6C244}
+html body.zn.zn-pcalm #znToday#znToday#znToday .zph-w .zsky-band > .znd-now{border:0 !important;box-shadow:none !important;border-radius:6px !important;outline:0 !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday .zph-w .znd-wxr{flex-wrap:nowrap !important;white-space:nowrap;border:0 !important;box-shadow:none !important;background:transparent !important;padding:4px 0 !important;display:flex !important;align-items:center;gap:2px 10px;height:auto !important;min-height:0 !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday .zph-w .znd-wxr em{border:0 !important;background:transparent !important;padding:0 !important;font:600 13px 'Plus Jakarta Sans',sans-serif !important;color:#4a4560 !important;font-style:normal !important;text-transform:none !important;box-shadow:none !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday .zph-w .znd-wxr b{font:400 24px Fraunces,serif !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday .zph-w .znd-wxr em::before{content:"·";margin-right:8px;color:#a59fb8}
+html body.zn.zn-pcalm #znToday#znToday#znToday .zph-w .znd-wxr{flex-wrap:wrap !important;white-space:normal}
+html body.zn.zn-pcalm #znToday#znToday#znToday .zph-w .zsky-acts{display:flex !important;flex-wrap:nowrap !important;gap:10px !important;align-items:center;margin-top:12px !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday .zph-w .zsky-acts button{text-transform:none !important;letter-spacing:0 !important;font:700 13px 'Plus Jakarta Sans',sans-serif !important;height:34px !important;white-space:nowrap}
+html body.zn.zn-pcalm #znToday#znToday#znToday .zph-w .zsky-acts .zsky-gh + .zsky-gh{border:0 !important;background:transparent !important;box-shadow:none !important;text-decoration:underline;text-underline-offset:3px;padding:0 4px !important;color:#4a4560 !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday .zph-w :is(.znd-card,.zn-card,.znd-bandcard,.zbs){border-width:2px !important;box-shadow:4px 4px 0 #1f2340 !important;border-radius:8px !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday .zph-w :is(.znd-card,.zn-card) > :is(.znd-h,.zn-h) > :is(.znd-ht,.zn-ht)::before{content:none !important;display:none !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday .zph-w :is(.znd-ht,.zn-ht){border-width:2px !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zsky-band > .znd-dial{width:240px !important;height:240px !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zsky-band > .znd-dial svg{width:240px !important;height:240px !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-dial .znd-dc b{font-size:40px !important;white-space:nowrap}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-dial svg text.zdc-num,html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-dial svg text:nth-of-type(n+5){display:none}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zdc-full .znd-shelf .znd-b{display:flex;align-items:center;justify-content:space-between;gap:16px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-trk > .znd-tsky{background:#DCEEFB !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-trk > .znd-tmint{background:#D5F0E3 !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-trk > .znd-tlil{background:#E7DFFD !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-trk > .znd-tpeach{background:#FFE2D2 !important}
+html body.zn.zn-pcalm.zn-night #znToday#znToday#znToday#znToday .zph-w .znd-trk > *{background:rgba(255,255,255,.06) !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w [data-pop] > :is(.znd-h,.zn-h) > :is(.znd-ht,.zn-ht){background:var(--zdc-pop) !important;color:#1f2340 !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-bandcard.zmt-band{display:block !important;padding:0 !important;min-height:0 !important;height:auto !important;overflow:visible !important;background:linear-gradient(100deg,#FFF1E6 0%,#FBEFF4 45%,#EFE8FF 100%) !important}
+html body.zn.zn-pcalm.zn-night #znToday#znToday#znToday#znToday .zph-w .znd-bandcard.zmt-band{background:linear-gradient(100deg,#2E2650 0%,#352a58 55%,#3D2B56 100%) !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-gone{display:none !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 132px minmax(0,1.45fr);align-items:stretch;min-height:158px;padding-right:96px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-c{padding:18px 22px 18px;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-c + .zmt-c{border-left:1.5px dashed rgba(31,35,64,.22)}
+html body.zn.zn-pcalm.zn-night #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-c + .zmt-c{border-left-color:rgba(255,255,255,.16)}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-k{margin:0 0 2px;font:800 11px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#a0690c}
+html body.zn.zn-pcalm.zn-night #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-k{color:#FFC97A}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .znd-date{font:400 30px/1.05 Fraunces,serif !important;margin:0 0 4px !important;white-space:nowrap;color:#1f2340}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .znd-wxr{margin:0 !important;padding:0 !important;display:flex !important;flex-wrap:wrap !important;white-space:normal !important;gap:0 8px !important;align-items:center}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .znd-wxr img{width:34px !important;height:auto !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .znd-wxr b{font:400 22px Fraunces,serif !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .znd-wxr em{font-size:12.5px !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zn-bodyln{margin:2px 0 0 !important;font-size:14px !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .znd-wxpill{align-self:flex-start;margin-top:2px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .znd-title{font:400 27px/1.1 Fraunces,serif !important;padding:0 !important;margin:0 !important;background:none !important;border:0 !important;box-shadow:none !important;text-align:left;color:#1f2340 !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zsky-meta,html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .znd-line{margin:0 !important;font:600 13px 'Plus Jakarta Sans',sans-serif !important;color:#5b5672 !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-barw{display:flex;align-items:center;gap:10px;margin:6px 0 8px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .znd-bar{flex:1 1 auto;max-width:220px;height:10px !important;margin:0 !important;border:2px solid #1f2340 !important;border-radius:6px !important;background:#fff !important;overflow:hidden}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .znd-bar i{background:#F2B84B !important;height:100% !important;border-radius:0 !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-left{font:700 12px 'Plus Jakarta Sans',sans-serif;color:#5b5672;white-space:nowrap}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zsky-acts{display:flex !important;flex-wrap:nowrap !important;gap:8px !important;align-items:center;margin:0 !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zsky-acts button{height:32px !important;padding:0 14px !important;border:2px solid #1f2340 !important;border-radius:8px !important;background:#fff !important;color:#1f2340 !important;font:700 13px 'Plus Jakarta Sans',sans-serif !important;box-shadow:2px 2px 0 #1f2340 !important;opacity:1 !important;visibility:visible !important;text-transform:none !important;letter-spacing:0 !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zsky-acts button.zsky-go{background:#F2B84B !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zsky-acts .zsky-gh + .zsky-gh{border:0 !important;background:transparent !important;box-shadow:none !important;text-decoration:underline;text-underline-offset:3px;padding:0 2px !important;color:#4a4560 !important;font-weight:600 !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-free{margin:0;font:400 24px Fraunces,serif;color:#1f2340}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-pk{align-items:center;padding-left:6px;padding-right:6px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .znd-dial,html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .znd-dial svg{width:104px !important;height:104px !important;margin:0 !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .znd-dial svg text{display:none}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .znd-dial .znd-dc b{font:400 22px Fraunces,serif !important;white-space:nowrap}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .znd-dial .znd-dc span{display:none !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .znd-dial .znd-dc img{width:34px !important;height:auto !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-nx{justify-content:flex-start;gap:0}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-nxh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-all{border:0;background:none;padding:0;font:700 12px 'Plus Jakarta Sans',sans-serif;color:#3D2B56;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+html body.zn.zn-pcalm.zn-night #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-all{color:#d9ccff}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid rgba(31,35,64,.1);font:600 14px 'Plus Jakarta Sans',sans-serif;color:#1f2340;min-height:38px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-t{font:800 12.5px 'Plus Jakarta Sans',sans-serif;color:#5b5672}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-n{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-n .zsky-ic{flex:none;transform:scale(.85)}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-li.open .zmt-n{flex-direction:column;align-items:flex-start;gap:0;background:repeating-linear-gradient(135deg,rgba(120,150,210,.12) 0 6px,transparent 6px 12px);border-radius:6px;padding:3px 8px;margin-left:-8px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-li.open .zmt-n b{font:700 13px 'Plus Jakarta Sans',sans-serif}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-li.open .zmt-n i{font:500 12px 'Plus Jakarta Sans',sans-serif;font-style:normal;color:#5b5672;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zsky-place{height:28px !important;padding:0 10px !important;font:700 12px 'Plus Jakarta Sans',sans-serif !important;border:2px solid #1f2340 !important;border-radius:7px !important;background:#fff !important;color:#1f2340 !important;box-shadow:2px 2px 0 #1f2340 !important;position:static !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-art{position:absolute;right:6px;bottom:6px;width:96px !important;height:auto !important;filter:drop-shadow(2px 2px 0 rgba(31,35,64,.25))}
+html body.zn.zn-pcalm.zn-night #znToday#znToday#znToday#znToday .zph-w .zmt-P .znd-date,html body.zn.zn-pcalm.zn-night #znToday#znToday#znToday#znToday .zph-w .zmt-P .znd-title,html body.zn.zn-pcalm.zn-night #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-free{color:#f6efe2 !important}
+html body.zn.zn-pcalm.zn-night #znToday#znToday#znToday#znToday .zph-w .zmt-P .zsky-meta,html body.zn.zn-pcalm.zn-night #znToday#znToday#znToday#znToday .zph-w .zmt-P .znd-line,html body.zn.zn-pcalm.zn-night #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-t,html body.zn.zn-pcalm.zn-night #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-li.open .zmt-n i{color:#cfc5ea !important}
+html body.zn.zn-pcalm.zn-night #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-li{color:#f3ead8;border-top-color:rgba(255,255,255,.12)}
+html body.zn.zn-pcalm.zn-night #znToday#znToday#znToday#znToday .zph-w .zmt-P .zn-bodyln{color:#e9e2ff}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-cols :is(.znd-card,.zn-card) > :is(.znd-h,.zn-h){min-height:0 !important;height:0 !important;padding:0 !important;margin:0 !important;border:0 !important;overflow:visible !important;position:static !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-cols :is(.znd-card,.zn-card){position:relative;padding-top:18px !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-cols :is(.znd-card,.zn-card) > :is(.znd-h,.zn-h) > :is(.znd-hr,.zn-hr){position:absolute !important;top:-13px;right:14px;z-index:2;background:#fffaf0;border:2px solid #1f2340;border-radius:5px;padding:2px 8px !important;font:700 11.5px/1.4 'Plus Jakarta Sans',sans-serif !important;color:#1f2340 !important;margin:0 !important;white-space:nowrap}
+html body.zn.zn-pcalm.zn-night #znToday#znToday#znToday#znToday .zph-w .znd-cols :is(.znd-card,.zn-card) > :is(.znd-h,.zn-h) > :is(.znd-hr,.zn-hr){background:#2a2346;border-color:#05060f;color:#f3ead8 !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-cols :is(.znd-card,.zn-card) > :is(.znd-h,.zn-h) > :is(.znd-hr,.zn-hr) :is(a,button){font:inherit !important;color:inherit !important;padding:0 !important;border:0 !important;background:none !important;box-shadow:none !important;height:auto !important;min-height:0 !important;text-decoration:underline}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-cols .znd-b{padding-top:2px !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-slot[data-slot="teams"] .znd-b{min-height:0 !important;height:auto !important;padding-bottom:12px !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-slot[data-slot="teams"] :is(.znd-card,.zn-card){min-height:0 !important;height:auto !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .znd-dial,html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .znd-dial svg{width:112px !important;height:112px !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .znd-dial .znd-dc b{font-size:17px !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 120px minmax(0,1.4fr);padding-right:80px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-art{width:80px !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .znd-date{font-size:26px !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-c{padding-left:16px;padding-right:16px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .znd-dial{position:relative !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .znd-dial .znd-dc{position:absolute !important;inset:0 !important;left:0 !important;top:0 !important;width:100% !important;height:100% !important;display:flex !important;flex-direction:column;align-items:center !important;justify-content:center !important;transform:none !important;margin:0 !important;padding:0 !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5 .r5b{padding:14px 18px 16px !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-k{margin:0 0 8px;font:800 11px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#5b5672}
+html body.zn.zn-pcalm.zn-night #znToday#znToday#znToday#znToday .zph-w .r5-k{color:#cfc5ea}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w :is(.r5-link,.zmt-all,.zn-more,.znd-more,.znd-link){border:0 !important;background:none !important;box-shadow:none !important;padding:0 !important;height:auto !important;font:700 13px 'Plus Jakarta Sans',sans-serif !important;color:#3D2B56 !important;text-decoration:underline !important;text-underline-offset:3px;cursor:pointer;text-transform:none !important;letter-spacing:0 !important}
+html body.zn.zn-pcalm.zn-night #znToday#znToday#znToday#znToday .zph-w :is(.r5-link,.zmt-all,.zn-more,.znd-more,.znd-link){color:#d9ccff !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-prio .r5-link{display:block;margin:10px 0 0 44px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w :is(.r5-btn,.znd-shacts .zn-pill,.zn-tt + * .zn-pill){height:32px;padding:0 14px;border:2px solid #1f2340;border-radius:8px;background:#fff;color:#1f2340;font:700 13px 'Plus Jakarta Sans',sans-serif;box-shadow:2px 2px 0 #1f2340;cursor:pointer}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-btn:first-child{background:#F2B84B}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-btn.ghost{background:#fff}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-read .r5b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-news{border-left:1.5px dashed rgba(31,35,64,.2);padding-left:22px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-book{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:start;padding:0 0 12px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-book.sm{grid-template-columns:44px minmax(0,1fr);padding:8px 0;border-top:1px solid rgba(31,35,64,.1);align-items:center}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-cover{aspect-ratio:2/3;border:2px solid #1f2340;border-radius:3px 6px 6px 3px;box-shadow:3px 3px 0 #1f2340, inset 6px 0 0 rgba(0,0,0,.12);padding:8px 7px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-cover b{font:400 13px/1.15 Fraunces,serif}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-cover i{font:600 8.5px 'Plus Jakarta Sans',sans-serif;font-style:normal;opacity:.85}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-book.sm .r5-cover{padding:3px;box-shadow:2px 2px 0 #1f2340, inset 3px 0 0 rgba(0,0,0,.12)}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-book.sm .r5-cover *{display:none}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-bm{display:flex;flex-direction:column;gap:3px;min-width:0}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-bm > b{font:400 22px/1.15 Fraunces,serif;color:#1f2340}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-book.sm .r5-bm > b{font:700 14px 'Plus Jakarta Sans',sans-serif}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-bm > span{font:600 13px 'Plus Jakarta Sans',sans-serif;color:#5b5672}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-bm .r5-dim{font-weight:500;font-size:12px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-prog{height:8px;border:2px solid #1f2340;border-radius:5px;background:#fff;overflow:hidden;margin:6px 0 2px;max-width:220px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-prog i{display:block;height:100%;background:#CDBEFA}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-acts{display:flex;gap:8px;margin-top:10px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-story{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:2px;align-items:baseline;text-align:left;width:100%;border:0;background:none;padding:10px 0;border-top:1px solid rgba(31,35,64,.1);cursor:pointer;color:#1f2340}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-story:first-of-type{border-top:0;padding-top:0}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-tag{grid-row:1/4;align-self:start;font:800 10px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;border:2px solid #1f2340;border-radius:4px;padding:4px 6px;margin-top:2px;min-width:62px;text-align:center}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-story b{font:400 18px/1.2 Fraunces,serif}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-story span:not(.r5-tag){font:500 13px/1.4 'Plus Jakarta Sans',sans-serif;color:#4a4560}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-story em{font:700 12px 'Plus Jakarta Sans',sans-serif;font-style:normal;color:#3D2B56}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-sport .r5b{padding:0 !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-hero{position:relative;background:#1f2340;color:#fff;padding:16px 18px 14px;border-bottom:2px solid #1f2340;overflow:hidden;background-image:radial-gradient(circle at 85% 120%,rgba(166,222,197,.35),transparent 55%),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 22px)}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-live{display:inline-block;font:800 10.5px 'Plus Jakarta Sans',sans-serif;letter-spacing:.09em;text-transform:uppercase;background:#A6DEC5;color:#1f2340;border-radius:4px;padding:3px 7px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-match{display:flex;align-items:center;gap:12px;margin:10px 0 6px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-jer{display:flex;align-items:center;gap:8px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-jer svg{width:34px;height:34px;fill:var(--c);stroke:#fff;stroke-width:2}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-jer b{font:400 24px Fraunces,serif}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-at{font:italic 400 16px Fraunces,serif;opacity:.7}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-sub{font:600 12px 'Plus Jakarta Sans',sans-serif;opacity:.8}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-cheer{position:absolute;right:-6px;bottom:-8px;width:92px;height:auto}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-res{padding:14px 18px 6px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-team{display:grid;grid-template-columns:12px auto auto minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;border:0;background:none;padding:8px 0;border-top:1px solid rgba(31,35,64,.1);text-align:left;font:600 13px 'Plus Jakarta Sans',sans-serif;color:#4a4560;cursor:pointer}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-team:first-of-type{border-top:0}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-team i{width:12px;height:12px;border-radius:50%;border:2px solid #1f2340}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-team b{font:700 14px 'Plus Jakarta Sans',sans-serif;color:#1f2340}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-team em{font:800 11px 'Plus Jakarta Sans',sans-serif;font-style:normal;background:#A6DEC5;border:2px solid #1f2340;border-radius:4px;padding:0 5px;color:#1f2340}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-team em.h{background:#fff}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-team small{font:600 11.5px 'Plus Jakarta Sans',sans-serif;color:#8a84a0}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-also{font:600 13px 'Plus Jakarta Sans',sans-serif;color:#4a4560;padding:0 0 6px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-foot{display:flex;justify-content:space-between;padding:8px 18px 14px;border-top:1px solid rgba(31,35,64,.1)}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-ep{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid rgba(31,35,64,.1)}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-ep:first-child{border-top:0;padding-top:0}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-art{width:48px;height:48px;border:2px solid #1f2340;border-radius:8px;display:flex;align-items:center;justify-content:center;font:400 17px Fraunces,serif;color:#fff;box-shadow:2px 2px 0 #1f2340}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-em{display:flex;flex-direction:column;min-width:0}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-em b{font:700 14px 'Plus Jakarta Sans',sans-serif;color:#1f2340}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-em span{font:500 13px 'Plus Jakarta Sans',sans-serif;color:#4a4560;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-em small{font:600 11.5px 'Plus Jakarta Sans',sans-serif;color:#8a84a0}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-ep.rec .r5-em small{color:#a0690c}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-thumbs{display:flex;gap:6px;align-items:center}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-th{width:32px;height:32px;border:2px solid #1f2340;border-radius:8px;background:#fff;font-size:14px;cursor:pointer;padding:0}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-play{width:32px;height:32px;border:2px solid #1f2340;border-radius:50%;background:#FFC97A;font-size:11px;cursor:pointer;padding:0 0 0 2px;box-shadow:2px 2px 0 #1f2340;color:#1f2340}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-listen .r5-link{display:inline-block;margin-top:10px}
+html body.zn.zn-pcalm.zn-night #znToday#znToday#znToday#znToday .zph-w :is(.r5-em b,.r5-team b,.r5-bm > b){color:#f6efe2}
+html body.zn.zn-pcalm.zn-night #znToday#znToday#znToday#znToday .zph-w :is(.r5-em span,.r5-team,.r5-also,.r5-bm > span){color:#d9d0f0}
+html body.zn.zn-pcalm.zn-night #znToday#znToday#znToday#znToday .zph-w :is(.r5-ep,.r5-team,.r5-foot){border-color:rgba(255,255,255,.12)}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-cols :is(.znd-b,.zn-list){padding-left:18px !important;padding-right:18px !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-trk .znd-tt .zn-pill,html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-trk button{border-radius:8px !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-hero{padding-right:96px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-cheer{width:84px;right:-4px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-jer b{font-size:21px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-slot:has(> .r5-sport){width:auto !important;max-width:none !important;justify-self:stretch !important;align-self:start}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-slot > .r5-sport{width:100% !important;max-width:none !important;box-sizing:border-box}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-slot:is([data-slot="teams"],[data-slot="game"]) > .r5-sport{margin:0 !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-none{margin:6px 0 0;font:500 13px 'Plus Jakarta Sans',sans-serif;color:#5b5672}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-li[role="button"]{cursor:pointer}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-cover{position:relative;background:#CDBEFA;color:#1f2340}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-book.sm .r5-cover img{display:block}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w a.r5-btn{display:inline-flex;align-items:center;text-decoration:none}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-read.r5-one .r5b{grid-template-columns:1fr}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-read.r5-one .r5-news{border-left:0;padding-left:0}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-score{display:inline-block;margin-top:2px;border:2px solid #fff;border-radius:6px;background:transparent;color:#fff;font:700 12.5px 'Plus Jakarta Sans',sans-serif;padding:3px 9px;cursor:pointer}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-also{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid rgba(31,35,64,.1)}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-also small{font:600 11.5px 'Plus Jakarta Sans',sans-serif;color:#8a84a0;white-space:nowrap}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-also[role="button"]{cursor:pointer}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-team em.l{background:#FFB3D4}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-team em.h{visibility:hidden}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-team span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-art{overflow:hidden;flex:none}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-art.r5-img{background:#FFF3DC !important;padding:0}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-art img{width:100%;height:100%;object-fit:cover;display:block}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-art img.zn-art{object-fit:contain;padding:3px;box-sizing:border-box}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w a.r5-play{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-th.on{background:#FFC97A;box-shadow:2px 2px 0 #1f2340}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-ep.r5-down .r5-em{opacity:.5}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-none{margin:8px 0 0}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-hero .r5-cheer{position:absolute;right:-4px;bottom:-6px;width:84px;height:auto}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w img.zdc-stk{position:absolute;top:-26px;right:-10px;width:66px;height:auto;z-index:3;pointer-events:none;filter:drop-shadow(2px 2px 0 rgba(31,35,64,.22))}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-cols .zdc-hasstk > :is(.znd-h,.zn-h) > :is(.znd-hr,.zn-hr){right:64px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-art{width:104px !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w img.zdc-stk{width:54px;top:-20px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zmt-P .zmt-art{width:84px !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-read .r5b{grid-template-columns:1fr}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-news{border-left:0;padding-left:0;border-top:1.5px dashed rgba(31,35,64,.2);padding-top:14px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-team{grid-template-columns:12px auto auto minmax(0,1fr) !important;row-gap:1px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-team small{grid-column:2/-1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-res .r5-k + .r5-team{border-top:0}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-res .r5-team + .r5-k,html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-res .r5-also + .r5-k{margin-top:10px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-res .r5-k + .r5-also{border-top:0}
+html body.zn.zn-pcalm.zn-night #znToday#znToday#znToday#znToday .zph-w .r5-hero{background-color:#14162e}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r6-days{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r6-day + .r6-day{border-left:1.5px dashed rgba(31,35,64,.2);padding-left:18px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r6-dh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r6-dh b{font:400 22px Fraunces,serif;color:#1f2340}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r6-dh span{font:700 12.5px 'Plus Jakarta Sans',sans-serif;color:#5b5672}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r6-ev{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px solid rgba(31,35,64,.1);font:600 13.5px 'Plus Jakarta Sans',sans-serif;color:#1f2340}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r6-ev:first-child{border-top:0}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r6-ev.work{color:#8a84a0}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r6-t{font:800 12px 'Plus Jakarta Sans',sans-serif;color:#5b5672;padding-top:1px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r6-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r6-free{margin:4px 0 0;font:500 13px 'Plus Jakarta Sans',sans-serif;color:#5b5672}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r6-foot{margin-top:12px;padding-top:10px;border-top:1px solid rgba(31,35,64,.1)}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r6-advh{display:flex;gap:14px;align-items:center}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r6-advart{width:118px;height:auto;flex:none}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r6-advt{display:flex;flex-direction:column;gap:2px;min-width:0}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r6-advt b{font:400 24px/1.1 Fraunces,serif;color:#1f2340}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r6-advt span{font:600 13px 'Plus Jakarta Sans',sans-serif;color:#5b5672}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r6-also{margin:10px 0 0;font:600 13px 'Plus Jakarta Sans',sans-serif;color:#4a4560}
+html body.zn.zn-pcalm.zn-night #znToday#znToday#znToday#znToday .zph-w :is(.r6-dh b,.r6-advt b,.r6-ev){color:#f6efe2}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r6-n{white-space:normal;overflow:visible}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-books{display:flex;flex-direction:column}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-rit{display:flex;flex-direction:column;gap:10px;padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid rgba(31,35,64,.1)}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-rit .r5-k{margin:0}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-rd{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:start;background:var(--rbg);border:2px solid #1f2340;border-radius:14px;box-shadow:4px 4px 0 var(--rc);padding:14px 16px;position:relative;overflow:hidden}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-rd::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:var(--rc);opacity:.12}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-ring{position:relative;width:72px;height:72px;display:grid;place-items:center}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-ring svg{position:absolute;inset:0;width:72px;height:72px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-ring b{position:relative;font:400 24px/1 Fraunces,serif;color:#1f2340;margin-top:-6px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-ring small{position:absolute;bottom:17px;font:700 9px 'Plus Jakarta Sans',sans-serif;color:#5b5672;letter-spacing:.04em}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-rdtx{display:flex;flex-direction:column;gap:4px;min-width:0;position:relative;z-index:1}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-rdk{font:800 11px 'Plus Jakarta Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--rc)}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-rdtx > b{font:400 22px/1.15 Fraunces,serif;color:#1f2340}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-rdq{margin:2px 0 0;padding-left:12px;border-left:3px solid var(--rc);font:400 15px/1.45 Fraunces,serif;font-style:italic;color:#3a3550;max-width:62ch}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-rdm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-word{font:700 12px 'Plus Jakarta Sans',sans-serif;padding:3px 10px;border-radius:999px;background:#fffdf6;border:1.5px solid #1f2340;color:#1f2340}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-word::before{content:"today’s word · ";font-weight:600;color:#5b5672}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-try{font:600 13px 'Plus Jakarta Sans',sans-serif;color:#1f2340}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-rda{display:flex;gap:8px;align-items:center;margin-top:8px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-rda .r5-btn{padding:6px 12px;font-size:13px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-rda .r5-btn:not(.ghost){background:var(--rc);color:#fff}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-done{font:700 13px 'Plus Jakarta Sans',sans-serif;color:var(--rc)}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-rd.done .r7-rdq{display:none}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-rdlinks{display:flex;gap:14px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-read .r5b > .r7-rit{grid-column:1/-1}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-read:not(.r5-one) .r7-now.two{grid-template-columns:1fr}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-read:not(.r5-one) .r7-yb{grid-template-columns:1fr}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-read:not(.r5-one) .r7-take::before{display:none}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r8-news{display:flex;flex-direction:column;gap:8px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r8-st{border:2px solid transparent;border-radius:12px;transition:background .15s,border-color .15s,box-shadow .15s}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r8-st:hover{background:rgba(255,255,255,.55);border-color:rgba(31,35,64,.15)}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r8-st.open{background:#fffdf6;border-color:#1f2340;box-shadow:4px 4px 0 var(--tc)}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r8-sh{display:grid;grid-template-columns:34px auto minmax(0,1fr) 18px;column-gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:8px 10px;cursor:pointer;color:#1f2340}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r8-num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--tc);border:2px solid #1f2340;box-shadow:2px 2px 0 #1f2340;font:400 17px/1 Fraunces,serif;color:#1f2340}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r8-tag{font:800 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1.5px solid #1f2340;background:var(--tc);align-self:center}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r8-sh > b{font:400 17px/1.25 Fraunces,serif;color:#1f2340}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r8-chev{width:10px;height:10px;border-right:2.5px solid #1f2340;border-bottom:2.5px solid #1f2340;transform:rotate(45deg);margin-top:-4px;transition:transform .15s;justify-self:center}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r8-st.open .r8-chev{transform:rotate(-135deg);margin-top:4px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r8-sb{padding:0 14px 12px 54px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r8-sb p{margin:0;font:500 14px/1.5 'Plus Jakarta Sans',sans-serif;color:#3a3550}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-books{display:flex;flex-direction:column;gap:6px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-now{display:grid;grid-template-columns:1fr;gap:18px;margin-bottom:8px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-now.two{grid-template-columns:1fr 1fr}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-tile{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:start}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-tile .r5-bm > b{font:400 20px/1.15 Fraunces,serif}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-meta{font:700 12px 'Plus Jakarta Sans',sans-serif!important;color:#6d4fc4!important;letter-spacing:.02em}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-tile .r5-acts{margin-top:6px;display:flex;gap:8px;flex-wrap:wrap}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-tile .r5-btn{padding:6px 12px;font-size:13px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-year{border-top:1px solid rgba(31,35,64,.1);padding-top:12px;margin-top:4px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-yh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-yh .r5-k{margin:0}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-chip{font:700 11px 'Plus Jakarta Sans',sans-serif;padding:3px 9px;border:1.5px solid #1f2340;border-radius:999px;background:#CDBEFA;color:#1f2340}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-chip.hot{background:#F6B48A}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-yb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-shelf{display:flex;gap:10px;align-items:flex-end}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-fin{display:block;text-decoration:none;transition:transform .15s;background:none;border:0;padding:0;cursor:pointer}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-fin.on{transform:translateY(-6px)}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-take figcaption a{color:#6d4fc4;font-weight:700}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-fin:hover{transform:translateY(-4px) rotate(-2deg)}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-sm{width:58px;padding:3px!important;box-shadow:2px 2px 0 #1f2340, inset 3px 0 0 rgba(0,0,0,.12)!important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-sm > b,html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-sm > i{display:none}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-sm > em{display:flex;align-items:center;justify-content:center;height:100%;font:400 22px/1 Fraunces,serif;font-style:normal}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-take{margin:0;background:#FFF6DA;border:2px solid #1f2340;border-radius:12px;box-shadow:3px 3px 0 #1f2340;padding:12px 14px;position:relative}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-take::before{content:"";position:absolute;left:-9px;top:50%;width:14px;height:14px;background:#FFF6DA;border-left:2px solid #1f2340;border-bottom:2px solid #1f2340;transform:translateY(-50%) rotate(45deg)}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-take blockquote{margin:0;font:400 17px/1.3 Fraunces,serif;font-style:italic;color:#1f2340}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-take figcaption{margin-top:5px;font:600 11.5px 'Plus Jakarta Sans',sans-serif;color:#5b5672}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-next{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid rgba(31,35,64,.1);padding-top:10px;margin-top:10px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-next .r5-k{margin:0}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-empty{font:500 13px 'Plus Jakarta Sans',sans-serif;color:#5b5672}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-pick{padding:5px 11px;font-size:12.5px;margin-left:auto;text-decoration:none}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-nrow{display:flex;align-items:center;gap:8px;font:600 13px 'Plus Jakarta Sans',sans-serif}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-xs{width:26px;padding:2px!important;box-shadow:1px 1px 0 #1f2340!important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-xs > *{display:none}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-now.two{grid-template-columns:1fr}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-yb{grid-template-columns:1fr}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r7-take::before{display:none}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-cover{background:var(--bk,#CDBEFA)}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-cover.has{background-size:cover;background-position:center}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-cover.has > *{display:none!important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-cover > em{display:none}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-book.sm .r5-cover > em{display:flex;align-items:center;justify-content:center;height:100%;font:400 22px/1 Fraunces,serif;font-style:normal;color:#1f2340}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r6-list > img.r6-ham{display:block;width:100%;max-width:200px;height:auto;margin:8px auto 0}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-trk > .znd-tt.znd-tsky > img.zdc-tileart{position:absolute;right:6px;bottom:4px;height:min(92px,calc(100% - 66px));width:auto;pointer-events:none}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-trk > .znd-tt.znd-tsky{position:relative}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-hero img.r5-sportart{right:6px;bottom:6px;width:auto;height:calc(100% - 12px);max-height:108px;max-width:120px;object-fit:contain}
+body.zn-art.zn-pcalm #znToday#znToday .zph-w .znd-tt.znd-tmint > .zn-art-bd{height:min(88px,calc(100% - 66px))}
+/* Dec 13 phone Today in the desktop look (switch phonecalm, option A): strip, card recipe, desktop cards in For me */
+html body.zn.zn-pcalm #znToday#znToday > .zn-hero, html body.zn.zn-pcalm #znToday#znToday > .zn-mast{display:none !important}
+html body.zn.zn-pcalm #znToday#znToday > .zn-wids2, html body.zn.zn-pcalm #znToday#znToday > .zn-frail{display:none !important}
+html body.zn.zn-pcalm #znToday#znToday:has(> .zph-sport) > .zn-game{display:none !important}
+html body.zn.zn-pcalm #znToday#znToday:has(> .zph-read .r7-rit) > :is(.zn-readings2,.zn-gsmall){display:none !important}
+html body.zn.zn-pcalm #znToday#znToday > .zph-w{display:block;margin:22px 0 0;min-width:0}
+html body.zn.zn-pcalm #znToday#znToday > .zph-w[data-zph]:not(.zph-strip){display:none}
+html body.zn.zn-pcalm #znToday#znToday.zt-forme > .zph-w[data-zph=forme], html body.zn.zn-pcalm #znToday#znToday.zt-day > .zph-w[data-zph=day], html body.zn.zn-pcalm #znToday#znToday.zt-todo > .zph-w[data-zph=todo]{display:block}
+/* the strip: one card, stacked (day | now | next), picks ring top right */
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-strip{margin:4px 0 0}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-strip .znd-bandcard.zmt-band{border:2px solid #1f2340 !important;border-radius:8px !important;box-shadow:5px 5px 0 #F2B84B,5px 5px 0 2px #1f2340 !important;margin:0 !important;width:auto !important}
+html body.zn.zn-pcalm.zn-night #znToday#znToday#znToday#znToday .zph-strip .znd-bandcard.zmt-band{border-color:#05060f !important;box-shadow:5px 5px 0 #F2B84B,5px 5px 0 2px #05060f !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-strip .zmt-P{display:flex !important;flex-direction:column;min-height:0;padding:0 !important;position:relative}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-strip .zmt-P .zmt-c{padding:12px 14px !important;gap:3px}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-strip .zmt-P .zmt-c + .zmt-c{border-left:0 !important;border-top:1.5px dashed rgba(31,35,64,.22)}
+html body.zn.zn-pcalm.zn-night #znToday#znToday#znToday#znToday .zph-strip .zmt-P .zmt-c + .zmt-c{border-top-color:rgba(255,255,255,.16)}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-strip .zmt-P .zmt-day{padding-right:96px !important;padding-top:14px !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-strip .zmt-P .znd-date{font-size:26px !important;white-space:normal}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-strip .zmt-P .zmt-pk{position:absolute;top:6px;right:8px;border:0 !important;padding:0 !important;width:86px;align-items:center}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-strip .zmt-P .zmt-pk .zmt-k{display:none}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-strip .zmt-P .znd-dial, html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-strip .zmt-P .znd-dial svg{width:82px !important;height:82px !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-strip .zmt-P .znd-dial .znd-dc b{font-size:16px !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-strip .zmt-P .zmt-nowc{padding-right:96px !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-strip .zmt-P .znd-title{font-size:23px !important;white-space:normal}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-strip .zmt-P .zsky-acts{flex-wrap:wrap !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-strip .zmt-nowc{position:relative}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-strip .zmt-art.zph-art{position:absolute !important;right:10px !important;top:12px !important;bottom:auto !important;left:auto !important;width:80px !important;height:auto !important;max-height:96px;object-fit:contain;transform:none !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-strip .zmt-P .zmt-li{grid-template-columns:52px minmax(0,1fr) auto !important}
+/* the card recipe on the phone's own cards: colour tab label, count on the top edge, pop shadow, no 01/02 numbers */
+html body.zn.zn-pcalm #znToday#znToday#znToday > :is(.zn-card,.zn-night3 > .zn-card):not(.zn-hero):not(.zn-mast){position:relative;margin-top:26px !important;border:2px solid #1f2340 !important;border-radius:8px !important;background:#fffaf0 !important;box-shadow:5px 5px 0 var(--zph-pop,#A6DEC5),5px 5px 0 2px #1f2340 !important;overflow:visible !important}
+html body.zn.zn-pcalm.zn-night #znToday#znToday#znToday > :is(.zn-card,.zn-night3 > .zn-card):not(.zn-hero):not(.zn-mast){background:#2E2650 !important;border-color:#05060f !important;box-shadow:5px 5px 0 var(--zph-pop,#A6DEC5),5px 5px 0 2px #05060f !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday :is(.zn-card) > .zn-h .zn-ht::before{content:none !important;display:none !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday > :is(.zn-card,.zn-night3 > .zn-card) > .zn-h .zn-ht{position:absolute !important;top:-14px;left:12px;margin:0 !important;background:var(--zph-pop,#A6DEC5) !important;border:2px solid #1f2340 !important;border-radius:0 !important;padding:3px 9px !important;font:800 10.5px/1.3 'Plus Jakarta Sans',sans-serif !important;letter-spacing:.1em !important;text-transform:uppercase !important;color:#1f2340 !important;box-shadow:none !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday > :is(.zn-card,.zn-night3 > .zn-card) > .zn-h .zn-hr:not(:empty){position:absolute !important;top:-13px;right:12px;margin:0 !important;background:#fffaf0 !important;border:2px solid #1f2340 !important;border-radius:6px !important;padding:1px 8px !important;font:700 11px/1.4 'Plus Jakarta Sans',sans-serif !important;color:#1f2340 !important}
+html body.zn.zn-pcalm.zn-night #znToday#znToday#znToday > :is(.zn-card,.zn-night3 > .zn-card) > .zn-h .zn-hr:not(:empty){background:#2a2346 !important;color:#fff !important;border-color:#05060f !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday > :is(.zn-card,.zn-night3 > .zn-card) > .zn-h{min-height:6px !important;margin:0 !important;padding:0 !important;border:0 !important}
+/* tabs as on the desktop: one frame, the open tab lifted */
+html body.zn.zn-pcalm #znToday#znToday#znToday > .zn-ztabs{margin-top:22px !important;border:2px solid #1f2340 !important;border-radius:10px !important;background:#fffaf0 !important;box-shadow:3px 3px 0 #1f2340 !important;padding:5px !important}
+html body.zn.zn-pcalm.zn-night #znToday#znToday#znToday > .zn-ztabs{background:#2a2346 !important;border-color:#05060f !important;box-shadow:3px 3px 0 #05060f !important}
+/* desktop cards in For me: full width on the phone */
+html body.zn.zn-pcalm #znToday#znToday#znToday .zph-w > .znd-card{margin:0 !important;width:auto !important;max-width:none !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-trk{display:grid !important;grid-template-columns:1fr 1fr !important;gap:10px !important}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .zph-bdart{position:absolute;right:-2px;bottom:-2px;width:64px;height:auto}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-tt{position:relative;min-height:132px !important;padding:10px 10px 46px !important;overflow:hidden}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-tt img.zdc-tileart{position:absolute !important;right:-4px !important;bottom:-4px !important;top:auto !important;width:62px !important;height:auto !important;opacity:.95}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-tt .znd-ttgo{position:absolute !important;left:10px;bottom:10px;margin:0 !important;z-index:1}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-tt > *:not(img){position:relative;z-index:1}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-sportart{width:84px !important;height:auto !important;right:-6px !important;top:6px !important;opacity:.9}
+html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-match{flex-wrap:wrap;padding-right:70px}
+html body.zn.zn-pcalm #znToday#znToday#znToday > .zn-card::before{content:none !important;display:none !important}
+html body.zn.zn-pcalm.zn-night #znToday#znToday#znToday#znToday .zph-w .znd-tt :is(.znd-ttc,.znd-ttb,span,small,em){color:#f3eefc !important;opacity:1 !important}
+html body.zn.zn-pcalm.zn-night #znToday#znToday#znToday#znToday .zph-w .znd-tt .znd-ttgo{color:#1f2340 !important;background:#fff !important;opacity:1 !important}
+</style>
 </head>
 <body class="loading">
 <script>/* Dec 7 ink skin B: on unless switched off with ?ink=off */(function(){try{var q=/[?&]ink=(off|on)\b/.exec(location.search);if(q){if(q[1]==="off")localStorage.setItem("zone:ink","off");else localStorage.removeItem("zone:ink");}if(localStorage.getItem("zone:ink")!=="off")document.body.classList.add("zn-ink");}catch(e){document.body.classList.add("zn-ink");}})();</script>
@@ -7725,7 +8194,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     else c2.append(el("p","zmt-k","Now"),el("p","zmt-free","Nothing on right now"));
     const c3=el("div","zmt-c zmt-pk"); c3.append(el("p","zmt-k",night?"Today":"Picks"),dial);
     const c4=el("div","zmt-c zmt-nx"); const hd=el("div","zmt-nxh"); hd.append(el("p","zmt-k",night?"Tomorrow":"Next")); const all=el("button","zmt-all",night?"Tomorrow on Plan ›":"Whole day on Plan ›"); all.type="button"; all.addEventListener("click",()=>{ try{ show("ahead"); }catch(e){} }); hd.append(all); c4.append(hd);
-    const items=[]; next.querySelectorAll(".zsky-ev, .zsky-open").forEach(e=>{ if(!e.classList.contains("zsky-now")) items.push([e.offsetTop,e]); });
+    const items=[]; next.querySelectorAll(".zsky-ev, .zsky-open").forEach(e=>{ if(!e.classList.contains("zsky-now")) items.push([isNaN(parseFloat(e.style.top))?e.offsetTop:parseFloat(e.style.top),e]); });
     items.sort((a,b)=>a[0]-b[0]).slice(0,3).forEach(([,e])=>{ const open=e.classList.contains("zsky-open"); const r=el("div","zmt-li"+(open?" open":""));
       if(open){ const w=e.querySelector(".zsky-when"), f=e.querySelector(".zsky-fit"), b=e.querySelector("b"); const nm=el("span","zmt-n"); nm.append(el("b",null,(b?b.textContent:"open").replace(" open sky"," open"))); if(f) nm.append(el("i",null,f.textContent)); r.append(el("span","zmt-t",w?w.textContent.split("–")[0]:""),nm); const pl=e.querySelector(".zsky-place"); r.append(pl||el("span")); }
       else { const tx=e.querySelector(".zsky-tx"); const t=tx?tx.textContent:e.textContent; const m=t.match(/(\d{1,2}(?::\d\d)?)(am|pm)?[–-]\d{1,2}(?::\d\d)?(am|pm)/); const ic=e.querySelector(".zsky-ic"); const nm=el("span","zmt-n"); if(ic) nm.append(ic.cloneNode(true)); nm.append(t.replace(/\s*\d{1,2}(:\d\d)?(am|pm)?[–-].*$/,"")); r.append(el("span","zmt-t",m?m[1]+(m[2]||m[3]):""),nm,el("span")); r.setAttribute("role","button"); r.tabIndex=0; r.addEventListener("click",()=>e.click()); }
@@ -8536,6 +9005,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   let ZN_TAB="day", ZN_TAB_OBS=null, ZN_TAB_PAST=false, ZN_TAB_BUSY=false;
   function znTabsOn(){ const b=$("#znToday"); return !ZN_DESK()&&!!b&&!b.hidden&&document.body.classList.contains("zn"); } /* not tied to the Index row, so weekends (no row) get the tabs too */
   function znTabPane(c){ const m=s=>c.matches(s);
+    if(c.classList.contains("zph-strip")) return ""; if(c.dataset.zph) return c.dataset.zph;
     if(m(".zn-mast,.zn-hero,.zn-ztabs,.zn-tgrid,.zn-tgridk,.zn-latebar")) return "";
     if(m(".zn-day,.zn-ptom,.zn-preptoday,.zn-nextup,.zn-review,.zn-empty")) return "day";
     if(m(".zn-t3,.zn-needs,.zn-zbm,.zn-wind3")) return "todo";
@@ -8579,14 +9049,50 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       if(rail){ const tt=(h&&h.querySelector(".zn-ht")&&h.querySelector(".zn-ht").textContent.trim())||"Your teams"; const tc=znCard("zn-teamsc","",tt); tc.innerHTML=`<div class="zn-h"><span class="zn-ht">${znEsc(tt)}</span></div>`; const sw=h&&h.querySelector("button"); if(sw) tc.querySelector(".zn-h").append(sw); tc.append(rail); s.append(tc); }
       [...els.querySelectorAll(":scope > .zn-card")].forEach(c=>s.append(c)); els.remove(); }
     const n=s.children.length; if(!n){ r.remove(); return; } r.querySelector(".zn-frh span").textContent=n>1?`${n} · swipe ›`:""; }
+  /* Dec 13 phone Today in the desktop look (thread "Bring the new Today look to mobile", switch phonecalm, rule 18). Phone only, both Zones.
+     Keeps the three tabs (option A). The Now card becomes the desktop one strip (zdcStrip on the desktop band builders), For me gets the
+     desktop tracking tiles, Reading, Sports and Listening cards, weekends get This weekend and Birdie's adventure, and every phone card takes the
+     desktop card recipe (CSS). Built from the same functions as desktop Today, so a fix there shows here too. Each step is idempotent. */
+  function znPhOn(){ try{ return !ZN_DESK()&&!!(window.znOn&&window.znOn("phonecalm")); }catch(e){ return false; } }
+  const ZPH_POP={"zn-day":"lilac","zn-t3":"lime","zn-needs":"peach","zn-zbm":"gold","zn-bd2":"mint","zn-donestrip":"sky","zn-ptom":"gold","zn-game":"mint","zn-pgame":"mint","zn-preptoday":"amber","zn-nextup":"sky","zn-review":"sky","zn-readings2":"lilac","zn-empty":"sky"};
+  function zphWrap(node,pane,key){ const w=el("div","zph-w zph-"+key); w.dataset.zph=pane; w.append(node); return w; }
+  function zphSlot(fn,slot,mode){ const R=el("div"); const s=el("div","znd-slot"); s.dataset.slot=slot; R.append(s); fn(R,mode); return s.firstElementChild||null; }
+  function znPhCalm(box){ const on=znPhOn(); document.body.classList.toggle("zn-pcalm",on); if(!on||!box) return;
+    const B=document.body.classList, night=B.contains("zn-night"), mode=night?"night":B.contains("zn-wk")?"wk":"day";
+    const run=(n,f)=>{ try{ f(); }catch(e){ console.error("phone calm "+n,e); } };
+    const has=k=>box.querySelector(`:scope > .zph-${k}`);
+    // the one strip, rebuilt whenever the app redraws its Now card
+    run("strip",()=>{ const hero=box.querySelector(":scope > .zn-hero")||box.querySelector(":scope > .zn-mast"); let s=has("strip"); if(s&&s._hero===hero&&s._mode===mode) return; if(s) s.remove();
+      const band=night?znD2BandNight():znD2BandDay(); const w=el("div","zph-w zph-strip"); w.append(band); if(hero) hero.before(w); else box.prepend(w); zdcStrip(w); /* in the page first, so the next rows sort by their real position */
+      { /* Claire (Dec 13): a different drawing in the phone's Today card than the desktop's laptop desk; an object, sized to the Now part */
+        const a=w.querySelector(".zmt-art"), nc=w.querySelector(".zmt-nowc"), k=(w.querySelector(".znd-now")||{dataset:{}}).dataset.art||"open";
+        if(a&&nc){ const nm=night?(ZDC_ART[zdcMe()].night||"c-couch"):k==="birdie"?"b-leash":k==="us"?"highfive":"alarm"; a.dataset.n=nm; a.src=ZN_ART+nm+".webp"; a.classList.add("zph-art"); nc.append(a); } }
+      w._hero=hero; w._mode=mode; });
+    // pop colours for the phone's own cards
+    run("pops",()=>{ [...box.children].forEach(c=>{ if(!c.classList.contains("zn-card")) return; const k=Object.keys(ZPH_POP).find(x=>c.classList.contains(x)); c.style.setProperty("--zph-pop",ZDC_POP[k?ZPH_POP[k]:"mint"]); });
+      box.querySelectorAll(":scope > .zn-night3 > .zn-card").forEach(c=>c.style.setProperty("--zph-pop",ZDC_POP[c.classList.contains("zn-wind3")?"lime":"pink"])); });
+    // For me: tracking first, then (weekends) Birdie's adventure; Reading, Sports and Listening at the end
+    const first=box.querySelector(":scope > [data-zt=forme]")||box.querySelector(":scope > .zn-wids2, :scope > .zn-donestrip, :scope > .zn-bd2");
+    run("track",()=>{ if(has("trk")) return; const t=znD2Track(); if(!t) return; const w=zphWrap(t,"forme","trk"); zdcTiles(w);
+      const bt=[...t.querySelectorAll(".znd-tt")].find(x=>/birdie/i.test((x.querySelector(".znd-ttc")||{}).textContent||"")); if(bt&&!bt.querySelector("img.zdc-tileart")) bt.append(znArtImg("zdc-tileart zph-bdart","b-portrait"));
+      if(first) first.before(w); else box.append(w); });
+    if(mode==="wk") run("adventure",()=>{ if(has("adv")) return; const a=zdcAdventure(); if(!a) return; const w=zphWrap(a,"forme","adv"); const t=has("trk"); if(t) t.after(w); else box.append(w); });
+    run("reading",()=>{ if(night||has("read")) return; const c=zphSlot(zdcReading,"shelf",mode); if(c) box.append(zphWrap(c,"forme","read")); });
+    run("sports",()=>{ if(has("sport")) return; const c=zphSlot(zdcSports,"teams",mode); if(c) box.append(zphWrap(c,"forme","sport")); });
+    run("listen",()=>{ if(has("listen")) return; const c=zphSlot(zdcListen,"listen",mode); if(c) box.append(zphWrap(c,"forme","listen")); });
+    // weekends: This weekend under Your day
+    if(mode==="wk") run("weekend",()=>{ if(has("wknd")) return; const c=zdcWeekendCard(); if(!c) return; const w=zphWrap(c,"day","wknd"); const d=box.querySelector(":scope > .zn-day"); if(d) d.after(w); else box.append(w); });
+    // keep the extras in tab order (the app appends cards after them on a redraw)
+    run("order",()=>{ const L=["read","sport","listen"].map(has).filter(Boolean); if(!L.length) return; const tail=[...box.children].slice(-L.length); if(L.some((x,i)=>tail[i]!==x)) box.append(...L); }); }
   function znTodayTabs(){ const box=$("#znToday"); if(!box) return; const on=znTabsOn()&&!box.hidden; box.classList.toggle("zn-tabs",on);
     const mid=$("#znMid"), end=$("#znEnd"); if(!on&&!ZN_DESK()&&window.MutationObserver&&(!ZN_TAB_OBS||ZN_TAB_OBS.box!==box)){ ZN_TAB_OBS&&ZN_TAB_OBS.disconnect(); let t=null; ZN_TAB_OBS=new MutationObserver(()=>{ clearTimeout(t); t=setTimeout(()=>{ try{ znTodayTabs(); }catch(e){} },30); }); ZN_TAB_OBS.box=box; ZN_TAB_OBS.observe(box,{childList:true}); }
-    if(!on){ [mid,end].forEach(x=>x&&x.removeAttribute("data-zt")); return; }
+    if(!on){ [mid,end].forEach(x=>x&&x.removeAttribute("data-zt")); document.body.classList.remove("zn-pcalm"); return; }
     if(ZN_TAB_BUSY) return; ZN_TAB_BUSY=true;
     try{ const night=document.body.classList.contains("zn-night");
       if(!night&&!box.querySelector(":scope > .zn-t3")){ const t3=znT3Card(); const nd=box.querySelector(":scope > .zn-needs"); if(nd) nd.before(t3); else box.append(t3); }
       if(!box.querySelector(":scope > .zn-zbm")){ const zb=znZbMini(); if(zb) box.append(zb); }
       try{ znFormeRail(box); }catch(e){ console.error("forme rail",e); }
+      try{ znPhCalm(box); }catch(e){ console.error("phone calm",e); }
       box.querySelectorAll(":scope > .zn-tgrid, :scope > .zn-tgridk").forEach(x=>x.remove()); /* the Also today tiles are replaced by the tabs */
       let bar=box.querySelector(":scope > .zn-ztabs"); if(!bar){ bar=el("div","zn-ztabs"); bar.setAttribute("role","tablist"); bar.setAttribute("aria-label","Today");
         [["day","Day"],["todo","To do"],["forme","For me"]].forEach(([k,l])=>{ const b=el("button","zn-ztab"); b.type="button"; b.dataset.k=k; b.setAttribute("role","tab"); b.append(el("span",null,l)); b.addEventListener("click",()=>{ const ch=ZN_TAB!==k; ZN_TAB=k; znTodayTabs(); if(ch) znMotion(document.getElementById("znToday"),"zn-tabin"); try{ window.scrollTo({top:0}); }catch(e){} }); bar.append(b); });
