@@ -4682,6 +4682,13 @@ html body.zn.zn-calm #znD2#znD2#znD2#znD2.zdc-wk6 .znd-col[data-col="c1"] > .znd
 html body.zn.zn-calm #znD2#znD2#znD2#znD2.zdc-wk6 .znd-col[data-col="c1"] > .znd-slot > :is(.znd-card,.zn-card){height:100%;box-sizing:border-box}
 html body.zn.zn-calm.zn-night #znD2#znD2#znD2#znD2 :is(.r6-dh b,.r6-advt b,.r6-ev){color:#f6efe2}
 html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-n{white-space:normal;overflow:visible}
+/* graphics placed into open space (Claire, Dec 13: like Birdie's adventure, not tucked in a corner) */
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-books{display:flex;flex-direction:column}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-books > img.r6-fill{align-self:center;width:150px;height:auto;margin:auto 0 0;padding-top:14px}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r6-list > img.r6-ham{display:block;width:100%;max-width:200px;height:auto;margin:8px auto 0}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-trk > .znd-tt.znd-tsky > img.zdc-tileart{position:absolute;right:6px;bottom:4px;height:min(92px,calc(100% - 66px));width:auto;pointer-events:none}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .znd-trk > .znd-tt.znd-tsky{position:relative}
+html body.zn.zn-calm #znD2#znD2#znD2#znD2 .r5-hero img.r5-sportart{right:6px;bottom:6px;width:auto;height:calc(100% - 12px);max-height:108px;max-width:120px;object-fit:contain}
 
 /* Dec 12 desktop polish DR1 + DR2 (plain fixes, both Zones): Birdie's drawing never rises into the count line; Routines steps not done yet show as a light track by day (they were white on a white tile), and the done steps show at night (they were navy on navy) */
 body.zn-art #znD2 .znd-tt.znd-tmint > .zn-art-bd{height:min(88px,calc(100% - 66px))}
@@ -7635,13 +7642,17 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       if(!isNext&&b.p!=null&&!isNaN(+b.p)){ const pr=el("div","r5-prog"); const ii=el("i"); ii.style.width=Math.max(2,Math.min(100,+b.p))+"%"; pr.append(ii); m.append(pr,el("span","r5-dim",`${Math.round(+b.p)}% read`)); }
       if(!i&&!isNext){ const a=el("div","r5-acts"); if(b.sx){ const lg=el("a","r5-btn","Log pages"); lg.href=b.sx; lg.target="_blank"; lg.rel="noopener"; a.append(lg); } const ak=el("button","r5-btn ghost","Ask about it"); ak.type="button"; ak.addEventListener("click",()=>bkAskSheet(b,ak)); a.append(ak); m.append(a); }
       r.append(m); box.append(r); });
+    if(going.length+next.length<=2) box.append(znArtImg("r6-fill","notebook"));
     return box; }
   function zdcReading(root,mode){ if(mode==="night") return; const S=k=>root.querySelector(`.znd-slot[data-slot="${k}"]`); const shelf=S("shelf"), heads=S("heads")||S("reads"); const host=shelf||heads; if(!host||host.querySelector(":scope > .r5-read")) return;
     const books=zdcBooks(), news=zdcStories(mode); if(!books&&!news) return; let nb=0; try{ nb=BOOKS.filter(bkMine).filter(bkGoing).length; }catch(e){}
     const [c,b]=zdcCard("r5-read","Reading",[nb?`${nb} going`:"",news?"today’s stories":""].filter(Boolean).join(" · "),"lilac"); if(books) b.append(books); if(news) b.append(news); if(!(books&&news)) c.classList.add("r5-one");
-    zdcSticker(c,"notebook","zdc-stk-r"); host.replaceChildren(c); host.classList.add("zdc-full"); host.classList.remove("zdc-half","zdc-gone"); host.removeAttribute("data-full"); [shelf,S("heads"),S("reads")].forEach(s=>{ if(s&&s!==host){ s.replaceChildren(); s.classList.add("zdc-gone"); } }); }
+    host.replaceChildren(c); host.classList.add("zdc-full"); host.classList.remove("zdc-half","zdc-gone"); host.removeAttribute("data-full"); [shelf,S("heads"),S("reads")].forEach(s=>{ if(s&&s!==host){ s.replaceChildren(); s.classList.add("zdc-gone"); } }); }
   // R5.3: one Sports card. Hero = today's game of hers (or the next one), scores hidden exactly as the game card hides them.
   const ZDC_JER='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 4l-8 6 4 8 4-2v20h16V16l4 2 4-8-8-6c-1 3-4 5-8 5s-7-2-8-5z"/></svg>';
+  // the hero drawing follows the sport: the game's emoji, or its team line in Sports
+  function zdcSportArt(g,lines){ let e=String(g&&g.e||""); if(!e&&g){ const t=String(g.name).split(/\s+(?:at|vs\.?|v)\s+/i)[0].toLowerCase(); const l=lines.find(x=>x.toLowerCase().includes(t)); if(l) e=l.slice(0,2); }
+    if(!e&&lines[0]) e=lines[0].slice(0,2); return /🏀/u.test(e)?"sp-basketball":/🏈/u.test(e)?"sp-football":/⚽/u.test(e)?"sp-soccer":"sp-finger"; }
   function zdcSports(root,mode){ const S=k=>root.querySelector(`.znd-slot[data-slot="${k}"]`); const tS=S("teams"), gS=S("game"); const host=tS||gS; if(!host||host.querySelector(":scope > .r5-sport")) return;
     const T=TODAY(), n=nowH(); let W=null; try{ W=usWeek(); }catch(e){} const all=((W&&W.today===T&&Array.isArray(W.tonight))?W.tonight:[]).filter(x=>x.state!=="post"||n*60-x.s<240);
     let g=all.find(znGMine)||null; if(!g&&!all.length){ try{ g=znNextGames()[0]||null; }catch(e){} } const others=all.filter(x=>x!==g).slice(0,3);
@@ -7652,7 +7663,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       const hero=el("div","r5-hero"); hero.innerHTML=`<span class="r5-live">${znEsc(lab)}</span><div class="r5-match"><span class="r5-jer" style="--c:${c1}">${ZDC_JER}<b>${znEsc(a||g.name)}</b></span><span class="r5-at">${home?"at":"vs"}</span><span class="r5-jer" style="--c:${c2}">${ZDC_JER}<b>${znEsc(bb||"")}</b></span></div>`;
       if(started){ const s=el("button","r5-score",hid?"Score hidden · tap to show":`${g.score||""}${g.state==="in"&&g.detail?" · "+g.detail:""}`); s.type="button"; s.addEventListener("click",()=>{ if(hid) znReveal(key); else { try{ localStorage.setItem("zone:hide:"+key,"1"); }catch(e){} znSpoilSave(key,true); znRender(); } }); hero.append(s); }
       else if(g.lg) hero.append(el("span","r5-sub",g.lg));
-      hero.append(znArtImg("r5-cheer",zdcMe()==="victoria"?"victoria-cheer":"c-water")); b.append(hero); }
+      hero.append(znArtImg("r5-cheer r5-sportart",zdcSportArt(g,lines))); b.append(hero); }
     const res=el("div","r5-res");
     if(lines.length){ res.append(el("p","r5-k","Your teams")); lines.forEach(l=>{ const p=l.replace(/^\p{Extended_Pictographic}️?\s*/u,"").split(/\s+·\s+/); const name=p.shift()||""; const rs=p.shift()||""; const rest=p.join(" · "); const tc=znTeamCol(name)||["#2A7FA8"]; const Wn=/\b(won|beat|win)\b/i.test(rs), Ls=/\b(lost|fell|loss|eliminated)\b/i.test(rs);
       const r=el("button","r5-team"); r.type="button"; r.innerHTML=`<i style="background:${tc[0]}"></i><b>${znEsc(name)}</b>${(Wn||Ls)&&!hideAll?`<em class="${Wn?"w":"l"}">${Wn?"W":"L"}</em>`:"<em class=\"h\"></em>"}<span>${znEsc(hideAll?znMask(rs):rs)}</span><small>${znEsc(hideAll?znMask(rest):rest)}</small>`;
@@ -7683,12 +7694,13 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       dr=row({show,title:why,small:"✨ New to you",rec:true,voted:v,col:"#3D2B56",look:true,href:`https://podcasts.apple.com/search?term=${encodeURIComponent(show)}`}); b.append(dr); }
     if(rows.length>5){ const more=el("button","r5-link",`${rows.length-5} more`); more.type="button"; more.addEventListener("click",()=>{ rows.slice(5).forEach(r=>(dr||more).before(r)); more.remove(); }); b.append(more); }
     if(!eps.length&&!disc) b.append(el("p","r5-dim r5-none","Nothing new from your shows today."));
-    zdcSticker(c,"headphones","zdc-stk-r"); ls.replaceChildren(c); }
+    ls.replaceChildren(c); }
   // small object stickers on a few cards (the newer ElevenLabs set): an alarm clock on the priorities, a key on Needs you, weights on recovery
   function zdcStickers(root){ const P=(k,n)=>{ const c=root.querySelector(`.znd-slot[data-slot="${k}"] > :is(.znd-card,.zn-card,section)`); if(c) zdcSticker(c,n,"zdc-stk-r"); };
     P("top3","alarm"); P("pick","alarm"); P("needs","key"); P("recov","weights"); P("tom3","alarm"); }
+  function zdcTiles(root){ root.querySelectorAll(".znd-trk > .znd-tt.znd-tsky").forEach(t=>{ const cap=(t.querySelector(".znd-ttc")||{}).textContent||""; if(/water/i.test(cap)&&!t.querySelector(":scope > img.zdc-tileart")){ t.append(znArtImg("zdc-tileart","water")); } }); }
   function zdcRound5(root,mode){ const run=(n,f)=>{ try{ f(root,mode); }catch(e){ console.error("desk calm "+n,e); } };
-    run("strip",zdcStrip); run("needs",zdcNeeds); run("prio",zdcPrio); run("reading",zdcReading); run("sports",zdcSports); run("listen",zdcListen); run("stickers",zdcStickers); run("weekend",zdcWeekend);
+    run("strip",zdcStrip); run("needs",zdcNeeds); run("prio",zdcPrio); run("reading",zdcReading); run("sports",zdcSports); run("listen",zdcListen); run("weekend",zdcWeekend); run("tiles",zdcTiles);
   }
   /* Dec 13 (Claire: "the weekend page needs some help"): Round 6, weekend only. The left lane gets the weekend itself: Today's pick beside
      This weekend (today's rest and tomorrow, each with weather), Reading across, then Birdie's adventure beside Listening; the rail keeps
@@ -7696,7 +7708,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function zdcWkSlot(root,k,after,cls){ let s=root.querySelector(`.znd-slot[data-slot="${k}"]`); const col=root.querySelector('.znd-col[data-col="c1"]'); if(!col) return null; if(!s){ s=el("div","znd-slot"); s.dataset.slot=k; } if(cls) s.classList.add(cls); if(after&&after.parentElement===col){ if(after.nextElementSibling!==s) after.after(s); } else if(s.parentElement!==col) col.append(s); return s; }
   function zdcDayList(items,from,maxN){ const ul=el("div","r6-list"); const L=items.filter(x=>x.e>from).sort((a,b)=>a.s-b.s).slice(0,maxN);
     L.forEach(x=>{ const r=el("div","r6-ev"+(x.k==="work"?" work":"")); r.append(el("span","r6-t",hToLabel(Math.max(x.s,from)).replace(":00","")),el("span","r6-n",String(x.name||"").replace(/^💼\s*/,""))); ul.append(r); });
-    if(!L.length) ul.append(el("p","r6-free","Wide open. Nothing on the calendar.")); return ul; }
+    if(!L.length){ ul.append(el("p","r6-free","Wide open. Nothing on the calendar.")); ul.append(znArtImg("r6-fill r6-ham","t-hammock")); } return ul; }
   function zdcWeekendCard(){ const T=TODAY(), T1=addDays(T,1), n=nowH(); const d0=new Date(T+"T12:00:00Z"), d1=new Date(T1+"T12:00:00Z"); const wd1=d1.getUTCDay(); let items=[], tom=[]; try{ items=risoItems(); }catch(e){} try{ tom=risoTomItems(); }catch(e){}
     const workTom=wd1>=1&&wd1<=5; const [c,b]=zdcCard("r6-wknd",workTom?"Today and tomorrow":"This weekend",workTom?"back to work tomorrow":"","sky");
     const col=(lab,sub,list)=>{ const x=el("div","r6-day"); const h=el("div","r6-dh"); h.append(el("b",null,lab)); if(sub) h.append(el("span",null,sub)); x.append(h,list); return x; };
@@ -7705,7 +7717,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const tl2=workTom?tom.filter(x=>x.k!=="work"):tom; const wk=tom.filter(x=>x.k==="work").length;
     const tc=col(DAYS_LONG[wd1],th?`${th}° / ${tl?tl+"°":""}`:"",zdcDayList(tl2,0,4)); if(workTom&&wk) tc.append(el("p","r6-free",`${wk} work ${wk===1?"meeting":"meetings"}, saved for tomorrow.`)); g.append(tc); b.append(g);
     const ft=el("div","r6-foot"); const pl=el("button","r5-link","Plan the week ›"); pl.type="button"; pl.addEventListener("click",()=>{ try{ show("ahead"); }catch(e){} }); ft.append(pl); b.append(ft);
-    zdcSticker(c,"suitcase","zdc-stk-r"); return c; }
+    return c; }
   function zdcAdventure(){ let B=null; try{ B=bdParse(); if(bdAway&&bdAway()) return null; }catch(e){ return null; } const S=bdSpotsSorted(B); if(!S.length) return null; const top=S[0]; let walks=0; try{ walks=walksTodayAll().length; }catch(e){}
     const [c,b]=zdcCard("r6-adv","Birdie’s adventure",walks?`${walks} ${walks===1?"walk":"walks"} today`:"no walk yet","mint");
     const hero=el("div","r6-advh"); hero.append(znArtImg("r6-advart","b-frisbee")); const t=el("div","r6-advt"); t.append(el("p","r5-k","Try today"),el("b",null,top.sp),el("span",null,top.last?`Last there ${znbDay?znbDay(top.last):top.last}`:"Somewhere she hasn’t been lately")); hero.append(t); b.append(hero);
