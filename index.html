@@ -5422,6 +5422,109 @@ html body.zn.zn-pcalm #znToday#znToday#znToday > .zn-bd2 .zph-advin .r5-acts{mar
 html body.zn.zn-pcalm #znToday#znToday#znToday > .zn-bd2 .zph-advin .r5-btn{font:700 13px 'Plus Jakarta Sans',sans-serif;padding:6px 14px;border:2px solid #1f2340;border-radius:10px;background:#A6DEC5;color:#1f2340;box-shadow:2px 2px 0 #1f2340}
 /* Dec 14 QA: narrow desktop, art stays clear of words and buttons */ html body.zn #znD2#znD2#znD2#znD2#znD2 .r5-hero .r5-match{position:relative;z-index:1} html body.zn #znD2#znD2#znD2#znD2#znD2 .znd-tt > :not(img){position:relative;z-index:2} html body.zn #znD2#znD2#znD2#znD2#znD2 .znd-prow .znd-ptm{min-width:64px;padding-right:8px;white-space:nowrap} @media (max-width:1400px){ html body.zn #znD2#znD2#znD2#znD2#znD2 .r5-hero{padding-right:104px} html body.zn #znD2#znD2#znD2#znD2#znD2 .r5-hero img.r5-sportart{max-width:88px;max-height:80px} html body.zn #znD2#znD2#znD2#znD2#znD2 .znd-tt.znd-tsky > img.zdc-tileart{height:min(64px,calc(100% - 66px));opacity:.9} html body.zn #znD2#znD2#znD2#znD2#znD2 .r5-hero .r5-jer b{font-size:17px} }
 </style>
+<style id="zt2-css">
+/* Dec 14 Today rethink (switch today2): quick add + All tasks under the priorities, the All tasks pop-out, the Duet inbox, the night leftover line */
+body.zn .zt2-add{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding:8px 12px;border:1.5px dashed rgba(31,35,64,.35);border-radius:14px;background:rgba(255,255,255,.55)}
+body.zn .zt2-add > b{font:800 17px/1 'Plus Jakarta Sans',system-ui,sans-serif;color:#1F2340}
+body.zn .zt2-add input{flex:1;min-width:0;border:0;background:transparent;font:600 14px/1.3 'Plus Jakarta Sans',system-ui,sans-serif;color:#1F2340;outline:none;padding:4px 0}
+body.zn .zt2-add input::placeholder{color:#5C6074;opacity:1}
+body.zn .zt2-addh{font:600 11px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;color:#5C6074;white-space:nowrap}
+body.zn .zt2-foot{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0 2px;font:600 12.5px/1.3 'Plus Jakarta Sans',system-ui,sans-serif;color:#5C6074}
+body.zn .zt2-all{border:2px solid #1F2340;border-radius:999px;background:#1F2340;color:#fff;font:700 12.5px/1 'Plus Jakarta Sans',system-ui,sans-serif;padding:8px 13px;cursor:pointer;box-shadow:2px 2px 0 rgba(31,35,64,.25)}
+body.zn .zt2-all:hover{background:#363b63}
+body.zn .zt2-over{color:#B3261E;font-weight:800}
+body.zn #znD2 .znd-prio .zt2-add, body.zn #znD2 .znd-prio .zt2-foot{margin-left:0;margin-right:0}
+body.zn.zn-night .zt2-add{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.35)}
+body.zn.zn-night .zt2-add > b, body.zn.zn-night .zt2-add input{color:#F3EEFF}
+body.zn.zn-night .zt2-add input::placeholder, body.zn.zn-night .zt2-addh, body.zn.zn-night .zt2-foot{color:#CDBFE0}
+/* the pop-out */
+body.zt2-lock{overflow:hidden}
+.zt2-ov{position:fixed;inset:0;z-index:900;background:rgba(31,35,64,.42);display:flex;align-items:flex-start;justify-content:center;padding:4vh 16px;overflow:auto}
+.zt2-pn{position:relative;width:min(1120px,100%);max-height:92vh;overflow:auto;background:#FBF7EE;color:#1F2340;border:2px solid #1F2340;border-radius:22px;box-shadow:6px 6px 0 #1F2340;padding:20px 22px 26px;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.zt2-hd{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-bottom:12px}
+.zt2-hd h2{margin:0;font:400 28px/1.1 'Fraunces',Georgia,serif;color:#1F2340}
+.zt2-n{font:700 13px/1 'Plus Jakarta Sans',system-ui,sans-serif;color:#5C6074}
+.zt2-chips{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.zt2-chip{border:1.5px solid #1F2340;background:#fff;color:#1F2340;border-radius:999px;padding:6px 11px;font:700 12.5px/1 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer}
+.zt2-chip.on{background:#1F2340;color:#fff}
+.zt2-chip.zt2-x{padding:6px 10px}
+.zt2-pn .zt2-add{margin:0 0 14px;background:#fff}
+.zt2-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:0 0 18px}
+.zt2-day{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;border:1.5px solid rgba(31,35,64,.25);background:#fff;border-radius:14px;padding:9px 10px;cursor:pointer;color:#1F2340;font-family:inherit;min-width:0}
+.zt2-day small{font:700 11px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;color:#5C6074;text-transform:uppercase;letter-spacing:.04em}
+.zt2-day b{font:800 15px/1.15 'Plus Jakarta Sans',system-ui,sans-serif}
+.zt2-day span{font:600 12px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;color:#5C6074}
+.zt2-day span.tight{color:#B3261E;font-weight:800}
+.zt2-day.today{background:#E9F5B8;border-color:#1F2340}
+.zt2-day.we{background:#F1ECFF}
+.zt2-day.on{outline:3px solid #1F2340;outline-offset:1px}
+.zt2-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.zt2-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.zt2-g{background:#fff;border:1.5px solid rgba(31,35,64,.18);border-radius:16px;padding:10px 12px 8px}
+.zt2-g.over{border-color:#E8A49B;background:#FFF5F2}
+.zt2-g.today{border:2px solid #1F2340;box-shadow:3px 3px 0 #1F2340}
+.zt2-gh{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;padding:2px 0 6px;font:800 13px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;color:#1F2340;text-align:left;cursor:default}
+button.zt2-gh{cursor:pointer}
+.zt2-gh em{font-style:normal;background:#ECE8DC;border-radius:999px;padding:2px 8px;font-size:12px}
+.zt2-gh i{margin-left:auto;font-style:normal;font-weight:700;font-size:12px;color:#5C6074}
+.zt2-dayh{margin:8px 0 2px;font:800 11.5px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;color:#5C6074;text-transform:uppercase;letter-spacing:.04em}
+.zt2-g .znb-row{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-top:1px solid rgba(31,35,64,.08);flex-wrap:wrap}
+.zt2-g .znb-row:first-of-type{border-top:0}
+.zt2-g .znb-row .znb-tx{flex:1;min-width:0}
+.zt2-acts{display:flex;gap:5px;flex-wrap:wrap;margin-left:auto}
+.zt2-mini{border:1.5px solid rgba(31,35,64,.3);background:#fff;color:#1F2340;border-radius:999px;padding:4px 9px;font:700 11.5px/1 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.zt2-mini:hover{border-color:#1F2340}
+.zt2-pk{background:#E9F5B8 !important;color:#1F2340 !important}
+.zt2-new{background:#FFE7A8 !important;color:#1F2340 !important}
+.zt2-empty{margin:4px 2px;font:600 13px/1.4 'Plus Jakarta Sans',system-ui,sans-serif;color:#5C6074}
+.zt2-link{border:0;background:transparent;color:#1F2340;font:700 13px/1.3 'Plus Jakarta Sans',system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;padding:4px 0;cursor:pointer}
+.zt2-later{display:flex;flex-direction:column;gap:8px;padding:4px 0}
+@media (max-width:720px){ .zt2-ov{padding:0} .zt2-pn{max-height:100vh;height:100%;border-radius:0;border:0;box-shadow:none;padding:16px 14px 30px} .zt2-cols{grid-template-columns:1fr} .zt2-week{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:96px;overflow-x:auto;padding-bottom:4px} .zt2-chips{margin-left:0;width:100%} .zt2-hd h2{font-size:24px} .zt2-acts{width:100%;justify-content:flex-start;padding-left:32px} }
+/* the Duet inbox */
+body.zn .zt2-inbox .zt2-sec{margin:14px 0 6px;font:800 11.5px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#5C6074}
+body.zn .zt2-inbox .zt2-sec.ask{color:#9A3412}
+body.zn .zt2-it{border:1.5px solid rgba(31,35,64,.18);background:rgba(255,255,255,.75);border-radius:14px;padding:10px 12px;margin:0 0 8px}
+body.zn .zt2-it.ask{border-color:#E5774A;background:#FFF4EC}
+body.zn .zt2-itx{display:block;width:100%;border:0;background:transparent;text-align:left;padding:0;cursor:pointer;color:#1F2340;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+body.zn .zt2-itx b{display:block;font:800 14px/1.3 'Plus Jakarta Sans',system-ui,sans-serif}
+body.zn .zt2-itx span{display:block;margin-top:3px;font:500 13px/1.4 'Plus Jakarta Sans',system-ui,sans-serif;color:#3D4260}
+body.zn .zt2-acts2{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+body.zn .zt2-b{display:inline-flex;align-items:center;gap:4px;border:1.5px solid rgba(31,35,64,.35);background:#fff;color:#1F2340;border-radius:999px;padding:6px 11px;font:700 12px/1 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+body.zn .zt2-b:hover{border-color:#1F2340}
+body.zn .zt2-b.ok{background:#1F2340;border-color:#1F2340;color:#fff}
+body.zn .zt2-b.send{margin-left:auto;background:#1F2340;border-color:#1F2340;color:#fff}
+body.zn .zt2-ch{margin-top:8px}
+body.zn .zt2-mail{display:block;width:100%;text-align:left;border:0;border-top:1px solid rgba(31,35,64,.1);background:transparent;padding:8px 2px;font:600 13px/1.35 'Plus Jakarta Sans',system-ui,sans-serif;color:#1F2340;cursor:pointer}
+body.zn .zt2-mail:first-of-type{border-top:0}
+body.zn .zt2-more{display:block;border:0;background:transparent;padding:6px 2px;font:700 12.5px/1.3 'Plus Jakarta Sans',system-ui,sans-serif;color:#1F2340;text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin:0}
+body.zn p.zt2-more{text-decoration:none;color:#5C6074}
+body.zn .zt2-wk{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;padding:6px 2px;text-align:left;cursor:pointer;color:#1F2340;font:600 13px/1.3 'Plus Jakarta Sans',system-ui,sans-serif}
+body.zn .zt2-wk i{flex:none;width:8px;height:8px;border-radius:50%;background:#8B7CF6}
+body.zn .zt2-wk span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.zn .zt2-wk small{color:#5C6074;font-weight:700;font-size:11.5px}
+body.zn .zt2-later2{margin:10px 0 0;padding:8px 10px;border-radius:12px;background:rgba(31,35,64,.06);font:600 12.5px/1.35 'Plus Jakarta Sans',system-ui,sans-serif;color:#3D4260}
+body.zn .zt2-inbox .zt2-empty{margin:10px 0 4px}
+body.zn .zt2-reply{display:flex;gap:8px;align-items:flex-end;margin:0 0 10px}
+body.zn .zt2-reply textarea, body.zn .zt2-ask textarea{flex:1;width:100%;box-sizing:border-box;border:1.5px solid rgba(31,35,64,.3);border-radius:12px;padding:8px 10px;font:500 13.5px/1.4 'Plus Jakarta Sans',system-ui,sans-serif;color:#1F2340;background:#fff;resize:none;outline:none}
+body.zn .zt2-reply textarea:focus, body.zn .zt2-ask textarea:focus{border-color:#1F2340}
+body.zn .zt2-ask{margin:14px 0 0;padding:12px 0 0;border-top:1.5px dashed rgba(31,35,64,.25)}
+body.zn .zt2-askbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px}
+body.zn .zt2-file{font:600 12px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;color:#3D4260;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.zn .zt2-st{margin:8px 0 0;font:600 11.5px/1.35 'Plus Jakarta Sans',system-ui,sans-serif;color:#5C6074}
+body.zn.zn-night .zt2-it{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}
+body.zn.zn-night .zt2-itx, body.zn.zn-night .zt2-mail, body.zn.zn-night .zt2-wk, body.zn.zn-night .zt2-more{color:#F3EEFF}
+body.zn.zn-night .zt2-itx span, body.zn.zn-night .zt2-st, body.zn.zn-night .zt2-inbox .zt2-sec, body.zn.zn-night .zt2-later2{color:#CDBFE0}
+/* night: the leftover line in Close out */
+body.zn .zt2-left{margin:12px 0 0;padding:10px 12px;border-radius:14px;border:1.5px dashed rgba(31,35,64,.35);background:rgba(255,255,255,.5)}
+body.zn .zt2-left p{margin:0 0 8px;font:500 13px/1.4 'Plus Jakarta Sans',system-ui,sans-serif;color:#1F2340}
+body.zn .zt2-left p b{font-weight:800}
+body.zn .zt2-lefta{display:flex;gap:8px;flex-wrap:wrap}
+body.zn.zn-night .zt2-left{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.35)}
+body.zn.zn-night .zt2-left p{color:#F3EEFF}
+.zt2-pn .znb-row > .zt2-acts{grid-column:1 / -1;display:flex !important;flex-direction:row !important;flex-wrap:wrap;gap:6px;width:100%;margin:2px 0 0;padding-left:40px;box-sizing:border-box}
+.zt2-pn .znb-row > .zt2-acts > button{display:inline-flex !important;width:auto !important;flex:none !important}
+@media (max-width:720px){ body.zn .zt2-addh{display:none} }
+</style>
 </head>
 <body class="loading">
 <script>/* Dec 7 ink skin B: on unless switched off with ?ink=off */(function(){try{var q=/[?&]ink=(off|on)\b/.exec(location.search);if(q){if(q[1]==="off")localStorage.setItem("zone:ink","off");else localStorage.removeItem("zone:ink");}if(localStorage.getItem("zone:ink")!=="off")document.body.classList.add("zn-ink");}catch(e){document.body.classList.add("zn-ink");}})();</script>
@@ -7166,7 +7269,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const eff=()=>{ const raw=ta.value.trim(); const p=parseCapture(raw); const tag=/#(work|personal|home|birdie|us)\b/i.test(raw); const h=nowH(); const wk=wkDay(); const g=st.guess||{};
       const kind=st.kind||(p.kind!=="To-do"?p.kind:"")||autoKind(raw)||(g.kind&&g.kind!=="To-do"?g.kind:"")||"To-do";
       const area=st.area||(tag?p.area:"")||g.area||((wk||h<WORK_H.from||h>=WORK_H.to)?"Personal":(p.area||"Personal"));
-      return { p, kind, area, est:kind==="To-do"?(st.est||p.est||g.est||0):0, mine:!!(st.mine||p.est), energy:kind==="To-do"?(st.energy||g.energy||""):"", when:st.when!==null?st.when:(p.due||""), project:st.project!==null?st.project:(p.project||""), repeat:st.repeat!==null?st.repeat:(p.repeat||""), priv:st.priv, star:!!p.star, status:p.status||"Open" }; };
+      return { p, kind, area, est:kind==="To-do"?(st.est||p.est||g.est||0):0, mine:!!(st.mine||p.est), energy:kind==="To-do"?(st.energy||g.energy||""):"", when:st.when!==null?st.when:(p.due||(kind==="To-do"&&znT2()?T:"")), project:st.project!==null?st.project:(p.project||""), repeat:st.repeat!==null?st.repeat:(p.repeat||""), priv:st.priv, star:!!p.star, status:p.status||"Open" }; };
     const chip=(lab,on,fn,aria,soft)=>{ const c=el("button","zn-chip"+(on?" on":"")+(soft?" soft":""),lab); c.type="button"; if(aria) c.setAttribute("aria-label",aria); c.addEventListener("click",()=>{ fn(); draw(); }); return c; };
     const draw=()=>{ const raw=ta.value.trim(); if(raw.length<3){ read.hidden=true; pick.hidden=true; return; } read.hidden=false; const e=eff(); pick.hidden=e.kind!=="To-do";
       row.replaceChildren();
@@ -7190,7 +7293,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const submit=async(andPick)=>{ const raw=ta.value.trim(); if(!raw) return; go.disabled=true; pick.disabled=true; try{ const e=eff(); const p=e.p; p.kind=e.kind; p.area=e.area;
       /* Nov 12: no area chosen, tagged or guessed yet means the area was only the Personal fallback. Ask the engine first (up to 4s) so a work
          task added in the evening or before the guess came back isn't filed as Personal. */
-      if(!st.area&&!/#(work|personal|home|birdie|us)\b/i.test(raw)&&!(st.guess&&st.guess.area)){ try{ const g=await Promise.race([znSizeGuess(p.name||raw),new Promise(ok=>setTimeout(()=>ok(null),4000))]); if(g&&g.area&&ZN_AREAS.includes(g.area)) p.area=g.area; }catch(eg){} } p.due=e.when||""; p.project=e.project||""; p.repeat=e.repeat||""; if(p.repeat&&!p.due) p.due=repeatFirst(p.repeat,T)||"";
+      if(!st.area&&!/#(work|personal|home|birdie|us)\b/i.test(raw)&&!(st.guess&&st.guess.area)){ try{ const g=await Promise.race([znSizeGuess(p.name||raw),new Promise(ok=>setTimeout(()=>ok(null),4000))]); if(g&&g.area&&ZN_AREAS.includes(g.area)) p.area=g.area; }catch(eg){} } p.due=e.when||""; if(st.when==="") p.nodue=true; p.project=e.project||""; p.repeat=e.repeat||""; if(p.repeat&&!p.due) p.due=repeatFirst(p.repeat,T)||"";
         if(e.kind==="To-do"){ if(e.est){ p.est=e.est; p.estSource=e.mine?"Mine":"Guessed"; } else p.est=0; if(e.energy) p.energy=e.energy; } else { p.est=0; delete p.energy; } if(e.priv) p.priv=true;
         const ok=await listCreate(p,"Plan"); if(ok){ const made=LIST.find(x=>x.name===p.name&&!/^tmp/.test(x.id)); if(p.kind==="To-do"&&!p.est) znSizeAfter(made); if(andPick&&p.kind==="To-do"){ try{ await pickToday(p.name); }catch(e2){} } toast(`${andPick?"Picked for today":"Added"} · ${p.name}${p.est?" · "+fmt(p.est):""}`); reset(); onAdded&&onAdded(); } }catch(e){ toast(writeErr(e)); } go.disabled=!mcp; pick.disabled=!mcp; };
     go.addEventListener("click",()=>submit(false)); pick.addEventListener("click",()=>submit(true)); ta.addEventListener("keydown",e=>{ if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); submit(false); } });
@@ -7410,7 +7513,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function znDuetAgo(){ const t=Date.parse(ZN_DUET_AT||""); if(!t) return "Duet hasn’t checked in yet"; const d=new Date(t); const day=d.toLocaleDateString("en-CA",{timeZone:"America/Chicago"}); const tm=d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/Chicago"}).replace(":00","").replace(" AM","am").replace(" PM","pm"); return day===TODAY()?`Duet last checked ${tm}`:`Duet last checked ${day.slice(5).replace("-","/")} ${tm}`; }
   function znDuetChips(it){ if(!(PERSON&&PERSON.person==="claire")) return null; const T=TODAY(); const opts=String(it.aopts||"").split(/\n+/).map(x=>x.trim()).filter(Boolean).slice(0,4); if(!opts.length) return null; const ch=el("div","zn-duetch"); opts.forEach(o=>{ const b=el("button","zn-chip",o); b.type="button"; b.addEventListener("click",async(e)=>{ e.stopPropagation(); ch.querySelectorAll("button").forEach(x=>x.disabled=true); b.classList.add("on"); const line=`${T} · ${o}`; const cr=[line].concat(String(it.creply||"").split(/\n+/).filter(Boolean)).slice(0,10).join("\n"); AL_ANSWERED[it.id]=1; const ok=await listUpdate(it,{"Claire Reply":cr},{creply:cr},"Sent to Duet. It picks this up on its next check"); if(!ok){ delete AL_ANSWERED[it.id]; b.classList.remove("on"); ch.querySelectorAll("button").forEach(x=>x.disabled=false); } }); ch.append(b); }); return ch; }
   function znDuetCard(host){ if(!(PERSON&&PERSON.person==="claire")) return; const T=TODAY(), y=addDays(T,-1);
-    const mine=LIST.filter(it=>it.owner==="Alice"&&it.status==="Open"); const ask=mine.filter(it=>alNeedsYou(it)&&!alAnswered(it)), work=mine.filter(it=>!ask.includes(it)&&it.astat==="Working"), wait=mine.filter(it=>!ask.includes(it)&&!work.includes(it));
+    const mine=LIST.filter(it=>it.owner==="Alice"&&it.status==="Open"); const ask=mine.filter(it=>alNeedsYou(it)&&!alAnswered(it)), work=mine.filter(it=>!ask.includes(it)&&it.astat==="Working"), ready=mine.filter(it=>!ask.includes(it)&&!work.includes(it)&&(it.astat==="Ready for you"||it.astat==="Done")), wait=mine.filter(it=>!ask.includes(it)&&!work.includes(it)&&!ready.includes(it));
     const done=LIST.filter(it=>it.owner==="Alice"&&it.status==="Done"&&it.doneOn>=y);
     const c=znCard("zn-duet",""); c.innerHTML=znH("With Duet",mine.length?`${mine.length} open`:""); const st=el("p","zn-duetst"); st.append(el("i","zn-duetdot"+(Date.parse(ZN_DUET_AT||"")>Date.now()-6*36e5?" on":"")),document.createTextNode(znDuetAgo()+" · it checks every few hours, or tell Duet “check the Zone”")); c.append(st);
     const grp=(lab,arr,row)=>{ if(!arr.length) return; c.append(el("p","zn-duetk",lab)); arr.forEach(it=>c.append(row(it))); };
@@ -7419,10 +7522,157 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       const ch=znDuetChips(it); if(ch) r.append(ch);
       return r; });
     grp("Working on",work,it=>{ const [r,tx]=base(it); const nn=alNotes(it); tx.append(el("span",null,nn[nn.length-1]||"Started")); return r; });
+    grp("Ready for you",ready,it=>{ const [r,tx]=base(it); tx.append(el("span",null,it.outcome||alNotes(it)[0]||"Ready to review")); return r; });
     grp("Next check",wait,it=>{ const [r,tx]=base(it); tx.append(el("span",null,"Duet picks this up on its next check")); return r; });
     grp("Done",done,it=>{ const [r,tx]=base(it); r.classList.add("done"); tx.append(el("span",null,it.outcome||alNotes(it)[0]||"Done")); return r; });
     if(!mine.length&&!done.length) c.append(el("p","zn-empty","Nothing with Duet. Hand it a task from any task’s sheet, or add #duet when you capture."));
     host.append(c); }
+  /* Dec 14 Today rethink ("Rework Today's task and inbox cards" thread; Claire picked "Build all of it"). Behind switch today2 (rule 18):
+     T2.1 Today's priorities gets a quick add line (new to-dos are due today, see listCreate) and an "All tasks" button that opens one
+          pop-out of every open task: a 7-day strip with open hours (replaces the This week card), Overdue, Today, This week by day, Later,
+          No date, Waiting on others, With Duet. Each row ticks, opens, and has Pick / Today / Later (Tomorrow, This week, No date, Someday).
+     T2.2 Needs you becomes the Duet inbox on Claire's Zone: Needs your answer (Alice Status Needs Claire, the answer chips), Ready to review
+          (Alice Status "Ready for you", or Done while still Open), Duet is on it, plus this morning's email Rundown rows; an Ask Duet line
+          and an Attach button at the foot (the file goes to zone-drop ?part=hand, a link Duet can open rides on the Zone List row).
+          Victoria keeps Needs you as it was. Weekend: same card, work items fold into "can wait until Monday". Desktop: the gold Add or
+          ask card, the This week card and the Plan line go; the weekend board gets the inbox under Today's pick. */
+  function znT2(){ try{ return !!(window.znOn&&window.znOn("today2")); }catch(e){ return false; } }
+  function znT2Duet(){ try{ return znT2()&&PERSON&&PERSON.person==="claire"&&!(PERSON.features&&PERSON.features.alice===false); }catch(e){ return false; } }
+  const znT2Open=()=>{ const T=TODAY(); return (LIST||[]).filter(it=>it.status==="Open"&&isTask(it)&&forClaire(it)&&it.owner!=="Alice"&&it.area!=="Zone build"&&it.project!=="House Boy"); };
+  const znCtDay=iso=>{ try{ return iso?new Date(iso).toLocaleDateString("en-CA",{timeZone:"America/Chicago"}):""; }catch(e){ return ""; } };
+  // a to-do whose due date is the day it was made: almost always the new due-today default, not a deadline she chose
+  const znDueDefault=it=>!!(it&&it.due&&!it.star&&!it.repeat&&znCtDay(it.created)===it.due);
+  function znT2Foot(host,o){ o=o||{}; const T=TODAY(); const open=znT2Open(); const over=open.filter(it=>it.due&&it.due<T).length, dueT=open.filter(it=>it.due===T).length;
+    const add=el("form","zt2-add"); const inp=el("input"); inp.type="text"; inp.placeholder=o.wk?"Add a to-do…":"Add a to-do for today…"; inp.setAttribute("aria-label","Add a to-do, due today unless you name a day"); const hint=el("span","zt2-addh","due today unless you say"); add.append(el("b",null,"+"),inp,hint);
+    add.addEventListener("submit",async e=>{ e.preventDefault(); const v=inp.value.trim(); if(!v||!mcp) return; inp.disabled=true; try{ const p=parseCapture(v); if(!p.name){ inp.disabled=false; return; } if(!/#(work|personal|home|birdie|us)\b/i.test(v)){ try{ const g=await Promise.race([znSizeGuess(p.name),new Promise(ok=>setTimeout(()=>ok(null),2500))]); if(g&&g.area&&ZN_AREAS.includes(g.area)) p.area=g.area; }catch(e2){} }
+      const ok=await listCreate(p,"Plan"); if(ok){ toast(`Added · ${p.name}${p.due&&p.due!==T?" · "+dueLabel(p.due):" · today"}`); inp.value=""; try{ const made=LIST.find(x=>x.name===p.name&&!/^tmp/.test(x.id)); if(p.kind==="To-do"&&made) znSizeAfter(made); }catch(e3){} try{ znRender(); }catch(e4){} } }catch(err){ toast(writeErr(err)); } inp.disabled=false; try{ inp.focus(); }catch(e5){} });
+    const row=el("div","zt2-foot"); const all=el("button","zt2-all",`All tasks · ${open.length} ↗`); all.type="button"; all.addEventListener("click",()=>znAllTasks(all,o.wk?{wk:true}:{})); row.append(all);
+    if(over) row.append(el("span","zt2-over",`${over} overdue`)); if(dueT) row.append(el("span","zt2-sum",`${over?"· ":""}${dueT} due today`));
+    host.append(add,row); }
+  let ZT2_AT={day:"",area:"",wk:false,open:{}};
+  function znAllTasks(from,o){ o=o||{}; ZT2_AT={day:"",area:o.wk?"home":"",wk:!!o.wk,open:{}}; const prev=document.querySelector(".zt2-ov"); if(prev) prev.remove();
+    const ov=el("div","zt2-ov"); ov.setAttribute("role","dialog"); ov.setAttribute("aria-modal","true"); ov.setAttribute("aria-label","All tasks"); const pn=el("div","zt2-pn"); ov.append(pn); document.body.append(ov); document.body.classList.add("zt2-lock");
+    const close=()=>{ ov.remove(); document.body.classList.remove("zt2-lock"); document.removeEventListener("keydown",esc,true); try{ znRender(); }catch(e){} try{ from&&from.focus&&from.focus(); }catch(e){} };
+    const esc=e=>{ if(e.key==="Escape"&&!document.querySelector("#layer > *")){ e.stopPropagation(); close(); } }; document.addEventListener("keydown",esc,true);
+    ov.addEventListener("click",e=>{ if(e.target===ov) close(); });
+    const draw=()=>{ const T=TODAY(); const keep=pn.scrollTop; pn.replaceChildren(); const open=znT2Open(); const A={work:["Work"],personal:["Personal"],home:["Home","Personal","Birdie","Us"],birdie:["Birdie"],us:["Us"]};
+      const inA=it=>!ZT2_AT.area||(A[ZT2_AT.area]||[]).includes(it.area||"Personal");
+      const pk=new Set(); try{ ((window.__znPicks||{}).picks||[]).forEach(p=>{ const it=znPickTask(p.title); if(it) pk.add(it.id); }); }catch(e){}
+      const hd=el("div","zt2-hd"); const h=el("h2",null,"All tasks"); h.id="zt2h"; ov.setAttribute("aria-labelledby","zt2h"); const over=open.filter(it=>it.due&&it.due<T).length; hd.append(h,el("span","zt2-n",`${open.length} open${over?` · ${over} overdue`:""}`));
+      const chips=el("div","zt2-chips"); [["","All"],["work","Work"],["personal","Personal"],["home","Home & life"],["birdie","Birdie"]].forEach(([k,l])=>{ const b=el("button","zt2-chip"+(ZT2_AT.area===k?" on":""),l); b.type="button"; b.setAttribute("aria-pressed",String(ZT2_AT.area===k)); b.addEventListener("click",()=>{ ZT2_AT.area=k; draw(); }); chips.append(b); });
+      const x=el("button","zt2-chip zt2-x","✕"); x.type="button"; x.setAttribute("aria-label","Close all tasks"); x.addEventListener("click",close); chips.append(x); hd.append(chips); pn.append(hd);
+      const fwrap=el("div"); znT2Foot(fwrap,{}); const af=fwrap.querySelector(".zt2-add"); if(af){ af.querySelector("input").placeholder="Add a to-do…  (#work · 30m · fri · !)"; pn.append(af); }
+      // the week strip: hours open on workdays, plans on weekend days, and how much is due (this used to be Today's This week card)
+      const strip=el("div","zt2-week"); for(let i=0;i<7;i++){ const d=addDays(T,i); const wd=new Date(d+"T12:00:00Z").getUTCDay(); const we=wd===0||wd===6; const lab=(i===0?"Today":new Date(d+"T12:00:00Z").toLocaleDateString("en-US",{weekday:"short",timeZone:"UTC"}))+" "+Number(d.slice(8,10));
+        const nd=open.filter(it=>inA(it)&&(i===0?(it.due&&it.due<=d):it.due===d)).length; let big="", tight=false;
+        if(we){ let n=0; try{ n=busyOn(d).length; }catch(e){} big=n?`${n} plan${n===1?"":"s"}`:"free"; }
+        else { const off=offFor(d); let hrs=0; try{ hrs=znWorkOpen(d); }catch(e){} big=off?"off":`${hrs%1?hrs.toFixed(1):hrs}h open`; const need=open.filter(it=>it.due===d).reduce((a,it)=>a+(it.est||30),0)/60; tight=!off&&need>hrs+0.01&&nd>0; }
+        const b=el("button","zt2-day"+(i===0?" today":"")+(we?" we":"")+(ZT2_AT.day===d?" on":"")); b.type="button"; b.setAttribute("aria-pressed",String(ZT2_AT.day===d)); b.innerHTML=`<small>${znEsc(lab)}</small><b>${znEsc(big)}</b><span class="${tight?"tight":""}">${nd} due${tight?" · tight":""}</span>`;
+        b.setAttribute("aria-label",`${lab}: ${big}, ${nd} due. Show only this day`); b.addEventListener("click",()=>{ ZT2_AT.day=ZT2_AT.day===d?"":d; draw(); }); strip.append(b); }
+      pn.append(strip);
+      const act=(it,r)=>{ const box=el("span","zt2-acts"); const mini=(l,fn,aria)=>{ const b=el("button","zt2-mini",l); b.type="button"; if(aria) b.setAttribute("aria-label",aria); b.addEventListener("click",async e=>{ e.stopPropagation(); box.querySelectorAll("button").forEach(y=>y.disabled=true); try{ await fn(b); }catch(err){ toast(writeErr(err)); } draw(); }); box.append(b); return b; };
+        if(it.due&&it.due<T) mini("Today",()=>listUpdate(it,{"date:Due:start":T},{due:T},"Due today"),`Move ${it.name} to today`);
+        if(!pk.has(it.id)&&(!it.due||it.due<=addDays(T,7))) mini("Pick",async()=>{ await pickToday(it.name); },`Pick ${it.name} for today`);
+        const lt=mini("Later ▾",async b=>{ znT2Later(it,b,draw); },`Move ${it.name} later`); lt.setAttribute("aria-haspopup","menu");
+        r.append(box); };
+      const rowOf=it=>{ const r=znbRow(it,{after:()=>{ draw(); }}); if(pk.has(it.id)){ const m=r.querySelector(".znb-meta"); if(m) m.insertAdjacentHTML("beforeend",'<em class="znb-st zt2-pk">picked</em>'); } else if(znDueDefault(it)&&it.due===T){ const m=r.querySelector(".znb-meta"); if(m) m.insertAdjacentHTML("beforeend",'<em class="znb-st zt2-new">new today</em>'); }
+        if(it.due===T&&!ZT2_AT.day) r.querySelectorAll(".znb-meta .znb-st").forEach(x=>{ if(/^Due today$/i.test(x.textContent.trim())) x.remove(); }); act(it,r); return r; };
+      const col=()=>el("div","zt2-col"); const cols=el("div","zt2-cols"); const c1=col(), c2=col(); cols.append(c1,c2); pn.append(cols);
+      const grp=(host,key,lab,arr,cls,fold,link)=>{ if(!arr.length) return; const g=el("section","zt2-g "+(cls||"")); const isOpen=fold?!!ZT2_AT.open[key]:true; const hb=el(fold?"button":"div","zt2-gh"); if(fold){ hb.type="button"; hb.setAttribute("aria-expanded",String(isOpen)); hb.addEventListener("click",()=>{ ZT2_AT.open[key]=!isOpen; draw(); }); }
+        hb.innerHTML=`<span>${znEsc(lab)}</span><em>${arr.length}</em>${fold?`<i>${isOpen?"hide ▴":"show ▸"}</i>`:""}`; g.append(hb); if(isOpen){ if(link){ g.append(link); } else arr.forEach(it=>{ if(it&&it.__day) g.append(el("p","zt2-dayh",it.__day)); else g.append(rowOf(it)); }); } host.append(g); };
+      const base=open.filter(inA).filter(it=>!it.waiting&&!isSnoozed(it)); const byDue=(a,b)=>(a.due||"9999").localeCompare(b.due||"9999")||(b.star-a.star)||a.name.localeCompare(b.name);
+      if(ZT2_AT.day){ const d=ZT2_AT.day; const list=base.filter(it=>d===T?(it.due&&it.due<=T):it.due===d).sort(byDue); grp(c1,"d",`${d===T?"Today":new Date(d+"T12:00:00Z").toLocaleDateString("en-US",{weekday:"long",timeZone:"UTC"})} only`,list.length?list:[],"");
+        if(!list.length) c1.append(el("p","zt2-empty","Nothing due that day.")); const clr=el("button","zt2-chip","Show every day"); clr.type="button"; clr.addEventListener("click",()=>{ ZT2_AT.day=""; draw(); }); c1.append(clr); }
+      else { const ov2=base.filter(it=>it.due&&it.due<T).sort(byDue), td=base.filter(it=>it.due===T).sort((a,b)=>(pk.has(b.id)-pk.has(a.id))||byDue(a,b)), wkEnd=addDays(T,7);
+        const wkL=base.filter(it=>it.due&&it.due>T&&it.due<=wkEnd).sort(byDue), later=base.filter(it=>it.due&&it.due>wkEnd).sort(byDue), nod=base.filter(it=>!it.due).sort((a,b)=>String(b.created||"").localeCompare(String(a.created||"")));
+        const wait=open.filter(inA).filter(it=>it.waiting), snz=open.filter(inA).filter(it=>!it.waiting&&isSnoozed(it)); const duet=(LIST||[]).filter(it=>it.owner==="Alice"&&it.status==="Open");
+        grp(c1,"over","Overdue",ov2,"over"); grp(c1,"today",`Today${pk.size?` · ${[...pk].filter(id=>td.some(t=>t.id===id)).length} picked`:""}`,td,"today");
+        if(!ov2.length&&!td.length) c1.append(el("p","zt2-empty","Nothing due today. Pick something from This week, or enjoy it."));
+        const wkRows=[]; let last=""; wkL.forEach(it=>{ if(it.due!==last){ last=it.due; let hrs=""; try{ const wd=new Date(it.due+"T12:00:00Z").getUTCDay(); hrs=wd===0||wd===6?"weekend":offFor(it.due)?"off":`${(v=>v%1?v.toFixed(1):v)(znWorkOpen(it.due))}h open`; }catch(e){} wkRows.push({__day:`${new Date(it.due+"T12:00:00Z").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",timeZone:"UTC"})} · ${hrs}`}); } wkRows.push(it); });
+        if(wkL.length){ const g=el("section","zt2-g"); g.append((()=>{ const d=el("div","zt2-gh"); d.innerHTML=`<span>This week</span><em>${wkL.length}</em>`; return d; })()); wkRows.forEach(x=>g.append(x.__day?el("p","zt2-dayh",x.__day):rowOf(x))); c2.append(g); }
+        grp(c2,"later","Later",later,"",true); grp(c2,"nod","No date",nod,"",true); grp(c2,"wait","Waiting on others",wait,"",true); grp(c2,"snz","Snoozed",snz,"",true);
+        if(duet.length){ const l=el("button","zt2-link",znT2Duet()?"In the Duet inbox on Today ▸":"Open With Duet in Plan ▸"); l.type="button"; l.addEventListener("click",()=>{ close(); if(!znT2Duet()){ ZN_PLAN.seg="waiting"; show("ahead"); } }); grp(c2,"duet","With Duet",duet,"duet",true,l); }
+        if(!c2.childElementCount) c2.append(el("p","zt2-empty","Nothing else on your list.")); }
+      pn.scrollTop=keep; };
+    draw(); setTimeout(()=>{ try{ (pn.querySelector(".zt2-x")||pn).focus(); }catch(e){} },30); return close; }
+  function znT2Later(it,from,after){ const T=TODAY(); const wd=new Date(T+"T12:00:00Z").getUTCDay(); const fri=wd>=5||wd===0?addDays(T,(12-wd)%7||7):addDays(T,5-wd);
+    const body=el("div","zt2-later"); const opt=(l,fn)=>{ const b=el("button","zn-pill",l); b.type="button"; b.addEventListener("click",async()=>{ body.querySelectorAll("button").forEach(x=>x.disabled=true); try{ await fn(); }catch(err){ toast(writeErr(err)); } try{ document.querySelector("#layer .x, #layer [aria-label='Close']")?.click(); }catch(e){} try{ closeSheet&&closeSheet(); }catch(e){} after&&after(); }); body.append(b); };
+    opt("Tomorrow",()=>listUpdate(it,{"date:Due:start":addDays(T,1)},{due:addDays(T,1)},"Due tomorrow"));
+    opt(wd>=5||wd===0?"Next Friday":"This week (Friday)",()=>listUpdate(it,{"date:Due:start":fri},{due:fri},"Due "+dueLabel(fri)));
+    opt("Next week (Monday)",()=>{ const mon=addDays(T,((8-wd)%7)||7); return listUpdate(it,{"date:Due:start":mon},{due:mon},"Due "+dueLabel(mon)); });
+    const di=el("input"); di.type="date"; di.className="zn-tsdate"; di.setAttribute("aria-label","Pick a day"); di.min=T; di.addEventListener("change",async()=>{ if(!di.value) return; await listUpdate(it,{"date:Due:start":di.value},{due:di.value},"Due "+dueLabel(di.value)); try{ closeSheet&&closeSheet(); }catch(e){} after&&after(); }); body.append(di);
+    opt("No date",()=>listUpdate(it,{"date:Due:start":null},{due:""},"No date"));
+    opt("Someday",()=>listUpdate(it,{Status:"Someday"},{status:"Someday"},"Moved to Someday"));
+    openSheet({kicker:"Move",title:it.name,body:[body],from}); }
+  // ---- T2.2 the Duet inbox (Claire's Zone) ----
+  const znDuetReady=it=>it.owner==="Alice"&&it.status==="Open"&&(it.astat==="Ready for you"||it.astat==="Done");
+  const znDuetLink=it=>{ const t=[it.outcome||"",...alNotes(it)].join("\n"); const m=t.match(/https?:\/\/[^\s)\]]+/); return m?m[0]:""; };
+  function znDuetInbox(host,o){ o=o||{}; const T=TODAY(); const mine=(LIST||[]).filter(it=>it.owner==="Alice"&&it.status==="Open");
+    const ask=mine.filter(it=>alNeedsYou(it)&&!alAnswered(it)), ready=mine.filter(it=>!ask.includes(it)&&znDuetReady(it)), work=mine.filter(it=>!ask.includes(it)&&!ready.includes(it));
+    const mail=(o.inboxLeft||[]); const isWork=it=>(it.area||"")==="Work"; const later=o.wk?[...ask,...ready].filter(isWork):[]; const ask2=ask.filter(it=>!later.includes(it)), ready2=ready.filter(it=>!later.includes(it));
+    const nFor=ask2.length+ready2.length+(o.wk?0:mail.length);
+    const c=znCard("zn-needs zt2-inbox","","Duet inbox"); c.innerHTML=znH("Duet inbox",nFor?`${nFor} for you`:(work.length?`${work.length} in progress`:"all clear"));
+    const sec=(lab,cls)=>c.append(el("p","zt2-sec "+(cls||""),lab));
+    const item=(it,kind)=>{ const b=el("div","zt2-it "+kind); const tx=el("button","zt2-itx"); tx.type="button"; tx.addEventListener("click",()=>openListItem(it,tx)); tx.append(el("b",null,it.name)); const nn=alNotes(it);
+      const sub=String(kind==="ask"?(nn[nn.length-1]||"Duet has a question"):(it.outcome||nn[0]||"Done")).replace(/^\d{4}-\d{2}-\d{2}\s*·\s*/,"").replace(/\s*https?:\/\/\S+/g,"").trim()||"Ready to review"; tx.append(el("span",null,sub.length>180?sub.slice(0,178)+"…":sub)); b.append(tx);
+      const acts=el("div","zt2-acts2"); const btn=(l,cls,fn)=>{ const x=el("button","zt2-b "+(cls||""),l); x.type="button"; x.addEventListener("click",async e=>{ e.stopPropagation(); acts.querySelectorAll("button").forEach(y=>y.disabled=true); let ok=false; try{ ok=await fn(x); }catch(err){ toast(writeErr(err)); } if(ok===false) acts.querySelectorAll("button").forEach(y=>y.disabled=false); else try{ znRender(); }catch(e2){} }); acts.append(x); return x; };
+      if(kind==="ask"){ const ch=znDuetChips(it); if(ch){ ch.classList.add("zt2-ch"); b.append(ch); } btn("Type an answer…","",()=>{ znDuetReply(it,b,"answer"); return false; }); }
+      else { const lk=znDuetLink(it); if(lk){ const a=el("a","zt2-b",/docs\.google|drive\.google/.test(lk)?"Open doc ↗":"Open ↗"); a.href=lk; a.target="_blank"; a.rel="noopener"; acts.append(a); }
+        btn(lk?"Looks good, close":"Got it, close","ok",()=>listUpdate(it,{Status:"Done","date:Done On:start":T,"Alice Status":"Done"},{status:"Done",doneOn:T,astat:"Done"},"Closed",{Status:"Open","date:Done On:start":null,"Alice Status":it.astat||"Done"},{status:"Open",doneOn:"",astat:it.astat}));
+        btn("Ask for changes…","",()=>{ znDuetReply(it,b,"changes"); return false; });
+        btn("Make it a to-do for me","",async()=>{ const ok=await listUpdate(it,{Owner:"Claire","Alice Status":"Done","date:Due:start":T},{owner:"",astat:"Done",due:T},"On your list for today"); return ok; }); }
+      b.append(acts); return b; };
+    if(ask2.length){ sec(`Needs your answer · ${ask2.length}`,"ask"); ask2.forEach(it=>c.append(item(it,"ask"))); }
+    if(ready2.length){ sec(`Ready to review · ${ready2.length}`,"ready"); ready2.slice(0,4).forEach(it=>c.append(item(it,"ready"))); if(ready2.length>4) c.append(el("p","zt2-more",`and ${ready2.length-4} more in Plan › Waiting`)); }
+    if(mail.length&&!o.wk){ sec(`From your email · ${mail.length}`,"mail"); mail.slice(0,3).forEach(l=>{ const title=inboxTitle(l); const r=el("button","zt2-mail"); r.type="button"; r.append(el("span",null,title)); r.addEventListener("click",()=>{ const body=el("div","schd"); body.append(el("p",null,title)); if(INBOX_MAIL[l]){ const acts=mailRow(l); acts.querySelectorAll("[hidden]").forEach(x=>x.hidden=false); acts.querySelector(".more")?.remove(); body.append(acts); } else { const c2=el("button","btn","Mark handled"); c2.type="button"; c2.addEventListener("click",()=>{ clearInbox(l,true); setTimeout(znRender,300); }); body.append(c2); } openSheet({kicker:"From your email",title,body,from:r}); }); c.append(r); });
+      if(mail.length>3){ const m=el("button","zt2-more",`+${mail.length-3} more · triage`); m.type="button"; m.addEventListener("click",()=>znTriage(m)); c.append(m); } }
+    if(work.length){ sec(`Duet is on it · ${work.length}`,"work"); work.slice(0,3).forEach(it=>{ const r=el("button","zt2-wk"); r.type="button"; r.append(el("i"),el("span",null,it.name),el("small",null,it.astat==="Working"?"working":"next check")); r.addEventListener("click",()=>openListItem(it,r)); c.append(r); }); }
+    if(later.length){ const l=el("p","zt2-later2",`${later.length} work ${later.length===1?"item":"items"} can wait until Monday`); c.append(l); }
+    if(!ask2.length&&!ready2.length&&!work.length&&!(mail.length&&!o.wk)) c.append(el("p","zt2-empty","Nothing from Duet right now. Ask it something below."));
+    c.append(znDuetAsk()); const st=el("p","zt2-st"); st.textContent=`${znDuetAgo()} · checks 8am, noon and 4pm on weekdays, 10am on weekends`; c.append(st);
+    host.append(c); return c; }
+  function znDuetReply(it,anchor,mode){ const T=TODAY(); const w=el("form","zt2-reply"); const ta=el("textarea"); ta.rows=2; ta.placeholder=mode==="changes"?"What should Duet change?":"Your answer for Duet…"; ta.setAttribute("aria-label",ta.placeholder); const go=el("button","zt2-b ok","Send"); go.type="submit"; w.append(ta,go);
+    w.addEventListener("submit",async e=>{ e.preventDefault(); const v=ta.value.trim().replace(/\s+/g," "); if(!v) return; go.disabled=true; const line=`${T} · ${mode==="changes"?"Changes: ":""}${v}`; const cr=[line].concat(String(it.creply||"").split(/\n+/).filter(Boolean)).slice(0,10).join("\n"); AL_ANSWERED[it.id]=1;
+      const props={"Claire Reply":cr}, patch={creply:cr}; if(mode==="changes"){ props["Alice Status"]="Assigned"; props["date:Alice Updated:start"]=T; patch.astat="Assigned"; patch.aupd=T; }
+      const ok=await listUpdate(it,props,patch,"Sent to Duet. It picks this up on its next check"); if(ok){ try{ znRender(); }catch(e2){} } else { delete AL_ANSWERED[it.id]; go.disabled=false; } });
+    anchor.after(w); setTimeout(()=>{ try{ ta.focus(); }catch(e){} },20); }
+  function znDuetAsk(){ const f=el("form","zt2-ask"); const ta=el("textarea"); ta.rows=1; ta.placeholder="Ask Duet something, or attach a file…"; ta.setAttribute("aria-label","Ask Duet something"); const bar=el("div","zt2-askbar");
+    const file=el("input"); file.type="file"; file.hidden=true; file.accept="image/*,.pdf,.doc,.docx,.txt,.md,.csv,.xlsx,.pptx"; let got=null; const chip=el("span","zt2-file"); chip.hidden=true;
+    const at=el("button","zt2-b",""); at.type="button"; at.innerHTML='<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="vertical-align:-2px"><path d="M21 11l-8.5 8.5a5 5 0 01-7-7L14 4a3.5 3.5 0 015 5l-8.5 8.5a2 2 0 01-3-3L15 7"/></svg> Attach'; at.setAttribute("aria-label","Attach a file for Duet");
+    at.addEventListener("click",()=>{ if(!znDropOK()){ toast("Attaching works in the Zone on your phone or browser. Here, paste a link instead."); return; } file.click(); });
+    file.addEventListener("change",()=>{ got=file.files&&file.files[0]||null; chip.hidden=!got; chip.textContent=got?`📄 ${got.name}`:""; if(got&&!ta.value.trim()) ta.placeholder="What should Duet do with it?"; });
+    const go=el("button","zt2-b send","✦ Send to Duet"); go.type="submit"; bar.append(at,chip,go); f.append(ta,bar,file);
+    ta.addEventListener("input",()=>{ ta.style.height="auto"; ta.style.height=Math.min(140,ta.scrollHeight)+"px"; });
+    ta.addEventListener("keydown",e=>{ if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); f.requestSubmit?f.requestSubmit():go.click(); } });
+    f.addEventListener("submit",async e=>{ e.preventDefault(); const v=ta.value.trim(); if((!v&&!got)||!mcp){ if(!mcp) toast("Still connecting, try again in a second"); return; } go.disabled=true; at.disabled=true; const T=TODAY();
+      try{ let link=""; if(got){ go.textContent="Uploading…"; if(got.size>12*1024*1024) throw new Error("That file is over 12 MB"); const data=await new Promise((ok,no)=>{ const r=new FileReader(); r.onload=()=>ok(String(r.result).split(",")[1]||""); r.onerror=()=>no(r.error); r.readAsDataURL(got); }); const j=await znDropFetch("hand",{name:got.name,mime:got.type||"application/octet-stream",data},90000); link=j.url||""; if(!link) throw new Error("The upload didn't return a link"); }
+        const name=(v||`Look at ${got.name}`).replace(/\s+/g," ").slice(0,120); const p=parseCapture(name); const nm=p.name||name;
+        const steps=[v.length>120?v:"",link?`File: ${got.name}\n${link}`:""].filter(Boolean).join("\n"); const ok=await listCreate({name:nm,kind:"To-do",area:p.area||"Personal",status:"Open",owner:"Alice",jtype:"Task",due:p.due||"",star:p.star,steps:steps||""},"Alice");
+        if(ok){ toast("Sent to Duet. It picks this up on its next check"); ta.value=""; got=null; file.value=""; chip.hidden=true; try{ znRender(); }catch(e2){} } }
+      catch(err){ toast(err&&err.message?`Couldn't send: ${err.message}`:writeErr(err)); }
+      go.disabled=false; at.disabled=false; go.textContent="✦ Send to Duet"; });
+    return f; }
+  // ---- T2.3 night: to-dos that were due today only because they were added today, and never got picked, get one line in Close out ----
+  function znT2Leftover(){ const T=TODAY(); let pk=new Set(); try{ pk=new Set(znD2PicksNow().picks.map(t=>String(t).toLowerCase())); }catch(e){} return znT2Open().filter(it=>it.due===T&&znDueDefault(it)&&!pk.has(String(it.name).toLowerCase())&&!isSnoozed(it)&&!it.waiting); }
+  function znT2CloseRow(host){ if(!host||!znT2()) return; const T=TODAY(), key="zone:t2left:"+T; try{ if(localStorage.getItem(key)) return; }catch(e){} const L=znT2Leftover(); if(!L.length) return;
+    const w=el("div","zt2-left"); const n=L.length; const names=L.slice(0,3).map(it=>it.name).join(" · ")+(n>3?` · +${n-3}`:""); const p=el("p"); p.innerHTML=`<b>${n} to-do${n===1?"":"s"} you added today ${n===1?"is":"are"} still open.</b> <span>${znEsc(names)}</span>`; const bs=el("div","zt2-lefta");
+    const mv=el("button","zn-pill znd-sm","Move to tomorrow"); mv.type="button"; mv.disabled=!mcp; const lv=el("button","zn-pill znd-sm zt2-ghost","Leave them"); lv.type="button";
+    mv.addEventListener("click",async()=>{ mv.disabled=lv.disabled=true; const d=addDays(T,1); let ok=0; for(const it of L){ try{ if(await listUpdate(it,{"date:Due:start":d},{due:d})) ok++; }catch(e){} } toast(`${ok} moved to tomorrow`); try{ localStorage.setItem(key,"1"); }catch(e){} try{ znRender(); }catch(e){} });
+    lv.addEventListener("click",()=>{ try{ localStorage.setItem(key,"1"); }catch(e){} w.remove(); });
+    bs.append(mv,lv); w.append(p,bs); host.append(w); }
+  // ---- hooks: the existing cards pick these up only while today2 is on ----
+  const znT2Wk=()=>{ const wd=new Date(TODAY()+"T12:00:00Z").getUTCDay(); return wd===0||wd===6; };
+  function znT2Layout(mode){ const L=ZN_D2_LAYOUT[mode]||ZN_D2_LAYOUT.day; if(!znT2()) return L; const c={...L};
+    if(mode==="day"){ c.c1=L.c1.filter(k=>k!=="add"&&k!=="week"&&k!=="planline"); c.full=(L.full||[]).filter(k=>k!=="week"&&k!=="planline"); }
+    if(mode==="wk"&&znT2Duet()&&!L.c1.includes("needs")){ const i=L.c1.indexOf("pick"); c.c1=[...L.c1.slice(0,i+1),"needs",...L.c1.slice(i+1)]; }
+    return c; }
+  (function znT2Hooks(){
+    const top3=znD2Top3; znD2Top3=function(){ const c=top3.apply(this,arguments); try{ if(znT2()&&c&&!c.querySelector(".zt2-add")) znT2Foot(c.querySelector(".znd-b")||c,{wk:znT2Wk()}); }catch(e){ console.error("t2 top3",e); } return c; };
+    const pick=znD2Pick; znD2Pick=function(){ const c=pick.apply(this,arguments); try{ if(znT2()&&c&&!c.querySelector(".zt2-add")) znT2Foot(c.querySelector(".znd-b")||c,{wk:true}); }catch(e){ console.error("t2 pick",e); } return c; };
+    const t3=znT3Card; znT3Card=function(){ const c=t3.apply(this,arguments); try{ if(znT2()&&c&&!c.querySelector(".zt2-add")) znT2Foot(c,{wk:znT2Wk()}); }catch(e){ console.error("t2 t3",e); } return c; };
+    const dco=znD2CloseOut; znD2CloseOut=function(){ const c=dco.apply(this,arguments); try{ znT2CloseRow(c&&(c.querySelector(".znd-b")||c)); }catch(e){ console.error("t2 close",e); } return c; };
+    const pco=znCloseOut; znCloseOut=function(){ const r=pco.apply(this,arguments); try{ znT2CloseRow(Array.isArray(r)?r[0]:r); }catch(e){ console.error("t2 close",e); } return r; };
+  })();
   function znWaiting(host){ const T=TODAY(); const w=LIST.filter(it=>it.status==="Open"&&isTask(it)&&forClaire(it)&&it.waiting).sort((a,b)=>(a.wsince||"9999").localeCompare(b.wsince||"9999"));
     const c=znCard("zn-wait",""); c.innerHTML=znH("Waiting on",`${w.length}`); if(!w.length) c.append(el("p","zn-empty","Nothing waiting on anyone."));
     w.forEach(it=>{ const days=it.wsince?dayDiff(it.wsince,T):0; const r=el("div","zn-trow"); const tx=el("button","zn-tt2"); tx.type="button"; tx.append(el("b",null,it.name),el("span",null,`${it.waiting} · ${days?`${days} day${days===1?"":"s"}`:"today"}`)); tx.addEventListener("click",()=>openListItem(it,tx));
@@ -8559,9 +8809,9 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function znD2Sync(full){ const v=$("#view-today"); if(!v) return; ZN_D2_WIDE=ZN_DESK(); const on=znD2Active(); v.classList.toggle("zn-d2",on); document.body.classList.toggle("zn-d2on",on&&!v.hidden);
     let root=$("#znD2"); const pn=$("#znDeskPanel");
     if(!on){ if(root) root.hidden=true; if(pn&&pn.parentElement!==v) v.append(pn); return; }
-    const mode=znD2Mode(); const L=ZN_D2_LAYOUT[mode]||ZN_D2_LAYOUT.day;
+    const mode=znD2Mode(); const L=znT2Layout(mode); const mkey=mode+(znT2()?"+t2":"");
     if(!root){ root=el("div","znd"); root.id="znD2"; v.append(root); }
-    if(root.dataset.mode!==mode){ root.dataset.mode=mode; root.replaceChildren(); const band=el("div","znd-band"); const strip=el("div","znd-zbrow"); const cols=el("div","znd-cols"); root.append(band,strip,cols); full=true;
+    if(root.dataset.mode!==mkey){ root.dataset.mode=mkey; root.replaceChildren(); const band=el("div","znd-band"); const strip=el("div","znd-zbrow"); const cols=el("div","znd-cols"); root.append(band,strip,cols); full=true;
       const slot=(host,k)=>{ const s=el("div","znd-slot"); s.dataset.slot=k; if((L.full||[]).includes(k)) s.dataset.full="1"; if((L.tall||[]).includes(k)) s.dataset.tall="1"; host.append(s); }; root.classList.toggle("znd-lanes",!!L.lane);
       L.band.forEach(k=>slot(band,k)); (L.strip||[]).forEach(k=>slot(strip,k)); ["c1","c2","c3"].forEach(ck=>{ const c=el("div","znd-col"); c.dataset.col=ck; L[ck].forEach(k=>slot(c,k)); cols.append(c); }); }
     root.hidden=false; root.classList.toggle("znd-night",mode==="night"); root.classList.toggle("znd-wk",mode==="wk");
@@ -9214,7 +9464,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function znSugSkipAdd(id){ const s=znSugSkip(); if(!s.includes(id)) s.push(id); try{ localStorage.setItem(ZN_SUG_K+TODAY(),JSON.stringify(s)); }catch(e){} }
   function znSuggest(){ if(!znTasks1()||NIGHT||!Array.isArray(LIST)) return null; const T=TODAY(); const wd=new Date(T+"T12:00:00Z").getUTCDay(); const off=wd===0||wd===6||!!offFor(T);
     const skip=new Set(znSugSkip()); const why=it=>{ const cn=znCarried(it); if(cn||(it.focus&&it.focus<T)) return {s:300+Math.min(cn,9)*10,k:"warn",t:cn>=2?`Carried ${cn} times`:"Carried over"};
-      if(it.due&&it.due<=T) return {s:200+(it.star?100:0),k:"due",t:it.due<T?"Overdue":"Due today"}; if(it.star) return {s:100+(it.due&&it.due<=addDays(T,3)?50:0),k:"star",t:"★ Starred"};
+      if(it.due&&it.due<=T){ if(znT2()&&znDueDefault(it)) return it.due<T?{s:60,k:"due",t:"Overdue"}:{s:40,k:"soon",t:"Added today"}; return {s:200+(it.star?100:0),k:"due",t:it.due<T?"Overdue":"Due today"}; } if(it.star) return {s:100+(it.due&&it.due<=addDays(T,3)?50:0),k:"star",t:"★ Starred"};
       if(it.due&&it.due<=addDays(T,3)) return {s:50,k:"soon",t:dueLabel(it.due)}; return null; };
     const cand=LIST.filter(it=>it.status==="Open"&&isTask(it)&&forClaire(it)&&!isSnoozed(it)&&!it.waiting&&!it.repeat&&it.area!=="Zone build"&&it.project!=="House Boy"&&it.owner!=="Alice"&&!skip.has(it.id))
       .map(it=>({it,w:why(it)})).filter(x=>x.w).sort((a,b)=>(b.w.s-a.w.s)||((a.it.due||"9999").localeCompare(b.it.due||"9999"))||((a.it.est||30)-(b.it.est||30)));
@@ -10570,7 +10820,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
         const sub=el("span",null,tb.isD?"done":[tb.it&&tb.it.est?znDur(tb.it.est):"",p.sub||"no slot yet"].filter(Boolean).join(" · ")); cd.append(sub); if(!tb.isD){ const st=znState(tb.it); if(st&&(st.k==="over"||st.k==="due")){ const sw=el("div","znb-stw"); sw.innerHTML=znbStHTML(st); cd.append(sw); } } if(!tb.isD&&tb.it&&calOK()){ const pb=el("button","zn-prepchip zn-placechip","Place"); pb.type="button"; pb.addEventListener("click",()=>openScheduleSheet(tb.it,pb)); cd.append(pb); } rw.append(el("span","zn-rt","—"),ln,cd); riv.append(rw); });
       if(!PK.picks.length){ const b=el("button","zn-btn","Pick today’s priorities"); b.type="button"; b.disabled=!mcp; b.addEventListener("click",()=>openPickToday(b)); const w=el("div","zn-pickrow"); w.append(b); riv.append(w); } }
     day.append(riv);
-    if(SP){ const T0=TODAY(); const pk=new Set(PK.picks.map(p=>p.title.toLowerCase())); const due=LIST.filter(it=>it.status==="Open"&&isTask(it)&&forClaire(it)&&it.due&&it.due<=T0&&!pk.has(it.name.toLowerCase())&&!(it.snooze&&it.snooze>T0)); if(due.length){ const a=el("button","zn-alsodue"); a.type="button"; a.innerHTML=`<span>Also due: ${due.slice(0,2).map(d=>znEsc(d.name.length>34?d.name.slice(0,32)+"…":d.name)).join(" · ")}${due.length>2?` · +${due.length-2}`:""}</span><u>see all in Plan</u>`; a.addEventListener("click",()=>{ ZN_PLAN.seg="list"; ZN_PLAN.filter="all"; show("ahead"); }); day.append(a); } }
+    if(SP){ const T0=TODAY(); const pk=new Set(PK.picks.map(p=>p.title.toLowerCase())); const due=LIST.filter(it=>it.status==="Open"&&isTask(it)&&forClaire(it)&&it.due&&it.due<=T0&&!pk.has(it.name.toLowerCase())&&!(it.snooze&&it.snooze>T0)); if(due.length){ const a=el("button","zn-alsodue"); a.type="button"; a.innerHTML=`<span>Also due: ${due.slice(0,2).map(d=>znEsc(d.name.length>34?d.name.slice(0,32)+"…":d.name)).join(" · ")}${due.length>2?` · +${due.length-2}`:""}</span><u>see all in Plan</u>`; a.addEventListener("click",()=>{ if(znT2()){ znAllTasks(a,{}); return; } ZN_PLAN.seg="list"; ZN_PLAN.filter="all"; show("ahead"); }); day.append(a); } }
     box.append(day);
     // Oct 25: the weekend "Big adventure" line and its More spots button are gone (Claire found them unnecessary; More spots only scrolled back to the old adventure card)
     
@@ -10579,6 +10829,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const lateL=LIST.filter(it=>it.status==="Open"&&isTask(it)&&forClaire(it)&&it.due&&it.due<=T&&it.owner!=="Alice"&&it.project!=="House Boy"/* Dec 9: chores live on Me */&&!(it.area==="Zone build"&&typeof zbOn==="function"&&zbOn()) /* Dec 8 W1 */);
     const alL=LIST.filter(it=>it.owner==="Alice"&&alNeedsYou(it)&&it.status==="Open"&&!alAnswered(it));
     const total=inboxLeft.length+lateL.length+alL.length;
+    if(znT2Duet()&&!night){ try{ znDuetInbox(box,{inboxLeft,wk}); }catch(e){ console.error("duet inbox",e); } } else {
     if(total&&wk){ const ln=el("button","zn-boundary"); ln.type="button"; ln.innerHTML=`<span><b>${total} ${total===1?"thing":"things"} can wait until Monday.</b> <span>Nothing urgent.</span></span><span class="zn-peek">Peek</span>`; ln.addEventListener("click",()=>znNeedsSheet(inboxLeft,lateL,alL,ln)); end.append(ln); }
     if(total&&!wk){ const nd=znCard("zn-needs","","Needs you"); nd.innerHTML=znH("Needs you",`${total}`); if(inboxLeft.length){ const tb=el("button","zn-pill zn-dark zn-triagebtn","Triage"); tb.type="button"; tb.addEventListener("click",()=>znTriage(tb)); nd.querySelector(".zn-h").append(tb); } const lst=el("div","zn-list");
       const ini=t=>String(t).replace(/^[^A-Za-z]+/,"").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("")||"•";
@@ -10593,7 +10844,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       lateShow.slice(0,2).forEach(it=>{ const r=mrow("✓",ZC.cor,it.name,it.due<T?"overdue":"due today",it.due<T?"Late":"Today",()=>openListItem(it,r)); });
       alL.slice(0,2).forEach(it=>{ const nn=alNotes(it); mrow("D",ZC.lil,"Alice",`${it.name}: ${nn[nn.length-1]||"needs your input"}`,"",()=>show("alice")); const ch=znDuetChips(it); if(ch){ ch.classList.add("zn-duetin"); lst.append(ch); } });
       const shown=Math.min(inboxLeft.length,3)+Math.min(lateShow.length,2)+Math.min(alL.length,2); if(total>shown){ const m2=el("button","zn-more",`+${total-shown} more · full rundown`); m2.type="button"; m2.addEventListener("click",()=>znNeedsSheet(inboxLeft,lateL,alL,m2)); lst.append(m2); }
-      nd.append(lst); box.append(nd); } }
+      nd.append(lst); box.append(nd); } } }
 
     if(!wk&&!night){ try{ if(clean(ROW.Recovery).trim()){ const rv=znRecovCard(); if(rv) box.append(rv); } }catch(e){ console.error("recov",e); } try{ const rc=znReadingCard(); if(rc) box.append(rc); }catch(e){ console.error("reading",e); } }
     if(wk){ try{ znFunWeekend(mid); }catch(e){ console.error("fun",e); } try{ znSundayExtras(mid); }catch(e){ console.error("sun",e); } return; }
@@ -11575,6 +11826,8 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   
   const dueLabel=d=>{ if(!d) return ""; const n=dayDiff(d,TODAY()); return n<0?`overdue · ${shortDate(d)}`:n===0?"today":n===1?"tomorrow":n<7?new Date(d+"T12:00:00Z").toLocaleDateString("en-US",{weekday:"short",timeZone:"UTC"}):shortDate(d); };
   async function listCreate(p,source){ if(!mcp||!p.name) return false;
+    /* Dec 14 Today rethink (today2): a new to-do is due the day it is made unless it names a day, or she chose "no date" (p.nodue) */
+    try{ if(!p.due&&!p.nodue&&znT2()&&(p.kind||"To-do")==="To-do"&&(p.status||"Open")==="Open"&&!p.repeat&&!p.project&&!p.waiting&&!p.snooze&&p.owner!=="Alice") p.due=TODAY(); }catch(e){}
     const props={Name:p.name,Kind:p.kind,Area:p.area,Status:p.status||"Open",Star:p.star?"__YES__":"__NO__",Source:source||"List"}; if(p.due) props["date:Due:start"]=p.due; if(p.focus) props["date:Focus:start"]=p.focus;
     if(p.repeat) props.Repeat=p.repeat; if(p.snooze) props["date:Snooze Until:start"]=p.snooze; if(p.waiting){ props["Waiting On"]=p.waiting; props["date:Waiting Since:start"]=TODAY(); } if(p.project) props.Project=p.project; if(p.est) props.Estimate=p.est; if(p.energy) props.Energy=p.energy; if(p.estSource) props["Estimate Source"]=p.estSource; if(p.priv) props.Private="__YES__"; if(p.steps) props.Steps=p.steps;
     if(p.owner==="Alice"){ props.Owner="Alice"; props["Alice Status"]="Assigned"; props["date:Alice Updated:start"]=TODAY(); if(p.jtype) props["Job Type"]=p.jtype; }
