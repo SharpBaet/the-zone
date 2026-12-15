@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-15.9"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-15.10"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -5591,6 +5591,37 @@ body.zn.zn-night .zn-fw .zn-dpx{background:rgba(255,255,255,.14);color:#F3EEFF}
 body.zn.zn-night .zn-fw .zn-tsacts .zn-warn{color:#FFB4A8 !important}
 body.zn.zn-night .zn-fw .znb-tscard{background:rgba(255,255,255,.06) !important;border:1px solid var(--zb-line);box-shadow:none}
 body.zn.zn-night .zn-fw .znb-chip.on{background:#F3EEFF !important;color:#1F2340 !important}
+/* Dec 15 (switch meetsteps): steps open in place under a task; a past meeting's tasks can be added later */
+body.zn .znst{grid-column:2/-1;flex-basis:100%;min-width:0;margin:-2px 0 2px;text-align:left}
+body.zn .zt2-g .znb-row .znst{margin-left:36px;flex-basis:calc(100% - 36px)}
+body.zn .znst-tg{display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px 10px 2px 8px;border:1px solid rgba(74,60,168,.25);border-radius:999px;background:rgba(74,60,168,.07);color:#4A3CA8 !important;font:600 12px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer}
+body.zn .znst-tg i{font-style:normal;font-size:10px;width:10px}
+body.zn .znst-l{margin:6px 0 4px 4px;padding-left:12px;border-left:2px solid rgba(74,60,168,.3);display:flex;flex-direction:column;gap:1px}
+body.zn .znst-r{display:flex;align-items:flex-start;gap:8px;padding:3px 0;font:500 13px/1.4 'Plus Jakarta Sans',system-ui,sans-serif;color:#1F2340}
+body.zn .znst-r.on .znst-tx{text-decoration:line-through;opacity:.55}
+body.zn .znst-ck{flex:none;width:20px;height:20px;margin-top:1px;border-radius:6px;border:1.5px solid rgba(31,35,64,.35);background:#fff;color:#fff;font:700 12px/1 system-ui,sans-serif;display:grid;place-items:center;padding:0;cursor:pointer}
+body.zn .znst-ck.on{background:#4A3CA8;border-color:#4A3CA8}
+body.zn .znst-add{margin:4px 0 0;width:100%;max-width:440px;box-sizing:border-box;border:0;border-bottom:1px dashed rgba(31,35,64,.28);background:transparent;padding:5px 0;font:500 13px 'Plus Jakarta Sans',system-ui,sans-serif;color:#1F2340;outline-offset:2px}
+body.zn .znst-t3{margin:-2px 0 6px 12px}
+@media (max-width:700px){ body.zn .znst-ck{width:24px;height:24px} body.zn .znst-tg{min-height:30px} body.zn .znst-r{padding:4px 0} }
+body.zn-night .znst-tg{color:#D9CBFF !important;border-color:rgba(217,203,255,.35);background:rgba(217,203,255,.1)}
+body.zn-night .znst-r,body.zn-night .znst-add{color:#F3EEFF}
+body.zn-night .znst-l{border-left-color:rgba(217,203,255,.35)}
+body.zn-night .znst-ck{background:transparent;border-color:rgba(243,238,255,.5)}
+.znms-l{display:flex;flex-direction:column;gap:2px;margin:4px 0 8px}
+.znms-r{display:flex;align-items:flex-start;gap:8px;padding:4px 0;font:500 14px/1.4 'Plus Jakarta Sans',system-ui,sans-serif;color:#1F2340}
+.znms-r label.znms-tx{display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+.znms-r label.znms-tx input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:#4A3CA8}
+.znms-ok{flex:none;width:18px;color:#4A3CA8;font-weight:700;text-align:center}
+.znms-r.on .znms-tx{color:#5B5F7A}
+button.znms-tx{border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(74,60,168,.35);text-underline-offset:3px}
+.znms-st{flex:none;margin-left:auto;font:600 11px 'Plus Jakarta Sans',system-ui,sans-serif;font-style:normal;color:#4A3CA8;background:rgba(74,60,168,.08);border-radius:999px;padding:2px 8px}
+.znms-f{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:2px 0 10px}
+.znms-link{border:0;background:none;padding:4px 0;font:600 12px 'Plus Jakarta Sans',system-ui,sans-serif;color:#4A3CA8;text-decoration:underline;cursor:pointer}
+.znms-new{display:flex;gap:8px;align-items:center;margin:4px 0 2px}
+.znms-new input{flex:1;min-width:0;box-sizing:border-box;border:1px dashed rgba(31,35,64,.3);border-radius:12px;background:rgba(255,255,255,.6);padding:9px 12px;font:500 14px 'Plus Jakarta Sans',system-ui,sans-serif;color:#1F2340}
+.znms-mini{flex:none;min-height:36px;border:1px solid rgba(31,35,64,.2);border-radius:999px;background:#fff;padding:0 14px;font:600 13px 'Plus Jakarta Sans',system-ui,sans-serif;color:#1F2340;cursor:pointer}
+.zm-acts .znms-new{margin-top:10px}
 </style>
 </head>
 <body class="loading">
@@ -7647,7 +7678,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
         const lt=mini("Later ▾",async b=>{ znT2Later(it,b,draw); },`Move ${it.name} later`); lt.setAttribute("aria-haspopup","menu");
         r.append(box); };
       const rowOf=it=>{ const r=znbRow(it,{after:()=>{ draw(); }}); if(pk.has(it.id)){ const m=r.querySelector(".znb-meta"); if(m) m.insertAdjacentHTML("beforeend",'<em class="znb-st zt2-pk">picked</em>'); } else if(znDueDefault(it)&&it.due===T){ const m=r.querySelector(".znb-meta"); if(m) m.insertAdjacentHTML("beforeend",'<em class="znb-st zt2-new">new today</em>'); }
-        if(it.due===T&&!ZT2_AT.day) r.querySelectorAll(".znb-meta .znb-st").forEach(x=>{ if(/^Due today$/i.test(x.textContent.trim())) x.remove(); }); act(it,r); return r; };
+        if(it.due===T&&!ZT2_AT.day) r.querySelectorAll(".znb-meta .znb-st").forEach(x=>{ if(/^Due today$/i.test(x.textContent.trim())) x.remove(); }); act(it,r); { const se=r.querySelector(":scope > .znst"); if(se) r.append(se); } return r; };
       const col=()=>el("div","zt2-col"); const cols=el("div","zt2-cols"); const c1=col(), c2=col(); cols.append(c1,c2); pn.append(cols);
       const grp=(host,key,lab,arr,cls,fold,link)=>{ if(!arr.length) return; const g=el("section","zt2-g "+(cls||"")); const isOpen=fold?!!ZT2_AT.open[key]:true; const hb=el(fold?"button":"div","zt2-gh"); if(fold){ hb.type="button"; hb.setAttribute("aria-expanded",String(isOpen)); hb.addEventListener("click",()=>{ ZT2_AT.open[key]=!isOpen; draw(); }); }
         hb.innerHTML=`<span>${znEsc(lab)}</span><em>${arr.length}</em>${fold?`<i>${isOpen?"hide ▴":"show ▸"}</i>`:""}`; g.append(hb); if(isOpen){ if(link){ g.append(link); } else arr.forEach(it=>{ if(it&&it.__day) g.append(el("p","zt2-dayh",it.__day)); else g.append(rowOf(it)); }); } host.append(g); };
@@ -8481,7 +8512,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       const nA=A.filter(a=>a.page_id).length; const nP=new Set(A.filter(a=>a.page_id).map(a=>zmPid(a.page_id))).size; hd.append(el("span","zm-acount",nA>1&&nP===1?`Added as one task · ${nA} steps`:`${nA} added to Plan`));
       A.forEach(a=>{ const r=el("div","zm-arow zm-done"); if(a.page_id){ const it=LIST.find(x=>zmPid(x.id)===zmPid(a.page_id)); const tx=zmBtn("zm-atext","",it?(()=>openListItem(it,tx)):null); tx.textContent=it&&A.filter(x=>x.page_id&&zmPid(x.page_id)===zmPid(a.page_id)).length<2?it.name:a.text; if(!it) tx.disabled=true; const ck=el("span","zm-ack"); ck.innerHTML=ZM_IC.check; r.append(ck,tx); const d=due(it&&it.due&&!(nP===1&&nA>1)?{due:it.due,text:a.text}:a,false); if(d) r.append(d); }
         else { r.classList.add("zm-not"); const tx=el("span","zm-atext",a.text); r.append(el("span","zm-ack zm-no"),tx,el("span","zm-notl","Not added"),zmBtn("zm-mini","Add",async b=>{ if(!mcp) return; b.disabled=true; const name=a.text.slice(0,120); const before=new Set(LIST.map(x=>x.id)); const ok=await listCreate({name,kind:"To-do",area:ev.cal==="work"?"Work":"Personal",status:"Open",due:a.due||"",...znPjTaskExtra(ev,a,full)}); const it=ok?LIST.find(x=>x.name===name&&!before.has(x.id)&&!String(x.id).startsWith("tmp")):null; if(!it){ b.disabled=false; return; } a.page_id=it.id; a.picked=true; ZM.from[zmPid(it.id)]={id:full.id,t:full.title,d:full.date}; try{ localStorage.setItem("zone:meet:from",JSON.stringify(ZM.from)); }catch(e){} await zmCall("actions",{id:full.id,actions:[{n:a.n,picked:true,page_id:it.id}]}); const lm=ZM.list.find(x=>x.id===full.id); if(lm){ lm.tasks=(lm.tasks||0)+1; ZM.got[full.id]=lm.tasks; } draw(); })); }
-        list.append(r); }); c.append(list); return c; }
+        list.append(r); }); c.append(list); if(znMsOn()) c.append(znMsNew(full,()=>draw())); return c; }
     function trSheet(full,from2){ const w=zmTr(full,()=>{ draw(); },()=>rewrite(full)); openSheet({kicker:"Transcript",title:ev.n,body:[w],from:from2}); }
     const close=openSheet({kicker:kick,title:ev.n,body:[box],from,float:true,panel:!(innerWidth>=1100&&(mNow()||{}).status==="naming"),onClose:()=>{ clearTimeout(poll); if(ZM.ui===ui) ZM.ui=null; zmBarSync(); }}); ui.close=close; ZM.ui=ui; draw(); zmBarSync(); }
   // the transcript: timestamps, speaker names she can rename, search, and the lines an action item came from highlighted
@@ -9228,7 +9259,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       const st=isD?{k:"done",t:"Done"}:(it?znState(it,sl&&!znbSlot(it)?{slot:sl}:{}):(sl?znState(null,{slot:sl}):null));
       const tx=el("button","zn-ttx znb-tx"); tx.type="button"; tx.setAttribute("aria-label",`Open ${title}`); tx.addEventListener("click",()=>znOpenPick(title,tx));
       tx.innerHTML=`<strong class="znb-tn">${znEsc(it?it.name:title)}</strong><div class="znb-meta">${it?znbAreaHTML(it.area):""}${znbStHTML(st)}${!st&&p.sub?`<em class="znb-m">${znEsc(p.sub)}</em>`:""}${it?znHpBadge(it):""}</div>`;
-      r.append(chk,tx); const side=el("span","znb-size"); if(!isD&&it&&st&&(st.k==="over"||st.k==="slip")&&calOK()){ const pb=el("button","zn-pill znd-sm","Place it"); pb.type="button"; pb.addEventListener("click",e=>{ e.stopPropagation(); openScheduleSheet(it,pb); }); side.append(pb); } else if(it) side.textContent=znbSize(it); r.append(side); b.append(r); });
+      r.append(chk,tx); const side=el("span","znb-size"); if(!isD&&it&&st&&(st.k==="over"||st.k==="slip")&&calOK()){ const pb=el("button","zn-pill znd-sm","Place it"); pb.type="button"; pb.addEventListener("click",e=>{ e.stopPropagation(); openScheduleSheet(it,pb); }); side.append(pb); } else if(it) side.textContent=znbSize(it); r.append(side); if(it&&!isD){ const se=znStepsEl(it); if(se) r.append(se); } b.append(r); });
     return c; }
   // This week · open hours (the seven-day strip the Plan column had), with Open the board
   function znD2Week(){ const T=TODAY(); const lk=el("button","znd-link","Open the board"); lk.type="button"; const go=()=>{ ZN_PLAN.seg="week"; show("ahead"); }; lk.addEventListener("click",go);
@@ -9597,7 +9628,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const SG=PK.picks.length?null:znSugEl(false);
     c.innerHTML=znH("Today’s priorities",PK.picks.length?`${dn} of ${PK.picks.length} done`:SG?"suggested":"nothing picked yet"); const lst=el("div","zn-t3l");
     if(SG){ const EN=znEaseNote(); if(EN) c.append(el("p","zn-t3n",EN)); c.append(SG); return c; }
-    const row=(title,sub,cls,it)=>{ const b=el("button","zn-t3r"+(cls?" "+cls:"")); b.type="button"; b.append(el("b",null,title)); if(sub) b.append(el("span",null,sub)); { const hw=znHpEl(it); if(hw) b.append(hw); } if(it) b.addEventListener("click",()=>znEditTask(it,b)); else b.disabled=true; lst.append(b); };
+    const row=(title,sub,cls,it)=>{ const b=el("button","zn-t3r"+(cls?" "+cls:"")); b.type="button"; b.append(el("b",null,title)); if(sub) b.append(el("span",null,sub)); { const hw=znHpEl(it); if(hw) b.append(hw); } if(it) b.addEventListener("click",()=>znEditTask(it,b)); else b.disabled=true; lst.append(b); if(it&&cls!=="zn-done"){ const se=znStepsEl(it,{cls:"znst-t3"}); if(se) lst.append(se); } };
     if(PK.picks.length) PK.picks.forEach(p=>{ const d=PK.done3.has(p.title.toLowerCase()); row(p.title,d?"Done":p.sub||"",d?"zn-done":"",znPickTask(p.title)); });
     else { const due=znT3Due();
       due.forEach(it=>{ const st=znState(it); row(it.name,[st&&st.t,it.est?znDur(it.est):""].filter(Boolean).join(" · "),st&&st.k==="over"?"zn-over":"",it); }); }
@@ -12056,6 +12087,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const st=o.st!==undefined?o.st:znState(it); tx.innerHTML=`<strong class="znb-tn">${znEsc(it.name)}${it.priv?" 🔒":""}</strong><div class="znb-meta">${znbAreaHTML(it.area)}${!isTask(it)&&it.kind?`<em class="znb-area">${znEsc(it.kind)}</em>`:""}${znbStHTML(st)}${znHpBadge(it)}</div>`; try{ const zf=zmFromTag(it); if(zf) tx.querySelector(".znb-meta").append(zf); }catch(e){}
     r.append(chk,tx,el("span","znb-size",znbSize(it)));
     if(isTask(it)&&!done&&o.star!==false){ const star=el("button","zn-tstar znb-star"+(it.star?" on":""),"★"); star.type="button"; star.setAttribute("aria-label",(it.star?"Unstar ":"Star ")+it.name); star.disabled=!mcp; star.addEventListener("click",async e=>{ e.stopPropagation(); await listUpdate(it,{Star:it.star?"__NO__":"__YES__"},{star:!it.star}); if(o.after) o.after(); else znPlanRender(); }); r.append(star); } else r.append(el("span","znb-star"));
+    { const se=znStepsEl(it); if(se) r.append(se); }
     if(isTask(it)&&!done&&mcp&&o.swipe!==false) znSwipe(r,it); return r; }
   // time in a set of tasks: unsized tasks are left out and counted separately (they used to count as 30 minutes)
   function znbTotal(rows){ const m=rows.reduce((a,x)=>a+(x.est||0),0), u=rows.filter(x=>!x.est).length; return String(rows.length)+(m?" · "+znDur(m):"")+(u?(m?" + ":" · ")+u+" unsized":""); }
@@ -12405,6 +12437,66 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function znpFor(d,t){ return ZNP&&ZNP.past?ZNP.past.find(x=>x.k===znpKey(d,t))||null:null; }
   function znpTags(it){ const r=it.rec, p=it.prep, out=[]; if(r){ if(r.seconds) out.push(zmMin(r.seconds)); out.push("Notes"); if(r.tr!==0) out.push("Transcript"); if(r.act) out.push(`${r.act} task${r.act===1?"":"s"}${r.added?` · ${r.added===r.act?"all":r.added} added`:""}`); } if(p&&p.notes) out.push("Your notes"); if(p&&!r) out.push("Prep"); return out; }
   function znpChip(it){ if(!it) return null; const r=it.rec; const c=el("span","znp-chip"+(r?"":" soft"),r?("📝 Notes"+(r.act?` · ${r.act} task${r.act===1?"":"s"}`:r.tr!==0?" · transcript":"")):(it.prep&&it.prep.notes?"📝 Your notes":"Prep only")); return c; }
+  // ===== Dec 15 (switch meetsteps, both Zones; chat "Show task steps and add tasks to past meetings"): (1) a task's steps open in place under
+  // it on Today's priorities (desktop, weekend and phone), All tasks and Plan's lists, with tick and add; (2) a past meeting's action items can be
+  // added to the List later, and new ones typed in. Ticked items join the meeting's open "Follow up:" task as steps when it has one; otherwise
+  // two or more become one Follow up task (as on the recording sheet), or separate tasks. The link to the meeting is saved with zone-meet v11
+  // (signed-in app) or execute_sql (desktop copy). =====
+  function znMsOn(){ try{ return !!(window.znOn&&window.znOn("meetsteps")); }catch(e){ return false; } }
+  const ZN_ST_OPEN=new Set();
+  function znStepsList(it){ return String(it&&it.steps||"").split(/\n/).map(x=>x.trim()).filter(Boolean); }
+  function znStepsEl(it,o){ o=o||{}; if(!znMsOn()||!it||!it.id||it.status==="Done") return null; try{ if(!isTask(it)) return null; }catch(e){} if(!znStepsList(it).length) return null;
+    const w=el("div","znst"+(o.cls?" "+o.cls:"")); const id=it.id; const isOpen=()=>ZN_ST_OPEN.has(id); const tg=el("button","znst-tg"); tg.type="button"; const list=el("div","znst-l");
+    const paint=()=>{ const S=znStepsList(it); const nd=S.filter(x=>/^\[x\]/i.test(x)).length; const op=isOpen();
+      tg.innerHTML=`<i aria-hidden="true">${op?"▾":"▸"}</i><span>${nd} of ${S.length} step${S.length===1?"":"s"} done</span>`; tg.setAttribute("aria-expanded",String(op)); tg.setAttribute("aria-label",`${op?"Hide":"Show"} the steps of ${it.name}`); list.hidden=!op; list.replaceChildren(); if(!op) return;
+      S.forEach((ln,i)=>{ const dn=/^\[x\]/i.test(ln); const tx=ln.replace(/^\[x\]\s*/i,""); const r=el("div","znst-r"+(dn?" on":"")); const cb=el("button","znst-ck"+(dn?" on":""),dn?"✓":""); cb.type="button"; cb.disabled=!mcp; cb.setAttribute("aria-pressed",String(dn)); cb.setAttribute("aria-label",(dn?"Not done: ":"Done: ")+tx);
+        cb.addEventListener("click",async e=>{ e.stopPropagation(); const cur=znStepsList(it); if(!cur[i]) return; cur[i]=(dn?"":"[x] ")+tx; const txt=cur.join("\n"); cb.disabled=true; await listUpdate(it,{Steps:txt},{steps:txt}); paint(); });
+        r.append(cb,el("span","znst-tx",tx)); list.append(r); });
+      const ai=el("input","znst-add"); ai.type="text"; ai.maxLength=200; ai.placeholder="+ Add a step"; ai.setAttribute("aria-label",`Add a step to ${it.name}`); ai.disabled=!mcp; ai.addEventListener("click",e=>e.stopPropagation());
+      ai.addEventListener("keydown",async e=>{ if(e.key!=="Enter") return; e.preventDefault(); e.stopPropagation(); const v=ai.value.replace(/\s+/g," ").trim(); if(!v) return; const txt=znStepsList(it).concat(v).join("\n"); ai.disabled=true; const ok=await listUpdate(it,{Steps:txt},{steps:txt}); paint(); if(ok) setTimeout(()=>{ const n=list.querySelector(".znst-add"); if(n) try{ n.focus(); }catch(e2){} },0); });
+      list.append(ai); };
+    tg.addEventListener("click",e=>{ e.stopPropagation(); if(isOpen()) ZN_ST_OPEN.delete(id); else ZN_ST_OPEN.add(id); paint(); });
+    w.addEventListener("pointerdown",e=>e.stopPropagation()); w.append(tg,list); paint(); return w; }
+  // the meeting's open Follow up task, if its items were added as one
+  function znMsFollow(r){ const ids=[...new Set((Array.isArray(r&&r.actions)?r.actions:[]).filter(a=>a&&a.page_id).map(a=>zmPid(a.page_id)))];
+    for(const id of ids){ const t=(LIST||[]).find(x=>zmPid(x.id)===id); if(t&&t.status!=="Done"&&/^Follow up:/i.test(t.name)) return t; } return null; }
+  async function znMsAdd(r,items,o){ o=o||{}; if(!mcp){ toast("Sign in to add tasks."); return false; } const area=r.cal==="work"?"Work":"Personal"; const title=String(r.title||"meeting"); const out=[];
+    const line=a=>String(a.text).slice(0,200)+(a.due?` (by ${shortDate(a.due)})`:"");
+    const made=async p=>{ const before=new Set(LIST.map(x=>x.id)); const ok=await listCreate(p,"Plan"); return ok?LIST.find(x=>x.name===p.name&&!before.has(x.id)&&!String(x.id).startsWith("tmp")):null; };
+    const F=o.follow&&LIST.includes(o.follow)&&o.follow.status!=="Done"?o.follow:null;
+    if(F){ const txt=znStepsList(F).concat(items.map(line)).join("\n"); const ok=await listUpdate(F,{Steps:txt},{steps:txt}); if(!ok) return false; items.forEach(a=>out.push({a,page:F.id})); toast(`Added ${items.length} step${items.length===1?"":"s"} to ${F.name}`); }
+    else if(items.length>=2&&!o.separate){ const ds=items.map(a=>a.due).filter(Boolean).sort(); let d=ds[0]||""; if(!d){ d=addDays(TODAY(),1); while([0,6].includes(new Date(d+"T12:00:00Z").getUTCDay())) d=addDays(d,1); }
+      const t=await made({name:`Follow up: ${title.slice(0,100)}`,kind:"To-do",area,status:"Open",due:d,steps:items.map(line).join("\n")}); if(!t) return false; items.forEach(a=>out.push({a,page:t.id})); toast(`Added one task with ${items.length} steps, due ${dueLabel(d)}`); }
+    else { for(const a of items){ const t=await made({name:String(a.text).slice(0,120),kind:"To-do",area,status:"Open",due:a.due||""}); if(t) out.push({a,page:t.id}); }
+      if(!out.length) return false; toast(out.length<items.length?`${items.length-out.length} couldn’t be added. Try again.`:out.length===1?`Added · ${String(items[0].text).slice(0,60)}`:`${out.length} added to your list`); }
+    const cur=(Array.isArray(r.actions)?r.actions:[]).map(x=>({...x})); const send=[];
+    out.forEach(({a,page})=>{ if(a._new){ const n=cur.reduce((m,x)=>Math.max(m,Number(x&&x.n)||0),-1)+1; const nx={n,at:null,due:a.due||null,text:String(a.text).slice(0,240),picked:true,page_id:page,own:true}; cur.push(nx); send.push({add:true,text:nx.text,due:nx.due,picked:true,page_id:page}); }
+      else { const c=cur.find(x=>x.n===a.n); if(c){ c.picked=true; c.page_id=page; } send.push({n:a.n,picked:true,page_id:page}); } });
+    let saved=false; try{ if(znpApp()){ const j=await zmCall("actions",{id:r.id,actions:send}); if(j&&j.ok){ saved=true; r.actions=Array.isArray(j.actions)&&j.actions.length>=cur.length?j.actions:cur; } }
+      else if(ZB_DESK&&mcp){ await mcp.callTool("Supabase","execute_sql",{project_id:"mzofmpbkmwnpabtwhytk",query:`update zone_meetings set actions=${zskQ(JSON.stringify(cur))}::jsonb, at=now() where person=${zskQ(zskPerson())} and id=${zskQ(r.id)}::uuid`}); saved=true; r.actions=cur; } }catch(e){ console.warn("meeting link",e&&(e.message||e)); }
+    if(!saved){ r.actions=cur; toast("Added, but the Zone couldn’t link it to this meeting."); }
+    try{ out.forEach(({page})=>{ ZM.from[zmPid(page)]={id:r.id,t:r.title,d:r.date}; }); localStorage.setItem("zone:meet:from",JSON.stringify(ZM.from)); }catch(e){}
+    try{ if(ZM.full[r.id]) ZM.full[r.id].actions=r.actions; const lm=ZM.list.find(x=>x.id===r.id); if(lm){ lm.actions=r.actions.length; lm.tasks=r.actions.filter(a=>a.page_id).length; } }catch(e){} return true; }
+  function znMsNew(r,after){ const F=znMsFollow(r); const fm=el("form","znms-new"); const inp=el("input"); inp.type="text"; inp.maxLength=240; inp.placeholder=F?"+ Add another step from this meeting":"+ Add a task from this meeting"; inp.setAttribute("aria-label",F?`Add a step to ${F.name}`:"Add a task from this meeting"); inp.disabled=!mcp;
+    const go=el("button","znms-mini","Add"); go.type="submit"; go.disabled=!mcp; fm.append(inp,go);
+    fm.addEventListener("submit",async e=>{ e.preventDefault(); const v=inp.value.replace(/\s+/g," ").trim(); if(!v) return; inp.disabled=true; go.disabled=true; await znMsAdd(r,[{text:v,due:null,_new:true}],{follow:F}); if(after) after(); }); return fm; }
+  // the Tasks section of a past meeting (read view): tick and add, or type a new one
+  function znMsTasks(r,after){ const box=el("div","znms"); const tick={}; let separate=false;
+    const draw=()=>{ box.replaceChildren(); const L=(Array.isArray(r.actions)?r.actions:[]).slice().sort((a,b)=>a.n-b.n); const F=znMsFollow(r); const pend=L.filter(a=>!a.page_id);
+      const ul=el("div","znms-l");
+      L.forEach(a=>{ const row=el("div","znms-r"+(a.page_id?" on":"")); if(a.page_id){ const t=(LIST||[]).find(x=>zmPid(x.id)===zmPid(a.page_id)); row.append(el("span","znms-ok","✓"));
+          const tx=el(t?"button":"span","znms-tx",String(a.text||"")); if(t){ tx.type="button"; tx.setAttribute("aria-label",`Open ${t.name}`); tx.addEventListener("click",()=>openListItem(t,tx)); } row.append(tx);
+          row.append(el("em","znms-st",t&&F&&t.id===F.id?"step":t&&t.status==="Done"?"done":"in your list")); }
+        else { const lb=el("label","znms-tx"); const cb=el("input"); cb.type="checkbox"; cb.checked=!!tick[a.n]; cb.disabled=!mcp; cb.setAttribute("aria-label",`Add: ${a.text}`); cb.addEventListener("change",()=>{ tick[a.n]=cb.checked; upd(); }); lb.append(cb,el("span",null,String(a.text||"")+(a.due?` · due ${shortDate(a.due)}`:""))); row.append(lb); }
+        ul.append(row); });
+      if(L.length) box.append(ul); else box.append(el("p","hint","No action items came out of this one."));
+      const add=el("button","zn-pill zn-dark znms-go"); add.type="button"; const sep=el("button","znms-link"); sep.type="button";
+      const upd=()=>{ const n=pend.filter(a=>tick[a.n]).length; add.disabled=!n||!mcp; add.textContent=!n?"Tick the ones to add":F?`Add ${n} as step${n===1?"":"s"} of ${F.name}`:n>=2&&!separate?`Add as one task with ${n} steps`:`Add ${n} to your list`; sep.hidden=!(n>=2&&!F); sep.textContent=separate?"Or add them as one task with steps":`Or add them as ${n} separate tasks`; };
+      sep.addEventListener("click",()=>{ separate=!separate; upd(); });
+      add.addEventListener("click",async()=>{ const pick=pend.filter(a=>tick[a.n]); if(!pick.length) return; add.disabled=true; add.textContent="Adding…"; await znMsAdd(r,pick,{separate,follow:F}); pick.forEach(a=>{ delete tick[a.n]; }); separate=false; draw(); if(after) after(); });
+      if(pend.length){ const f=el("div","znms-f"); f.append(add,sep); box.append(f); upd(); }
+      box.append(znMsNew(r,()=>{ draw(); if(after) after(); })); };
+    draw(); return box; }
   // one meeting, read view (the signed-in app can open the full recording sheet from here)
   async function znpOpen(it,from){ const box=el("div","znp-one"); const kick=zmDayLbl(it.date)+(it.rec&&it.rec.start?` · ${zmAt(it.rec.start)}`:"");
     box.append(el("p","znp-k",kick)); const body=el("div","znp-ob"); body.append(el("p","hint","Loading…")); box.append(body);
@@ -12413,7 +12505,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       const sec=(h,kids)=>{ const s=el("section","znp-sec"); s.append(el("h4",null,h),...kids); body.append(s); };
       const N=r&&r.notes||{}; if(N.short) body.append(el("p","znp-short",N.short));
       if(Array.isArray(N.notes)&&N.notes.length){ const ul=el("ul","znp-ul"); N.notes.forEach(t=>ul.append(el("li",null,String(t)))); sec("Notes",[ul]); }
-      const A=Array.isArray(r&&r.actions)?r.actions:[]; if(A.length){ const ul=el("ul","znp-ul znp-act"); A.forEach(a=>{ const li=el("li",a.page_id?"on":null); li.append(el("span","znp-tick",a.page_id?"✓":"○"),el("span",null,String(a.text||"")+(a.due?` · due ${znbDay(a.due)}`:""))); ul.append(li); }); sec(`Tasks · ${A.filter(a=>a.page_id).length} of ${A.length} in your List`,[ul]); }
+      const A=Array.isArray(r&&r.actions)?r.actions:[]; if(znMsOn()&&r&&r.id&&(znpApp()||(ZB_DESK&&mcp))){ const s=el("section","znp-sec znms-sec"); const h4=el("h4"); const hd=()=>{ const L=Array.isArray(r.actions)?r.actions:[]; h4.textContent=L.length?`Tasks · ${L.filter(a=>a.page_id).length} of ${L.length} in your List`:"Tasks"; }; hd(); s.append(h4,znMsTasks(r,()=>{ hd(); const L=r.actions||[]; if(it.rec){ it.rec.act=L.length; it.rec.added=L.filter(a=>a.page_id).length; } try{ if(ZNP.panel) ZNP.panel.draw(); }catch(e){} })); body.append(s); } else if(A.length){ const ul=el("ul","znp-ul znp-act"); A.forEach(a=>{ const li=el("li",a.page_id?"on":null); li.append(el("span","znp-tick",a.page_id?"✓":"○"),el("span",null,String(a.text||"")+(a.due?` · due ${znbDay(a.due)}`:""))); ul.append(li); }); sec(`Tasks · ${A.filter(a=>a.page_id).length} of ${A.length} in your List`,[ul]); }
       if(p&&p.notes) sec("Your notes",[el("p","znp-pre",String(p.notes))]);
       const P=p&&p.prep||{}; if(P.summary){ const kids=[el("p",null,String(P.summary))]; if(Array.isArray(P.ask)&&P.ask.length){ const ul=el("ul","znp-ul"); P.ask.forEach(t=>ul.append(el("li",null,String(t)))); kids.push(ul); } sec("Alice’s prep",kids); }
       const TR=Array.isArray(r&&r.transcript)?r.transcript:[]; if(TR.length){ const sp=r.speakers||{}; const names={}; let n=0; const who=s=>sp[s]||(names[s]=names[s]||("Speaker "+((m=>m?Number(m[1])+1:++n)(String(s||"").match(/(\d+)$/)))));
