@@ -5539,6 +5539,13 @@ html body.zn #znD2#znD2#znD2 .zt2-quiet .zt2-calm{flex:1 1 auto}
 html body.zn #znD2#znD2#znD2 .zt2-quiet .zt2-ask{margin-top:auto}
 @media (max-width:720px){ body.zn .zt2-calm img{width:120px;max-height:90px} }
 </style>
+<style id="znfin-css">
+body.zn .znb-tsstat .znb-fin{margin-left:6px;padding:6px 14px;font:800 13px/1 'Plus Jakarta Sans',system-ui,sans-serif;background:#1F2340;color:#fff;border:2px solid #1F2340;border-radius:999px;cursor:pointer;box-shadow:2px 2px 0 #1F2340}
+body.zn .znb-tsstat .znb-fin.on{background:transparent;color:#1F2340;box-shadow:none}
+body.zn .znb-tsstat .znb-fin:disabled{opacity:.5;cursor:default}
+body.zn.zn-night .znb-tsstat .znb-fin{background:#F3ECFA;color:#1F2340;border-color:#F3ECFA}
+body.zn.zn-night .znb-tsstat .znb-fin.on{background:transparent;color:#F3ECFA}
+</style>
 </head>
 <body class="loading">
 <script>/* Dec 7 ink skin B: on unless switched off with ?ink=off */(function(){try{var q=/[?&]ink=(off|on)\b/.exec(location.search);if(q){if(q[1]==="off")localStorage.setItem("zone:ink","off");else localStorage.removeItem("zone:ink");}if(localStorage.getItem("zone:ink")!=="off")document.body.classList.add("zn-ink");}catch(e){document.body.classList.add("zn-ink");}})();</script>
@@ -12146,12 +12153,15 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const icoB=(svg,on,aria)=>{ const b=el("button","znb-tsico"+(on?" on":"")); b.type="button"; b.innerHTML=svg; b.setAttribute("aria-label",aria); b.setAttribute("aria-pressed",String(!!on)); return b; };
     const starB=icoB(SV.star,it.star,it.star?"Unstar":"Star"); starB.addEventListener("click",async()=>{ await put({Star:it.star?"__NO__":"__YES__"},{star:!it.star}); starB.classList.toggle("on",!!it.star); starB.setAttribute("aria-pressed",String(!!it.star)); starB.setAttribute("aria-label",it.star?"Unstar":"Star"); });
     const lockB=icoB(SV.lock,it.priv,it.priv?"Private, tap to make it visible to the brief":"Make it private"); lockB.addEventListener("click",async()=>{ await put({Private:it.priv?"__NO__":"__YES__"},{priv:!it.priv},it.priv?"Private · out of the brief and the radio":"Visible to the brief again"); lockB.classList.toggle("on",!!it.priv); lockB.setAttribute("aria-pressed",String(!!it.priv)); });
-    st.append(big,lab,el("span","znb-tssp"),...(task?[starB]:[]),lockB); wrap.append(st);
+    /* Dec 15 (Claire: "no way to mark a task as done" from the sheet): the small circle read as a status, so open tasks also get a plain Mark done button */
+    const fin=el("button","zn-pill znd-sm znb-fin"+(it.status==="Done"?" on":""),it.status==="Done"?"Reopen":"✓ Mark done"); fin.type="button"; fin.disabled=big.disabled; if(!task||it.status==="Someday"||it.status==="Dropped") fin.hidden=true; fin.addEventListener("click",()=>big.click());
+    if(task&&(it.status==="Open"||it.status==="Done")) lab.textContent=it.status==="Done"?"Done":"Open";
+    st.append(big,lab,fin,el("span","znb-tssp"),...(task?[starB]:[]),lockB); wrap.append(st);
     // title: grows with the text, no scrollbar, no underline
     const ta=el("textarea","znb-title"); ta.rows=1; const taFit=()=>{ ta.style.height="auto"; ta.style.height=Math.max(30,ta.scrollHeight)+"px"; }; ta.addEventListener("input",taFit); setTimeout(taFit,0); setTimeout(taFit,250); ta.value=it.name; ta.setAttribute("aria-label","Title"); ta.addEventListener("blur",async()=>{ const name=ta.value.replace(/\s+/g," ").trim(); if(name&&name!==it.name){ const old=it.name; if(await put({Name:name},{name})) znPickRename(old,name); } else if(!name) ta.value=it.name; }); wrap.append(ta);
     const stl=el("div","znb-tsstate"); const drawState=()=>{ const s=task?znState(it):null; stl.innerHTML=znbStHTML(s)+(task&&it.status==="Open"&&inToday()?`<em class="znb-m">in Today’s list</em>`:""); stl.hidden=!stl.innerHTML; }; drawState(); wrap.append(stl);
     try{ const hpc=znHpCard(it,put); if(hpc) wrap.append(hpc); }catch(e){}
-    big.addEventListener("click",async()=>{ big.disabled=true; const on=it.status!=="Done"; try{ await setDone(it,on); big.classList.toggle("on",on); big.textContent=on?"✓":""; lab.textContent=on?"Done · tap to reopen":"Open · tap to finish"; drawState(); }catch(e){ toast(writeErr(e)); } big.disabled=false; });
+    big.addEventListener("click",async()=>{ big.disabled=true; const on=it.status!=="Done"; try{ await setDone(it,on); big.classList.toggle("on",on); big.textContent=on?"✓":""; lab.textContent=on?"Done":"Open"; fin.textContent=on?"Reopen":"✓ Mark done"; fin.classList.toggle("on",on); drawState(); }catch(e){ toast(writeErr(e)); } big.disabled=false; });
     const card=()=>{ const c=el("div","znb-tscard"); wrap.append(c); return c; };
     const cap=(parent,text,right)=>{ const h=el("div","znb-tsh"); h.append(el("em","znb-cap",text)); if(right) h.append(right); parent.append(h); return h; };
     const chipRow=(parent,items)=>{ const row=el("div","znb-chips"); items.forEach(([html,on,fn,aria])=>{ const c=el("button","znb-chip"+(on?" on":"")); c.type="button"; c.innerHTML=html; if(aria) c.setAttribute("aria-label",aria); c.setAttribute("aria-pressed",String(!!on)); c.addEventListener("click",()=>fn(c)); row.append(c); }); parent.append(row); return row; };
