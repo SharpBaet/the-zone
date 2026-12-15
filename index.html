@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-15.6"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-15.7"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -8259,7 +8259,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     await zmDbClear(P.id); zmMetaClear(); ZM.up=null; ZM.at=0; delete ZM.full[P.id]; await zmLoad(true); zmSync(); }
   async function zmDiscard(){ const R=ZM.rec, U=ZM.up, Lo=ZM.lost; const id=(R&&R.id)||(U&&U.id)||(Lo&&Lo.id); if(!id) return;
     if(R){ R.stopping=true; R.gone=true; clearTimeout(R.mkT); try{ if(R.rec.state!=="inactive") R.rec.stop(); }catch(e){} zmRelease(R); clearInterval(ZM.tick); ZM.rec=null; } ZM.up=null; ZM.lost=null; zmMetaClear(); await zmDbClear(id); await zmCall("remove",{id}); zmMetaClear(); zmDbClear(id); ZM.at=0; zmLoad(true); zmSync(); }
-  function zmTick(){ const R=ZM.rec; if(!R){ clearInterval(ZM.tick); return; } const t=zmClock(zmMs(R)); document.querySelectorAll(".zm-time").forEach(n=>{ if(n.textContent!==t) n.textContent=t; });
+  function zmTick(){ const R=ZM.rec; if(!R){ clearInterval(ZM.tick); return; } if((ZM._bt=(ZM._bt||0)+1)%4===0) zmBarSync(); const t=zmClock(zmMs(R)); document.querySelectorAll(".zm-time").forEach(n=>{ if(n.textContent!==t) n.textContent=t; });
     const host=document.querySelector(".zm-meter"); if(host&&!zmQuiet()&&R.state==="recording"){ R.bars.push(zmLevel(R)); if(R.bars.length>25) R.bars.shift(); const kids=host.children, off=25-R.bars.length; for(let i=0;i<kids.length;i++){ const v=i>=off?R.bars[i-off]:0; kids[i].style.height=Math.round(10+v*60)+"px"; } } }
   // after a reload or crash: is there an unfinished recording on this device?
   async function zmRecover(){ if(ZM.rec||ZM.up) return; let m=null; try{ m=JSON.parse(localStorage.getItem(ZM_META)||"null"); }catch(e){} if(!m||!m.id) return; if(m.person&&PERSON&&PERSON.person&&m.person!==PERSON.person) return; /* the other person's, on a shared device */
@@ -8290,7 +8290,12 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   document.addEventListener("keydown",e=>{ const R=ZM.rec; if(!R||!ZM.ui||ZM.ui.key!==R.key||e.metaKey||e.ctrlKey||e.altKey||e.repeat) return; const t=e.target; if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName||""))) return; const k=ZM_MKK[String(e.key||"").toLowerCase()]; if(!k) return; e.preventDefault(); zmMark(R,k); });
 
   // ----- the bar that shows on every tab while a recording is running and its sheet is closed -----
-  function zmBarSync(){ let bar=document.getElementById("zmBar"); const R=ZM.rec, U=ZM.up, Lo=ZM.lost; const cur=R||U||Lo; const open=ZM.ui&&cur&&ZM.ui.key===cur.key;
+  /* Dec 15 fix (Claire: "leave the recording window and I can't always reopen it; the Recording now pill doesn't always show"): a sheet or
+     desk panel can be closed without its onClose (another panel takes its place, or a project sheet clears the stack), which left ZM.ui
+     pointing at a sheet that was gone. Then the bar stayed hidden and tapping the meeting did nothing. The sheet only counts as open while
+     its box is on the page, and the bar is re-checked every second while recording. */
+  function zmUiLive(){ if(ZM.ui&&!(ZM.ui.box&&ZM.ui.box.isConnected)) ZM.ui=null; return ZM.ui; }
+  function zmBarSync(){ let bar=document.getElementById("zmBar"); const R=ZM.rec, U=ZM.up, Lo=ZM.lost; const cur=R||U||Lo; const live=zmUiLive(); const open=live&&cur&&live.key===cur.key;
     if(!cur||open){ if(bar) bar.hidden=true; return; }
     if(!bar){ bar=el("div","zm-bar"); bar.id="zmBar"; bar.setAttribute("role","region"); bar.setAttribute("aria-label","Recording"); document.body.append(bar); }
     const sig=[R?R.state+(R.dead?"d":""):U?U.state:"lost",cur.key].join("|"); if(bar.dataset.sig===sig&&!bar.hidden){ if(U&&U.state==="uploading"){ const s=bar.querySelector(".zm-bsub"); if(s) s.textContent=`${U.pct}% sent`; } return; }
@@ -8303,7 +8308,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function zmSync(light){ zmBarSync(); if(ZM.ui){ if(light&&ZM.ui.light) ZM.ui.light(); else ZM.ui.draw(); } }
 
   // ----- the event sheet: Record, the recording itself, and the review (layout 4A) -----
-  function zmOpen(ev,from,o){ o=o||{}; if(ev&&ev.task){ try{ const it=LIST.find(q=>isTask(q)&&q.status==="Open"&&q.name===ev.n); if(it) openListItem(it,from); }catch(e){} return; } /* a placed task's own calendar event opens the task */ if(ZM.ui){ if(ZM.ui.key===zmKey(ev.d,ev.n)) return; try{ ZM.ui.close(); }catch(e){} }
+  function zmOpen(ev,from,o){ o=o||{}; if(ev&&ev.task){ try{ const it=LIST.find(q=>isTask(q)&&q.status==="Open"&&q.name===ev.n); if(it) openListItem(it,from); }catch(e){} return; } /* a placed task's own calendar event opens the task */ if(zmUiLive()){ if(ZM.ui.key===zmKey(ev.d,ev.n)) return; try{ ZM.ui.close(); }catch(e){} ZM.ui=null; }
     zmLoad(); const key=zmKey(ev.d,ev.n); const box=el("div","zm"); let msg="", poll=null, busy=false, openTr=false, shown="";
     const ui={key,ev,box,draw:()=>draw(),light:()=>light(),close:null}; const mNow=()=>o.id?(ZM.list.find(x=>x.id===o.id)||ZM.full[o.id]||null):zmFor(ev.d,ev.n);
     const kick=zmDayLbl(ev.d)+(ev.s!=null&&ev.e!=null?` · ${zmRange(ev.s,ev.e)}`:"");
