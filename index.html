@@ -5525,6 +5525,20 @@ body.zn.zn-night .zt2-left p{color:#F3EEFF}
 .zt2-pn .znb-row > .zt2-acts > button{display:inline-flex !important;width:auto !important;flex:none !important}
 @media (max-width:720px){ body.zn .zt2-addh{display:none} }
 </style>
+<style id="zt2q-css">
+body.zn .zt2-inbox .zt2-sec.done{color:#2F6B4F}
+body.zn .zt2-dn i{background:#7FBF9A !important}
+body.zn .zt2-calm{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 0 12px;text-align:center}
+body.zn .zt2-calm img{width:170px;max-width:60%;max-height:130px;object-fit:contain}
+body.zn .zt2-calmh{margin:2px 0 0;font:600 17px/1.3 Fraunces,Georgia,serif;color:#2A2D3A}
+body.zn .zt2-calms{margin:0;font:600 12.5px/1.35 'Plus Jakarta Sans',system-ui,sans-serif;color:#5C6074}
+body.zn.zn-night .zt2-calmh{color:#F3ECFA} body.zn.zn-night .zt2-calms, body.zn.zn-night .zt2-inbox .zt2-sec.done{color:#CDBFE0}
+html body.zn #znD2#znD2#znD2#znD2#znD2 .znd-col > .znd-slot:has(> .zt2-quiet){align-self:stretch !important}
+html body.zn #znD2#znD2#znD2 .zt2-quiet{height:100%;box-sizing:border-box;display:flex;flex-direction:column}
+html body.zn #znD2#znD2#znD2 .zt2-quiet .zt2-calm{flex:1 1 auto}
+html body.zn #znD2#znD2#znD2 .zt2-quiet .zt2-ask{margin-top:auto}
+@media (max-width:720px){ body.zn .zt2-calm img{width:120px;max-height:90px} }
+</style>
 </head>
 <body class="loading">
 <script>/* Dec 7 ink skin B: on unless switched off with ?ink=off */(function(){try{var q=/[?&]ink=(off|on)\b/.exec(location.search);if(q){if(q[1]==="off")localStorage.setItem("zone:ink","off");else localStorage.removeItem("zone:ink");}if(localStorage.getItem("zone:ink")!=="off")document.body.classList.add("zn-ink");}catch(e){document.body.classList.add("zn-ink");}})();</script>
@@ -7628,9 +7642,18 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       if(mail.length>3){ const m=el("button","zt2-more",`+${mail.length-3} more · triage`); m.type="button"; m.addEventListener("click",()=>znTriage(m)); c.append(m); } }
     if(work.length){ sec(`Duet is on it · ${work.length}`,"work"); work.slice(0,3).forEach(it=>{ const r=el("button","zt2-wk"); r.type="button"; r.append(el("i"),el("span",null,it.name),el("small",null,it.astat==="Working"?"working":"next check")); r.addEventListener("click",()=>openListItem(it,r)); c.append(r); }); }
     if(later.length){ const l=el("p","zt2-later2",`${later.length} work ${later.length===1?"item":"items"} can wait until Monday`); c.append(l); }
-    if(!ask2.length&&!ready2.length&&!work.length&&!(mail.length&&!o.wk)) c.append(el("p","zt2-empty","Nothing from Duet right now. Ask it something below."));
+    if(!ask2.length&&!ready2.length&&!(mail.length&&!o.wk)) znDuetQuiet(c,work.length);
     c.append(znDuetAsk()); const st=el("p","zt2-st"); st.textContent=`${znDuetAgo()} · checks 8am, noon and 4pm on weekdays, 10am on weekends`; c.append(st);
     host.append(c); return c; }
+  // Dec 15 (Claire picked "Done lately, art when none"): when nothing needs her, the inbox lists what Duet finished in the last 7 days; with none, a drawing. Desktop stretches the card to its row.
+  function znDuetQuiet(c,nWork){ const T=TODAY(), from=addDays(T,-7); c.classList.add("zt2-quiet");
+    const done=(LIST||[]).filter(it=>it.owner==="Alice"&&(it.status==="Done"||it.astat==="Done")&&!(it.status==="Open"&&it.astat==="Done")).map(it=>({it,d:it.doneOn||it.aupd||""})).filter(x=>x.d&&x.d>=from&&x.d<=T).sort((a,b)=>a.d<b.d?1:-1);
+    const day=d=>{ if(d===T) return "today"; if(d===addDays(T,-1)) return "yesterday"; return new Date(d+"T12:00:00Z").toLocaleDateString("en-US",{weekday:"short",timeZone:"UTC"}); };
+    if(done.length){ c.append(el("p","zt2-empty","Nothing needs you right now.")); c.append(el("p","zt2-sec done",`Duet finished lately · ${done.length}`));
+      done.slice(0,5).forEach(({it,d})=>{ const r=el("button","zt2-wk zt2-dn"); r.type="button"; r.append(el("i"),el("span",null,it.name),el("small",null,day(d))); r.addEventListener("click",()=>openListItem(it,r)); c.append(r); });
+      if(done.length>5) c.append(el("p","zt2-more",`and ${done.length-5} more this week`)); return; }
+    if(nWork){ c.append(el("p","zt2-empty","Nothing needs you right now.")); return; }
+    const w=el("div","zt2-calm"); const im=el("img"); im.src="art/zone/t-hammock.webp"; im.alt=""; im.loading="lazy"; w.append(im,el("p","zt2-calmh","All clear. Nothing from Duet needs you."),el("p","zt2-calms","Ask it something below, or put your feet up.")); c.append(w); }
   function znDuetReply(it,anchor,mode){ const T=TODAY(); const w=el("form","zt2-reply"); const ta=el("textarea"); ta.rows=2; ta.placeholder=mode==="changes"?"What should Duet change?":"Your answer for Duet…"; ta.setAttribute("aria-label",ta.placeholder); const go=el("button","zt2-b ok","Send"); go.type="submit"; w.append(ta,go);
     w.addEventListener("submit",async e=>{ e.preventDefault(); const v=ta.value.trim().replace(/\s+/g," "); if(!v) return; go.disabled=true; const line=`${T} · ${mode==="changes"?"Changes: ":""}${v}`; const cr=[line].concat(String(it.creply||"").split(/\n+/).filter(Boolean)).slice(0,10).join("\n"); AL_ANSWERED[it.id]=1;
       const props={"Claire Reply":cr}, patch={creply:cr}; if(mode==="changes"){ props["Alice Status"]="Assigned"; props["date:Alice Updated:start"]=T; patch.astat="Assigned"; patch.aupd=T; }
