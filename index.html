@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-15.7"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-15.8"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -5546,6 +5546,36 @@ body.zn .znb-tsstat .znb-fin:disabled{opacity:.5;cursor:default}
 body.zn.zn-night .znb-tsstat .znb-fin{background:#F3ECFA;color:#1F2340;border-color:#F3ECFA}
 body.zn.zn-night .znb-tsstat .znb-fin.on{background:transparent;color:#F3ECFA}
 </style>
+<style id="znfw-css">
+/* Dec 15 (switch popwin): the task and meeting window on desktop, centred until you drag it */
+body.zn .zn-fw{background:#FBF8FF;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:35;width:min(540px,calc(100vw - 48px));max-height:calc(100vh - 40px);overflow:auto;overscroll-behavior:contain;border-radius:22px;box-shadow:0 28px 80px rgba(31,35,64,.34),0 0 0 1.5px rgba(31,35,64,.14);animation:zfwIn .16s ease-out;scrollbar-width:thin}
+body.zn .zn-fw.zn-fwmoved{transform:none;animation:none}
+body.zn .zn-fw.zn-fwdrag{box-shadow:0 36px 100px rgba(31,35,64,.42),0 0 0 1.5px rgba(31,35,64,.2)}
+body.zn .zn-fw > .zn-fwcard{margin:0 !important;border-radius:22px;background:#FBF8FF !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;opacity:1 !important;color:#1F2340 !important;min-height:100%;padding-top:0}
+body.zn .zn-fwhead{position:sticky;top:0;z-index:3;margin:0 -18px 6px;padding:18px 18px 8px;background:inherit;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;border-radius:22px 22px 0 0}
+body.zn .zn-fw.zn-fwdrag .zn-fwhead{cursor:grabbing}
+body.zn .zn-fwhead .zn-fwgrip{position:absolute;left:50%;top:7px;transform:translateX(-50%);width:46px;height:5px;border-radius:3px;background:rgba(31,35,64,.2)}
+body.zn .zn-fwhead:hover .zn-fwgrip{background:rgba(31,35,64,.38)}
+@keyframes zfwIn{from{opacity:0;transform:translate(-50%,calc(-50% + 12px))}to{opacity:1;transform:translate(-50%,-50%)}}
+@media (prefers-reduced-motion:reduce){body.zn .zn-fw{animation:none}}
+body.zn.zn-night .zn-fw{background:#32294F;box-shadow:0 28px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.16)}
+body.zn.zn-night .zn-fw > .zn-fwcard{background:#32294F !important;color:#F3EEFF !important}
+body.zn.zn-night .zn-fwhead .zn-fwgrip{background:rgba(255,255,255,.28)}
+body.zn.zn-night .zn-fw .zn-dpsec+.zn-dpsec{border-top-color:rgba(255,255,255,.14)}
+body.zn.zn-night .zn-fw .zn-dprow{border-bottom-color:rgba(255,255,255,.1)}
+body.zn.zn-night .zn-fw .zn-dpfoot{border-top-color:rgba(255,255,255,.14)}
+body.zn.zn-night .zn-fw .zn-card:not(.zn-glass){background:rgba(255,255,255,.08) !important;border:1px solid rgba(255,255,255,.12);color:#F3EEFF !important;box-shadow:none !important}
+body.zn.zn-night .zn-fw .zn-card:not(.zn-glass) *{color:inherit}
+body.zn.zn-night .zn-fw .zn-chip.on{background:#F3EEFF !important;color:#1F2340 !important}
+body.zn.zn-night .zn-fw .zn-chip:not(.on){background:rgba(255,255,255,.12) !important;color:#F3EEFF !important}
+body.zn.zn-night .zn-fw .zn-chip.soft{background:transparent !important;border-color:rgba(255,255,255,.35)}
+body.zn.zn-night .zn-fw .zn-tsbig,body.zn.zn-night .zn-fw .zn-rchk{border-color:rgba(243,238,255,.6)}
+body.zn.zn-night .zn-fw .zn-tsfold,body.zn.zn-night .zn-fw .zn-more{border-top-color:rgba(255,255,255,.14)}
+body.zn.zn-night .zn-fw .zn-dpx{background:rgba(255,255,255,.14);color:#F3EEFF}
+body.zn.zn-night .zn-fw .zn-tsacts .zn-warn{color:#FFB4A8 !important}
+body.zn.zn-night .zn-fw .znb-tscard{background:rgba(255,255,255,.06) !important;border:1px solid var(--zb-line);box-shadow:none}
+body.zn.zn-night .zn-fw .znb-chip.on{background:#F3EEFF !important;color:#1F2340 !important}
+</style>
 </head>
 <body class="loading">
 <script>/* Dec 7 ink skin B: on unless switched off with ?ink=off */(function(){try{var q=/[?&]ink=(off|on)\b/.exec(location.search);if(q){if(q[1]==="off")localStorage.setItem("zone:ink","off");else localStorage.removeItem("zone:ink");}if(localStorage.getItem("zone:ink")!=="off")document.body.classList.add("zn-ink");}catch(e){document.body.classList.add("zn-ink");}})();</script>
@@ -8116,7 +8146,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       const mk=(val,lab)=>{ const b=el("button","zn-chip"+(p.feedback===val?" on":""),lab); b.type="button"; b.setAttribute("aria-pressed",String(p.feedback===val)); b.addEventListener("click",async()=>{ const nv=p.feedback===val?"":val; if(await save({feedback:nv})){ row.querySelectorAll(".zn-chip").forEach(x=>{ const on=x===b&&!!nv; x.classList.toggle("on",on); x.setAttribute("aria-pressed",String(on)); }); why.hidden=nv!=="missed"; if(nv==="missed") why.focus({preventScroll:true}); toast(nv==="useful"?"Noted · more like this":nv==="missed"?"Noted · tell Alice what was missing":"Cleared"); } }); return b; };
       row.append(mk("useful","Useful"),mk("missed","Missed something")); const saveWhy=async()=>{ const v=why.value.trim(); if(v!==(p.feedback_note||"")) { if(await save({feedback_note:v})) toast("Alice will use that next time"); } }; why.addEventListener("blur",saveWhy); why.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); why.blur(); } }); fb.append(row,why); pfoot=fb;
       if(p.kind==="event"){ const nb=el("div","zn-pnotes"); nb.append(el("p","zn-pfk","Your notes from this meeting")); const ta=el("textarea","zn-cta zn-pnta"); ta.rows=3; ta.placeholder="Decisions, open questions, who owes what. Alice opens the next prep for this meeting with these."; ta.setAttribute("aria-label","Your notes from this meeting"); ta.value=p.notes||""; const st=el("p","hint zn-pnst",p.notes?"Saved":""); const saveNotes=async()=>{ const v=ta.value.trim(); if(v===(p.notes||"")) return; st.textContent="Saving…"; st.textContent=(await save({notes:v}))?"Saved":"Not saved"; }; ta.addEventListener("blur",saveNotes); nb.append(ta,st); box.append(nb); } }
-    openSheet({kicker:"✨ Alice · prep",title:p.title,body:[box],from,foot:pfoot||undefined,panel:true}); }
+    openSheet({kicker:"✨ Alice · prep",title:p.title,body:[box],from,foot:pfoot||undefined,panel:true,float:true}); }
   // ===== Nov 19: meeting recording, dashboard half (engine: zone-meet 6 since Dec 1; its header comment is the reference for every call here). =====
   // Any calendar event can be recorded, work meetings included (Nov 20; it was personal and Fam only on Nov 19). Each person sees only her
   // own recordings; nothing here writes to a calendar. Audio goes from this device straight to Storage, in 10 second chunks kept in
@@ -8435,7 +8465,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
         else { r.classList.add("zm-not"); const tx=el("span","zm-atext",a.text); r.append(el("span","zm-ack zm-no"),tx,el("span","zm-notl","Not added"),zmBtn("zm-mini","Add",async b=>{ if(!mcp) return; b.disabled=true; const name=a.text.slice(0,120); const before=new Set(LIST.map(x=>x.id)); const ok=await listCreate({name,kind:"To-do",area:ev.cal==="work"?"Work":"Personal",status:"Open",due:a.due||"",...znPjTaskExtra(ev,a,full)}); const it=ok?LIST.find(x=>x.name===name&&!before.has(x.id)&&!String(x.id).startsWith("tmp")):null; if(!it){ b.disabled=false; return; } a.page_id=it.id; a.picked=true; ZM.from[zmPid(it.id)]={id:full.id,t:full.title,d:full.date}; try{ localStorage.setItem("zone:meet:from",JSON.stringify(ZM.from)); }catch(e){} await zmCall("actions",{id:full.id,actions:[{n:a.n,picked:true,page_id:it.id}]}); const lm=ZM.list.find(x=>x.id===full.id); if(lm){ lm.tasks=(lm.tasks||0)+1; ZM.got[full.id]=lm.tasks; } draw(); })); }
         list.append(r); }); c.append(list); return c; }
     function trSheet(full,from2){ const w=zmTr(full,()=>{ draw(); },()=>rewrite(full)); openSheet({kicker:"Transcript",title:ev.n,body:[w],from:from2}); }
-    const close=openSheet({kicker:kick,title:ev.n,body:[box],from,panel:!(innerWidth>=1100&&(mNow()||{}).status==="naming"),onClose:()=>{ clearTimeout(poll); if(ZM.ui===ui) ZM.ui=null; zmBarSync(); }}); ui.close=close; ZM.ui=ui; draw(); zmBarSync(); }
+    const close=openSheet({kicker:kick,title:ev.n,body:[box],from,float:true,panel:!(innerWidth>=1100&&(mNow()||{}).status==="naming"),onClose:()=>{ clearTimeout(poll); if(ZM.ui===ui) ZM.ui=null; zmBarSync(); }}); ui.close=close; ZM.ui=ui; draw(); zmBarSync(); }
   // the transcript: timestamps, speaker names she can rename, search, and the lines an action item came from highlighted
   function zmTr(full,redraw,rewrite){ const w=el("div","zm-tr"); const segs=Array.isArray(full.transcript)?full.transcript:[]; let q="", renamed=false;
     const labels=()=>{ const m={}; let n=0; segs.forEach(s=>{ if(!(s.speaker in m)){ n++; m[s.speaker]=String((full.speakers||{})[s.speaker]||"").trim()||`Speaker ${n}`; } }); return m; };
@@ -8595,6 +8625,32 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     c.append(el("p","zn-dpe zn-dphint","Click any task, note or idea and it opens here to edit.")); const ask=el("button","zn-pill","🤝 Ask Alice"); ask.type="button"; ask.addEventListener("click",()=>znAskSheet(ask)); if(!(PERSON.features&&PERSON.features.alice===false)) c.append(ask); pn.append(c); try{ document.querySelectorAll("#znDeskPlan .zn-sel").forEach(x=>x.classList.remove("zn-sel")); }catch(e){} }
   function znDeskPanelOpen(kicker,wrap){ if(!znDeskOn()) return null; const pn=$("#znDeskPanel"); if(!pn) return null; pn.replaceChildren(); const c=znCard("zn-deskpanel",""); const head=el("div","zn-dphead"); const x=el("button","zn-dpx","✕"); x.type="button"; x.setAttribute("aria-label","Close the panel"); head.append(el("span","zn-dpk",kicker),x); c.append(head,wrap); pn.append(c);
     const close=()=>znDeskPanelEmpty(); x.addEventListener("click",close); if(znD2Active()){ znD2Drawer(); try{ x.focus({preventScroll:true}); }catch(e){} } try{ document.querySelectorAll("#znDeskPlan .zn-trow").forEach(r=>r.classList.remove("zn-sel")); }catch(e){} try{ znDeskPlanRender(); }catch(e){} return close; }
+  /* Dec 15 (switch popwin, Claire asked): on desktop a task or a meeting opens in one window centred on the view you are on, on any tab.
+     Drag its top bar to move it; double-click the bar to centre it again. Opening another task or meeting swaps what is inside and keeps
+     the window where you put it; ✕ or Esc closes it, and the next one opens centred. The page behind stays usable. Both Zones; per person. */
+  const znFloatOn=()=>{ try{ return ZN_DESK()&&!!window.znOn&&window.znOn("popwin"); }catch(e){ return false; } };
+  var ZN_FW=null;
+  function znFloatClose(){ const f=ZN_FW; if(!f) return; ZN_FW=null; window.__znSel=""; const g=f.gone; f.gone=null; try{ g&&g(); }catch(e){}
+    f.win.remove(); document.removeEventListener("keydown",f.key,true); window.removeEventListener("resize",f.fit);
+    if(f.from&&f.from.isConnected&&!(document.activeElement&&document.activeElement!==document.body&&document.activeElement.isConnected)) try{ f.from.focus({preventScroll:true}); }catch(e){} }
+  function znFloatFit(){ const f=ZN_FW; if(!f||!f.moved) return; const w=f.win, r=w.getBoundingClientRect(); w.style.left=Math.round(Math.min(Math.max(r.left,80-r.width),innerWidth-80))+"px"; w.style.top=Math.round(Math.min(Math.max(r.top,0),innerHeight-48))+"px"; }
+  function znFloatCentre(){ const f=ZN_FW; if(!f) return; f.moved=false; f.win.classList.remove("zn-fwmoved"); f.win.style.left=""; f.win.style.top=""; }
+  function znFloatDrag(h){ h.addEventListener("dblclick",e=>{ if(!e.target.closest("button,a,input,textarea,select")) znFloatCentre(); });
+    h.addEventListener("pointerdown",e=>{ if(e.button!==0||e.target.closest("button,a,input,textarea,select")) return; const f=ZN_FW; if(!f) return; const w=f.win, r=w.getBoundingClientRect();
+      f.moved=true; w.classList.add("zn-fwmoved","zn-fwdrag"); w.style.left=r.left+"px"; w.style.top=r.top+"px"; const dx=e.clientX-r.left, dy=e.clientY-r.top; try{ h.setPointerCapture(e.pointerId); }catch(e2){}
+      const mv=ev=>{ w.style.left=Math.round(Math.min(Math.max(ev.clientX-dx,80-r.width),innerWidth-80))+"px"; w.style.top=Math.round(Math.min(Math.max(ev.clientY-dy,0),innerHeight-48))+"px"; };
+      const up=()=>{ h.removeEventListener("pointermove",mv); h.removeEventListener("pointerup",up); h.removeEventListener("pointercancel",up); w.classList.remove("zn-fwdrag"); };
+      h.addEventListener("pointermove",mv); h.addEventListener("pointerup",up); h.addEventListener("pointercancel",up); e.preventDefault(); }); }
+  function znFloatOpen(kicker,wrap,o){ if(!znFloatOn()) return null; o=o||{}; let f=ZN_FW;
+    if(f){ const g=f.gone; f.gone=null; try{ g&&g(); }catch(e){} }
+    else { const win=el("div","zn-fw"); win.setAttribute("role","dialog"); f=ZN_FW={win,moved:false,from:null,gone:null,n:0};
+      f.key=e=>{ if(e.key!=="Escape"||ZN_FW!==f||window.__SHEETS||document.querySelector("#layer .ov")) return; e.preventDefault(); e.stopPropagation(); znFloatClose(); };
+      f.fit=()=>znFloatFit(); document.addEventListener("keydown",f.key,true); window.addEventListener("resize",f.fit); document.body.append(win); }
+    const tok=++f.n; const c=znCard("zn-deskpanel zn-fwcard",""); const head=el("div","zn-dphead zn-fwhead"); head.title="Drag to move · double-click to centre";
+    const x=el("button","zn-dpx","✕"); x.type="button"; x.setAttribute("aria-label","Close"); head.append(el("span","zn-fwgrip"),el("span","zn-dpk",kicker),x); c.append(head,wrap);
+    f.win.replaceChildren(c); f.win.setAttribute("aria-label",kicker); f.from=o.from||f.from; f.gone=o.gone||null; f.win.scrollTop=0;
+    x.addEventListener("click",()=>znFloatClose()); znFloatDrag(head); try{ x.focus({preventScroll:true}); }catch(e){}
+    return ()=>{ if(ZN_FW===f&&f.n===tok) znFloatClose(); }; }
   window.addEventListener("resize",()=>{ try{ znDeskSync(); }catch(e){} try{ const w=!!(window.matchMedia&&matchMedia("(min-width:1200px)").matches); if(w!==ZN_BOARD.wide&&!$("#view-ahead").hidden) znPlanRender(); if(w!==!!$("#znMe > .znm-lane")&&$("#znMe")&&!$("#znMe").hidden) znMe(); if(w!==!!$("#znUs > .znu-lane")&&$("#znUs")&&!$("#znUs").hidden) znUs(); }catch(e){} }); /* Dec 8: Us and Me swap layouts at 1200px */
   // ======================= Nov 16: desktop Today A+B 2 (Claire picked it from the desktop view mockups) =======================
   // At 1200px and wider, Today is a full-width band, then three even columns: what to do · you · around you. Nothing hides behind a
@@ -11452,12 +11508,12 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   // Nov 1 (stage 3b): a sheet removed directly (several pickers close that way) skipped openSheet's close, leaving the page behind inert:
   // after logging a walk the whole app ignored taps until a reload. When no sheet is left in the layer, the page comes back.
   { const L=$("#layer"); if(L) new MutationObserver(()=>{ if(window.__SHEETS&&!L.querySelector(".ov")){ window.__SHEETS=0; [...document.body.children].forEach(x=>{ x.inert=false; }); } }).observe(L,{childList:true}); }
-  function openSheet({kicker,title,body,color,from,onClose,foot,panel}){
+  function openSheet({kicker,title,body,color,from,onClose,foot,panel,float}){
     // Nov 12 (desktop pass): on the three-column Today, prep, capture, Ask Alice and plan-tomorrow (panel:true) open in the right-hand panel
     // instead of over the page, so the day and the Plan list stay usable. Anything stacked on another sheet, and every phone, keeps the sheet.
-    if((panel||((kicker==="Inbox"||kicker==="Open time")&&znD2Active()))&&!window.__SHEETS){ try{ if(znDeskOn()){ const wrap=el("div","zn-dpsheet"); if(title) wrap.append(el("h2","zn-dpt",title)); wrap.append(...(Array.isArray(body)?body:[body]));
+    if((panel||((kicker==="Inbox"||kicker==="Open time")&&znD2Active()))&&!window.__SHEETS){ try{ const fw=!!float&&znFloatOn(); if(fw||znDeskOn()){ const wrap=el("div","zn-dpsheet"); let fin2=null; if(title) wrap.append(el("h2","zn-dpt",title)); wrap.append(...(Array.isArray(body)?body:[body]));
       if(foot){ const f=el("div","zn-dpfoot"); f.append(...(Array.isArray(foot)?foot:[foot])); wrap.append(f); }
-      const shut=znDeskPanelOpen(kicker,wrap); if(shut){ window.__znSel=""; let gone=false; const fin=()=>{ if(gone) return; gone=true; onClose&&onClose(); };
+      const shut=(fw&&znFloatOpen(kicker,wrap,{from,gone:()=>fin2&&fin2()}))||znDeskPanelOpen(kicker,wrap); if(shut){ window.__znSel=""; let gone=false; const fin=()=>{ if(gone) return; gone=true; onClose&&onClose(); }; fin2=fin;
         const close=()=>{ if(!wrap.isConnected){ fin(); return; } shut(); fin(); }; const x=wrap.parentNode&&wrap.parentNode.querySelector(".zn-dpx"); if(x) x.addEventListener("click",fin);
         const onKey=e=>{ if(!wrap.isConnected){ document.removeEventListener("keydown",onKey); return; } if(e.key==="Escape"&&!window.__SHEETS){ document.removeEventListener("keydown",onKey); close(); } }; document.addEventListener("keydown",onKey); try{ const pn=$("#znDeskPanel"); if(pn) pn.scrollTop=0; }catch(e){} return close; } } }catch(e){ console.error("panel sheet",e); } }
     const ov=el("div","ov"); const sh=el("div","sheet read"); sh.setAttribute("role","dialog"); sh.setAttribute("aria-modal","true"); sh.setAttribute("aria-label",kicker);
@@ -12217,9 +12273,9 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     if(it.status==="Open"&&it.owner!=="Alice"&&!(PERSON.features&&PERSON.features.alice===false)) act("Alice","",async()=>{ if(await put({Owner:"Alice","Alice Status":"Assigned","date:Alice Updated:start":T},{owner:"Alice",astat:"Assigned",aupd:T},"Handed to Alice")) close&&close(); });
     if(it.status==="Open"&&it.owner==="Alice") act("Take it back","",async()=>{ if(await put({Owner:"Claire","Alice Status":null},{owner:"Claire",astat:""},"Back with you")) close&&close(); });
     const more=act("•••","",()=>{ more.hidden=true; if(it.status==="Open") act("Someday","",async()=>{ if(await put({Status:"Someday"},{status:"Someday"},"Moved to someday")) close&&close(); }); if(it.status!=="Open") act("Reopen","",async()=>{ if(await put({Status:"Open","date:Done On:start":null},{status:"Open",doneOn:""},"Back on your list")) close&&close(); }); act("Drop","zn-warn",async()=>{ if(await put({Status:"Dropped"},{status:"Dropped"},"Dropped")) close&&close(); }); }); more.setAttribute("aria-label","More actions");
-    const deskMode=znDeskOn(); if(deskMode) wrap.append(acts); wrap.append(el("p","znb-tsauto","Changes save as you tap."));
+    const deskMode=znDeskOn()||znFloatOn(); if(deskMode) wrap.append(acts); wrap.append(el("p","znb-tsauto","Changes save as you tap."));
     const kick=`${it.kind||"To-do"}${it.area?" · "+it.area:""}`;
-    window.__znSel=it.id; const close=znDeskPanelOpen(kick,wrap)||openSheet({kicker:kick,title:"",body:[wrap],color:"var(--plan)",from,foot:acts}); }
+    window.__znSel=it.id; const close=znFloatOpen(kick,wrap,{from})||znDeskPanelOpen(kick,wrap)||openSheet({kicker:kick,title:"",body:[wrap],color:"var(--plan)",from,foot:acts}); }
   // capture box: live preview of how the shorthand was read
   
   
