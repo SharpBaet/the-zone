@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-15.4"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-15.5"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -4531,7 +4531,7 @@ html body.zn #znD2#znD2#znD2#znD2 .znd-planline{box-shadow:4px 4px 0 #1f2340 !im
    needs Claire, DT6/DT8 smaller dial with four labels, DT7 cards pair up and end evenly, colour pops (each card's offset shadow and label in its
    colour), tracking tiles get their pastel fills back, and the add box becomes "Add or ask" with two equal buttons. Body class zn-calm. */
 html body.zn.zn-calm #znD2#znD2#znD2#znD2.zdc-clear .znd-zbrow{display:none !important}
-html body.zn.zn-calm #znD2 .zdc-pill{position:fixed;top:20px;right:118px;z-index:60;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border:2px solid #1f2340;border-radius:8px;background:#fbf6ec;box-shadow:3px 3px 0 #1f2340;font:700 13px 'Plus Jakarta Sans',sans-serif;color:#1f2340;cursor:pointer}
+html body.zn.zn-calm #znD2 .zdc-pill{position:fixed;top:20px;right:max(118px,calc(50vw - 602px));/* Dec 15: stays 28px left of the gear once the page stops widening (max 1380px, centred) */z-index:60;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border:2px solid #1f2340;border-radius:8px;background:#fbf6ec;box-shadow:3px 3px 0 #1f2340;font:700 13px 'Plus Jakarta Sans',sans-serif;color:#1f2340;cursor:pointer}
 html body.zn.zn-calm #znD2 .zdc-pill i{width:8px;height:8px;border-radius:50%;background:#3fae74;display:inline-block}
 html body.zn.zn-calm #znD2 .zdc-pill:focus-visible{outline:3px solid #F2B84B;outline-offset:2px}
 html body.zn.zn-calm.zn-night #znD2 .zdc-pill{background:#32294f;color:#f3ead8;border-color:#05060f;box-shadow:3px 3px 0 #05060f}
