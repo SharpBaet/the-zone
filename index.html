@@ -5544,15 +5544,17 @@ body.zn.zn-night .zt2-left p{color:#F3EEFF}
 <style id="zt2q-css">
 body.zn .zt2-inbox .zt2-sec.done{color:#2F6B4F}
 body.zn .zt2-dn i{background:#7FBF9A !important}
+body.zn .zt2-ad i{background:#F2B84B !important}
+body.zn .zt2-inbox .zt2-sec.added{color:#8A5A00}
 body.zn .zt2-calm{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 0 12px;text-align:center}
 body.zn .zt2-calm img{width:170px;max-width:60%;max-height:130px;object-fit:contain}
 body.zn .zt2-calmh{margin:2px 0 0;font:600 17px/1.3 Fraunces,Georgia,serif;color:#2A2D3A}
 body.zn .zt2-calms{margin:0;font:600 12.5px/1.35 'Plus Jakarta Sans',system-ui,sans-serif;color:#5C6074}
 body.zn.zn-night .zt2-calmh{color:#F3ECFA} body.zn.zn-night .zt2-calms, body.zn.zn-night .zt2-inbox .zt2-sec.done{color:#CDBFE0}
-html body.zn #znD2#znD2#znD2#znD2#znD2 .znd-col > .znd-slot:has(> .zt2-quiet){align-self:stretch !important}
-html body.zn #znD2#znD2#znD2 .zt2-quiet{height:100%;box-sizing:border-box;display:flex;flex-direction:column}
+html body.zn #znD2#znD2#znD2#znD2#znD2 .znd-col > .znd-slot:has(> .zt2-inbox){align-self:stretch !important}
+html body.zn #znD2#znD2#znD2 .zt2-inbox{height:100%;box-sizing:border-box;display:flex;flex-direction:column}
 html body.zn #znD2#znD2#znD2 .zt2-quiet .zt2-calm{flex:1 1 auto}
-html body.zn #znD2#znD2#znD2 .zt2-quiet .zt2-ask{margin-top:auto}
+html body.zn #znD2#znD2#znD2 .zt2-inbox .zt2-ask{margin-top:auto}
 @media (max-width:720px){ body.zn .zt2-calm img{width:120px;max-height:90px} }
 </style>
 <style id="znfin-css">
@@ -7712,7 +7714,9 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function znDuetInbox(host,o){ o=o||{}; const T=TODAY(); const mine=(LIST||[]).filter(it=>it.owner==="Alice"&&it.status==="Open");
     const ask=mine.filter(it=>alNeedsYou(it)&&!alAnswered(it)), ready=mine.filter(it=>!ask.includes(it)&&znDuetReady(it)), work=mine.filter(it=>!ask.includes(it)&&!ready.includes(it));
     const mail=(o.inboxLeft||[]); const isWork=it=>(it.area||"")==="Work"; const later=o.wk?[...ask,...ready].filter(isWork):[]; const ask2=ask.filter(it=>!later.includes(it)), ready2=ready.filter(it=>!later.includes(it));
-    const nFor=ask2.length+ready2.length+(o.wk?0:mail.length);
+    /* Dec 15: tasks Duet hands to Claire (its task page and briefs) come in as Owner Claire, Source Alice; show the recent open ones here too */
+    const added=(LIST||[]).filter(it=>it.source==="Alice"&&it.owner!=="Alice"&&it.status==="Open"&&(it.kind==="To-do"||it.kind==="Reminder")&&!isSnoozed(it)&&String(it.created||"").slice(0,10)>=addDays(T,-14)).sort((x,y)=>String(y.created||"").localeCompare(String(x.created||"")));
+    const nFor=ask2.length+ready2.length+added.length+(o.wk?0:mail.length);
     const c=znCard("zn-needs zt2-inbox","","Duet inbox"); c.innerHTML=znH("Duet inbox",nFor?`${nFor} for you`:(work.length?`${work.length} in progress`:"all clear"));
     const sec=(lab,cls)=>c.append(el("p","zt2-sec "+(cls||""),lab));
     const item=(it,kind)=>{ const b=el("div","zt2-it "+kind); const tx=el("button","zt2-itx"); tx.type="button"; tx.addEventListener("click",()=>openListItem(it,tx)); tx.append(el("b",null,it.name)); const nn=alNotes(it);
@@ -7728,9 +7732,10 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     if(ready2.length){ sec(`Ready to review · ${ready2.length}`,"ready"); ready2.slice(0,4).forEach(it=>c.append(item(it,"ready"))); if(ready2.length>4) c.append(el("p","zt2-more",`and ${ready2.length-4} more in Plan › Waiting`)); }
     if(mail.length&&!o.wk){ sec(`From your email · ${mail.length}`,"mail"); mail.slice(0,3).forEach(l=>{ const title=inboxTitle(l); const r=el("button","zt2-mail"); r.type="button"; r.append(el("span",null,title)); r.addEventListener("click",()=>{ const body=el("div","schd"); body.append(el("p",null,title)); if(INBOX_MAIL[l]){ const acts=mailRow(l); acts.querySelectorAll("[hidden]").forEach(x=>x.hidden=false); acts.querySelector(".more")?.remove(); body.append(acts); } else { const c2=el("button","btn","Mark handled"); c2.type="button"; c2.addEventListener("click",()=>{ clearInbox(l,true); setTimeout(znRender,300); }); body.append(c2); } openSheet({kicker:"From your email",title,body,from:r}); }); c.append(r); });
       if(mail.length>3){ const m=el("button","zt2-more",`+${mail.length-3} more · triage`); m.type="button"; m.addEventListener("click",()=>znTriage(m)); c.append(m); } }
+    if(added.length){ sec(`Duet added for you · ${added.length}`,"added"); added.slice(0,4).forEach(it=>{ const r=el("button","zt2-wk zt2-ad"); r.type="button"; const due=it.due?(it.due===T?"today":it.due<T?"overdue":new Date(it.due+"T12:00:00Z").toLocaleDateString("en-US",{weekday:"short",timeZone:"UTC"})):"no date"; r.append(el("i"),el("span",null,it.name),el("small",null,due)); r.addEventListener("click",()=>openListItem(it,r)); c.append(r); }); if(added.length>4) c.append(el("p","zt2-more",`and ${added.length-4} more in All tasks`)); }
     if(work.length){ sec(`Duet is on it · ${work.length}`,"work"); work.slice(0,3).forEach(it=>{ const r=el("button","zt2-wk"); r.type="button"; r.append(el("i"),el("span",null,it.name),el("small",null,it.astat==="Working"?"working":"next check")); r.addEventListener("click",()=>openListItem(it,r)); c.append(r); }); }
     if(later.length){ const l=el("p","zt2-later2",`${later.length} work ${later.length===1?"item":"items"} can wait until Monday`); c.append(l); }
-    if(!ask2.length&&!ready2.length&&!(mail.length&&!o.wk)) znDuetQuiet(c,work.length);
+    if(!ask2.length&&!ready2.length&&!added.length&&!(mail.length&&!o.wk)) znDuetQuiet(c,work.length);
     c.append(znDuetAsk()); const st=el("p","zt2-st"); st.textContent=`${znDuetAgo()} · checks 8am, noon and 4pm on weekdays, 10am on weekends`; c.append(st);
     host.append(c); return c; }
   // Dec 15 (Claire picked "Done lately, art when none"): when nothing needs her, the inbox lists what Duet finished in the last 7 days; with none, a drawing. Desktop stretches the card to its row.
