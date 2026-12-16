@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-15.11"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-16.1"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -8682,7 +8682,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   /* Dec 15 (switch popwin, Claire asked): on desktop a task or a meeting opens in one window centred on the view you are on, on any tab.
      Drag its top bar to move it; double-click the bar to centre it again. Opening another task or meeting swaps what is inside and keeps
      the window where you put it; ✕ or Esc closes it, and the next one opens centred. The page behind stays usable. Both Zones; per person. */
-  const znFloatOn=()=>{ try{ return ZN_DESK()&&!!window.znOn&&window.znOn("popwin"); }catch(e){ return false; } };
+  const znFloatOn=()=>{ try{ return ZN_DESK(); }catch(e){ return false; } }; /* Dec 16: switch popwin folded in (on for both) */
   var ZN_FW=null;
   function znFloatClose(){ const f=ZN_FW; if(!f) return; ZN_FW=null; window.__znSel=""; const g=f.gone; f.gone=null; try{ g&&g(); }catch(e){}
     f.win.remove(); document.removeEventListener("keydown",f.key,true); window.removeEventListener("resize",f.fit);
