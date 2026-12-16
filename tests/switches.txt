@@ -4,6 +4,5 @@ cats
 mecalm
 calfill
 today2
-popwin
 quietday
 meetsteps
