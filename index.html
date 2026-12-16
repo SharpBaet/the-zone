@@ -5346,7 +5346,7 @@ html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-trk > .znd-tt
 html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .znd-trk > .znd-tt.znd-tsky{position:relative}
 html body.zn.zn-pcalm #znToday#znToday#znToday#znToday .zph-w .r5-hero img.r5-sportart{right:6px;bottom:6px;width:auto;height:calc(100% - 12px);max-height:108px;max-width:120px;object-fit:contain}
 body.zn-art.zn-pcalm #znToday#znToday .zph-w .znd-tt.znd-tmint > .zn-art-bd{height:min(88px,calc(100% - 66px))}
-/* Dec 13 phone Today in the desktop look (switch phonecalm, option A): strip, card recipe, desktop cards in For me */
+/* Dec 13 phone Today in the desktop look (option A; switch phonecalm folded in Dec 16): strip, card recipe, desktop cards in For me */
 html body.zn.zn-pcalm #znToday#znToday > .zn-hero, html body.zn.zn-pcalm #znToday#znToday > .zn-mast{display:none !important}
 html body.zn.zn-pcalm #znToday#znToday > .zn-wids2, html body.zn.zn-pcalm #znToday#znToday > .zn-frail{display:none !important}
 html body.zn.zn-pcalm #znToday#znToday:has(> .zph-sport) > .zn-game{display:none !important}
@@ -9661,11 +9661,11 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       if(rail){ const tt=(h&&h.querySelector(".zn-ht")&&h.querySelector(".zn-ht").textContent.trim())||"Your teams"; const tc=znCard("zn-teamsc","",tt); tc.innerHTML=`<div class="zn-h"><span class="zn-ht">${znEsc(tt)}</span></div>`; const sw=h&&h.querySelector("button"); if(sw) tc.querySelector(".zn-h").append(sw); tc.append(rail); s.append(tc); }
       [...els.querySelectorAll(":scope > .zn-card")].forEach(c=>s.append(c)); els.remove(); }
     const n=s.children.length; if(!n){ r.remove(); return; } r.querySelector(".zn-frh span").textContent=n>1?`${n} · swipe ›`:""; }
-  /* Dec 13 phone Today in the desktop look (thread "Bring the new Today look to mobile", switch phonecalm, rule 18). Phone only, both Zones.
+  /* Dec 13 phone Today in the desktop look (thread "Bring the new Today look to mobile"; switch phonecalm folded in Dec 16). Phone only, both Zones.
      Keeps the three tabs (option A). The Now card becomes the desktop one strip (zdcStrip on the desktop band builders), For me gets the
      desktop tracking tiles, Reading, Sports and Listening cards, weekends get This weekend and Birdie's adventure, and every phone card takes the
      desktop card recipe (CSS). Built from the same functions as desktop Today, so a fix there shows here too. Each step is idempotent. */
-  function znPhOn(){ try{ return !ZN_DESK()&&!!(window.znOn&&window.znOn("phonecalm")); }catch(e){ return false; } }
+  function znPhOn(){ try{ return !ZN_DESK(); }catch(e){ return false; } } /* Dec 16: switch phonecalm folded in (on for both since Dec 13) */
   const ZPH_POP={"zn-day":"lilac","zn-t3":"lime","zn-needs":"peach","zn-zbm":"gold","zn-bd2":"mint","zn-donestrip":"sky","zn-ptom":"gold","zn-game":"mint","zn-pgame":"mint","zn-preptoday":"amber","zn-nextup":"sky","zn-review":"sky","zn-readings2":"lilac","zn-empty":"sky"};
   function zphWrap(node,pane,key){ const w=el("div","zph-w zph-"+key); w.dataset.zph=pane; w.append(node); return w; }
   function zphSlot(fn,slot,mode){ const R=el("div"); const s=el("div","znd-slot"); s.dataset.slot=slot; R.append(s); fn(R,mode); return s.firstElementChild||null; }
