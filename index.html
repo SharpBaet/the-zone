@@ -8339,6 +8339,22 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function zmHold(why){ const R=ZM.rec; if(!R||R.state!=="recording") return; R.ms+=Date.now()-R.runAt; R.state=why==="user"?"paused":"held"; if(why==="user"){ try{ if(R.rec.state==="recording") R.rec.pause(); }catch(e){} } /* a mute from the phone only holds the clock: on iPhone (tested Nov 19, iOS 18.7, installed app) a lock mutes the mic and ends the recorder about 5 seconds later */ zmMeta(R); zmSync(); }
   function zmGo(){ const R=ZM.rec; if(!R||(R.state!=="paused"&&R.state!=="held")) return; if(R.rec.state==="inactive"){ R.dead=true; zmSync(); return; } try{ if(R.rec.state==="paused") R.rec.resume(); }catch(e){} R.runAt=Date.now(); R.state="recording"; zmWake(); zmSync(); }
   function zmRelease(R){ try{ R.stream.getTracks().forEach(t=>t.stop()); }catch(e){} try{ R.wake&&R.wake.release(); }catch(e){} try{ R.ac&&R.ac.close(); }catch(e){} }
+  function zmHook(R,rec){ /* the recorder's handlers; a swapped-in recorder (zmNoData) gets the same ones */
+    rec.ondataavailable=e=>{ if(R.gone||R.rec!==rec) return; if(e.data&&e.data.size){ const i=R.n++; R.mem.push(e.data); if(R.nodata){ R.nodata=false; zmSync(); } zmDbPut(R.id,i,e.data).then(ok=>{ if(!ok) R.saved=false; }); zmMeta(R); } };
+    rec.onstop=()=>{ if(R.rec!==rec) return; if(R.onstop) R.onstop(); else if(ZM.rec===R&&!R.stopping){ R.dead=true; if(R.state==="recording"){ R.ms+=Date.now()-R.runAt; R.state="held"; } zmSync(); } };
+    rec.onerror=()=>{ if(R.rec!==rec) return; if(ZM.rec===R&&!R.stopping){ R.dead=true; if(R.state==="recording"){ R.ms+=Date.now()-R.runAt; R.state="held"; } zmSync(); } }; }
+  /* Dec 17 fix (Claire, Chrome on iPhone, Dec 16: the clock ran for the whole meeting, then Stop said "Nothing was captured"). The recorder
+     handed over no audio at all, and the app only found out after Stop. Now: 15 seconds in, if no audio has arrived, ask the recorder for it;
+     if still none, swap in a recorder with the browser's own settings (nothing is lost, there was nothing yet); if that one also gives nothing,
+     say so on the recording sheet right away so she can switch to Safari or the Home Screen app, and send a report to zone_errors. */
+  function zmDiag(R,why){ try{ const t=R.stream&&R.stream.getAudioTracks()[0]; const ua=(navigator.userAgent.match(/(CriOS|FxiOS|EdgiOS|Chrome|Firefox|Version)\/[\d.]+/)||[""])[0];
+    console.error("zone-meet recording",new Error(`${why}: ${ua} ${/iPhone|iPad/.test(navigator.userAgent)?"iOS":""} mime=${R.mime} rec=${R.rec&&R.rec.state} track=${t?t.readyState+(t.muted?"/muted":""):"none"} chunks=${R.n} sec=${Math.round(zmMs(R)/1000)}${R.swapped?" swapped":""}`)); }catch(e){} }
+  function zmNoData(R,step){ clearTimeout(R.chk); if(ZM.rec!==R||R.gone||R.stopping||R.dead||R.n>0) return;
+    if(R.state!=="recording"){ R.chk=setTimeout(()=>zmNoData(R,step),5000); return; }
+    if(step===1){ try{ if(R.rec.state==="recording") R.rec.requestData(); }catch(e){} R.chk=setTimeout(()=>zmNoData(R,2),5000); return; }
+    if(!R.swapped){ R.swapped=true; zmDiag(R,"no audio, swapping recorder"); let nr=null; try{ nr=new MediaRecorder(R.stream); }catch(e){}
+      if(nr){ const old=R.rec; R.rec=nr; zmHook(R,nr); try{ if(old.state!=="inactive") old.stop(); }catch(e){} try{ nr.start(10000); R.mime=nr.mimeType||R.mime; zmMeta(R); R.chk=setTimeout(()=>zmNoData(R,1),15000); return; }catch(e){ R.rec=old; zmHook(R,old); } } }
+    R.nodata=true; zmDiag(R,"no audio"); zmSync(); }
   async function zmStart(ev,say){ if(ZM.rec||ZM.up||ZM.lost){ say("Finish the recording you already have going first."); return false; }
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==="undefined"){ say("This browser can’t record audio. Open the Zone in Safari or Chrome."); return false; }
     let stream; try{ stream=await navigator.mediaDevices.getUserMedia({audio:true}); }
@@ -8350,20 +8366,21 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     if(!j||!j.ok||!j.id||!j.upload){ off(); say((j&&j.error)||"Couldn’t start the recording. Try again."); return false; }
     let rec; try{ rec=new MediaRecorder(stream,mime?{mimeType:mime,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000}); }catch(e){ off(); zmCall("remove",{id:j.id}); say("This browser couldn’t start a recorder."); return false; }
     const R=ZM.rec={id:j.id,key:zmKey(ev.d,ev.n),ev,upload:j.upload,mime:rec.mimeType||mime||"audio/webm",ext,rec,stream,startedAt:Date.now(),ms:0,runAt:Date.now(),state:"recording",n:0,mem:[],bars:[],saved:true,marks:[]};
-    rec.ondataavailable=e=>{ if(R.gone) return; if(e.data&&e.data.size){ const i=R.n++; R.mem.push(e.data); zmDbPut(R.id,i,e.data).then(ok=>{ if(!ok) R.saved=false; }); zmMeta(R); } };
-    rec.onstop=()=>{ if(R.onstop) R.onstop(); else if(ZM.rec===R&&!R.stopping){ R.dead=true; if(R.state==="recording"){ R.ms+=Date.now()-R.runAt; R.state="held"; } zmSync(); } };
-    rec.onerror=()=>{ if(ZM.rec===R&&!R.stopping){ R.dead=true; if(R.state==="recording"){ R.ms+=Date.now()-R.runAt; R.state="held"; } zmSync(); } };
+    zmHook(R,rec);
     const tr=stream.getAudioTracks()[0]; if(tr){ tr.addEventListener("mute",()=>{ if(ZM.rec===R) zmHold("phone"); }); tr.addEventListener("unmute",()=>{ if(ZM.rec===R&&R.state==="held") zmGo(); }); tr.addEventListener("ended",()=>{ if(ZM.rec===R&&!R.stopping){ R.dead=true; if(R.state==="recording"){ R.ms+=Date.now()-R.runAt; R.state="held"; } zmSync(); } }); }
     try{ rec.start(10000); }catch(e){ off(); ZM.rec=null; zmCall("remove",{id:j.id}); say("This browser couldn’t start a recorder."); return false; }
+    R.chk=setTimeout(()=>zmNoData(R,1),15000);
     zmMeta(R); zmMeter(R); zmWake(); clearInterval(ZM.tick); ZM.tick=setInterval(zmTick,250); zmSync(); return true; }
-  async function zmStop(){ const R=ZM.rec; if(!R||R.stopping) return; R.stopping=true; clearTimeout(R.mkT); if(R.state==="recording") R.ms+=Date.now()-R.runAt; R.state="stopping"; zmMeta(R);
+  async function zmStop(){ const R=ZM.rec; if(!R||R.stopping) return; R.stopping=true; clearTimeout(R.mkT); clearTimeout(R.chk); if(R.state==="recording") R.ms+=Date.now()-R.runAt; R.state="stopping"; zmMeta(R);
     await new Promise(res=>{ let done=false; const fin=()=>{ if(!done){ done=true; res(); } }; R.onstop=()=>setTimeout(fin,60); try{ if(R.rec.state!=="inactive") R.rec.stop(); else fin(); }catch(e){ fin(); } setTimeout(fin,4000); });
+    for(let k=0;k<40&&!R.mem.length;k++) await new Promise(r=>setTimeout(r,250)); /* Dec 17: WebKit can hand over the last piece well after Stop; wait up to 10 more seconds for it */
+    if(!R.mem.length) zmDiag(R,"stopped with no audio");
     zmRelease(R); clearInterval(ZM.tick); ZM.rec=null; await zmFinish({id:R.id,key:R.key,ev:R.ev,mime:R.mime,ext:R.ext,ms:R.ms,startedAt:R.startedAt,upload:R.upload,mem:R.mem,marks:R.marks||[]}); }
   function zmPut(url,file,onPct){ return new Promise((res,rej)=>{ const x=new XMLHttpRequest(); x.open("PUT",url); x.setRequestHeader("Content-Type",file.type||"application/octet-stream"); x.upload.onprogress=e=>{ if(e.lengthComputable) onPct(Math.round(e.loaded/e.total*100)); }; x.onload=()=>{ if(x.status>=200&&x.status<300) res(); else rej(new Error("upload "+x.status)); }; x.onerror=()=>rej(new Error("network")); x.ontimeout=()=>rej(new Error("timeout")); x.send(file); }); }
   // build the file from the stored chunks, send it straight to Storage, then tell the engine. A failure keeps the chunks for Retry.
   async function zmFinish(P){ const U=ZM.up={id:P.id,key:P.key,ev:P.ev,state:"uploading",pct:0,err:"",P}; ZM.lost=null; zmSync();
     let blobs=await zmDbAll(P.id); if(P.mem&&P.mem.length>blobs.length) blobs=P.mem;
-    if(!blobs.length){ U.state="upfail"; U.empty=true; U.err="Nothing was captured, so there is nothing to send."; zmSync(); return; }
+    if(!blobs.length){ U.state="upfail"; U.empty=true; U.err="No sound reached the Zone from the microphone, so there is nothing to send. If you recorded in Chrome on your iPhone, record in Safari or the Zone app on your Home Screen next time."; zmSync(); return; }
     const file=new Blob(blobs,{type:String(P.mime||"audio/webm").split(";")[0]}); let up=P.upload;
     if(!up||Date.now()-P.startedAt>85*60e3){ const j=await zmCall("url",{id:P.id}); if(j&&j.ok&&j.upload) up=j.upload; else { U.state="upfail"; U.err=(j&&j.error)||"Couldn’t get an upload address. Your recording is still saved on this device."; zmSync(); return; } } /* the first address lasts two hours */
     try{ await zmPut(up.url,file,p=>{ U.pct=p; zmSync(true); }); }catch(e){ P.upload=null; U.state="upfail"; U.err="The upload didn’t finish. Your recording is still saved on this device."; zmSync(); return; }
@@ -8371,7 +8388,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const d=await zmCall("done",{id:P.id,seconds:Math.round(P.ms/1000)}); if(!d||!d.ok){ P.upload=null; U.state="upfail"; U.err=(d&&d.error)||"The recording was sent, but the Zone didn’t take it. Try again."; zmSync(); return; }
     await zmDbClear(P.id); zmMetaClear(); ZM.up=null; ZM.at=0; delete ZM.full[P.id]; await zmLoad(true); zmSync(); }
   async function zmDiscard(){ const R=ZM.rec, U=ZM.up, Lo=ZM.lost; const id=(R&&R.id)||(U&&U.id)||(Lo&&Lo.id); if(!id) return;
-    if(R){ R.stopping=true; R.gone=true; clearTimeout(R.mkT); try{ if(R.rec.state!=="inactive") R.rec.stop(); }catch(e){} zmRelease(R); clearInterval(ZM.tick); ZM.rec=null; } ZM.up=null; ZM.lost=null; zmMetaClear(); await zmDbClear(id); await zmCall("remove",{id}); zmMetaClear(); zmDbClear(id); ZM.at=0; zmLoad(true); zmSync(); }
+    if(R){ R.stopping=true; R.gone=true; clearTimeout(R.mkT); clearTimeout(R.chk); try{ if(R.rec.state!=="inactive") R.rec.stop(); }catch(e){} zmRelease(R); clearInterval(ZM.tick); ZM.rec=null; } ZM.up=null; ZM.lost=null; zmMetaClear(); await zmDbClear(id); await zmCall("remove",{id}); zmMetaClear(); zmDbClear(id); ZM.at=0; zmLoad(true); zmSync(); }
   function zmTick(){ const R=ZM.rec; if(!R){ clearInterval(ZM.tick); return; } if((ZM._bt=(ZM._bt||0)+1)%4===0) zmBarSync(); const t=zmClock(zmMs(R)); document.querySelectorAll(".zm-time").forEach(n=>{ if(n.textContent!==t) n.textContent=t; });
     const host=document.querySelector(".zm-meter"); if(host&&!zmQuiet()&&R.state==="recording"){ R.bars.push(zmLevel(R)); if(R.bars.length>25) R.bars.shift(); const kids=host.children, off=25-R.bars.length; for(let i=0;i<kids.length;i++){ const v=i>=off?R.bars[i-off]:0; kids[i].style.height=Math.round(10+v*60)+"px"; } } }
   // after a reload or crash: is there an unfinished recording on this device?
@@ -8451,13 +8468,14 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     function drawRec(R){ const top=el("div","zm-rectop"); const st=R.dead?"Recording stopped":R.state==="recording"?"Recording":R.state==="held"?"Paused by your phone":R.state==="stopping"?"Stopping…":"Paused";
       top.append(pill("zm-recp"+(R.state==="recording"?" on":""),`<i aria-hidden="true"></i>${st}`)); const tm=el("div","zm-big zm-time",zmClock(zmMs(R))); tm.setAttribute("role","timer"); top.append(tm,el("div","zm-sub",`${ev.n} · started ${zmAt(R.startedAt)}`));
       const mt=el("div","zm-meter"); mt.setAttribute("aria-hidden","true"); const still=[14,26,40,22,54,36,62,30,48,70,44,58,28,66,38,20,50,34,60,24,42,16,30,52,26]; for(let i=0;i<25;i++){ const b=el("span",i>=18?"hot":null); b.style.height=(zmQuiet()?still[i]:10+Math.round((R.bars[i-(25-R.bars.length)]||0)*60))+"px"; mt.append(b); } top.append(mt); box.append(top);
-      const info=el("div","zm-info"); const li=el("span","zm-infoi"); li.innerHTML=ZM_IC.lock; info.append(li,el("span",null,R.dead?`The recording stopped at about ${zmClock(R.ms)} because the Zone was closed or went to the background. Everything up to then is saved. Tap Stop and write notes to use it.`:R.saved===false?ZM_LINE.rec+" This device couldn’t save a backup copy, so keep the Zone open until the upload finishes.":ZM_LINE.rec)); box.append(zmMkUI(R)); /* Dec 9: A2; the screen line moves under Pause and Stop */
+      const info=el("div","zm-info"); const li=el("span","zm-infoi"); li.innerHTML=ZM_IC.lock; info.append(li,el("span",null,R.dead?`The recording stopped at about ${zmClock(R.ms)} because the Zone was closed or went to the background. Everything up to then is saved. Tap Stop and write notes to use it.`:R.saved===false?ZM_LINE.rec+" This device couldn’t save a backup copy, so keep the Zone open until the upload finishes.":ZM_LINE.rec)); if(R.nodata&&!R.dead){ const w=el("p","zm-warn","No sound is reaching the Zone from the microphone, so nothing is being saved. Stop and discard this one, then record in Safari or the Zone app on your Home Screen."); w.setAttribute("role","alert"); box.append(w); }
+      box.append(zmMkUI(R)); /* Dec 9: A2; the screen line moves under Pause and Stop */
       const acts=el("div","zm-racts"); if(!R.dead&&R.state!=="stopping"){ const pb=zmBtn("zm-ghost",R.state==="recording"?ZM_IC.pause+"<span>Pause</span>":"<span>Resume</span>",()=>{ if(R.state==="recording") zmHold("user"); else zmGo(); }); acts.append(pb); }
       const sb=zmBtn("zm-go",ZM_IC.stop+"<span>Stop and write notes</span>",b=>{ b.disabled=true; zmStop(); }); if(R.state==="stopping") sb.disabled=true; acts.append(sb); box.append(acts); box.append(info); box.append(discardLink()); }
     // --- between Stop and the engine having it ---
     function drawUp(U){ box.append(head()); const c=card("zm-state");
       if(U.state==="uploading"){ c.append(lab("Sending the recording"),(()=>{ const p=el("div","zm-prog"); p.append(el("i")); p.firstChild.style.width=U.pct+"%"; return p; })(),el("p","zm-progt",`${U.pct}% sent`),el("p","zm-fine","Keep the Zone open until this finishes.")); }
-      else { c.append(lab("Not sent yet"),(()=>{ const w=el("p","zm-warn",U.err||"The upload didn’t finish."); w.setAttribute("role","alert"); return w; })()); if(!U.empty) c.append(zmBtn("zm-go","<span>Try again</span>",b=>{ b.disabled=true; zmFinish(U.P); })); c.append(discardLink()); }
+      else { c.append(lab("Not sent yet"),(()=>{ const w=el("p","zm-warn",U.err||"The upload didn’t finish."); w.setAttribute("role","alert"); return w; })()); c.append(zmBtn("zm-go",`<span>${U.empty?"Check again":"Try again"}</span>`,b=>{ b.disabled=true; zmFinish(U.P); })); c.append(discardLink()); }
       box.append(c); }
     /* Dec 6, associate-4: a finished recording that is not on a calendar can be moved onto one of her events (zone-meet 8, part move) */
     let mvOpen=false; const mvSt={day:null};
