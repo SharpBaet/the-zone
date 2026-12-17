@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-17.3"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-17.4"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -5572,7 +5572,7 @@ body.zn.zn-night .zns-li{border-top-color:#5a5280}body.zn.zn-night .zns-av{borde
 body.zn.zn-night #znMe#znMe .znm4-nb.zns-nbrow{background:#2a2346;color:#fff;border-color:#9a93c0;box-shadow:3px 3px 0 #05060f}body.zn.zn-night #znMe#znMe .znm4-nb.zns-nbrow small{color:#cfc8e8}
 </style>
 <style id="zt2-css">
-/* Dec 14 Today rethink (switch today2): quick add + All tasks under the priorities, the All tasks pop-out, the Duet inbox, the night leftover line */
+/* Dec 14 Today rethink (was switch today2, folded in Dec 17): quick add + All tasks under the priorities, the All tasks pop-out, the Duet inbox, the night leftover line */
 body.zn .zt2-add{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding:8px 12px;border:1.5px dashed rgba(31,35,64,.35);border-radius:14px;background:rgba(255,255,255,.55)}
 body.zn .zt2-add > b{font:800 17px/1 'Plus Jakarta Sans',system-ui,sans-serif;color:#1F2340}
 body.zn .zt2-add input{flex:1;min-width:0;border:0;background:transparent;font:600 14px/1.3 'Plus Jakarta Sans',system-ui,sans-serif;color:#1F2340;outline:none;padding:4px 0}
@@ -7771,7 +7771,8 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
           and an Attach button at the foot (the file goes to zone-drop ?part=hand, a link Duet can open rides on the Zone List row).
           Victoria keeps Needs you as it was. Weekend: same card, work items fold into "can wait until Monday". Desktop: the gold Add or
           ask card, the This week card and the Plan line go; the weekend board gets the inbox under Today's pick. */
-  function znT2(){ try{ return !!(window.znOn&&window.znOn("today2")); }catch(e){ return false; } }
+  /* Dec 17: switch today2 folded in (on for both Zones since Dec 15); the old paths behind it stay for now and are never taken. */
+  function znT2(){ return true; }
   /* Dec 15 (option A, quiet list): phone Your day rows on one line, open time named once a day. Switch quietday */
   function znQuiet(){ try{ return !!(window.znOn&&window.znOn("quietday")); }catch(e){ return false; } }
   function znT2Duet(){ try{ return znT2()&&PERSON&&PERSON.person==="claire"&&!(PERSON.features&&PERSON.features.alice===false); }catch(e){ return false; } }
