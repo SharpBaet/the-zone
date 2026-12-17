@@ -36,6 +36,8 @@ async function one(browser, v) {
     await p.goto('file://' + files[v.who] + (process.env.QUERY || '')); await p.waitForTimeout(5000);
     await p.evaluate(() => window.dispatchEvent(new Event('resize'))); await p.waitForTimeout(1000);
     for (const s of (v.click || '').split('||').filter(Boolean)) {
+      // a leading ? marks an optional click: skipped when the switches under test hide its target (the staff switch removes the phone Today tabs)
+      if (s[0] === '?') { const q = s.slice(1); if (!(await p.locator(q).first().isVisible().catch(() => false))) continue; try { await p.click(q, {timeout: 3000}); } catch (e) { r.click.push(q + ': ' + e.message.split('\n')[0]); } continue; }
       try { await p.click(s, {timeout: 3000}); } catch (e) { r.click.push(s + ': ' + e.message.split('\n')[0]); }
       await p.waitForTimeout(1500);
     }
