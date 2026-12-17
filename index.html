@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-16.4"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-17.1"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -5462,6 +5462,8 @@ body.zn .zns-ch{border:2px solid #1f2340;border-radius:999px;padding:4px 10px;fo
 body.zn .zns-ch.on{background:var(--c,#9CC8F2)}
 body.zn .zns-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center;font-size:11.5px;font-weight:600;color:#4a4d6b}
 body.zn .zns-swap{margin-top:12px}
+body.zn .zns-nn{display:inline-block;margin:4px 0 0;padding:0;border:0;background:none;font:700 11px 'Plus Jakarta Sans',sans-serif;color:#7a7c94;text-decoration:underline;cursor:pointer}
+body.zn.zn-night .zns-nn{color:#cfc8e8}
 body.zn .zns-sample{margin:10px 0 0;font:600 11px 'Plus Jakarta Sans',sans-serif;color:#7a7c94}
 /* Me */
 body.zn #znMe.zns-me .zns-person{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:6px}
@@ -9956,9 +9958,19 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     if(!L.length){ sample=true; L=ZNS_GLOW_SEED.map(([name,rule,est],i)=>{ const ev=znm4Every(rule); return {id:"gseed"+i,name,repeat:rule,est:est||10,project:s.pj,status:"Open",due:addDays(T,ev===1?0:(i%3)-1),lastDone:"",snooze:"",seed:true}; }); }
     return {L:L.map(it=>{ const every=znm4Every(it.repeat); const late=it.due?Math.max(0,-dayDiff(it.due,T)):0; const doneToday=it.lastDone===T||(it.status==="Done"&&it.doneOn===T);
       return {it,every,late,doneToday,due:it.due&&it.due<=T&&!doneToday&&!isSnoozed(it),score:(late+1)/every}; }),sample}; }
-  function znsCrew(){ if(ME()!=="claire") return []; return ZNS_STAFF.map(s=>{ const C=znsChores(s); const due=C.L.filter(c=>c.due).sort((a,b)=>b.score-a.score||a.it.name.localeCompare(b.it.name)); return {...s,C,due}; }); }
+  /* Dec 17 fixes: morning items only before noon, night items only from 5pm (or the night view); a skipped pick stays away for the day; a swapped-in pick leads */
+  const znsWhen=it=>/morning/i.test(it.name)?"am":/\bnight\b|hand cream|in bed by|before bed/i.test(it.name)?"pm":"";
+  const znsNowOk=it=>{ const w=znsWhen(it); if(!w) return true; const n=nowH(); return w==="am"?n<12:(n>=17||document.body.classList.contains("zn-night")); };
+  const znsBed=it=>/in bed by|early night/i.test(it.name);
+  const znsLen=c=>znsBed(c.it)?"tonight":(c.it.est||15)+"m";
+  let ZNS_REV=0; const ZNS_PIN={};
+  function znsSkips(){ try{ const o=JSON.parse(localStorage.getItem("zns-skip")||"{}"); return o.d===TODAY()?new Set(o.ids||[]):new Set(); }catch(e){ return new Set(); } }
+  function znsSkip(c){ const S=znsSkips(); S.add(String(c.it.id)); try{ localStorage.setItem("zns-skip",JSON.stringify({d:TODAY(),ids:[...S]})); }catch(e){} Object.keys(ZNS_PIN).forEach(k=>{ if(ZNS_PIN[k]===String(c.it.id)) delete ZNS_PIN[k]; }); ZNS_REV++; znsRedraw(); toast("Not now. It'll come back tomorrow"); }
+  function znsSwap(s,c){ ZNS_PIN[s.k]=String(c.it.id); ZNS_REV++; znsRedraw(); }
+  function znsCrew(){ if(ME()!=="claire") return []; const SK=znsSkips(); return ZNS_STAFF.map(s=>{ const C=znsChores(s); const pin=ZNS_PIN[s.k]; const due=C.L.filter(c=>c.due&&znsNowOk(c.it)&&!SK.has(String(c.it.id))).sort((a,b)=>(String(b.it.id)===pin)-(String(a.it.id)===pin)||b.score-a.score||a.it.name.localeCompare(b.it.name)); return {...s,C,due}; }); }
   const znsNum=v=>{ const n=Number(clean(v)); return isFinite(n)&&String(clean(v)).trim()!==""?n:null; };
-  function znsVoice(s,night){ const rd=znsNum(ROW&&ROW.Readiness); const d=s.due; const late=d.find(c=>c.late>=2);
+  function znsVoice(s,night,pick){ const rd=znsNum(ROW&&ROW.Readiness); const d=s.due; const late=pick?(pick.late>=2?pick:null):d.find(c=>c.late>=2);
+    if(pick&&s.k==="glow"&&znsBed(pick.it)) return "Lights out early tonight. Tomorrow-you says thanks.";
     if(s.k==="house"){ if(late) return `${znm4Short(late.it.name)}'s ${late.late} days late. Let's knock it out.`; if(d.length>2) return `${d.length} small ones waiting. One at a time.`; if(d.length) return night?"One quick one, then you're off duty.":"Just a couple today. The rest can wait."; return "Nothing due. The house is handled."; }
     if(night) return rd!=null&&rd<70?`Readiness was ${rd}. Soft evening, early bed.`:"Something kind before bed?";
     if(rd!=null&&rd<70) return `Readiness is ${rd}. Be gentle with yourself today.`; return d.length?"Pick one nice thing for you today.":"You're all glowed up. Nothing due."; }
@@ -9968,19 +9980,19 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   const znsRedraw=()=>{ try{ znMe(); }catch(e){} try{ znRender(); }catch(e){} };
   async function znsAct(b,fn){ if(b) b.disabled=true; try{ await fn(); }catch(e){ toast(writeErr(e)); if(b) b.disabled=false; return; } znsRedraw(); }
   function znsTick(c,b){ if(c.it.seed){ toast("Sample: your real list shows once it's set up"); return; } znsAct(b,()=>setDone(c.it,true)); }
-  function znsLater(c,b){ if(c.it.seed){ toast("Sample: Not now moves a real one to tomorrow"); return; } const T=TODAY(); znsAct(b,()=>listUpdate(c.it,{"date:Snooze Until:start":addDays(T,1)},{snooze:addDays(T,1)},"Not now. Back tomorrow")); }
   const znsAv=(art,col)=>`<span class="zns-av" style="--c:${col}"><img src="${ZN_ART}${art}-head.webp" alt=""></span>`;
-  function znsPickRow(s,c,why){ const r=el("div","zns-pick"); r.style.setProperty("--c",s.col); const m=c.it.est||15; r.innerHTML=`${znsAv(s.art,s.col)}<span class="zns-tx"><b>${znEsc(c.it.name)}</b><small>${znEsc(s.name)} · ${m}m${c.late?` · ${c.late} day${c.late===1?"":"s"} late`:""}</small>${why?`<q>${znEsc(why)}</q>`:""}</span>`;
-    const ck=el("button","zns-ck"); ck.type="button"; ck.setAttribute("aria-label","Done: "+c.it.name); ck.addEventListener("click",()=>znsTick(c,ck)); r.append(ck); return r; }
+  function znsPickRow(s,c,why){ const r=el("div","zns-pick"); r.style.setProperty("--c",s.col); r.innerHTML=`${znsAv(s.art,s.col)}<span class="zns-tx"><b>${znEsc(c.it.name)}</b><small>${znEsc(s.name)} · ${znsLen(c)}${c.late?` · ${c.late} day${c.late===1?"":"s"} late`:""}</small>${why?`<q>${znEsc(why)}</q>`:""}</span>`;
+    const ck=el("button","zns-ck"); ck.type="button"; ck.setAttribute("aria-label","Done: "+c.it.name); ck.addEventListener("click",()=>znsTick(c,ck)); r.append(ck);
+    const nn=el("button","zns-nn","Not now"); nn.type="button"; nn.addEventListener("click",()=>{ if(c.it.seed){ toast("Sample: Not now skips a real one for today"); return; } znsSkip(c); }); r.querySelector(".zns-tx").append(nn); return r; }
   function znsHandsRow(H,compact){ const r=el("div","zns-pick zns-fmrow"); r.style.setProperty("--c","#9CC8F2"); const tx=el("span","zns-tx"); tx.innerHTML=`<b>How were your hands today?</b><small>Future Me · ${H.clean14} of 14 calm nights</small>`; const ch=el("span","zns-chips");
     [["none","Calm"],["a little","A little"],["a rough one","Rough"]].forEach(([v,l])=>{ const b=el("button","zns-ch"+(H.hd.night===v?" on":""),l); b.type="button"; b.addEventListener("click",()=>znsAct(b,()=>setDayLine("Hands","night",`night|${v}`))); ch.append(b); });
     const u=el("button","zns-ch","+ urge"); u.type="button"; u.addEventListener("click",()=>znsAct(u,()=>addDayLine("Hands",`${hmNow()}|urge`))); ch.append(u); tx.append(ch); r.innerHTML=znsAv("staff-futureme","#9CC8F2"); r.append(tx); return r; }
   // ---------- Today: the Free time / Wind down card ----------
   function znsShift(){ const n=nowH(), G=znm4Gap(n); const night=document.body.classList.contains("zn-night")||n>=G.wind; const crew=znsCrew(); const H=znsHands();
     const w=el("div","zph-w zns-shift"); w.dataset.zph="day"; const c=el("div","zns-card"); c.style.setProperty("--c","#F2B84B"); w.append(c);
-    const picks=[]; if(G.mins>=10||night){ let room=night?25:G.mins; crew.forEach(s=>{ const p=s.due.find(x=>{ const m=x.it.est||15; return m<=room&&(!night||m<=20); }); if(p){ picks.push([s,p]); room-=(p.it.est||15); } }); }
+    const picks=[]; if(G.mins>=10||night){ let room=night?25:G.mins; crew.forEach(s=>{ const p=s.due.find(x=>{ const m=znsBed(x.it)?0:(x.it.est||15); return m<=room&&(!night||m<=20); }); if(p){ picks.push([s,p]); room-=znsBed(p.it)?0:(p.it.est||15); } }); }
     const used=picks.reduce((a,[,p])=>a+(p.it.est||15),0);
-    const meds=!night&&n<13?(()=>{ const R=routineDefs().filter(rtDays); const want=R.filter(d=>d.k==="meds"||d.k==="supps"); const left=want.filter(d=>!rtDone(ROW,d)); return left.length?left:null; })():null;
+    const meds=!night&&n<13?(()=>{ let R=[]; try{ R=routineDefs(); }catch(e){} /* the Routines setting loads with Me; until then Meds and Supplements are assumed (they have their own Today fields) */ const want=R.length?R.filter(rtDays).filter(d=>d.k==="meds"||d.k==="supps"):[{k:"meds",name:"Meds"},{k:"supps",name:"Supplements"}]; const left=want.filter(d=>!rtDone(ROW,d)); return left.length?left:null; })():null;
     const hands=night&&H&&!H.hd.night?H:null;
     if(!picks.length&&!meds&&!hands) return null;
     const tab=night?"Wind down":"Free time"; const pill=night?"till bed":G.mins>=10?`${hToLabel(G.g0)} to ${hToLabel(G.end)}`:"busy stretch";
@@ -9989,15 +10001,14 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     if(!night&&G.mins>=10&&picks.length){ const bar=el("div","zns-bar"); picks.forEach(([s,p])=>{ const i=el("i"); i.style.width=Math.max(4,(p.it.est||15)/G.mins*100)+"%"; i.style.background=s.col; bar.append(i); }); c.append(bar);
       const lg=el("div","zns-leg"); const spare=G.mins-used; lg.innerHTML=`<span>Staff picks ${used}m</span><span>${spare>0?znEsc((spare>=60?znDur(spare):spare+"m")+" just for you"):""}</span>`; c.append(lg); }
     if(meds){ const r=el("div","zns-pick zns-fmrow"); r.style.setProperty("--c","#9CC8F2"); r.innerHTML=`${znsAv("staff-futureme","#9CC8F2")}<span class="zns-tx"><b>${znEsc(meds.map(d=>d.name).join(" + "))}</b><small>Future Me · morning basics</small></span>`; const ck=el("button","zns-ck"); ck.type="button"; ck.setAttribute("aria-label","Took them"); ck.addEventListener("click",()=>znsAct(ck,async()=>{ for(const d of meds) await rtSet(d,true); })); r.append(ck); c.append(r); }
-    picks.forEach(([s,p])=>c.append(znsPickRow(s,p,znsVoice(s,night))));
+    picks.forEach(([s,p])=>c.append(znsPickRow(s,p,znsVoice(s,night,p))));
     if(hands) c.append(znsHandsRow(hands));
     const others=[]; crew.forEach(s=>s.due.forEach(x=>{ if(!picks.some(([,p])=>p===x)) others.push([s,x]); })); others.sort((a,b)=>(a[1].it.est||15)-(b[1].it.est||15));
-    if(picks.length){ const ch=el("div","zns-chips zns-swap"); ch.append(el("span","zns-swl","Swap for:")); others.slice(0,2).forEach(([s,x])=>{ const b=el("button","zns-ch",`+ ${znm4Short(x.it.name)} ${x.it.est||15}m`); b.type="button"; b.addEventListener("click",()=>znsTick(x,b)); b.title="Mark done"; ch.append(b); });
-      const nn=el("button","zns-ch",night?"Not tonight":"Not now"); nn.type="button"; nn.addEventListener("click",()=>{ picks.forEach(([,p],i)=>znsLater(p,i?null:nn)); }); ch.append(nn); c.append(ch); }
+    if(picks.length&&others.length){ const ch=el("div","zns-chips zns-swap"); ch.append(el("span","zns-swl","Swap for:")); others.slice(0,2).forEach(([s,x])=>{ const b=el("button","zns-ch",`${znm4Short(x.it.name)} ${znsLen(x)}`); b.type="button"; b.style.setProperty("--c",s.col); b.addEventListener("click",()=>znsSwap(s,x)); ch.append(b); }); c.append(ch); }
     if(crew.some(s=>s.C.sample)) c.append(el("p","zns-sample","Sample Glow Boy list until yours is set up."));
     return w; }
   function znStaffToday(box){ const on=znStaffOn(); document.body.classList.toggle("zn-staff",on); if(!on||!box) return; if(typeof ZN_TAB!=="undefined"&&ZN_TAB!=="day") ZN_TAB="day";
-    const key=TODAY()+"|"+Math.floor(nowH()*12)+"|"+(LIST?LIST.length:0)+"|"+(ROW?JSON.stringify([ROW.Hands,ROW.Meds,ROW.Supplements,ROW["Routines Done"]]):""); const old=box.querySelector(":scope > .zns-shift");
+    let rk=""; try{ rk=routineDefs().filter(rtDays).map(d=>d.k+(rtDone(ROW,d)?1:0)).join(""); }catch(e){} const key=TODAY()+"|"+ZNS_REV+"|"+rk+"|"+Math.floor(nowH()*12)+"|"+(LIST?LIST.length:0)+"|"+(ROW?JSON.stringify([ROW.Hands,ROW.Meds,ROW.Supplements,ROW["Routines Done"]]):""); const old=box.querySelector(":scope > .zns-shift");
     if(old&&old._key===key) return; const w=znsShift(); if(old) old.remove(); if(!w) return; w._key=key; const strip=box.querySelector(":scope > .zph-strip"); if(strip) strip.after(w); else box.prepend(w);
     const day=box.querySelector(":scope > .zn-day"), nd=box.querySelector(":scope > .zn-needs"), bd=box.querySelector(":scope > .zn-bd2"); if(day&&nd&&day.nextElementSibling!==nd) day.after(nd); if(bd&&nd&&nd.nextElementSibling!==bd) nd.after(bd); }
   // ---------- Me ----------
@@ -10005,7 +10016,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     st.textContent=src.textContent.replace(/#znToday(#znToday)*/g,"#znMe .zns-fun").replace(/html body\.zn\.zn-pcalm/g,"html body.zn"); document.head.append(st); }
   function znStaffMe(host,box,pj,ctx){ host.classList.add("zns-me"); const q=s=>box.querySelector(s); const T=TODAY();
     box.querySelectorAll(".znm4-lab").forEach(l=>l.remove()); if(pj) pj.querySelectorAll(".znm4-lab").forEach(l=>l.remove());
-    box.querySelectorAll(".znm4-now, .znm4-list, .znm4-rail, .znm4-acard, .znm4-chr").forEach(x=>x.remove());
+    box.querySelectorAll(".znm4-now, .znm4-list, .znm4-rail, .znm4-acard, .znm4-chr, .znm4-cring").forEach(x=>x.remove()); /* the ring counted the old checklist */
     const crew=znsCrew(); const line=q(".znm4-csub")||q(".znm4-line"); if(line){ const bits=crew.filter(s=>s.due.length).map(s=>`${s.name} has ${s.due.length}`); line.textContent=(ME()==="claire"?znsFmVoice().split(".")[0]+". ":"")+(bits.length?bits.join(", ")+".":""); }
     const tab=t=>`<span class="zns-tab">${znEsc(t)}</span>`;
     const items=[];
@@ -10016,8 +10027,8 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
         if(x.btn&&!x.on){ const b=el("button","zns-ch",x.k==="hands"?"Log":x.btn.t); b.type="button"; b.addEventListener("click",()=>x.btn.fn(b)); r.append(b); } L.append(r); });
       const bodyCard=host.querySelector(".zn-body"); if(bodyCard){ const a=el("button","zns-all","Sleep, steps and history ›"); a.type="button"; a.addEventListener("click",()=>{ const n=bodyCard.cloneNode(true); n.hidden=false; n.style.display="block"; openSheet({kicker:fm?"Future Me":"Body",title:"Body, this morning",body:n,color:"#9CC8F2",from:a}); }); L.append(a); }
       c.append(L); if(fm){ const f=el("div","zns-fig"); f.innerHTML=`<img src="${ZN_ART}staff-futureme.webp" alt="">`; c.append(f); } else c.classList.add("zns-solo"); items.push(c); }
-    if(crew.length){ crew.forEach(s=>{ const c=el("div","zns-card zns-person"); c.style.setProperty("--c",s.col); const L=el("div","zns-col"); L.innerHTML=`${tab("Your staff")}<h4>${znEsc(s.name)}</h4><div class="zns-vo">“${znEsc(znsVoice(s,document.body.classList.contains("zn-night")))}”</div>`;
-      s.due.slice(0,2).forEach(x=>{ const r=el("div","zns-li"); const ck=el("button","zns-ck"); ck.type="button"; ck.setAttribute("aria-label","Done: "+x.it.name); ck.addEventListener("click",()=>znsTick(x,ck)); r.append(ck); r.insertAdjacentHTML("beforeend",`<span class="zns-ln">${znEsc(x.it.name)}</span><small>${x.late?x.late+"d late":(x.it.est||15)+"m"}</small>`); L.append(r); });
+    if(crew.length){ crew.forEach(s=>{ const c=el("div","zns-card zns-person"); c.style.setProperty("--c",s.col); const L=el("div","zns-col"); L.innerHTML=`${tab("Your staff")}<h4>${znEsc(s.name)}</h4><div class="zns-vo">“${znEsc(znsVoice(s,document.body.classList.contains("zn-night"),s.due[0]))}”</div>`;
+      s.due.slice(0,2).forEach(x=>{ const r=el("div","zns-li"); const ck=el("button","zns-ck"); ck.type="button"; ck.setAttribute("aria-label","Done: "+x.it.name); ck.addEventListener("click",()=>znsTick(x,ck)); r.append(ck); r.insertAdjacentHTML("beforeend",`<span class="zns-ln">${znEsc(x.it.name)}</span><small>${x.late?x.late+"d late":znsLen(x)}</small>`); L.append(r); });
       if(!s.due.length) L.append(el("p","zns-none","Nothing due today."));
       const a=el("button","zns-all",`All ${s.C.L.length} ›`); a.type="button"; a.addEventListener("click",()=>znsAllSheet(s,a)); L.append(a); if(s.C.sample) L.append(el("p","zns-sample","Sample list until yours is set up."));
       const f=el("div","zns-fig"); f.innerHTML=`<img src="${ZN_ART}${s.art}.webp" alt="">`; c.append(L,f); items.push(c); }); }
