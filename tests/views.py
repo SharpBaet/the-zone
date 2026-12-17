@@ -18,8 +18,8 @@ for who in ("claire", "victoria"):
             for dev, w, h in DEV:
                 for tab, click in TABS:
                     add(f"{who}-{dev}-{dname}-{tab}-{tn}", who, w, h, date, t, click)
-        add(f"{who}-p-{dname}-todo-1030", who, 390, 844, date, "10:30", ".zn-ztab[data-k=todo]")
-        add(f"{who}-p-{dname}-forme-1030", who, 390, 844, date, "10:30", ".zn-ztab[data-k=forme]")
+        add(f"{who}-p-{dname}-todo-1030", who, 390, 844, date, "10:30", "?.zn-ztab[data-k=todo]")
+        add(f"{who}-p-{dname}-forme-1030", who, 390, 844, date, "10:30", "?.zn-ztab[data-k=forme]")
     add(f"{who}-l-wk-today-1030", who, 844, 390, WEEKDAY, "10:30")
 for dev, w, h in DEV:
     add(f"claire-{dev}-late-today-1030", "claire", w, h, LATE, "10:30", "", WEEKDAY)
