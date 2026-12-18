@@ -2,6 +2,5 @@
 deskcalm
 mecalm
 calfill
-quietday
 meetsteps
 staff
