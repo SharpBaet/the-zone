@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-18.3"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-18.4"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -6510,7 +6510,15 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   const INDEX_OF={claire:"3f4ef44532cf81e881d7f26e66698eb6",victoria:"3fbef44532cf81a88fdff0739517ddb6"};
   async function partnerRow(){ const T=TODAY(); if(PARTNER.date===T&&Date.now()-PARTNER.at<10*60*1000) return PARTNER.row; if(!mcp) return null;
     try{ const ix=await mcp.callTool(SERVER,"notion-fetch",{id:INDEX_OF[OTHER()]}); const pr=parseProps(ix&&ix.payload); const idx=JSON.parse(clean(pr&&pr.Value)||"{}"); const r0=(idx.rows||[]).find(r=>r.d===T); if(!r0) { PARTNER={at:Date.now(),row:null,date:T}; return null; }
-      const pg=await mcp.callTool(SERVER,"notion-fetch",{id:r0.id}); const row=parseProps(pg&&pg.payload); PARTNER={at:Date.now(),row,date:T}; return row; }catch(e){ console.error("partner",e); return null; } }
+      const pg=await mcp.callTool(SERVER,"notion-fetch",{id:r0.id}); const row=parseProps(pg&&pg.payload);
+      /* Dec 18: Victoria's row has no Work Week, and her evening wrap writes the next day's Work Blocks onto the day before, so today's meetings sit on yesterday's row */
+      if(row&&!clean(row["Work Week"])){ const r1=(idx.rows||[]).find(r=>r.d===addDays(T,-1)); if(r1){ try{ const p1=await mcp.callTool(SERVER,"notion-fetch",{id:r1.id}); const y=parseProps(p1&&p1.payload); row.__prevBlocks=y?clean(y["Work Blocks"]):""; }catch(e){ console.warn("partner prev",e&&(e.message||e)); } } }
+      PARTNER={at:Date.now(),row,date:T}; return row; }catch(e){ console.error("partner",e); return null; } }
+  /* Dec 18: today's work meetings from Work Blocks JSON ({start:{dateTime},end:{dateTime},summary}); drops all-day and 4h+ backdrops, as the brief does */
+  function znBlocksOn(s,T){ let a=[]; try{ a=JSON.parse(String(s||"").trim()||"[]"); }catch(e){ return []; } if(!Array.isArray(a)) return []; const seen=new Set();
+    return a.map(b=>{ const g=v=>v&&typeof v==="object"?(v.dateTime||""):String(v||""); return {st:new Date(g(b&&b.start)),en:new Date(g(b&&b.end)),n:String(b&&b.summary||"")}; })
+      .filter(x=>{ if(isNaN(x.st)||isNaN(x.en)||!(x.en>x.st)||x.en-x.st>=4*3600e3) return false; if(x.st.toLocaleDateString("en-CA",{timeZone:TZ})!==T) return false; const k=x.st.getTime()+"|"+x.n; if(seen.has(k)) return false; seen.add(k); return true; })
+      .sort((a,b)=>a.st-b.st); }
   function usFeed(){ const out=String(SET.UsFeed&&SET.UsFeed.value||"").replace(/\\/g,"").split(/\n+/).map(l=>{ const a=l.split("|"); return a.length>=4?{from:a[0].trim(),t:a[1].trim(),kind:a[2].trim(),text:a.slice(3).join("|").trim()}:null; }).filter(Boolean);
     try{ usNotes().forEach(n=>{ if(!out.some(x=>x.t===n.t&&x.from===n.from)) out.push({from:n.from,t:n.t,kind:"note",text:n.text}); }); }catch(e){}
     try{ const since=addDays(TODAY(),-14); (BOOKS||[]).forEach(b=>{ if(b.s==="Dropped") return; ["claire","victoria"].forEach(p=>{ const f=bkFin(b,NAME(p)); if(f&&f.d&&f.d>=since) out.push({from:p,t:f.d+"T21:00:00",kind:"book",text:`Finished ${b.t}`}); }); }); }catch(e){}
@@ -7039,7 +7047,8 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       if(!r){ pc.append(el("p","zn-empty",`${NAME(other)}’s day lands here with her morning brief.`)); try{ znUsTodayVic(host,null); }catch(e){} }
       else { const vibe=clean(r.Vibe).trim(); if(vibe) pc.append(el("p","zn-herline",`“${vibe}”`));
         const ww=clean(r["Work Week"]).split(/\n+/).map(l=>l.split("|")).filter(f=>f[0]===T&&f.length>=4); let meet=ww.length, first="", last="";
-        if(meet){ first=ww[0][1]; last=ww[ww.length-1][2]; } else { try{ const wb=JSON.parse(clean(r["Work Blocks"])||"[]"); const tb=wb.filter(b=>String(b.start||"").slice(0,10)===T); meet=tb.length; if(meet){ first=new Date(tb[0].start).toLocaleTimeString("en-US",{timeZone:TZ,hour:"numeric",minute:"2-digit"}); last=new Date(tb[tb.length-1].end).toLocaleTimeString("en-US",{timeZone:TZ,hour:"numeric",minute:"2-digit"}); } }catch(e){} }
+        if(meet){ first=ww[0][1]; last=ww[ww.length-1][2]; } else { let tb=znBlocksOn(clean(r["Work Blocks"]),T); if(!tb.length) tb=znBlocksOn(r.__prevBlocks,T); meet=tb.length; /* Dec 18: was reading start as a string, so it always said no meetings */
+          if(meet){ const hm=d=>d.toLocaleTimeString("en-GB",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false}); first=hm(tb[0].st); last=hm(new Date(Math.max(...tb.map(x=>x.en.getTime())))); } }
         const hh=s=>{ const [h,m]=String(s).split(":").map(Number); return isNaN(h)?s:hToLabel(h+(m||0)/60); };
         pc.append(row("💼",meet?`${meet} meeting${meet===1?"":"s"}`:"No meetings today",meet&&first?`${hh(first)} – ${hh(last)}`:""));
         const today=W&&W.days.find(d=>d.date===T); const st=today?String(today.status||""):""; const tn=st==="together"?"plans together":st==="both free"?"free, like you":st.includes(other)?"she’s busy":st==="both busy"?"you’re both busy":"nothing on either calendar"; pc.append(row("🌙","Tonight",tn));
