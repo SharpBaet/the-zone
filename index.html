@@ -4923,6 +4923,80 @@ body.zn #znD2 .zsky-open.zsky-fold{border-style:solid !important;background:repe
 body.zn #znD2 .zsky-night .zsky-open.zsky-fold{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(244,182,63,.16) 6px 8px),rgba(255,255,255,.06) !important}
 body.zn #znD2 .zsky-open.zsky-fold::before,body.zn #znD2 .zsky-open.zsky-fold::after{content:"";position:absolute;left:-14px;right:-14px;height:8px;background:radial-gradient(circle at 4px 4px,transparent 3px,currentColor 3.5px,transparent 4.2px) 0 0/10px 8px repeat-x;opacity:.45;pointer-events:none}
 body.zn #znD2 .zsky-open.zsky-fold::before{top:-6px} body.zn #znD2 .zsky-open.zsky-fold::after{bottom:-6px}
+/* Dec 18 (switch usplans): the shared-plans Us page */
+#znUs.zu-on{--zu-t:#FF8FBE;--zu-c:#7DBCEB;--zu-v:#A893F0;--zu-free:#EEF5C7}
+#znUs.zu-on .zu-mhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:2px 0 8px}
+#znUs.zu-on .zu-mnav{display:flex;align-items:center;gap:4px}
+#znUs.zu-on .zu-mt{font:400 19px 'Fraunces',Georgia,serif;min-width:150px;text-align:center}
+#znUs.zu-on .zu-arr{width:36px;height:36px;border:0;background:transparent;font:700 20px 'Plus Jakarta Sans',sans-serif;color:#5F5B78;cursor:pointer;border-radius:8px}
+#znUs.zu-on .zu-arr:disabled{opacity:.25;cursor:default}
+#znUs.zu-on .zu-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+#znUs.zu-on .zu-dow{font:800 9.5px 'Plus Jakarta Sans',sans-serif;letter-spacing:.08em;color:#5F5B78;text-align:center;padding-bottom:3px}
+#znUs.zu-on .zu-day{position:relative;min-height:46px;border:0;border-radius:7px;background:#F1ECE2;padding:3px 4px;font:700 11px 'Plus Jakarta Sans',sans-serif;color:inherit;text-align:left;display:flex;flex-direction:column;align-items:stretch;gap:2px;cursor:pointer;overflow:hidden}
+#znUs.zu-on .zu-day.free{background:var(--zu-free)}
+#znUs.zu-on .zu-day.out,#znUs.zu-on .zu-day.past{opacity:.4}
+#znUs.zu-on .zu-day.today{box-shadow:inset 0 0 0 2.5px #1F2340}
+#znUs.zu-on .zu-day.sel{background:#E3DBFF}
+#znUs.zu-on .zu-star{position:absolute;right:3px;top:2px;font-size:10px;color:#C99413}
+#znUs.zu-on .zu-bars{display:flex;flex-direction:column;gap:2px}
+#znUs.zu-on .zu-bars i{display:block;height:5px;border-radius:3px}
+#znUs.zu-on .zu-grid.big .zu-day{min-height:92px;padding:6px 7px;font-size:12.5px}
+#znUs.zu-on .zu-evt{display:block;padding:2px 5px;border-radius:5px;font:700 10.5px/1.3 'Plus Jakarta Sans',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#FFD3E4}
+#znUs.zu-on .zu-evt.claire{background:#D6EBFA}#znUs.zu-on .zu-evt.victoria{background:#E3DBFF}#znUs.zu-on .zu-evt.plan{background:#FFF0C9}
+#znUs.zu-on .zu-more{font:700 10px 'Plus Jakarta Sans',sans-serif;color:#5F5B78}
+#znUs.zu-on .zu-free{font:700 10.5px 'Plus Jakarta Sans',sans-serif;color:#5B6B12}
+#znUs.zu-on .zu-legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;font:600 10.5px 'Plus Jakarta Sans',sans-serif;color:#5F5B78}
+#znUs.zu-on .zu-legend i{display:inline-block;width:10px;height:6px;border-radius:3px;margin-right:4px;vertical-align:middle}
+#znUs.zu-on .zu-legend i.fr{background:var(--zu-free);box-shadow:inset 0 0 0 1px #b9bf8a}
+.zu-agenda{margin-top:12px;border-top:2px dashed rgba(31,35,64,.18);padding-top:10px}
+.zn-rsheet.zu-agenda{margin:0;border:0;padding:0}
+.zu-ah{font:800 11px 'Plus Jakarta Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5F5B78;margin-bottom:6px}
+.zu-ag{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:9px 10px;border-radius:8px;background:#fff;border:1.5px solid rgba(31,35,64,.14);margin-bottom:6px;cursor:pointer;color:#1F2340;font:inherit}
+.zu-tm{font:800 12px 'Plus Jakarta Sans',sans-serif;width:48px;flex:none}
+.zu-agt{display:flex;flex-direction:column;min-width:0}.zu-agt b{font:700 14px 'Plus Jakarta Sans',sans-serif}.zu-agt small{font:500 11.5px 'Plus Jakarta Sans',sans-serif;color:#5F5B78}
+.zu-ed{margin-left:auto;color:#5F5B78}
+.zu-two{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
+#znUs.zu-on .zu-big{display:flex;gap:14px;align-items:center;margin:6px 0 4px}
+#znUs.zu-on .zu-num{font:400 60px/.9 'Fraunces',Georgia,serif;min-width:54px}
+#znUs.zu-on .zu-num small{display:block;font:800 11px 'Plus Jakarta Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5F5B78;margin-top:6px}
+#znUs.zu-on .zu-bigt b{display:block;font:700 17px/1.25 'Plus Jakarta Sans',sans-serif}#znUs.zu-on .zu-bigt span{font:500 12.5px 'Plus Jakarta Sans',sans-serif;color:#5F5B78}
+#znUs.zu-on .zu-bl{display:flex;gap:9px;align-items:center;padding:8px 0;border-top:1px solid rgba(31,35,64,.09);font:500 13.5px/1.35 'Plus Jakarta Sans',sans-serif}
+#znUs.zu-on .zu-bl .zn-chip{margin-left:auto}
+#znUs.zu-on .zu-bd{width:9px;height:9px;border-radius:50%;flex:none;background:#B9A6F5}#znUs.zu-on .zu-bl.book .zu-bd{background:#F5B73B}
+body.zn:not(.zn-night) #znUs.zu-on .zn-ubig{background:#FFE9F1 !important}
+#znUs.zu-on .zu-bird{display:flex;gap:12px;align-items:center;margin-top:4px}
+#znUs.zu-on .zu-bimg{width:96px;height:110px;flex:none;border:0;background:transparent center/contain no-repeat;cursor:pointer}
+#znUs.zu-on .zu-btx{display:flex;flex-direction:column;gap:3px;min-width:0}
+#znUs.zu-on .zu-pn{font:400 21px 'Fraunces',Georgia,serif}
+#znUs.zu-on .zu-ps{font:500 12.5px/1.35 'Plus Jakarta Sans',sans-serif;color:#5F5B78}
+#znUs.zu-on .zu-chips{display:flex;gap:5px;flex-wrap:wrap}.zu-chips i{font:700 10.5px 'Plus Jakarta Sans',sans-serif;font-style:normal;background:#F1ECE2;border-radius:999px;padding:2px 8px}.zu-chips i.on{background:#EEF5C7}
+#znUs.zu-on .zu-pet{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid rgba(31,35,64,.09)}
+#znUs.zu-on .zu-pet img{width:64px;height:56px;object-fit:contain;flex:none}
+#znUs.zu-on .zu-ptx{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;flex:1;border:0;background:transparent;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
+#znUs.zu-on div.zu-ptx{cursor:default}
+.zu-ps u,.zu-gl i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:#bbb;vertical-align:middle}
+.zu-ps u.home,.zu-gl i.home{background:#58B368}.zu-ps u.out,.zu-gl i.out{background:#FF8E70}
+body.zn .zn-pill.zu-g:not(#zu-a):not(#zu-b),body.zn-ink .zn-pill.zu-g:not(#zu-a):not(#zu-b){background:#D6EC63 !important;color:#1F2340 !important}body.zn .zn-pill.zu-p:not(#zu-a):not(#zu-b),body.zn-ink .zn-pill.zu-p:not(#zu-a):not(#zu-b){background:#FFC2A1 !important;color:#1F2340 !important}
+.zu-gus .zu-gtop{display:flex;gap:12px;align-items:center;margin-bottom:12px}.zu-gus .zu-gtop img{width:110px;flex:none}
+.zu-gus .zu-gtop b{display:block;font:400 22px 'Fraunces',Georgia,serif}.zu-gus .zu-gtop span{font:500 12.5px 'Plus Jakarta Sans',sans-serif;color:#5F5B78}
+.zu-gl{padding:7px 0;border-bottom:1px solid rgba(31,35,64,.09);font:500 13.5px 'Plus Jakarta Sans',sans-serif}
+#znUs.zu-on .zu-ifil{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
+body.zn #znUs.zu-on .zu-ifil .zn-chip.on{background:#D6EC63 !important;color:#1F2340 !important;border-radius:999px;min-width:0;width:auto}
+#znUs.zu-on .zn-idea[hidden],#znUs.zu-on .zn-tix[hidden],#znUs.zu-on .zu-ifil ~ [hidden]{display:none !important}
+#znUs.zu-on .zu-someday .zn-prow2{width:100%;border:0;background:transparent;text-align:left;color:inherit;font:inherit;cursor:pointer}
+body.zn #view-us:has(#znUs.zu-on) > #znOurShelf{display:none !important}
+@media (max-width:420px){ .zu-two{grid-template-columns:1fr 1fr} .zu-two > :first-child{grid-column:1 / -1} }
+body.zn-night #znUs.zu-on{--zu-free:rgba(214,236,99,.22)}
+body.zn-night #znUs.zu-on .zu-day{background:rgba(255,255,255,.08)}
+body.zn-night #znUs.zu-on .zu-day.free{background:var(--zu-free)}
+body.zn-night #znUs.zu-on .zu-day.sel{background:rgba(185,166,245,.38)}
+body.zn-night #znUs.zu-on .zu-day.today{box-shadow:inset 0 0 0 2.5px #F3EEFF}
+body.zn-night #znUs.zu-on .zu-dow,body.zn-night #znUs.zu-on .zu-legend,body.zn-night #znUs.zu-on .zu-ps,body.zn-night #znUs.zu-on .zu-arr,body.zn-night .zu-ah,body.zn-night .zu-agt small,body.zn-night #znUs.zu-on .zu-num small,body.zn-night #znUs.zu-on .zu-bigt span{color:rgba(243,238,255,.72)}
+body.zn-night #znUs.zu-on .zu-free{color:#D6EC63}
+body.zn-night .zu-chips i{background:rgba(255,255,255,.12)}body.zn-night .zu-chips i.on{background:rgba(214,236,99,.3)}
+body.zn-night .zu-ag{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:inherit}
+body.zn-night .zu-ed{color:rgba(243,238,255,.6)}
+
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
@@ -7052,7 +7126,186 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     if(ps.length){ b.append(el("div","zn-pjnvl","Bring")); b.append(el("div","zn-pjnvp",ps.map(x=>(x.title||"Paper")+(x.status==="asked"?" (asked for)":x.status==="needed"?" (needed)":"")).join(" · "))); }
     if(!qs.length&&!ps.length) b.append(el("p","zn-pjnone","No questions or papers for it yet. Open it to add some."));
     c.append(h,b); return c; }
-  function znUs(){ const host=$("#znUs"); if(!host) return; if(!znOn()||!ROW){ host.hidden=true; return; } host.hidden=false; host.replaceChildren();
+  // ===== Dec 18 (switch usplans, both Zones; chat "Rework the Us page around shared plans"). Claire: Us is for shared plans and projects.
+  // Layout A (calendar first) with B's "Next big thing" card and the C2 crew card (Birdie first, Gus seen-at-home, Jack's care line).
+  // Gone with the switch on: Our shelf, Game night / Your teams, Zone Radio · Us, Tonight's reading, her-day and Between us cards.
+  // Data: the Fam calendar ~5 weeks out from zone_cal (zone-meet part cal), shared plans (Us · List), Us Week for free evenings,
+  // Us Settings "Our Dates" and "Crew Today". Event edits go to zone-calmove (event_move / event_remove; event_update for a new name).
+  let ZU={m:null,sel:null,cal:{},lo:"",hi:"",key:"",busy:false,edits:{},gone:new Set(),ideaF:"all",noteOpen:false};
+  const zuChore=t=>/^\W*(trash|recycl\w*|garbage|bins?|compost)\b/i.test(String(t||""));
+  const zuMonth=d=>String(d).slice(0,7);
+  const zuDay=d=>new Date(d+"T12:00:00Z");
+  const zuMonLabel=m=>new Date(m+"-15T12:00:00Z").toLocaleDateString("en-US",{timeZone:"UTC",month:"long",year:"numeric"});
+  const zuShort=d=>zuDay(d).toLocaleDateString("en-US",{timeZone:"UTC",weekday:"short",month:"short",day:"numeric"});
+  function zuOwner(d,title){ const t=fnorm(title); try{ const o=famOwnerLines().find(([n])=>n&&(t===n||t.startsWith(n))); if(o) return o[1]; }catch(e){} try{ const f=famEvents().find(x=>x.d===d&&fnorm(x.title)===t); if(f&&f.owner) return String(f.owner).toLowerCase(); }catch(e){}
+    if(/\b(claire|papi)\b/i.test(title)&&/\b(victoria|vic|tiny)\b/i.test(title)) return "both"; if(/\b(victoria|vic|tiny)\b/i.test(title)) return "victoria"; if(/\b(claire|papi)\b/i.test(title)) return "claire"; return "both"; }
+  async function zuLoad(from,to){ const k=from+"|"+to; if(ZU.busy||ZU.key===k) return; ZU.busy=true;
+    try{ const j=await zmCall("cal",{from,to}); if(j&&j.ok){ ZU.lo=j.lo||""; ZU.hi=j.hi||""; for(let d=from;d<=to;d=addDays(d,1)) ZU.cal[d]=[];
+        (j.rows||[]).forEach(r=>{ if(r.cal!=="fam"||r.kind==="work") return; const s=Number(r.s), e=Number(r.e); (ZU.cal[r.d]=ZU.cal[r.d]||[]).push({d:r.d,s,e:e>s?e:s+.5,n:String(r.n||""),id:r.id||"",cal:"fam"}); }); ZU.key=k; } else ZU.key=k; }
+    catch(e){ ZU.key=k; } ZU.busy=false; try{ if(!$("#view-us").hidden) znUs(); }catch(e){} }
+  // a day's shared items: Fam events (zone_cal, else Us Week), then dated shared plans
+  function zuItems(d){ const W=typeof usWeek==="function"?usWeek():null; let ev=ZU.cal[d];
+    if(!ev){ const wd=W&&W.days&&W.days.find(x=>x.date===d); ev=wd?(wd.shared||[]).filter(e=>e.s!==-1).map(e=>({d,s:e.s/60,e:(e.s+60)/60,n:e.title,id:e.id||"",cal:"fam",wk:1})):[]; }
+    const out=ev.filter(x=>!zuChore(x.n)&&!ZU.gone.has(x.id||x.n)).map(x=>{ const ed=ZU.edits[x.id]; return ed?{...x,...ed}:x; }).filter(x=>x.d===d);
+    Object.values(ZU.edits).forEach(x=>{ if(x.d===d&&x.moved&&!out.some(y=>y.id===x.id)) out.push(x); });
+    out.forEach(x=>{ x.who=zuOwner(d,x.n); x.kind="ev"; });
+    znSharedPlans().filter(p=>p.due===d).forEach(p=>out.push({d,n:p.n,kind:"plan",plan:p,who:"both",s:99}));
+    return out.sort((a,b)=>a.s-b.s); }
+  function zuStatus(d){ const W=typeof usWeek==="function"?usWeek():null; const wd=W&&W.days&&W.days.find(x=>x.date===d); return wd?String(wd.status||""):""; }
+  const zuCol=w=>w==="claire"?"var(--zu-c)":w==="victoria"?"var(--zu-v)":"var(--zu-t)";
+  // ---- Our calendar
+  function zuCalendar(host,desk){ const T=TODAY(); if(!ZU.m) ZU.m=zuMonth(T); if(!ZU.sel) ZU.sel=T; const m=ZU.m;
+    const first=m+"-01"; const dow=(zuDay(first).getUTCDay()+6)%7; const start=addDays(first,-dow); const last=addDays(zuMonth(addDays(first,31))+"-01",-1); const weeks=Math.ceil((dow+dayDiff(last,first)+1)/7); const end=addDays(start,weeks*7-1);
+    zuLoad(start<T?T:start,end<T?T:end);
+    const c=znCard("zn-ucal"+(desk?" znu-full":""),znH("Our calendar",desk?"Fam calendar and shared plans":""),"Our calendar");
+    const hd=el("div","zu-mhead"); const pv=el("button","zu-arr","‹"); pv.type="button"; pv.setAttribute("aria-label","Last month"); const nx=el("button","zu-arr","›"); nx.type="button"; nx.setAttribute("aria-label","Next month");
+    pv.disabled=m<=zuMonth(T); pv.addEventListener("click",()=>{ ZU.m=zuMonth(addDays(first,-1)); znUs(); }); nx.addEventListener("click",()=>{ ZU.m=zuMonth(addDays(last,1)); znUs(); });
+    const ttl=el("b","zu-mt",zuMonLabel(m)); const lt=el("span","zu-mnav"); lt.append(pv,ttl,nx); hd.append(lt);
+    c.append(hd);
+    const g=el("div","zu-grid"+(desk?" big":"")); g.setAttribute("role","grid"); g.setAttribute("aria-label",zuMonLabel(m));
+    ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach(x=>g.append(el("div","zu-dow",desk?x.toUpperCase():x.charAt(0))));
+    for(let i=0;i<weeks*7;i++){ const d=addDays(start,i); const out=zuMonth(d)!==m; const its=d>=T?zuItems(d):[]; const st=zuStatus(d);
+      const b=el("button","zu-day"+(out?" out":"")+(d===T?" today":"")+(d===ZU.sel&&!desk?" sel":"")+(d<T?" past":"")+(st==="both free"?" free":"")); b.type="button";
+      const star=its.some(x=>/⭐|\b(birthday|anniversary|christmas|trip|vacation|wedding)\b/i.test(x.n));
+      b.setAttribute("aria-label",`${zuShort(d)}${its.length?`, ${its.length} shared thing${its.length===1?"":"s"}`:""}${st==="both free"?", both free":""}`);
+      b.append(el("span","zu-dn",String(zuDay(d).getUTCDate()))); if(star&&!desk) b.append(el("span","zu-star","★"));
+      if(desk){ its.slice(0,3).forEach(x=>{ const e=el("span","zu-evt "+(x.kind==="plan"?"plan":x.who),`${x.kind==="plan"?"♡ ":""}${x.n}${x.kind==="ev"&&x.s<24?" "+zuTime(x.s):""}`); b.append(e); }); if(its.length>3) b.append(el("span","zu-more",`+${its.length-3} more`)); if(st==="both free"&&!its.length) b.append(el("span","zu-free","both free ✓")); }
+      else { const bars=el("span","zu-bars"); its.slice(0,3).forEach(x=>{ const s=el("i"); s.style.background=x.kind==="plan"?"var(--zu-t)":zuCol(x.who); bars.append(s); }); b.append(bars); }
+      b.addEventListener("click",()=>{ if(desk){ zuDaySheet(d,b); return; } ZU.sel=d; znUs(); });
+      g.append(b); }
+    c.append(g);
+    const lg=el("div","zu-legend"); lg.innerHTML=`<span><i style="background:var(--zu-t)"></i>together</span><span><i style="background:var(--zu-c)"></i>Claire</span><span><i style="background:var(--zu-v)"></i>Victoria</span><span><i class="fr"></i>both free</span>${desk?"<span>· click a day to see it, click an event to change it</span>":""}`; c.append(lg);
+    if(!desk){ const d=ZU.sel; const ag=el("div","zu-agenda"); ag.append(el("div","zu-ah",`${zuShort(d)}${d===T?" · today":""}${zuStatus(d)==="both free"?" · both free":""}`)); zuAgenda(ag,d); c.append(ag); }
+    host.append(c); return c; }
+  const zuTime=h=>{ const H=Math.floor(h), M=Math.round((h-H)*60); return `${((H+11)%12)+1}${M?":"+String(M).padStart(2,"0"):""}${H<12?"a":"p"}`; };
+  function zuAgenda(box,d){ const T=TODAY(); const its=d>=T?zuItems(d):[];
+    if(!its.length) box.append(el("p","zn-empty",d<T?"That day has passed.":zuStatus(d)==="both free"?"Nothing shared yet, and you’re both free.":"Nothing shared on this day."));
+    its.forEach(x=>{ const r=el("button","zu-ag"); r.type="button"; r.innerHTML=`<span class="zu-tm">${x.kind==="plan"?"plan":x.s<24?zuTime(x.s):""}</span><span class="zu-agt"><b>${znEsc(x.n)}</b><small>${x.kind==="plan"?`Us · List${x.plan.by?" · "+znEsc(x.plan.by)+" added":""}`:`Fam · ${x.who==="both"?"both of you":znEsc(NAME(x.who))}`}</small></span><span class="zu-ed" aria-hidden="true">✎</span>`;
+      r.setAttribute("aria-label",`Change ${x.n}`); r.addEventListener("click",()=>{ if(x.kind==="plan"){ try{ znEditPlan(x.plan,r); }catch(e){} } else zuEventSheet(x,r); }); box.append(r); });
+    if(d>=T){ const a=el("div","zn-hows"); if(calOK()){ const ad=el("button","zn-chip","+ Add to this day"); ad.type="button"; ad.addEventListener("click",()=>openAddEvent(ad,{whose:"us",date:d})); a.append(ad); } const ev=el("button","zn-chip","Our evening ›"); ev.type="button"; ev.addEventListener("click",()=>znEveningSheet(d,ev)); a.append(ev); box.append(a); } }
+  function zuDaySheet(d,from){ const w=el("div","zn-rsheet zu-agenda"); let close=null; zuAgenda(w,d); close=openSheet({kicker:"Our calendar",title:zuShort(d),body:[w],from}); }
+  // one Fam event: name, day, time, who, remind is left to Google; Remove. Name changes need zone-calmove event_update.
+  function zuEventSheet(x,from){ const w=el("div","zn-rsheet zu-evsheet"); let close=null; const L=(t,i)=>{ const l=el("label","zn-field"); l.append(el("span","zn-k",t),i); return l; };
+    const nm=el("input"); nm.type="text"; nm.value=x.n; const di=el("input"); di.type="date"; di.value=x.d; di.min=TODAY(); const si=el("input"); si.type="time"; si.value=hm(x.s); const ei=el("input"); ei.type="time"; ei.value=hm(Math.min(23.75,x.e||x.s+1));
+    const row=el("div","zu-two"); row.append(L("Day",di),L("Starts",si),L("Ends",ei)); w.append(L("Name",nm),row);
+    let who=x.who||"both"; w.append(el("div","zn-k","Who’s going")); const wr=el("div","zn-hows"); [["both","Both of us"],["claire","Claire"],["victoria","Victoria"]].forEach(([k,l])=>{ const b=el("button","zn-chip"+(k===who?" on":""),l); b.type="button"; b.setAttribute("aria-pressed",String(k===who)); b.addEventListener("click",()=>{ who=k; wr.querySelectorAll("button").forEach(y=>{ y.classList.toggle("on",y===b); y.setAttribute("aria-pressed",String(y===b)); }); }); wr.append(b); }); w.append(wr);
+    let star=/^⭐/.test(x.n); const sb=el("button","zn-chip"+(star?" on":""),"⭐ Important date"); sb.type="button"; sb.setAttribute("aria-pressed",String(star)); sb.addEventListener("click",()=>{ star=!star; sb.classList.toggle("on",star); sb.setAttribute("aria-pressed",String(star)); }); const sw=el("div","zn-hows"); sw.append(sb); w.append(el("div","zn-k","Mark it"),sw);
+    const acts=el("div","zn-hows"); const save=el("button","zn-btn","Save changes"); save.type="button"; const rm=el("button","zn-chip","Remove"); rm.type="button"; acts.append(save,rm); w.append(acts);
+    w.append(el("p","zn-rsref","Changes go straight to the Fam calendar. Never the work calendar."));
+    if(!x.id){ save.disabled=true; rm.disabled=true; w.append(el("p","zn-rsref","This one can’t be changed from here yet: it shows up after the next calendar refresh.")); }
+    const toH=v=>{ const [a,b]=String(v||"").split(":").map(Number); return isNaN(a)?null:a+(b||0)/60; };
+    save.addEventListener("click",async()=>{ let title=nm.value.replace(/\s+/g," ").trim()||x.n; title=star?(/^⭐/.test(title)?title:"⭐ "+title):title.replace(/^⭐\s*/,""); const d=di.value||x.d, s0=toH(si.value), e0=toH(ei.value);
+      if(s0==null||e0==null||e0<=s0){ toast("Pick an end after the start"); return; } save.disabled=true; save.textContent="Saving…";
+      const moved=d!==x.d||Math.abs(s0-x.s)>.01||Math.abs(e0-(x.e||0))>.01, renamed=title!==x.n; let ok=true;
+      if(renamed) ok=await znEvCall({op:"event_update",event_id:x.id,cal:"fam",title,start:`${d}T${hm(s0)}:00`,end:`${d}T${hm(e0)}:00`});
+      else if(moved) ok=await znEvCall({op:"event_move",event_id:x.id,cal:"fam",start:`${d}T${hm(s0)}:00`,end:`${d}T${hm(e0)}:00`});
+      if(!ok){ save.disabled=false; save.textContent="Save changes"; toast("Couldn’t reach the Fam calendar, so nothing changed. Try again in a moment."); return; }
+      if(who!==(x.who||"both")){ try{ const lines=clean(SET.FamOwners&&SET.FamOwners.value).split(/\n+/).map(l=>l.trim()).filter(l=>l&&fnorm(l.split("|").slice(1).join("|"))!==fnorm(title)); lines.push(`${who}|${fnorm(title)}`); await saveSetting("FamOwners",lines); }catch(e){} }
+      ZU.edits[x.id]={...x,d,s:s0,e:e0,n:title,moved:d!==x.d}; if(d!==x.d){ (ZU.cal[x.d]||[]).forEach(y=>{ if(y.id===x.id) y.d=d; }); }
+      toast("Saved on the Fam calendar"); close&&close(); znUs(); });
+    rm.addEventListener("click",async()=>{ rm.disabled=true; const ok=await znEvCall({op:"event_remove",event_id:x.id,cal:"fam"}); if(!ok){ rm.disabled=false; toast("Couldn’t reach the Fam calendar, so nothing changed."); return; } ZU.gone.add(x.id); toast(`Removed ${x.n}`); close&&close(); znUs(); });
+    close=openSheet({kicker:`Fam calendar · ${zuShort(x.d)}`,title:x.n,body:[w],from}); }
+  // ---- Next big thing: Our Dates, starred or big Fam events, fixed holidays, plan-ahead ideas to book
+  function zuDates(){ const T=TODAY(), H=addDays(T,120), out=[]; const yr=+T.slice(0,4);
+    const add=(d,n,kind,extra)=>{ if(d>=T&&d<=H&&!out.some(o=>o.d===d&&fnorm(o.n)===fnorm(n))) out.push({d,n,kind,...(extra||{})}); };
+    String(SET.OurDates&&SET.OurDates.value||"").replace(/\\/g,"").split(/\n+/).forEach(l=>{ const p=l.split("|").map(s=>s.trim()); if(p.length<2||!p[1]) return;
+      if(/^\d{2}-\d{2}$/.test(p[0])){ [yr,yr+1].forEach(y=>add(`${y}-${p[0]}`,p[1],"date")); } else if(/^\d{4}-\d{2}-\d{2}$/.test(p[0])) add(p[0],p[1],"date"); });
+    [[`${yr}-12-25`,"Christmas"],[`${yr}-12-31`,"New Year’s Eve"],[`${yr+1}-02-14`,"Valentine’s Day"],[`${yr}-02-14`,"Valentine’s Day"]].forEach(([d,n])=>add(d,n,"holiday"));
+    Object.keys(ZU.cal).forEach(d=>(ZU.cal[d]||[]).forEach(x=>{ if(/⭐|\b(birthday|anniversary|trip|vacation|wedding|flight|christmas|thanksgiving|new year)/i.test(x.n)) add(d,x.n.replace(/^⭐\s*/,""),"cal",{s:x.s}); }));
+    znSharedPlans().forEach(p=>{ if(p.due&&/⭐|\b(birthday|anniversary|trip|vacation|wedding)/i.test(p.n)) add(p.due,p.n.replace(/^⭐\s*/,""),"plan"); });
+    const book=[]; try{ const h=dateHist(); dateIdeas().filter(x=>x.ahead&&x.bookBy&&!/^passed$/.test((h[x.title.toLowerCase()]||{}).status||"")).forEach(x=>{ const st=(h[x.title.toLowerCase()]||{}).status||""; if(x.bookBy<=addDays(T,14)&&(st==="liked"||st==="picked")) book.push({d:x.bookBy,n:x.title,kind:"book",on:x.date,link:x.link}); }); }catch(e){}
+    out.sort((a,b)=>a.d.localeCompare(b.d)); book.sort((a,b)=>a.d.localeCompare(b.d)); return {dates:out,book}; }
+  function zuNextBig(host){ const T=TODAY(); const {dates,book}=zuDates(); if(!dates.length&&!book.length) return null;
+    const c=znCard("zn-ubig","","Next big thing"); const top=dates[0]; const n=top?dayDiff(top.d,T):null;
+    c.innerHTML=`<div class="zn-hrow"><span class="zn-date">Next <i>big thing</i></span><span class="zn-hr">${dates.length>1?`${dates.length-1} more coming up`:""}</span></div>`;
+    if(top){ const b=el("div","zu-big"); b.innerHTML=`<div class="zu-num">${n===0?"🎉":n}<small>${n===0?"today":n===1?"day":"days"}</small></div><div class="zu-bigt"><b>${znEsc(top.n)}</b><span>${znEsc(zuShort(top.d))}${top.s!=null&&top.s<24?" · "+zuTime(top.s):""}</span></div>`; c.append(b); }
+    const lines=[...book.slice(0,2).map(x=>({cls:"book",t:`<b>Book by ${znEsc(zuShort(x.d).replace(/^\w+, /,""))}:</b> ${znEsc(x.n)}, ${znEsc(zuShort(x.on))}`,link:x.link})),...dates.slice(1,3).map(x=>({cls:"",t:`<b>${znEsc(x.n)}</b> in ${dayDiff(x.d,T)} day${dayDiff(x.d,T)===1?"":"s"} · ${znEsc(zuShort(x.d))}`}))];
+    lines.slice(0,3).forEach(x=>{ const r=el("div","zu-bl "+x.cls); r.innerHTML=`<span class="zu-bd" aria-hidden="true"></span><span>${x.t}</span>`; if(x.link&&/^https?:/.test(x.link)){ const a=el("a","zn-chip","Book ↗"); a.href=x.link; a.target="_blank"; a.rel="noopener"; r.append(a); } c.append(r); });
+    host.append(c); return c; }
+  // ---- Us today, slimmed: next together, the other person's day, free evenings, latest note, heart and note
+  function zuToday(host,o){ const nm=NAME(o.other); const c=znCard("zn-ustoday zu-today","","Us today"); const night=document.body.classList.contains("zn-night");
+    const nx=o.next?`${o.next.e.title} · ${o.next.d.date===o.T?"tonight":o.next.d.label}${o.next.e.s>=0?" "+znMins(o.next.e.s):""}`:(o.nextFree?"nothing planned yet":"a busy week");
+    const fr=!o.W?"lands with the morning briefs":o.freeDays.length?o.freeDays.slice(0,3).map(d=>d.date===o.T?"tonight":d.label).join(", "):"no free evenings this week";
+    c.innerHTML=`<div class="zn-hrow"><span class="zn-date">Us <i>${night?"tonight":"today"}</i></span>${calOK()?`<button type="button" class="zn-pill zn-dark zn-utplan">+ Plan</button>`:""}</div>
+      <div class="zn-utl"><span class="zn-utd" style="background:${ZC.sky}"></span><span><b>Next together:</b> ${znEsc(nx)}</span></div>
+      <div class="zn-utl zn-utv"><span class="zn-utd" style="background:${ZC.pnk}"></span><span><b>${znEsc(nm)}:</b> <span class="zn-utvt">looking…</span></span></div>
+      <div class="zn-utl"><span class="zn-utd" style="background:${ZC.lim}"></span><span><b>Free together:</b> ${znEsc(fr)}</span></div>`;
+    const pb=c.querySelector(".zn-utplan"); if(pb) pb.addEventListener("click",()=>openAddEvent(pb,{whose:"us"}));
+    const f=usFeed()[0]; if(f){ const r=el("div","zn-feedrow zn-utf"); r.innerHTML=`<span class="zn-who ${f.from==="victoria"?"v":"c"}">${f.from==="victoria"?"V":"C"}</span><span class="zn-feedtx"><b>${f.kind==="heart"?"💛":znEsc(f.text)}</b><span>${f.kind==="heart"?"a heart":f.kind==="book"?"from the shelf":f.kind==="share"?"shared":"a note"}</span></span>`; c.append(r); }
+    const acts=el("div","zn-hows"); const hb=el("button","zn-chip","💛 Send a heart"); hb.type="button"; hb.disabled=!mcp; hb.addEventListener("click",async()=>{ hb.disabled=true; try{ await usSend("heart","💛"); toast(`Sent ${nm} a heart`); znUs(); }catch(e){ toast(writeErr(e)); hb.disabled=false; } });
+    const nb=el("button","zn-chip","Leave a note"); nb.type="button"; acts.append(hb,nb); c.append(acts);
+    const sw=el("div","zn-tfield"); sw.hidden=!ZU.noteOpen; const si=el("input"); si.type="text"; si.id="znUsSend"; si.placeholder=`Send ${nm} something…`; si.setAttribute("aria-label","Send a note"); const sb=el("button","zn-pill zn-dark","Send"); sb.type="button"; sb.disabled=!mcp;
+    const send=async()=>{ const v=si.value.trim(); if(!v) return; sb.disabled=true; try{ await usSend("note",v); si.value=""; ZU.noteOpen=false; toast(`Sent to ${nm}`); znUs(); }catch(e){ toast(writeErr(e)); sb.disabled=!mcp; } }; sb.addEventListener("click",send); si.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); send(); } }); sw.append(si,sb); c.append(sw);
+    nb.addEventListener("click",()=>{ ZU.noteOpen=!ZU.noteOpen; sw.hidden=!ZU.noteOpen; if(ZU.noteOpen) si.focus(); });
+    partnerRow().then(r=>{ const t=c.querySelector(".zn-utvt"); if(!t) return; if(!r){ t.textContent=`${nm}’s day lands with the morning brief`; return; } const ww=clean(r["Work Week"]).split(/\n+/).map(l=>l.split("|")).filter(x=>x[0]===o.T&&x.length>=4); let meet=ww.length; if(!meet){ try{ const wb=JSON.parse(clean(r["Work Blocks"])||"[]"); meet=wb.filter(b=>String((b.start&&b.start.dateTime)||b.start||"").slice(0,10)===o.T).length; }catch(e){} }
+      const st=zuStatus(o.T); const tn=st==="together"?"plans together tonight":st==="both free"?"free tonight, like you":st.includes(o.other)?"busy tonight":st==="both busy"?"you’re both busy tonight":"evening open"; const vibe=clean(r.Vibe).trim(); t.textContent=night&&vibe?`“${vibe}”`:`${meet?`${meet} meeting${meet===1?"":"s"}`:"no meetings"}, ${tn}`; }).catch(()=>{});
+    host.append(c); return c; }
+  // ---- The crew: Birdie first (C2), Gus's seen-at-home toggle, Jack's care line. Crew Today lines: gus|home|ISO|who, care|jack|what|due|every
+  const zuCrewLines=()=>String(SET.CrewToday&&SET.CrewToday.value||"").replace(/\\/g,"").split(/\n+/).map(l=>l.trim()).filter(Boolean);
+  function zuGus(){ const s=zuCrewLines().map(l=>l.split("|")).filter(p=>p[0]==="gus"&&/^(home|out)$/.test(p[1])&&p[2]).map(p=>({st:p[1],t:p[2],who:p[3]||""})).sort((a,b)=>b.t.localeCompare(a.t)); return s; }
+  function zuAgo(t){ const ms=Date.now()-Date.parse(t); if(isNaN(ms)) return ""; const m=Math.round(ms/60000); if(m<2) return "just now"; if(m<60) return `${m} min ago`; const h=Math.round(m/60); if(h<24) return `${h}h ago`; const d=Math.round(h/24); return d===1?"yesterday":`${d} days ago`; }
+  const zuClock=t=>new Date(t).toLocaleTimeString("en-US",{timeZone:TZ,hour:"numeric",minute:"2-digit"}).toLowerCase().replace(" ","");
+  async function zuGusSet(st){ if(!mcp) throw {code:"not_granted"}; try{ const r=await mcp.callTool(SERVER,"notion-fetch",{id:SET_IDS.CrewToday}); const pr=parseProps(r&&r.payload); if(pr&&typeof pr.Value==="string") SET.CrewToday={value:clean(pr.Value)}; }catch(e){}
+    const cut=new Date(Date.now()-7*864e5).toISOString(); const lines=zuCrewLines().filter(l=>{ const p=l.split("|"); return p[0]!=="gus"||String(p[2]||"")>=cut; }); lines.push(`gus|${st}|${new Date().toISOString()}|${PERSON.person||"claire"}`); await saveSetting("CrewToday",lines); }
+  function zuCare(pet){ return zuCrewLines().map(l=>l.split("|")).filter(p=>p[0]==="care"&&p[1]===pet&&p[2]).map(p=>({pet,what:p[2],due:p[3]||"",every:+p[4]||0,raw:p.join("|")})).sort((a,b)=>String(a.due).localeCompare(String(b.due))); }
+  function zuGusSheet(from){ const w=el("div","zn-rsheet zu-gus"); let close=null; const G=zuGus(); const me=PERSON.person||"claire";
+    const top=el("div","zu-gtop"); const im=el("img"); im.src="art/zone/gus-suitcase.webp"; im.alt=""; const tx=el("div"); tx.append(el("b",null,"Where’s Gus?"),el("span",null,G[0]?`${G[0].st==="home"?"Seen home":"Went out"} ${zuAgo(G[0].t)}${G[0].who?" · "+(G[0].who===me?"you":NAME(G[0].who)):""}`:"No sightings yet"));
+    const h=el("div","zn-hows"); [["home","He’s home"],["out","He went out"]].forEach(([k,l])=>{ const b=el("button","zn-pill "+(k==="home"?"zu-g":"zu-p"),l); b.type="button"; b.disabled=!mcp; b.addEventListener("click",async()=>{ b.disabled=true; try{ await zuGusSet(k); toast(k==="home"?"Gus is home":"Gus is out roaming"); close&&close(); znUs(); }catch(e){ toast(writeErr(e)); b.disabled=false; } }); h.append(b); }); tx.append(h); top.append(im,tx); w.append(top);
+    w.append(el("div","zn-k","Sightings this week")); const T=TODAY(); if(!G.length) w.append(el("p","zn-empty","Tap He’s home whenever you see him."));
+    G.slice(0,12).forEach(x=>{ const d=new Date(x.t).toLocaleDateString("en-CA",{timeZone:TZ}); const r=el("div","zu-gl"); r.innerHTML=`<i class="${x.st}"></i><span><b>${znEsc(d===T?zuClock(x.t):zuShort(d).replace(/,.*$/,"")+" "+zuClock(x.t))}</b> ${x.st==="home"?"home":"went out"}${x.who?" · "+znEsc(x.who===me?"you":NAME(x.who)):""}</span>`; w.append(r); });
+    close=openSheet({kicker:"The crew",title:"Gus",body:[w],from}); }
+  function zuCrew(host){ const c=znCard("zn-ucrew","","The crew"); c.innerHTML=znH("The crew",""); const me=PERSON.person||"claire";
+    // Birdie (A's drawing, tilt): walks and meals, Walk and Fed
+    const away=typeof bdAway==="function"?bdAway():null; const meals=mealsToday(), walks=walksTodayAll();
+    const bd=el("div","zu-bird"); const bi=el("button","zu-bimg"); bi.type="button"; bi.setAttribute("aria-label","Everything Birdie"); bi.style.backgroundImage="url(art/zone/birdie-tilt.webp)"; bi.addEventListener("click",()=>znBirdieSheet(bi));
+    const bt=el("div","zu-btx"); bt.append(el("b","zu-pn","Birdie"));
+    if(away) bt.append(el("span","zu-ps",`At camp · home ${away.until===TODAY()?"today":zuShort(away.until)}`));
+    else { const w0=walks[walks.length-1]; bt.append(el("span","zu-ps",walks.length?`${walks.length===1?"Walked":`${walks.length} walks · last`} ${w0.time}${w0.spot?" · "+w0.spot:""}`:"No walk yet today"));
+      const ch=el("div","zu-chips"); ch.append(el("i",meals.breakfast?"on":"",meals.breakfast?"Breakfast ✓":"Breakfast"),el("i",meals.dinner?"on":"",meals.dinner?"Dinner ✓":"Dinner")); bt.append(ch);
+      const a=el("div","zn-hows"); const wb=el("button","zn-pill zu-g","Walk"); wb.type="button"; wb.disabled=!mcp; wb.addEventListener("click",()=>znWalkPicker2(wb)); const fb=el("button","zn-pill","Fed"); fb.type="button"; fb.disabled=!mcp; fb.addEventListener("click",()=>openMealSheet(meals.dinner||nowH()>=14?"dinner":"breakfast",fb)); a.append(wb,fb); bt.append(a); }
+    bd.append(bi,bt); c.append(bd);
+    // Gus
+    const G=zuGus()[0]; const home=G&&G.st==="home"; const gr=el("div","zu-pet");
+    const gi=el("img"); gi.src=`art/zone/${home?"gus-window":"gus-map"}.webp`; gi.alt=""; const gt=el("button","zu-ptx"); gt.type="button"; gt.setAttribute("aria-label","Gus’s sightings");
+    gt.innerHTML=`<b class="zu-pn">Gus</b><span class="zu-ps"><u class="${G?G.st:"none"}"></u>${G?(home?`home · seen ${zuAgo(G.t)}`:`out · last seen home ${(()=>{ const h=zuGus().find(x=>x.st==="home"); return h?zuAgo(h.t):"a while ago"; })()}`):"tap when you see him"}${G&&G.who&&G.who!==me?` (${znEsc(NAME(G.who))})`:""}</span>`; gt.addEventListener("click",()=>zuGusSheet(gt));
+    const gb=el("button","zn-pill "+(home?"zu-g":"zu-p"),home?"Seen him":"He’s home"); gb.type="button"; gb.disabled=!mcp; gb.addEventListener("click",async()=>{ gb.disabled=true; try{ await zuGusSet("home"); toast("Gus is home"); znUs(); }catch(e){ toast(writeErr(e)); gb.disabled=false; } });
+    gr.append(gi,gt,gb); c.append(gr);
+    // Jack
+    const J=zuCare("jack")[0]; const jr=el("div","zu-pet"); const ji=el("img"); ji.src="art/zone/jack-portrait.webp"; ji.alt=""; const jt=el("div","zu-ptx"); const T=TODAY();
+    const jd=J&&J.due?dayDiff(J.due,T):null; jt.innerHTML=`<b class="zu-pn">Jack</b><span class="zu-ps">${J?`${znEsc(J.what)}${J.due?` · ${jd<0?"overdue":jd===0?"due today":jd===1?"due tomorrow":"due "+zuShort(J.due).replace(/,.*$/,"")}`:""}`:"home, as always"}</span>`; jr.append(ji,jt);
+    if(J&&J.due&&jd<=3){ const db=el("button","zn-pill","Done"); db.type="button"; db.disabled=!mcp; db.addEventListener("click",async()=>{ db.disabled=true; try{ const nd=J.every?addDays(T,J.every):""; const lines=zuCrewLines().map(l=>l===J.raw?["care","jack",J.what,nd,J.every||""].join("|"):l).filter(l=>nd||l!==J.raw); await saveSetting("CrewToday",lines); toast(`Done${nd?" · next "+zuShort(nd):""}`); znUs(); }catch(e){ toast(writeErr(e)); db.disabled=false; } }); jr.append(db); }
+    c.append(jr); host.append(c); return c; }
+  // ---- Someday: undated shared plans, with the add box
+  function zuSomeday(host){ const me=ME(); const items=znSharedPlans().filter(x=>!x.due); const c=znCard("zn-usplans zu-someday","","Someday"); c.innerHTML=znH("Someday","plans without a date yet");
+    if(!items.length) c.append(el("p","zn-empty","Nothing waiting. Add something you’d like to do together."));
+    items.slice(0,10).forEach(x=>{ const r=el("button","zn-prow2"); r.type="button"; r.innerHTML=`<span class="zn-pic2">${x.a==="Birdie"?"🐕":x.a==="Home"?"🏡":"💕"}</span><span class="zn-rtx"><b>${znEsc(x.n)}</b><span>${znEsc(x.by?x.by+" added":"shared")}</span></span>`; r.addEventListener("click",()=>{ try{ znEditPlan(x,r); }catch(e){} }); c.append(r); });
+    const addw=el("div","zn-tfield"); addw.style.marginTop="10px"; const ai=el("input"); ai.type="text"; ai.placeholder="Add a plan for us… (say when, or leave it for someday)"; ai.setAttribute("aria-label","Add a plan"); const ab=el("button","zn-pill zn-dark","Add"); ab.type="button"; ab.disabled=!mcp;
+    const addPlan=async()=>{ const v=ai.value.trim(); if(!v||!mcp) return; const p=parseCapture(v); ab.disabled=true; const tmp={id:"",n:p.name||v,k:"To-do",a:"Us",by:NAME(me),s:"Open",due:p.due||""}; US_LOCAL.unshift(tmp); znUs();
+      try{ await mcp.callTool(SERVER,"notion-create-pages",{parent:{data_source_id:US_LIST_DSID},pages:[{properties:{Name:tmp.n,Kind:"To-do",Area:"Us",Status:"Open","Added By":NAME(me),...(p.due?{"date:Due:start":p.due}:{})}}],allow_async:false}); toast(p.due?`Added for ${zuShort(p.due)}`:"Added for someday"); }catch(e){ US_LOCAL=US_LOCAL.filter(x=>x!==tmp); znUs(); toast(writeErr(e)); } };
+    ab.addEventListener("click",addPlan); ai.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); addPlan(); } }); addw.append(ai,ab); c.append(addw); host.append(c); return c; }
+  // ---- Ideas, with filters over the scout's ideas
+  function zuIdeas(host){ try{ znIdeas(host); }catch(e){ console.error("ideas",e); return; } const c=host.querySelector(":scope > .zn-ideas"); if(!c) return; const ht=c.querySelector(".zn-ht"); if(ht) ht.textContent="Ideas for us";
+    const F=[["all","All"],["free","Our free nights"],["book","Worth booking"],["in","Stay in"],["out","Going out"]]; const bar=el("div","zu-ifil"); bar.setAttribute("role","group"); bar.setAttribute("aria-label","Show ideas");
+    const apply=()=>{ const f=ZU.ideaF; c.querySelectorAll(".zn-idea, .zn-tix").forEach(t=>{ const k=(t.className.match(/\bk-(\w+)/)||[])[1]||""; const tix=t.classList.contains("zn-tix"); const later=!!t.closest(".zn-ilater"); let on=true;
+        if(f==="free") on=!tix&&!later; else if(f==="book") on=tix; else if(f==="in") on=k==="easy"; else if(f==="out") on=k==="place"||k==="event"||tix; t.hidden=!on; });
+      c.querySelectorAll(".zn-ahh, .zn-tixrail:not(.zn-irail), .zn-more").forEach(x=>{ x.hidden=f==="free"||f==="in"; }); const ir=c.querySelector(".zn-irail, .zn-igrid"); if(ir) ir.hidden=f==="book";
+      bar.querySelectorAll("button").forEach(b=>{ const on=b.dataset.f===f; b.classList.toggle("on",on); b.setAttribute("aria-pressed",String(on)); }); };
+    F.forEach(([k,l])=>{ const b=el("button","zn-chip",l); b.type="button"; b.dataset.f=k; b.addEventListener("click",()=>{ ZU.ideaF=k; apply(); }); bar.append(b); });
+    const h=c.querySelector(".zn-h"); if(h) h.after(bar); else c.prepend(bar); apply(); }
+  // ---- the page
+  function znUs2(host){ const W=typeof usWeek==="function"?usWeek():null; const T=TODAY(), n=nowH(), other=OTHER(); const desk=ZN_DESK(); const night=document.body.classList.contains("zn-night");
+    host.append((()=>{ const m=el("div","zn-mast zn-card"); m.innerHTML=`<span class="zn-mt">Us</span><span class="zn-md">${znEsc(new Date(T+"T12:00:00Z").toLocaleDateString("en-US",{timeZone:"UTC",weekday:"short",day:"numeric",month:"short"}).toUpperCase())}</span>`; return m; })());
+    let next=null; if(W){ const nowM=n*60; for(const d of W.days){ for(const e of (d.shared||[])){ if(e.s===-1||zuChore(e.title)) continue; if(d.date===W.today&&e.s<nowM-30) continue; next={d,e}; break; } if(next) break; } }
+    const freeDays=W?W.days.filter(d=>d.date>=T&&d.status==="both free"):[]; const o={next,nextFree:freeDays[0],freeDays,T,other,W};
+    const parts={}; const box=el("div"); parts.today=zuToday(box,o); parts.cal=zuCalendar(box,desk); parts.big=zuNextBig(box); parts.crew=zuCrew(box); zuIdeas(box); parts.ideas=box.querySelector(":scope > .zn-ideas");
+    try{ znUsProjects(box); }catch(e){ console.error("us projects",e); } parts.pj=box.querySelector(":scope > .zn-pjwrap"); parts.some=zuSomeday(box);
+    if(desk){ const lane=el("div","znu-lane"), rail=el("div","znu-rail"); [parts.cal,parts.ideas,parts.pj].forEach(x=>{ if(x){ x.classList.add("znu-full"); lane.append(x); } }); if(parts.some) lane.append(parts.some);
+      [parts.today,parts.big,parts.crew].forEach(x=>{ if(x) rail.append(x); }); host.append(lane,rail); host.classList.add("znu-desk"); }
+    else { const order=night?["today","crew","big","cal","ideas","pj","some"]:["today","cal","big","crew","ideas","pj","some"]; order.forEach(k=>{ if(parts[k]) host.append(parts[k]); }); }
+    host.classList.add("zu-on"); }
+
+  function znUs(){ const host=$("#znUs"); if(!host) return; if(!znOn()||!ROW){ host.hidden=true; return; } host.hidden=false; host.replaceChildren(); host.classList.remove("zu-on","znu-desk");
+    if(window.znOn&&window.znOn("usplans")){ try{ znUs2(host); }catch(e){ console.error("us plans",e); } return; } /* Dec 18: the shared-plans Us page (switch usplans) */
     const W=typeof usWeek==="function"?usWeek():null; const me=ME(), other=OTHER(); const T=TODAY(); const n=nowH();
     const row=(ic,name,sub,right)=>{ const r=el("div","zn-prow2"); r.innerHTML=`<span class="zn-pic2">${ic}</span><span class="zn-rtx"><b>${znEsc(name)}</b>${sub?`<span>${znEsc(sub)}</span>`:""}</span>${right?`<span class="zn-ptime">${znEsc(right)}</span>`:""}`; return r; };
     host.append((()=>{ const m=el("div","zn-mast zn-card"); m.innerHTML=`<span class="zn-mt">Us</span><span class="zn-md">${znEsc(new Date(T+"T12:00:00Z").toLocaleDateString("en-US",{timeZone:"UTC",weekday:"short",day:"numeric",month:"short"}).toUpperCase())}</span>`; return m; })());
@@ -13223,7 +13476,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function renderYou(){ /* Nov 1: retired with the old layer */ }
 
   // ---------- settings (Zone Settings rows in Notion) ----------
-  let SET_IDS={Notify:"409ef44532cf810ea38cea71fb058ebc",History:"409ef44532cf81ee9130f19adbce0087",UsFeed:"409ef44532cf81c2adabc4f6dd78dfe1",Readings:"408ef44532cf8125898bf5cbdb916013",Practices:"408ef44532cf81b78bb3e5cdce65b0c7",Routines:"408ef44532cf814d94d8f1572b2f23bf",Projects:"404ef44532cf81cd986ad119b1582265",Spoilers:"403ef44532cf817dbb73e0e0dd899c4f",SideB:"3f5ef44532cf815ba112dbf14db7253e",Ideas:"3edef44532cf8108818beacc24050e9a",DateHist:"3edef44532cf81a8a7a3cf8ca3386fd0",Birdie:"3edef44532cf81858110cb880c558c6f",Camp:"3edef44532cf81b489eed481651e4ed3",Pathway:"3edef44532cf81f39292ef101818d4bb",Teams:"3ecef44532cf814fba26ca32c2753c83",Podcasts:"3ecef44532cf81418a0aca49032829fb",News:"3ecef44532cf8166b0bfeec8dec0856a",Habits:"3ecef44532cf81609ea0df88aaa1a023",TimeOff:"3faef44532cf81789d09fe58b4f4f226",Appts:"3fbef44532cf81c49c39d9f513795764",Records:"3feef44532cf812dbb3bcde7b9d4fe2d",FamOwners:"3ffef44532cf819284abc0153a93d6da",UsNotes:"3ffef44532cf815f871dea8776750e48",UsWeek:"3ffef44532cf8183b142f35deea1fc68",BirdieToday:"3ffef44532cf81328d53cd4a402fd5be",FamEvents:"400ef44532cf81388a07de29c80af48e"};
+  let SET_IDS={Notify:"409ef44532cf810ea38cea71fb058ebc",History:"409ef44532cf81ee9130f19adbce0087",UsFeed:"409ef44532cf81c2adabc4f6dd78dfe1",Readings:"408ef44532cf8125898bf5cbdb916013",Practices:"408ef44532cf81b78bb3e5cdce65b0c7",Routines:"408ef44532cf814d94d8f1572b2f23bf",Projects:"404ef44532cf81cd986ad119b1582265",Spoilers:"403ef44532cf817dbb73e0e0dd899c4f",SideB:"3f5ef44532cf815ba112dbf14db7253e",Ideas:"3edef44532cf8108818beacc24050e9a",DateHist:"3edef44532cf81a8a7a3cf8ca3386fd0",Birdie:"3edef44532cf81858110cb880c558c6f",Camp:"3edef44532cf81b489eed481651e4ed3",Pathway:"3edef44532cf81f39292ef101818d4bb",Teams:"3ecef44532cf814fba26ca32c2753c83",Podcasts:"3ecef44532cf81418a0aca49032829fb",News:"3ecef44532cf8166b0bfeec8dec0856a",Habits:"3ecef44532cf81609ea0df88aaa1a023",TimeOff:"3faef44532cf81789d09fe58b4f4f226",Appts:"3fbef44532cf81c49c39d9f513795764",Records:"3feef44532cf812dbb3bcde7b9d4fe2d",FamOwners:"3ffef44532cf819284abc0153a93d6da",UsNotes:"3ffef44532cf815f871dea8776750e48",UsWeek:"3ffef44532cf8183b142f35deea1fc68",CrewToday:"43aef44532cf8162a076d93af4a13554",OurDates:"43aef44532cf8187b82bfb534b101ae0",BirdieToday:"3ffef44532cf81328d53cd4a402fd5be",FamEvents:"400ef44532cf81388a07de29c80af48e"};
   const US_LIST_DSID="3919678d-54b1-412e-b81a-9984b46b0ad5"; // Us · List (shared)
    // The Zone · Zone Records (one row per logged occurrence)
   const SET={}; // key -> {value, check}
@@ -13414,7 +13667,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   async function loadSettings(keys){ if(!keys) LOADED.clear(); if(!mcp) return; await Promise.all(Object.entries(SET_IDS).filter(([k])=>!keys||keys.includes(k)).map(async([k,id])=>{ if(!id) return; try{ const r=await mcp.callTool(SERVER,"notion-fetch",{id}); const pr=parseProps(r&&r.payload); if(pr&&typeof pr.Value==="string"){ SET[k]={value:clean(pr.Value),check:clean(pr.Check)}; LOADED.add(k); } }catch(e){} })); }
   // Oct 29: the settings the day's screens depend on are loaded once at start (they used to load only when the gear was opened, so targets,
   // bottle size, the why lines, the Practices and Routines rows and the Spoilers list were all defaults until then)
-  let SET_PRIMED=false; const PRIME_KEYS=["Practices","Routines","Projects","Spoilers","Readings","UsFeed","UsWeek","Ideas","DateHist","UsNotes","History"];
+  let SET_PRIMED=false; const PRIME_KEYS=["Practices","Routines","Projects","Spoilers","Readings","UsFeed","UsWeek","Ideas","DateHist","UsNotes","History","CrewToday","OurDates"];
   /* Dec 11 process round 2, switches (rule 18): a risky change ships behind znOn("name"). The Zone Settings row "Switches"
      (one line per switch: name | claire | victoria | remove by | note) says who has it on; ?on=name forces it on for a test copy.
      Read by its own id so Victoria's Zone (her own set_ids) sees it too; cached in localStorage zone:switches; off when unknown. */
