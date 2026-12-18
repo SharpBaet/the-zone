@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-18.7"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-18.8"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -5914,6 +5914,58 @@ button.znms-tx{border:0;background:none;padding:0;font:inherit;color:inherit;tex
 .znms-new input{flex:1;min-width:0;box-sizing:border-box;border:1px dashed rgba(31,35,64,.3);border-radius:12px;background:rgba(255,255,255,.6);padding:9px 12px;font:500 14px 'Plus Jakarta Sans',system-ui,sans-serif;color:#1F2340}
 .znms-mini{flex:none;min-height:36px;border:1px solid rgba(31,35,64,.2);border-radius:999px;background:#fff;padding:0 14px;font:600 13px 'Plus Jakarta Sans',system-ui,sans-serif;color:#1F2340;cursor:pointer}
 .zm-acts .znms-new{margin-top:10px}
+/* Dec 18 Sports card look B (zdcSports): poster, team cards, off-season tabs. Night: inner cards a step lighter than the card. */
+.r5-sport .zsx{--ink:#1F2340;--sub:#6B6680;--line:rgba(31,35,64,.12);--panel:#fff;--soft:#F4EFE6;--edge:#1F2340;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);display:flex;flex-direction:column;gap:10px;padding:4px 0 2px;text-align:left}
+body.zn-night .r5-sport .zsx{--ink:#F5EEDC;--sub:#C9BFDC;--line:rgba(245,238,220,.16);--panel:#4A3C72;--soft:#43366A;--edge:#120E1F}
+.r5-sport .zsx *{box-sizing:border-box}
+.r5-sport .zsx p{margin:0}
+.r5-sport .zsx button{font:inherit;cursor:pointer;text-align:left}
+.r5-sport .zsx-k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);margin-top:4px}
+.r5-sport .zsx-bdg{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--b1);color:var(--b2);font:800 10px/1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.02em;box-shadow:inset 0 0 0 2px var(--b2),0 0 0 1.5px var(--b1)}
+.r5-sport .zsx-bdg.sm{width:26px;height:26px;font-size:9px}
+.r5-sport .zsx-bdg.md{width:38px;height:38px;font-size:12px}
+.r5-sport .zsx-bdg.lg{width:56px;height:56px;font-size:16px;box-shadow:inset 0 0 0 3px var(--b2),0 0 0 2px var(--b1),0 3px 0 2px rgba(0,0,0,.25)}
+.r5-sport .zsx-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#FF5A4E;margin-right:6px;box-shadow:0 0 0 3px rgba(255,90,78,.25);vertical-align:1px}
+.r5-sport .zsx-chip{background:#fff;color:#1F2340;border:2px solid #1F2340;border-radius:999px;padding:6px 12px;font-weight:800;font-size:12.5px;box-shadow:2px 2px 0 #1F2340}
+.r5-sport .zsx em.w,.r5-sport .zsx em.l{font-style:normal;font-weight:800;font-size:11px;border-radius:5px;padding:2px 5px}
+.r5-sport .zsx em.w{background:#C6E24A;color:#1F2340}.r5-sport .zsx em.l{background:#F4B6C8;color:#1F2340}
+.r5-sport .zsx-poster{position:relative;border:2px solid #1F2340;border-radius:12px;overflow:hidden;min-height:180px;box-shadow:3px 3px 0 #1F2340;color:#fff}
+body.zn-night .r5-sport .zsx-poster{border-color:var(--edge);box-shadow:3px 3px 0 var(--edge)}
+.r5-sport .zsx-pa,.r5-sport .zsx-ph{position:absolute;inset:0}
+.r5-sport .zsx-pa{background:var(--a);clip-path:polygon(0 0,58% 0,38% 100%,0 100%)}
+.r5-sport .zsx-ph{background:var(--h);clip-path:polygon(58% 0,100% 0,100% 100%,38% 100%)}
+.r5-sport .zsx-poster::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.5px),linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.5));background-size:5px 5px,auto;pointer-events:none}
+html body.zn .r5-sport .zsx-poster img.zsx-part{position:absolute !important;right:-8px !important;top:-4px !important;left:auto !important;bottom:auto !important;width:118px !important;height:auto !important;max-width:none !important;max-height:none !important;z-index:1;transform:rotate(8deg);filter:drop-shadow(2px 3px 0 rgba(0,0,0,.35));opacity:1 !important;margin:0 !important}
+.r5-sport .zsx-pin{position:relative;z-index:2;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.r5-sport .zsx-live{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#fff;color:#1F2340;border-radius:999px;padding:4px 10px;align-self:flex-start;border:2px solid #1F2340}
+.r5-sport .zsx-pm{display:flex;align-items:center;gap:12px}
+.r5-sport .zsx-pm>span{display:flex;flex-direction:column;align-items:center;gap:5px;max-width:42%}
+.r5-sport .zsx-pm b{font:400 20px/1.05 Fraunces,Georgia,serif;text-shadow:0 2px 0 rgba(0,0,0,.35);text-align:center;color:#fff}
+.r5-sport .zsx-pm i{font:italic 16px Fraunces,Georgia,serif;opacity:.85}
+.r5-sport .zsx-pf{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.r5-sport .zsx-pf small{font-weight:700;font-size:12px;text-shadow:0 1px 0 rgba(0,0,0,.4);color:#fff}
+.r5-sport .zsx-pnews{font-size:13px;font-weight:600;line-height:1.35;text-shadow:0 1px 0 rgba(0,0,0,.45);color:#fff}
+.r5-sport .zsx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.r5-sport .zsx-tcard{background:var(--panel);border:2px solid var(--edge);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:2px 2px 0 var(--edge)}
+.r5-sport .zsx-cband{background:var(--b1);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 9px;border-bottom:3px solid var(--b2);position:relative}
+.r5-sport .zsx-cband b{display:block;font-size:14.5px;line-height:1.1;color:#fff}
+.r5-sport .zsx-cband small{display:block;font-size:10.5px;font-weight:700;opacity:.85;letter-spacing:.05em;text-transform:uppercase;color:#fff}
+.r5-sport .zsx-cband em{position:absolute;right:8px;top:8px}
+.r5-sport .zsx-cband .zsx-bdg{box-shadow:inset 0 0 0 2px var(--b2),0 0 0 2px #fff}
+.r5-sport .zsx-tcard p{font-size:12.5px;line-height:1.38;padding:8px 10px 6px;flex:1;color:var(--ink)}
+.r5-sport .zsx-cnext{font-size:12px;font-weight:700;padding:6px 10px 8px;border-top:1px dashed var(--line);color:var(--ink)}
+.r5-sport .zsx-cnext span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);margin-right:5px}
+.r5-sport .zsx-cnext small{display:block;color:var(--sub);font-weight:600}
+.r5-sport .zsx-minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
+.r5-sport .zsx-mini{display:flex;align-items:center;gap:7px;background:var(--b1);color:#fff;border-radius:9px;padding:7px 8px;border:2px solid var(--edge);box-shadow:2px 2px 0 var(--edge);min-height:44px}
+.r5-sport .zsx-mini b{display:block;font-size:13px;line-height:1.1;color:#fff}
+.r5-sport .zsx-mini small{display:block;font-size:10.5px;font-weight:700;opacity:.85;white-space:nowrap;color:#fff}
+.r5-sport .zsx-mini .zsx-bdg{box-shadow:inset 0 0 0 2px var(--b2),0 0 0 1.5px #fff}
+.r5-sport .zsx-also{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.r5-sport .zsx-also .zsx-k{margin:0 4px 0 0}
+.r5-sport .zsx-pill{font-size:12px;font-weight:700;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--ink)}
+.r5-sport .zsx-pill small{color:var(--sub);font-weight:600}
+#znMe .r5-sport .zsx{padding:2px 16px 14px}
 </style>
 </head>
 <body class="loading">
@@ -9366,24 +9418,54 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   // the hero drawing follows the sport: the game's emoji, or its team line in Sports
   function zdcSportArt(g,lines){ let e=String(g&&g.e||""); if(!e&&g){ const t=String(g.name).split(/\s+(?:at|vs\.?|v)\s+/i)[0].toLowerCase(); const l=lines.find(x=>x.toLowerCase().includes(t)); if(l) e=l.slice(0,2); }
     if(!e&&lines[0]) e=lines[0].slice(0,2); return /🏀/u.test(e)?"sp-basketball":/🏈/u.test(e)?"sp-football":/⚽/u.test(e)?"sp-soccer":"sp-finger"; }
+  // Dec 18 Sports card look B: a game poster in the two teams' colours, a card per team in season, off-season teams as small tabs.
+  const ZSX_TM={longhorns:["TEX","Longhorns","CFB","#BF5700","#FFFFFF"],texas:["TEX","Texas","CFB","#BF5700","#FFFFFF"],saints:["NO","Saints","NFL","#1B1B1B","#D3BC8D"],
+    uswnt:["USA","USWNT","Intl","#1F2A5A","#E2583E"],usa:["USA","USA","Intl","#1F2A5A","#E2583E"],dash:["HOU","Dash","NWSL","#F36F21","#8ABBE6"],
+    wings:["DAL","Wings","WNBA","#0C2340","#C4D600"],mystics:["WAS","Mystics","WNBA","#C8102E","#0C2340"],bills:["BUF","Bills","NFL","#00338D","#C60C30"]};
+  function zsxTeam(name){ const s=String(name||"").trim(), lo=s.toLowerCase(); const k=Object.keys(ZSX_TM).find(x=>new RegExp("\\b"+x+"\\b"+(x==="texas"?"(?!\\s+(tech|a&m|state|southern))":"")).test(lo));
+    if(k){ const t=ZSX_TM[k]; return {c:t[0],n:t[1],lg:t[2],c1:t[3],c2:t[4],mine:true}; }
+    const w=s.replace(/[^A-Za-z ]/g," ").split(/\s+/).filter(Boolean); const c=(w.length>1?w.map(x=>x[0]).join(""):s.slice(0,3)).slice(0,3).toUpperCase()||"?";
+    return {c,n:s,lg:"",c1:"#5B5A78",c2:"#E9E4F5",mine:false}; }
+  const zsxBdg=(t,sz)=>`<span class="zsx-bdg ${sz||""}" style="--b1:${t.c1};--b2:${t.c2}">${znEsc(t.c)}</span>`;
+  function zsxLine(l){ const p=l.replace(/^\p{Extended_Pictographic}️?\s*/u,"").split(/\s+·\s+/); const name=p.shift()||"";
+    let i=p.findIndex(x=>/^next\b/i.test(x)); if(i<0) i=p.findIndex(x=>/^(vs\.?|at)\s+[A-Z]/.test(x)&&/\b(mon|tue|wed|thu|fri|sat|sun|today|tonight|tomorrow)\b/i.test(x));
+    let news=(i<0?p:p.slice(0,i)).join(". ").replace(/\s+/g," ").trim(); news=news.charAt(0).toUpperCase()+news.slice(1); let nx=i<0?"":p[i].replace(/^next\s*/i,""); const tv=i<0?"":(p[i+1]||"").split(/\s+·\s+/)[0];
+    let opp="",when=nx; const m=nx.match(/^(?:(vs\.?|at)\s+(.+?)\s+)?((?:mon|tue|wed|thu|fri|sat|sun|today|tonight|tomorrow)\b.*)$/i);
+    if(m){ opp=m[1]?`${/^at/i.test(m[1])?"at":"vs"} ${m[2]}`:""; when=m[3]; } else { const o=nx.match(/^(vs\.?|at)\s+(.+)$/i); if(o){ opp=`${/^at/i.test(o[1])?"at":"vs"} ${o[2]}`; when=""; } }
+    when=when.replace(/\s+CT\b/,"").replace(/,\s*/," · ").trim();
+    let days=null; const d=when.match(/\b(\d{1,2})\/(\d{1,2})\b/); if(d){ const now=new Date(TODAY()+"T12:00:00"); let dt=new Date(now.getFullYear(),+d[1]-1,+d[2],12); if(dt<now-864e5*60) dt=new Date(now.getFullYear()+1,+d[1]-1,+d[2],12); days=Math.round((dt-now)/864e5); }
+    else if(/\b(today|tonight)\b/i.test(when)) days=0; else if(/\btomorrow\b/i.test(when)) days=1;
+    const W=/\b(won|beat|win|W \d)/.test(news)||/^won\b/i.test(news), L=/\b(lost|fell|loss|eliminated|L \d)/i.test(news);
+    return {name,t:zsxTeam(name),news,opp,when,tv:/^(fox|cbs|nbc|abc|espn\d?|tnt|tbs|fs1|amazon|prime|peacock|nwsl\+|ion|netflix|paramount\+?|nfl network|espn\+)$/i.test(tv)?tv:"",days,res:W?"W":L?"L":"",off:days!=null&&days>30,line:l}; }
   function zdcSports(root,mode){ const S=k=>root.querySelector(`.znd-slot[data-slot="${k}"]`); const tS=S("teams"), gS=S("game"); const host=tS||gS; if(!host||host.querySelector(":scope > .r5-sport")) return;
     const T=TODAY(), n=nowH(); let W=null; try{ W=usWeek(); }catch(e){} const all=((W&&W.today===T&&Array.isArray(W.tonight))?W.tonight:[]).filter(x=>x.state!=="post"||n*60-x.s<240);
-    let g=all.find(znGMine)||null; if(!g&&!all.length){ try{ g=znNextGames()[0]||null; }catch(e){} } const others=all.filter(x=>x!==g).slice(0,3);
-    let lines=[]; try{ lines=split(ROW.Sports).rest.filter(l=>/^(🏀|🏈|⚽|⚾|🏒)/u.test(l)).slice(0,4); }catch(e){} if(!g&&!lines.length&&!others.length) return;
-    const hideAll=znSpoil(); const [c,b]=zdcCard("r5-sport","Sports",hideAll?"scores hidden":"","mint");
-    if(g){ const [a,bb]=String(g.name).split(/\s+(?:at|vs\.?|v)\s+/i); const home=/\bat\b/i.test(g.name); const c1=(znTeamCol(a)||["#1f2340"])[0], c2=(znTeamCol(bb||"")||["#6F86E0"])[0]; const key=`${T}:${g.name}`; const hid=znHide(key); const started=!g.up&&g.state!=="pre";
-      const lab=g.up?`Next game · ${g.when||"upcoming"}`:g.state==="in"?"Live now":g.state==="post"?"Final":`Today · ${znMins(g.s)}${g.tv?" · "+g.tv:""}`;
-      const hero=el("div","r5-hero"); hero.innerHTML=`<span class="r5-live">${znEsc(lab)}</span><div class="r5-match"><span class="r5-jer" style="--c:${c1}">${ZDC_JER}<b>${znEsc(a||g.name)}</b></span><span class="r5-at">${home?"at":"vs"}</span><span class="r5-jer" style="--c:${c2}">${ZDC_JER}<b>${znEsc(bb||"")}</b></span></div>`;
-      if(started){ const s=el("button","r5-score",hid?"Score hidden · tap to show":`${g.score||""}${g.state==="in"&&g.detail?" · "+g.detail:""}`); s.type="button"; s.addEventListener("click",()=>{ if(hid) znReveal(key); else { try{ localStorage.setItem("zone:hide:"+key,"1"); }catch(e){} znSpoilSave(key,true); znRender(); } }); hero.append(s); }
-      else if(g.lg) hero.append(el("span","r5-sub",g.lg));
-      hero.append(znArtImg("r5-cheer r5-sportart",zdcSportArt(g,lines))); b.append(hero); }
-    const res=el("div","r5-res");
-    if(lines.length){ res.append(el("p","r5-k","Your teams")); lines.forEach(l=>{ const p=l.replace(/^\p{Extended_Pictographic}️?\s*/u,"").split(/\s+·\s+/); const name=p.shift()||""; const rs=p.shift()||""; const rest=p.join(" · "); const tc=znTeamCol(name)||["#2A7FA8"]; const Wn=/\b(won|beat|win)\b/i.test(rs), Ls=/\b(lost|fell|loss|eliminated)\b/i.test(rs);
-      const r=el("button","r5-team"); r.type="button"; r.innerHTML=`<i style="background:${tc[0]}"></i><b>${znEsc(name)}</b>${(Wn||Ls)&&!hideAll?`<em class="${Wn?"w":"l"}">${Wn?"W":"L"}</em>`:"<em class=\"h\"></em>"}<span>${znEsc(hideAll?znMask(rs):rs)}</span><small>${znEsc(hideAll?znMask(rest):rest)}</small>`;
-      r.addEventListener("click",()=>openSheet({kicker:name,title:"",body:[el("p",null,hideAll?znMask(l):l.replace(/^\p{Extended_Pictographic}️?\s*/u,""))],from:r})); res.append(r); }); }
-    if(others.length){ res.append(el("p","r5-k","Also on today")); others.forEach(x=>{ const key=`${T}:${x.name}`, hid=znHide(key); const st=x.state==="in"?(hid?"live · tap for score":`live · ${x.score||""}`):x.state==="post"?(hid?"final · tap for score":`final · ${x.score||""}`):[znMins(x.s),x.tv].filter(Boolean).join(" · ");
-      const r=el("div","r5-also"); r.innerHTML=`<span>${znEsc(((x.e||"")+" "+x.name).trim())}</span><small>${znEsc(st)}</small>`; if(hid&&x.state!=="pre"){ r.setAttribute("role","button"); r.tabIndex=0; r.addEventListener("click",()=>znReveal(key)); } res.append(r); }); }
-    if(res.childNodes.length) b.append(res);
+    let g=all.find(znGMine)||null; if(!g&&!all.length){ try{ g=znNextGames()[0]||null; }catch(e){} } const others=all.filter(x=>x!==g).slice(0,4);
+    let raw=[]; try{ raw=split(ROW.Sports).rest.filter(l=>/^(🏀|🏈|⚽|⚾|🏒)/u.test(l)).slice(0,8); }catch(e){} if(!g&&!raw.length&&!others.length) return;
+    const hideAll=znSpoil(); const [c,b]=zdcCard("r5-sport","Sports",hideAll?"scores hidden":"","mint"); c.classList.add("zsx-card-b");
+    const box=el("div","zsx"); const lines=raw.map(zsxLine); const mask=s=>hideAll?znMask(s):s; let star=null;
+    if(g){ const [a,bb]=String(g.name).split(/\s+(?:at|vs\.?|v)\s+/i); const home=/\bat\b/i.test(g.name); const ta=zsxTeam(a||g.name), tb=zsxTeam(bb||""); const key=`${T}:${g.name}`; const hid=znHide(key); const started=!g.up&&g.state!=="pre";
+      star=lines.find(x=>x.t.mine&&(x.t.c===ta.c||x.t.c===tb.c))||null;
+      const lab=g.up?`Next game · ${String(g.when||"upcoming").replace(/\s+CT\b/,"")}`:g.state==="in"?`Live${g.detail?" · "+g.detail:""}`:g.state==="post"?"Final":`Today · ${znMins(g.s)}`;
+      const po=el("div","zsx-poster"); po.style.setProperty("--a",ta.c1); po.style.setProperty("--h",tb.c1);
+      po.innerHTML=`<div class="zsx-pa"></div><div class="zsx-ph"></div><div class="zsx-pin"><span class="zsx-live">${g.state==="in"&&!g.up?'<i class="zsx-dot"></i>':""}${znEsc(lab)}</span>
+        <div class="zsx-pm"><span>${zsxBdg(ta,"lg")}<b>${znEsc(a||g.name)}</b></span><i>${home?"at":"vs"}</i><span>${zsxBdg(tb,"lg")}<b>${znEsc(bb||"")}</b></span></div><div class="zsx-pf"></div></div>`;
+      const pf=po.querySelector(".zsx-pf");
+      if(started){ const s=el("button","zsx-chip",hid?"Score hidden · tap to show":`${g.score||""}`); s.type="button"; s.addEventListener("click",()=>{ if(hid) znReveal(key); else { try{ localStorage.setItem("zone:hide:"+key,"1"); }catch(e){} znSpoilSave(key,true); znRender(); } }); pf.append(s); }
+      const meta=[g.lg,g.tv].filter(Boolean).join(" · "); if(meta) pf.append(el("small",null,meta));
+      if(star&&star.news) po.querySelector(".zsx-pin").append(el("p","zsx-pnews",mask(star.news)));
+      po.prepend(znArtImg("zsx-part",zdcSportArt(g,raw))); box.append(po); }
+    const rest=lines.filter(x=>x!==star), on=rest.filter(x=>!x.off), off=rest.filter(x=>x.off);
+    if(on.length){ const gr=el("div","zsx-grid"); on.forEach(x=>{ const k=el("div","zsx-tcard"); k.style.setProperty("--b1",x.t.c1); k.style.setProperty("--b2",x.t.c2);
+        k.innerHTML=`<div class="zsx-cband">${zsxBdg(x.t,"md")}<span><b>${znEsc(x.t.n)}</b>${x.t.lg?`<small>${znEsc(x.t.lg)}</small>`:""}</span>${x.res&&!hideAll?`<em class="${x.res==="W"?"w":"l"}">${x.res}</em>`:""}</div>`
+          +(x.news?`<p>${znEsc(mask(x.news))}</p>`:"")+(x.when||x.opp?`<div class="zsx-cnext"><span>Next</span>${znEsc(x.when||"")}<small>${znEsc([x.opp,x.tv].filter(Boolean).join(" · "))}</small></div>`:"");
+        gr.append(k); }); box.append(gr); }
+    if(off.length){ box.append(el("div","zsx-k","Later · tap for news")); const ms=el("div","zsx-minis"); off.forEach(x=>{ const m=el("button","zsx-mini"); m.type="button"; m.style.setProperty("--b1",x.t.c1); m.style.setProperty("--b2",x.t.c2);
+        m.innerHTML=`${zsxBdg(x.t,"sm")}<span><b>${znEsc(x.t.n)}</b><small>back ${znEsc(x.when.replace(/\s·.*/,""))}</small></span>`;
+        m.addEventListener("click",()=>openSheet({kicker:x.t.n,title:"",body:[el("p",null,mask(x.news||"No news today.")),el("p",null,["Next",x.when,x.opp].filter(Boolean).join(" · "))],from:m})); ms.append(m); }); box.append(ms); }
+    if(others.length){ const al=el("div","zsx-also"); al.append(el("span","zsx-k","Also today")); others.forEach(x=>{ const key=`${T}:${x.name}`, hid=znHide(key);
+        const st=x.state==="in"?(hid?"live · tap for score":`live · ${x.score||""}`):x.state==="post"?(hid?"final · tap for score":`final · ${x.score||""}`):[znMins(x.s),x.tv].filter(Boolean).join(" · ");
+        const p=el("span","zsx-pill"); p.innerHTML=`${znEsc(x.name)} <small>${znEsc(st)}</small>`; if(hid&&x.state!=="pre"){ p.setAttribute("role","button"); p.tabIndex=0; p.addEventListener("click",()=>znReveal(key)); } al.append(p); }); box.append(al); }
+    b.append(box);
     const ft=el("div","r5-foot"); const sw=el("button","r5-link",hideAll?"Show all scores":"Hide all scores"); sw.type="button"; sw.addEventListener("click",()=>{ znSpoilSet(!hideAll); znSpoilSave(`${T}|all`,!hideAll); znRender(); }); ft.append(sw); b.append(ft);
     host.replaceChildren(c); host.classList.remove("zdc-gone"); [tS,gS].forEach(s=>{ if(s&&s!==host){ s.replaceChildren(); s.classList.add("zdc-gone"); } }); }
   // R5.4: Listening. Every new episode the brief lists (up to 6), Zone Radio first, the day's ✨ pick with a thumbs up or down.
