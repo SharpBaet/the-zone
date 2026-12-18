@@ -1,6 +1,5 @@
 # Switches under test: one name per line (see README, Switches)
 deskcalm
 mecalm
-quietday
 meetsteps
 staff

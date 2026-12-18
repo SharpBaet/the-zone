@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-18.1"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-18.3"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -7779,7 +7779,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   /* Dec 17: switch today2 folded in (on for both Zones since Dec 15); the old paths behind it stay for now and are never taken. */
   function znT2(){ return true; }
   /* Dec 15 (option A, quiet list): phone Your day rows on one line, open time named once a day. Switch quietday */
-  function znQuiet(){ try{ return !!(window.znOn&&window.znOn("quietday")); }catch(e){ return false; } }
+  function znQuiet(){ return true; } /* Dec 18: quietday folded in (on for both Zones since Dec 16) */
   function znT2Duet(){ try{ return znT2()&&PERSON&&PERSON.person==="claire"&&!(PERSON.features&&PERSON.features.alice===false); }catch(e){ return false; } }
   const znT2Open=()=>{ const T=TODAY(); return (LIST||[]).filter(it=>it.status==="Open"&&isTask(it)&&forClaire(it)&&it.owner!=="Alice"&&it.area!=="Zone build"&&!ZN_STAFF_PJ.includes(it.project)); };
   const znCtDay=iso=>{ try{ return iso?new Date(iso).toLocaleDateString("en-CA",{timeZone:"America/Chicago"}):""; }catch(e){ return ""; } };
