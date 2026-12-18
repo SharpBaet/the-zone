@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-17.6"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-18.1"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -5512,8 +5512,13 @@ body.zn button.zns-fmc{cursor:pointer}
 body.zn .zns-fmc span{font-weight:600;color:#4a4d6b;font-size:11.5px}body.zn .zns-fmc span:empty{display:none}
 body.zn .zns-fmc.on{background:#D8F08A}body.zn .zns-fmc.on span{color:#1f2340}
 body.zn.zn-night .zns-fmc{background:#3a3260;color:#fff;border-color:#05060f}body.zn.zn-night .zns-fmc span{color:#cfc8e8}body.zn.zn-night .zns-fmc.on{background:#D8F08A;color:#1f2340}body.zn.zn-night .zns-fmc.on span{color:#1f2340}
-body.zn #znMe.zns-me .zns-staffh{margin:44px 2px -14px}
+body.zn #znMe.zns-me .zns-staffh{margin:26px 2px -18px}
 body.zn #znMe.zns-me .zns-st{padding-top:14px}
+/* Dec 18 (Claire: too much blank space between the cards on Me) */
+body.zn #znMe.zns-me .zns-person{margin-top:14px}
+body.zn #znMe.zns-me .zns-st .zns-fig{margin-top:-22px;height:186px}
+body.zn #znMe.zns-me .zns-person .zns-li{padding:6px 0}
+body.zn #znMe#znMe .zns-fun{margin-top:18px}
 /* Just for you */
 html body.zn #znMe#znMe#znMe .zns-fun .znd-ht::before{content:none !important;display:none !important}
 html body.zn #znMe#znMe .zns-fun .znd-h{padding:9px 16px 0 !important;border:0 !important;min-height:0 !important;background:none !important}
@@ -10037,8 +10042,8 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   const znsBed=it=>/in bed by|early night/i.test(it.name);
   const znsLen=c=>znsBed(c.it)?"tonight":(c.it.est||15)+"m";
   let ZNS_REV=0; const ZNS_PIN={};
-  /* Dec 17 round 2: House Boy takes about 30 minutes a day and the rest rolls forward; "late" is only said once something is a week over */
-  const ZNS_BUDGET=30, ZNS_LATE=7; const ZNS_MORE={d:"",ids:new Set()}; const znsMin=c=>znsBed(c.it)?0:(c.it.est||15);
+  /* Dec 17 round 2: House Boy takes about 90 minutes a day (30 until Dec 18; Claire: too low, the same two chores kept coming up) and the rest rolls forward; "late" is only said once something is a week over */
+  const ZNS_BUDGET=90, ZNS_LATE=7; const ZNS_MORE={d:"",ids:new Set()}; const znsMin=c=>znsBed(c.it)?0:(c.it.est||15);
   const znsLate=c=>c.late>=ZNS_LATE?c.late:0;
   function znsOneMore(){ const s=znsCrew().find(x=>x.k==="house"); const nx=s&&s.due.find(c=>!s.today.includes(c)); if(!nx) return; if(ZNS_MORE.d!==TODAY()){ ZNS_MORE.d=TODAY(); ZNS_MORE.ids.clear(); } ZNS_MORE.ids.add(String(nx.it.id)); ZNS_REV++; znsRedraw(); }
   function znsSkips(){ try{ const o=JSON.parse(localStorage.getItem("zns-skip")||"{}"); return o.d===TODAY()?new Set(o.ids||[]):new Set(); }catch(e){ return new Set(); } }
