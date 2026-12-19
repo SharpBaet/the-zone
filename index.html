@@ -5727,6 +5727,130 @@ html body.zn #znMe.zns-desk .zns-dash .zns-dfig{align-self:end}
 html body.zn.zn-night #znMe.zns-desk .zns-fun .znd-hr,html body.zn.zn-night #znMe.zns-desk .zns-fun .r8-sh > b{color:#f1ecff}
 html body.zn.zn-night #znMe.zns-desk .zns-fun .r7-empty,html body.zn.zn-night #znMe.zns-desk .zns-fun .r8-sb p{color:#cfc8e8}
 html body.zn #znMe.zns-desk .zns-dash .zns-dtop{min-height:142px}
+/* Dec 19 Round A: desktop Today in two halves (switch halves) */
+@media (min-width:1000px){
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .znd-band{display:none !important}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .znd-cols{display:grid !important;grid-template-columns:minmax(0,11fr) minmax(0,14fr) !important;gap:26px !important;align-items:start !important;margin-top:14px}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .znd-col[data-col="c2"]{display:none !important}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .znd-col[data-col="c1"]{display:block !important;grid-column:auto !important;min-width:0}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .znd-col[data-col="c3"]{display:grid !important;grid-template-columns:repeat(6,minmax(0,1fr)) !important;gap:26px 24px !important;align-items:start !important;grid-column:auto !important;min-width:0}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .znd-col[data-col="c3"] > .znd-slot{grid-column:1 / -1;min-width:0;margin:0 !important}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .znd-col[data-col="c3"] > .znd-slot:empty{display:none !important}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .znd-col[data-col="c3"] > .znd-slot:is([data-slot="top3"],[data-slot="pick"],[data-slot="needs"]){grid-column:span 3;align-self:stretch;display:flex;flex-direction:column}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .znd-col[data-col="c3"] > .znd-slot:is([data-slot="top3"],[data-slot="pick"],[data-slot="needs"]) > *{flex:1 1 auto;margin:0 !important}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .znd-col[data-col="c3"] > .znd-slot:is([data-slot="top3"],[data-slot="pick"]):has(+ .znd-slot[data-slot="needs"]:empty){grid-column:1 / -1}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .znd-col[data-col="c3"] > .znd-slot[data-slot="wkadv"]{order:2}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .znd-col[data-col="c3"] > .znd-slot[data-slot="dhteam"]{order:3}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .znd-col[data-col="c1"] > .znd-slot[data-slot="wkplan"]{margin-top:26px}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .znd-col[data-col="c3"] > .znd-slot[data-slot="dhtrack"]{grid-column:span 4;align-self:stretch;display:flex}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .znd-col[data-col="c3"] > .znd-slot[data-slot="dhbirdie"]{grid-column:span 2;align-self:stretch;display:flex}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .znd-col[data-col="c3"] > .znd-slot:is([data-slot="dhtrack"],[data-slot="dhbirdie"]) > *{flex:1 1 auto}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-card{position:relative;background:#fffaf0;border:2px solid #1f2340;border-radius:12px;box-shadow:6px 6px 0 var(--k);padding:22px 18px 16px;min-width:0;font-family:'Plus Jakarta Sans',sans-serif;color:#1f2340}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-tab{position:absolute;top:-13px;left:14px;font:800 11px 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;background:var(--k);border:2px solid #1f2340;padding:2px 9px;color:#1f2340}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-pill{position:absolute;top:-13px;right:14px;font:700 11.5px 'Plus Jakarta Sans',sans-serif;background:#fff;border:2px solid #1f2340;border-radius:7px;padding:2px 9px;color:#1f2340}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh button.zdh-pillb{cursor:pointer;line-height:inherit;min-height:0;height:auto}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh button.zdh-btn{font:700 12px 'Plus Jakarta Sans',sans-serif;border:2px solid #1f2340;border-radius:99px;background:#fff;color:#1f2340;padding:4px 11px;white-space:nowrap;cursor:pointer;min-height:0;height:auto;box-shadow:none;width:auto}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh button.zdh-btn.on{background:#1f2340;color:#fff}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh button.zdh-btn:disabled{opacity:.5;cursor:default}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh button.zdh-btn.zdh-big{font-size:13.5px;padding:7px 16px}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh button.zdh-link{font:700 12px 'Plus Jakarta Sans',sans-serif;background:none;border:0;padding:0;color:#1f2340;text-decoration:underline;cursor:pointer;min-height:0;height:auto;width:auto;box-shadow:none}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-acts{display:flex;gap:6px;flex-wrap:wrap}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1f2340;margin:0 -18px;padding:0 18px}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-top h2{font:400 32px/1.1 'Fraunces',Georgia,serif;margin:0 0 6px;color:#1f2340}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-top h2 i{font-style:italic}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-top p{margin:0 0 14px;font-size:13px;color:#4a4d6b;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh button.zdh-wx{display:inline-flex;align-items:center;gap:6px;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;min-height:0;height:auto;width:auto;box-shadow:none}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-wx img{height:20px}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-top p .zdh-body{font-size:13px;margin:0;padding:0}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-fig{height:96px;display:block;flex:none}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-blk{display:grid;grid-template-columns:86px minmax(0,1fr);gap:0 14px;margin:0 -18px;padding:12px 18px;border-top:1.5px dashed #c9c2ae}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-top + .zdh-blk{border-top:0}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-blk:last-child{border-radius:0 0 10px 10px;margin-bottom:-16px}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-bt b{display:block;font:400 21px/1.1 'Fraunces',Georgia,serif}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-bt span{display:block;font:800 9.5px/1.35 'Plus Jakarta Sans',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#5b5672;margin-top:4px}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-sub{margin:0 0 4px;font:italic 12.5px 'Fraunces',Georgia,serif;color:#5b5672}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-blk.past{opacity:.72;padding-top:8px;padding-bottom:8px}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-blk.past .zdh-hab{padding:3px 0}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-blk.past .zdh-ic{width:26px;height:26px}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-blk.past small{display:none}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-blk.past .zdh-ev{padding:4px 10px;margin:3px 0}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-blk.now{background:#fff3cf;border-top:2px solid #1f2340;border-bottom:2px solid #1f2340}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-blk.now + .zdh-blk{border-top:0}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-blk.now:last-child{border-bottom:0}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-blk.now .zdh-bt b::after{content:"now";display:inline-block;vertical-align:middle;margin-left:6px;font:800 9.5px 'Plus Jakarta Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#F2B84B;border:2px solid #1f2340;border-radius:99px;padding:0 6px}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-ic{width:34px;height:34px;flex:none;display:block;object-fit:contain}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-hab{display:flex;align-items:center;gap:10px;padding:5px 0}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-hab > span:nth-child(2){flex:1;min-width:0}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-hab b{display:block;font:700 14px/1.25 'Plus Jakarta Sans',sans-serif}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-hab small{display:block;font-size:12px;color:#5b5672}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-hab .zdh-acts{margin-top:5px}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-hab.done b{text-decoration:line-through;color:#7b7790}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-hab.done .zdh-ic{opacity:.6}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-ck{width:24px;height:24px;min-width:24px;min-height:0;border-radius:50%;border:2px solid #1f2340;flex:none;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px;line-height:1;background:#fff;color:#1f2340;padding:0;box-shadow:none}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh button.zdh-ck{cursor:pointer}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh button.zdh-ck:hover{background:var(--c)}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .done .zdh-ck{background:var(--c)}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh button.zdh-ev{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:2px solid #1f2340;border-left:7px solid #7c6ad6;border-radius:8px;padding:7px 10px;margin:5px 0;color:#1f2340;cursor:pointer;min-height:0;height:auto;box-shadow:none;font-family:'Plus Jakarta Sans',sans-serif}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh button.zdh-ev.task{border-left-color:#D6EC63}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh button.zdh-ev.live{background:#fffdf5;box-shadow:3px 3px 0 #F2B84B}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-ev time{font:700 12.5px 'Plus Jakarta Sans',sans-serif;width:42px;flex:none}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-ev > span{flex:1;min-width:0}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-ev b{display:block;font:700 14px/1.25 'Plus Jakarta Sans',sans-serif}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-ev small{display:block;font-size:12px;color:#5b5672}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-ev.done b{text-decoration:line-through;color:#7b7790}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-open{border:2px dashed #1f2340;border-radius:8px;padding:7px 10px;margin:5px 0;background:repeating-linear-gradient(135deg,transparent 0 8px,rgba(31,35,64,.05) 8px 16px);display:flex;justify-content:space-between;gap:8px;align-items:baseline;width:100%;text-align:left;color:#1f2340;font-family:'Plus Jakarta Sans',sans-serif;min-height:0;height:auto;box-shadow:none}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh button.zdh-open{cursor:pointer}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-open b{font-size:13.5px;font-weight:700}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-open span{font-size:12px;color:#5b5672}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-now{background:#fff3cf}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-nw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-nwt{display:block;font:400 30px/1.1 'Fraunces',Georgia,serif;margin:0 0 4px;color:#1f2340;background:none;border:0;padding:0;text-align:left;min-height:0;height:auto;width:auto;box-shadow:none}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh button.zdh-nwt{cursor:pointer}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-nwl p{margin:0 0 10px;font-size:13px;color:#4a4d6b}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-nwbar{height:10px;border:2px solid #1f2340;border-radius:99px;background:#fff;overflow:hidden;margin-bottom:12px}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-nwbar i{display:block;height:100%;background:#F2B84B}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-rec i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#d8452f;margin-right:6px}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-nwr{border-left:1.5px dashed #b9a56a;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-nwr small{display:block;font:800 9.5px 'Plus Jakarta Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5b5672}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-nwr span{font-size:13.5px;line-height:1.3}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-trg{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:6px}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-tr{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;min-width:0}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-ring{width:68px;height:68px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),#ece6d6 0);border:2px solid #1f2340;display:grid;place-items:center;margin-bottom:6px;position:relative}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-ring::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#fffaf0;border:2px solid #1f2340}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-ring img{position:relative;width:40px;height:40px;object-fit:contain}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-tr > b{font:400 18px/1.1 'Fraunces',Georgia,serif}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-tr > span{font:800 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-tr > small{font-size:11.5px;color:#5b5672;margin-bottom:5px;overflow-wrap:anywhere}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-tr > em{font:700 11.5px 'Plus Jakarta Sans',sans-serif;font-style:normal;color:#2f7d58}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-tr.zdh-nodone > em{display:none}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-tr > .zdh-link{margin-top:4px;font-weight:600;font-size:11px;color:#5b5672}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-bdr{display:grid;grid-template-columns:1fr;gap:6px;justify-items:center}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-bdr > div{width:100%}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh button.zdh-bdp{background:none;border:0;padding:0;cursor:pointer;min-height:0;height:auto;width:auto;box-shadow:none}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-bdp img{width:84px;display:block}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-bl{display:flex;align-items:center;gap:8px;padding:4px 0}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-bl b{font-size:13.5px;width:44px}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-bl .zdh-btn{padding:3px 8px}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-pips{display:flex;gap:4px;flex:1}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-pips i{width:22px;height:12px;border:2px solid #1f2340;border-radius:4px;background:#fff}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-pips i.on{background:#A6DEC5}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-bdr p{margin:6px 0 0;font:italic 12.5px 'Fraunces',Georgia,serif;color:#3a3d5c}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-tm{padding-bottom:0}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 -18px}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-tc{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:end;padding:10px 16px 0 14px;border-left:1.5px dashed #c9c2ae;background:linear-gradient(180deg,transparent 0,color-mix(in srgb,var(--c) 45%,#fffaf0) 100%)}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-tc:nth-child(odd){border-left:0}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-tc:nth-child(n+3){border-top:1.5px dashed #c9c2ae}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-tc:nth-child(3){border-radius:0 0 0 10px}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-tc:last-child{border-radius:0 0 10px 0}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-pose{width:92px;height:176px;object-fit:contain;object-position:bottom;display:block}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-tcb{padding:4px 0 14px;align-self:start}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-tcb h4{margin:0 0 4px;font:italic 400 22px 'Fraunces',Georgia,serif;display:flex;align-items:center;gap:6px;color:#1f2340}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-tcb h4 .zdh-ic{width:28px;height:28px}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-tcb small{display:block;font:800 9.5px/1.3 'Plus Jakarta Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5b5672;margin-bottom:5px}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-tcb b{display:block;font:700 14px/1.25 'Plus Jakarta Sans',sans-serif}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-tcb em{display:block;font:600 11px 'Plus Jakarta Sans',sans-serif;font-style:normal;color:#3a3d5c;margin:5px 0}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-tcb q{quotes:none;display:block;font:italic 12.5px/1.3 'Fraunces',Georgia,serif;color:#3a3d5c}
+}
 </style>
 <style id="zt2-css">
 /* Dec 14 Today rethink (was switch today2, folded in Dec 17): quick add + All tasks under the priorities, the All tasks pop-out, the Duet inbox, the night leftover line */
@@ -8317,7 +8441,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     bs.append(mv,lv); w.append(p,bs); host.append(w); }
   // ---- hooks: the existing cards pick these up only while today2 is on ----
   const znT2Wk=()=>{ const wd=new Date(TODAY()+"T12:00:00Z").getUTCDay(); return wd===0||wd===6; };
-  function znT2Layout(mode){ const L=ZN_D2_LAYOUT[mode]||ZN_D2_LAYOUT.day; if(!znT2()) return L; const c={...L};
+  function znT2Layout(mode){ if(mode!=="night"&&znDhOn()) return ZDH_L[mode]||ZDH_L.day; /* Dec 19 Round A: two halves */ const L=ZN_D2_LAYOUT[mode]||ZN_D2_LAYOUT.day; if(!znT2()) return L; const c={...L};
     if(mode==="day"){ c.c1=L.c1.filter(k=>k!=="add"&&k!=="week"&&k!=="planline"); c.full=(L.full||[]).filter(k=>k!=="week"&&k!=="planline"); }
     if(mode==="wk"&&znT2Duet()&&!L.c1.includes("needs")){ const i=L.c1.indexOf("pick"); c.c1=[...L.c1.slice(0,i+1),"needs",...L.c1.slice(i+1)]; }
     return c; }
@@ -9547,12 +9671,12 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function znD2Sync(full){ const v=$("#view-today"); if(!v) return; ZN_D2_WIDE=ZN_DESK(); const on=znD2Active(); v.classList.toggle("zn-d2",on); document.body.classList.toggle("zn-d2on",on&&!v.hidden);
     let root=$("#znD2"); const pn=$("#znDeskPanel");
     if(!on){ if(root) root.hidden=true; if(pn&&pn.parentElement!==v) v.append(pn); return; }
-    const mode=znD2Mode(); const L=znT2Layout(mode); const mkey=mode+(znT2()?"+t2":"");
+    const mode=znD2Mode(); const L=znT2Layout(mode); const DH=mode!=="night"&&znDhOn(); const mkey=mode+(znT2()?"+t2":"")+(DH?"+dh":"");
     if(!root){ root=el("div","znd"); root.id="znD2"; v.append(root); }
     if(root.dataset.mode!==mkey){ root.dataset.mode=mkey; root.replaceChildren(); const band=el("div","znd-band"); const strip=el("div","znd-zbrow"); const cols=el("div","znd-cols"); root.append(band,strip,cols); full=true;
       const slot=(host,k)=>{ const s=el("div","znd-slot"); s.dataset.slot=k; if((L.full||[]).includes(k)) s.dataset.full="1"; if((L.tall||[]).includes(k)) s.dataset.tall="1"; host.append(s); }; root.classList.toggle("znd-lanes",!!L.lane);
       L.band.forEach(k=>slot(band,k)); (L.strip||[]).forEach(k=>slot(strip,k)); ["c1","c2","c3"].forEach(ck=>{ const c=el("div","znd-col"); c.dataset.col=ck; L[ck].forEach(k=>slot(c,k)); cols.append(c); }); }
-    root.hidden=false; root.classList.toggle("znd-night",mode==="night"); root.classList.toggle("znd-wk",mode==="wk");
+    root.hidden=false; root.classList.toggle("zdh",DH); root.classList.toggle("znd-night",mode==="night"); root.classList.toggle("znd-wk",mode==="wk");
     const cols=root.querySelector(".znd-cols"); if(pn&&pn.parentElement!==cols) cols.append(pn); znD2Drawer();
     const box=$("#znToday"); const S=k=>root.querySelector(`.znd-slot[data-slot="${k}"]`);
     ZN_D2_BUSY=true; try{
@@ -9568,6 +9692,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
         { const s=S("add"); if(s&&!s.firstChild){ try{ s.append(znAddTaskCard(()=>{ try{ znRender(); }catch(e){} })); }catch(e){ console.error("desk add",e); } } } }
       { const g=S("gita")&&S("gita").querySelector(".zn-reading"); if(g&&box&&!g.querySelector(".zn-rp")){ const rx=[...box.querySelectorAll(":scope > .zn-readings2 .zn-rx")].find(x=>/gita/i.test(x.textContent)); const rp=rx&&rx.querySelector(".zn-rp"); const row=g.querySelector(".zn-rdrow"); if(rp&&row){ rp.classList.add("znd-gplay"); row.insertBefore(rp,row.lastElementChild); } } }
       { const s=S("track"); if(s){ try{ const n=znD2Track(); s.replaceChildren(n); }catch(e){ console.error("desk track",e); } try{ if(znStaffDesk()){ const w=znsShift(); if(w){ w.classList.add("zns-dshift"); s.prepend(w); } } }catch(e){ console.error("desk staff shift",e); } } }
+      if(DH){ [["dhday",znDhDay],["dhnow",znDhNow],["dhtrack",znDhTrack],["dhbirdie",znDhBirdie],["dhteam",znDhTeam]].forEach(([k,fn])=>{ const s=S(k); if(!s) return; try{ s.replaceChildren(fn()); }catch(e){ console.error("halves "+k,e); } }); }
       { const s=S("needs"); if(s&&s.firstChild) znD2NeedsTrim(s.firstChild); }
     }finally{ ZN_D2_BUSY=false; }
     // phone-only pieces that may be left in #znToday stay out of sight (the whole #znToday is hidden on desktop)
@@ -10647,6 +10772,126 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function znStaffPanes(box){ if(!document.body.classList.contains("zn-staff")||!box) return; /* one scroll: Your day, what is due today and Birdie; Today's priorities and the For me cards step aside (they live on Me now) */
     [...box.children].forEach(c=>{ if(c.matches(".zn-t3")) c.dataset.zt="off"; else if(c.dataset.zt==="todo"||c.matches(".zn-bd2")) c.dataset.zt="day"; });
     box.querySelectorAll(":scope > .zn-night3 > [data-zt=todo]").forEach(x=>x.dataset.zt="day"); const end=document.getElementById("znEnd"); if(end&&end.dataset.zt==="todo") end.dataset.zt="day"; }
+  // ======================= Dec 19 (Round A, Claire picked "Build Round A"): desktop Today in two halves =======================
+  // Left: "Your day", her real rhythm as blocks, with today's meetings and events, open time for priorities and the staff's habits
+  // (each with the staffer's own icon). Right: a dashboard: Happening now, priorities, Duet, tracking rings, Birdie, the team.
+  // Switch "halves": desktop, Claire's Zone, weekday and weekend days (night keeps the old page until Round B). Every write is one
+  // the app already makes (setDone, rtSet, writeToday, the Birdie and meeting sheets). Reading, Sports, Listening, Headlines and
+  // the daily readings are not on this page; they stay on Me.
+  function znDhOn(){ try{ return znStaffDesk()&&!!window.znOn("halves")&&!!window.znOn("deskcalm"); }catch(e){ return false; } }
+  const ZDH_L={ day:{band:[],strip:["zbuild"],c1:["dhday"],c2:[],c3:["dhnow","top3","needs","dhtrack","dhbirdie","dhteam"]}, wk:{band:[],strip:["zbuild"],c1:["dhday"],c2:[],c3:["dhnow","pick","needs","dhtrack","dhbirdie","dhteam"]} };
+  /* her rhythm, in her words (Dec 18). The weekend blocks are a first guess until she names her real ones. */
+  const ZDH_BLOCKS={ day:[{a:0,b:7,t:"5:30",n:"Gym"},{a:7,b:9,t:"7–9",n:"Reset and get ready",k:"am"},{a:9,b:12,t:"9–12",n:"Work and task mode",quiet:1,open:1},{a:12,b:15,t:"12–3",n:"Meetings and Birdie",open:1},{a:15,b:16,t:"3–4",n:"The slump",k:"slump"},{a:16,b:18,t:"4–6",n:"Wrap up, chores, me time",k:"wrap",open:1},{a:18,b:24,t:"Evening",n:"Dinner, shows, reading",k:"pm"}],
+    wk:[{a:0,b:8,t:"Early",n:"Gym or a slow start"},{a:8,b:11,t:"Morning",n:"Coffee, reset, get ready",k:"am"},{a:11,b:14,t:"Midday",n:"Out and about",open:1},{a:14,b:18,t:"Afternoon",n:"Projects or nothing",k:"wrap",open:1},{a:18,b:24,t:"Evening",n:"Dinner, shows, reading",k:"pm"}] };
+  const ZDH_FM={k:"fm",name:"Future Me",col:"#9CC8F2",art:"staff-futureme"};
+  const ZDH_IC={house:"houseboy",glow:"glowboy",build:"buildboy",fm:"futureme"};
+  /* the goal each one holds, in Claire's words (Dec 18) */
+  const ZDH_GOAL={fm:"Wellness, every day",house:"A tidy, peaceful house",glow:"Skin care, hygiene, bed by 9",build:"Projects organized and moving"};
+  const zdhIc=k=>`<img class="zdh-ic" src="${ZN_ART}icon-${ZDH_IC[k]}.png" alt="">`;
+  const zdhT=h=>{ const m=Math.round(h*60), hh=Math.floor(m/60)%24; return `${hh%12||12}:${String(m%60).padStart(2,"0")}`; };
+  function zdhCard(cls,tab,pill,col){ const c=el("section","zdh-card "+cls); c.style.setProperty("--k",col); c.setAttribute("aria-label",tab); c.append(el("span","zdh-tab",tab)); if(pill) c.append(el("span","zdh-pill",pill)); return c; }
+  function zdhBtn(label,cls,fn,aria){ const b=el("button","zdh-btn"+(cls?" "+cls:""),label); b.type="button"; if(aria) b.setAttribute("aria-label",aria); if(fn) b.addEventListener("click",()=>fn(b)); return b; }
+  function zdhItems(){ let items=[]; try{ items=risoItems(); }catch(e){} let done3=new Set(); try{ done3=(window.__znPicks||{}).done3||new Set(); }catch(e){} const T=TODAY(); return items.map(x=>{ let task=x.k==="focus"; if(!task){ try{ task=!!zmEvOf(T,x.name,x.s,x.e,x.k).task; }catch(e){} } return {...x,task,done:task&&done3.has(String(x.name||"").toLowerCase())}; }).sort((a,b)=>a.s-b.s); }
+  const zdhName=s=>String(s||"").replace(/^💼\s*/,"");
+  function zdhOpen(x,from){ if(x.k==="focus"){ znOpenPick(x.name,from); return; } try{ zmOpen(zmEvOf(TODAY(),x.name,x.s,x.e,x.k),from); }catch(e){ console.error("halves open",e); } }
+  /* what each staffer has for today, and the block it belongs in. Morning things sit in the morning block and night things in the
+     evening; House Boy's first chore goes with the morning reset and the rest with the wrap-up; nothing lands in work mode. */
+  function zdhHabits(wk){ const n=nowH(), out=[]; let crew=[]; try{ crew=znsCrew(); }catch(e){ console.error("halves crew",e); } let SK=new Set(); try{ SK=znsSkips(); }catch(e){}
+    crew.forEach(s=>{ const done=s.C.L.filter(c=>c.doneToday); let todo=s.k==="house"?s.today.slice():s.C.L.filter(c=>c.due&&!SK.has(String(c.it.id))).sort((a,b)=>b.score-a.score).slice(0,5);
+      todo.forEach((c,i)=>{ const w=znsWhen(c.it); out.push({s,c,slot:w==="am"?"am":w==="pm"||znsBed(c.it)?"pm":s.k==="house"&&i===0&&n<9?"am":"wrap"}); });
+      done.forEach(c=>{ const w=znsWhen(c.it); out.push({s,c,done:1,slot:w==="am"?"am":w==="pm"||znsBed(c.it)?"pm":n>=16?"wrap":"am"}); }); });
+    if(crew.length){ try{ const bp=znsBuildPick(600); if(bp) out.push({s:bp[0],c:bp[1],slot:"wrap",note:bp[1].pn?`${bp[1].pn} · this week’s move`:""}); }catch(e){ console.error("halves build",e); } }
+    // Future Me: meds and supplements with the morning, the sit at the slump, the hands question at lights out
+    try{ let R=[]; try{ R=routineDefs(); }catch(e){} const want=R.length?R.filter(rtDays).filter(d=>d.k==="meds"||d.k==="supps"):[{k:"meds",name:"Meds"},{k:"supps",name:"Supplements"}]; if(want.length){ const left=want.filter(d=>!rtDone(ROW,d)); out.push({s:ZDH_FM,fm:"meds",slot:"am",title:want.map(d=>d.name).join(" + "),note:"with breakfast",done:left.length?0:1,left}); } }catch(e){ console.error("halves meds",e); }
+    try{ const P=practiceDefs().find(d=>d.type==="sit"); if(P){ const v=num(ROW.Meditated)||0; const len=(SIT&&SIT.min)||SIT_LEN||7; out.push({s:ZDH_FM,fm:"sit",slot:wk?"wrap":"slump",title:`${P.name||"The sit"} · ${v||len} min`,note:v?"done today":wk?"any time":"a quiet few minutes",done:v?1:0}); } }catch(e){ console.error("halves sit",e); }
+    try{ const H=znsHands(); if(H) out.push({s:ZDH_FM,fm:"hands",slot:"pm",title:"How were your hands today?",note:H.hd.night?`${H.hd.night==="none"?"calm":H.hd.night} · ${H.clean14} of 14 calm nights`:"at lights out",done:H.hd.night?1:0,H}); }catch(e){}
+    return out; }
+  function zdhHabRow(h){ const r=el("div","zdh-hab"+(h.done?" done":"")); r.style.setProperty("--c",h.s.col); const title=h.fm?h.title:`${h.c.it.name}${znsBed(h.c.it)?"":" · "+(h.c.it.est||15)+"m"}`; const note=h.fm?h.note:h.note||(znsLate(h.c)?`${h.c.late} days late`:h.c.it.seed?"sample":"");
+      r.innerHTML=`${zdhIc(h.s.k)}<span><b>${znEsc(title)}</b><small>${znEsc(h.s.name)}${note?" · "+znEsc(note):""}</small></span>`;
+      if(h.fm==="hands"&&!h.done){ const ch=el("span","zdh-acts"); [["none","Calm"],["a little","A little"],["a rough one","Rough"]].forEach(([v,l])=>ch.append(zdhBtn(l,"",b=>znsAct(b,()=>setDayLine("Hands","night",`night|${v}`)),`Hands tonight: ${l}`))); r.querySelector("span").append(ch); return r; }
+      if(h.fm==="sit"&&!h.done){ r.append(zdhBtn("Start","",()=>openSit(),"Start the sit")); return r; }
+      const ck=el(h.done?"i":"button","zdh-ck",h.done?"✓":""); if(!h.done){ ck.type="button"; ck.setAttribute("aria-label","Done: "+title); ck.addEventListener("click",()=>{ if(h.fm==="meds") znsAct(ck,async()=>{ for(const d of h.left) await rtSet(d,true); }); else znsTick(h.c,ck); }); } r.append(ck); return r; }
+  function znDhDay(){ const wk=znD2Mode()==="wk"; const T=TODAY(), dt=new Date(T+"T12:00:00Z"), n=nowH(); const items=zdhItems(); const habits=zdhHabits(wk); const blocks=ZDH_BLOCKS[wk?"wk":"day"];
+    const DN=DAYS_LONG[dt.getUTCDay()], d0=dt.getUTCDate(), ord=d0+(d0%10===1&&d0!==11?"st":d0%10===2&&d0!==12?"nd":d0%10===3&&d0!==13?"rd":"th");
+    const c=zdhCard("zdh-dayc","Your day",`${DN} the ${ord}`,"#F2B84B");
+    const top=el("div","zdh-top"); const tl=el("div"); const h2=el("h2"); h2.innerHTML=`${DN} <i>the ${ord}</i>`; tl.append(h2); const p=el("p");
+    { const w=wxNow(), hi=num(ROW.High), lo=num(ROW.Low); const t=w&&w.t!=null?Math.round(w.t):hi!=null?Math.round(hi):null; if(t!=null){ const rn=w&&String(w.rain||"").trim(); const wb=el("button","zdh-wx"); wb.type="button"; wb.innerHTML=`<img src="${ZN_ART}wx-${znWxKind(!!rn)}.webp" alt=""> ${t}°${hi!=null?` · high ${Math.round(hi)}`:""}${lo!=null?` · low ${Math.round(lo)}`:""}`; wb.setAttribute("aria-label","Weather"); wb.addEventListener("click",()=>{ let body; try{ body=znWxBody(); }catch(e){ body=el("div","rs-wxsheet"); } openSheet({kicker:"Weather",title:`${t}°`,body,from:wb}); }); p.append(wb); } }
+    try{ const bl=znBodyLine(); if(bl){ bl.classList.add("zdh-body"); p.append(bl); } }catch(e){}
+    tl.append(p); const fig=el("img","zdh-fig"); fig.src=ZN_ART+(wk?"claire-coffee":"claire-laptop")+".webp"; fig.alt=""; top.append(tl,fig); c.append(top);
+    const curB=blocks.find(b=>n>=b.a&&n<b.b)||blocks[blocks.length-1]; const canPlace=(()=>{ try{ return typeof calOK==="function"&&calOK(); }catch(e){ return false; } })();
+    /* a habit whose block has passed and is still open moves to the block she is in now (never into work mode) */
+    const slotOf=h=>{ let b=blocks.find(x=>x.k===h.slot)||blocks.find(x=>x.k==="wrap")||blocks[blocks.length-1]; if(!h.done&&n>=b.b&&h.slot!=="am"){ b=blocks.find(x=>x.b>n&&!x.quiet&&x.k)||blocks[blocks.length-1]; } return b; };
+    const byB=new Map(blocks.map(b=>[b,[]])); habits.forEach(h=>byB.get(slotOf(h)).push(h));
+    blocks.forEach(b=>{ const past=n>=b.b, now=b===curB&&!past; const evs=items.filter(x=>x.s>=b.a&&x.s<b.b); const hs=byB.get(b); const row=el("div","zdh-blk"+(past?" past":"")+(now?" now":"")); const bt=el("div","zdh-bt"); bt.append(el("b",null,b.t),el("span",null,b.n)); const bb=el("div","zdh-bb");
+      const dn=hs.filter(h=>h.done).length; const sub=b.quiet?"the team stays quiet while you work":hs.length?`${dn} of ${hs.length} done`:""; if(sub) bb.append(el("p","zdh-sub",sub));
+      const rows=evs.map(x=>({s:x.s,x})); if(b.open&&!past){ try{ znD2Gaps(items,Math.max(n,b.a),b.b).filter(g=>g.a>=b.a&&g.b-g.a>=.5).forEach(g=>rows.push({s:g.a,g})); }catch(e){} } rows.sort((a,b2)=>a.s-b2.s);
+      rows.forEach(r=>{ if(r.g){ const g=r.g, mins=Math.round((g.b-g.a)*60); const o=el(canPlace?"button":"div","zdh-open"); o.innerHTML=`<b>${znEsc(znDur(mins))} open for priorities</b><span>${znEsc(zdhT(g.a))} to ${znEsc(hToLabel(g.b))}${canPlace?" · place a task":""}</span>`; if(canPlace){ o.type="button"; o.addEventListener("click",()=>znPlace(g.a,g.b,o)); } bb.append(o); return; }
+        const x=r.x, live=x.s<=n&&x.e>n; const e=el("button","zdh-ev"+(x.task?" task":"")+(x.done?" done":"")+(live?" live":"")); e.type="button"; const kind=x.task?"task":x.k==="work"||/^💼/.test(String(x.name))?"work":x.k==="us"?"together":x.k==="birdie"?"Birdie":"personal";
+        e.innerHTML=`<time>${znEsc(zdhT(x.s))}</time><span><b>${znEsc(zdhName(x.name))}</b><small>${kind} · ${znEsc(live?znDur(Math.max(1,Math.round((x.e-n)*60)))+" left":znDur(Math.round((x.e-x.s)*60)))}</small></span>`; e.addEventListener("click",()=>zdhOpen(x,e)); bb.append(e); });
+      hs.sort((a,b2)=>(b2.done||0)-(a.done||0)).forEach(h=>bb.append(zdhHabRow(h)));
+      if(!bb.childElementCount&&past) row.classList.add("bare"); row.append(bt,bb); c.append(row); });
+    return c; }
+  // Happening now: the meeting she is in (or the next thing), with Open, Record and I'm not attending; between things, what is next and a Record button
+  function znDhNow(){ const T=TODAY(), n=nowH(); const items=zdhItems().filter(x=>!x.done); const cur=items.filter(x=>x.s<=n&&x.e>n).sort((a,b)=>(a.k==="focus")-(b.k==="focus")||a.e-b.e)[0]; const after=h=>items.filter(x=>x.s>=h-.001&&x!==cur).sort((a,b)=>a.s-b.s)[0]; const nx=items.filter(x=>x.s>n).sort((a,b)=>a.s-b.s)[0];
+    const c=zdhCard("zdh-now","Happening now",cur?`${znDur(Math.max(1,Math.round((cur.e-n)*60)))} left`:nx?`next in ${znDur(Math.max(1,Math.round((nx.s-n)*60)))}`:"nothing scheduled","#F2B84B"); const g=el("div","zdh-nw"), L=el("div","zdh-nwl"), R=el("div","zdh-nwr"); g.append(L,R); c.append(g);
+    const info=(k,node)=>{ const d=el("div"); d.append(el("small",null,k)); if(typeof node==="string") d.append(el("span",null,node)); else d.append(node); R.append(d); };
+    const recAny=()=>{ const b=zdhBtn("Record something","zdh-big zdh-rec",bb=>zmAdhoc(bb),"Record something that is not on a calendar"); b.prepend(el("i")); return b; };
+    const it=cur||null; const acts=el("div","zdh-acts");
+    if(it){ const nm=zdhName(it.name); const ev=it.k==="focus"?null:zmEvOf(T,it.name,it.s,it.e,it.k); const h=el("button","zdh-nwt",nm); h.type="button"; h.addEventListener("click",()=>zdhOpen(it,h)); L.append(h);
+      L.append(el("p",null,[hRange(it.s,it.e),it.task?"task":ev&&ev.work?"work":it.k==="us"?"together":it.k==="birdie"?"Birdie":"personal"].join(" · ")));
+      const pc=Math.round((n-it.s)/Math.max(.01,it.e-it.s)*100); const bar=el("div","zdh-nwbar"); bar.setAttribute("role","progressbar"); bar.setAttribute("aria-valuenow",String(pc)); bar.setAttribute("aria-valuemin","0"); bar.setAttribute("aria-valuemax","100"); bar.setAttribute("aria-label","Time through this block"); const fi=el("i"); fi.style.width=Math.max(2,Math.min(100,pc))+"%"; bar.append(fi); L.append(bar);
+      if(ev&&!ev.task){ acts.append(zdhBtn("Open meeting","on zdh-big",b=>zdhOpen(it,b)));
+        const rec=zdhBtn("Record","zdh-big zdh-rec",null,"Record this meeting"); rec.prepend(el("i")); rec.disabled=!LIVE; rec.addEventListener("click",async()=>{ rec.disabled=true; let msg=""; const ok=await zmStart(ev,t=>{ msg=t; }); rec.disabled=false; if(!ok){ if(msg) toast(msg); return; } zmOpen(ev,rec); }); acts.append(rec);
+        if(ev.work&&(ZB_DESK||(typeof APP!=="undefined"&&APP.sb))) acts.append(zdhBtn("I’m not attending","",na=>{ let close=null; close=openSheet({kicker:"Not attending",title:nm,body:[zskCard(ev,()=>{ try{ close&&close(); }catch(e){} })],from:na}); }));
+        let pr=null; try{ pr=znPrepFor(T,nm); }catch(e){} const P=pr&&pr.prep||null; const pts=P?[...(P.bring||[]),...(P.ask||[])].slice(0,2):[]; if(pts.length||(P&&P.summary)){ const w=el("span"); w.append(document.createTextNode((pts.length?pts:[P.summary]).join(" ")+" ")); const pb=el("button","zdh-link","Open prep"); pb.type="button"; pb.addEventListener("click",()=>znPrepSheet(pr,pb,hRange(it.s,it.e))); w.append(pb); info("Prep",w); } }
+      else { acts.append(zdhBtn(it.task?"Open task":"Open","on zdh-big",b=>zdhOpen(it,b))); acts.append(recAny()); }
+      const a=after(it.e-.26)||nx; if(a){ const gap=Math.round((a.s-it.e)*60); info("Up next",`${zdhName(a.name)} at ${hToLabel(a.s)}${gap>=5?` · ${znDur(gap)} after this ends`:gap>-5?" · right after":""}`); const a3=items.filter(x=>x.s>=a.e-.26&&x!==a&&x!==it)[0]; if(a3) info("After that",`${zdhName(a3.name)} at ${hToLabel(a3.s)}`); } else info("Up next","Nothing else on the clock");
+      try{ const g=znD2Gaps(items,it.e,21).filter(q=>q.b-q.a>=.5)[0]; if(g) info("Next open time",`${znDur(Math.round((g.b-g.a)*60))} from ${hToLabel(g.a)}`); }catch(e){} }
+    else { const part=n<12?"morning":n<17?"afternoon":"evening"; L.append(el("h3","zdh-nwt",nx?`Open until ${hToLabel(nx.s)}`:`Open ${part}`)); L.append(el("p",null,nx?`Next: ${zdhName(nx.name)}`:"Nothing else on the clock today"));
+      acts.append(recAny()); if(nx){ acts.append(zdhBtn(nx.task?"Open the task":"Open what’s next","zdh-big",b=>zdhOpen(nx,b))); info("Up next",`${zdhName(nx.name)} · ${hRange(nx.s,nx.e)}`); const a2=items.filter(x=>x.s>=nx.e-.26&&x!==nx)[0]; if(a2) info("After that",`${zdhName(a2.name)} at ${hToLabel(a2.s)}`);
+        try{ const ev=nx.k==="focus"?null:zmEvOf(T,nx.name,nx.s,nx.e,nx.k); const pr=ev&&!ev.task?znPrepFor(T,zdhName(nx.name)):null; if(pr&&pr.prep){ const pb=el("button","zdh-link","Prep is ready"); pb.type="button"; pb.addEventListener("click",()=>znPrepSheet(pr,pb,hRange(nx.s,nx.e))); info("Prep",pb); } }catch(e){} }
+      else info("The rest of today","Yours. Nothing on the calendar."); }
+    L.append(acts); return c; }
+  // Tracking: equal rings, each with its own picture, each logging with the write the old tiles used
+  function znDhTrack(){ const c=zdhCard("zdh-tk","Tracking","tap to log","#B9A6F5"); const g=el("div","zdh-trg"); c.append(g);
+    const ring=(p,col,img,big,lab,sub,btn)=>{ const t=el("div","zdh-tr"); const r=el("div","zdh-ring"); r.style.setProperty("--p",String(Math.max(0,Math.min(100,Math.round(p))))); r.style.setProperty("--c",col); r.innerHTML=`<img src="${ZN_ART}${img}.webp" alt="">`; t.append(r,el("b",null,big),el("span",null,lab),el("small",null,sub||"")); if(btn) t.append(btn); else if(p>=100) t.append(el("em",null,"done")); g.append(t); return t; };
+    const wr=(label,fn,aria)=>{ const b=zdhBtn(label,"",fn,aria); b.disabled=!mcp; return b; };
+    // water: the same count and write the night tile makes
+    { const g0=num(ROW.Water)||0, tg=Number(prGet("target","water"))||8, bs=Math.max(1,Number(prGet("bottle","water"))||4); const tot=Math.max(1,Math.ceil(tg/bs)), dn=Math.min(tot,Math.floor(g0/bs)); const put=v=>writeToday({Water:Math.max(0,v)},{silent:true});
+      const t=ring(dn/tot*100,"#AFD6F2","water",`${dn} of ${tot}`,"Water",`${bs*8}oz bottles`,dn<tot?wr("+ One",async bb=>{ bb.disabled=true; try{ await put(g0+bs); toast(`Water · ${g0+bs} glasses`,async()=>{ try{ await put(g0); znRender(); }catch(e){ toast(writeErr(e)); } }); znRender(); }catch(e){ toast(writeErr(e)); bb.disabled=false; } },"Log a finished bottle of water"):null);
+      if(g0>0){ const fx=el("button","zdh-link","undo one"); fx.type="button"; fx.disabled=!mcp; fx.setAttribute("aria-label","Take one bottle of water back"); fx.addEventListener("click",async()=>{ fx.disabled=true; try{ await put(g0-bs); znRender(); }catch(e){ toast(writeErr(e)); fx.disabled=false; } }); t.append(fx); } }
+    // meds and supplements
+    { let R=[]; try{ R=routineDefs(); }catch(e){} const want=R.length?R.filter(rtDays).filter(d=>d.k==="meds"||d.k==="supps"):[{k:"meds",name:"Meds"},{k:"supps",name:"Supplements"}]; if(want.length){ let left=[]; try{ left=want.filter(d=>!rtDone(ROW,d)); }catch(e){} const dn=want.length-left.length;
+      ring(dn/want.length*100,"#9CC8F2","zen-bowl",left.length?(want.length>1?`${dn} of ${want.length}`:"Not yet"):"Taken","Meds",want.map(d=>d.name).join(" + "),left.length?wr("Took them",b=>znsAct(b,async()=>{ for(const d of left) await rtSet(d,true); }),"Mark meds and supplements taken"):null); } }
+    // the sit
+    { let P=null; try{ P=practiceDefs().find(d=>d.type==="sit"); }catch(e){} if(P){ const v=num(ROW.Meditated)||0; const len=(SIT&&SIT.min)||SIT_LEN||7; ring(v?100:0,"#FFA98C","zen-stones",v?`${v} min`:`${len} min`,"Sit",v?"done today":"not yet today",v?null:zdhBtn("Start","",()=>openSit(),`Start the sit, ${len} minutes`)); } }
+    // the other routines: done of total, the next one named
+    { let defs=[]; try{ defs=routineDefs().filter(rtDays).filter(d=>d.k!=="meds"&&d.k!=="supps"); }catch(e){} if(defs.length){ const ord={morning:0,day:1,evening:2}; const on=d=>{ try{ return rtDone(ROW,d); }catch(e){ return false; } }; const dn=defs.filter(on).length; const nx=defs.filter(d=>!on(d)).sort((a,b)=>(ord[a.slot]??1)-(ord[b.slot]??1))[0];
+      let btn=null; if(nx&&nx.action!=="walk"&&nx.action!=="guided") btn=wr("✓ Done",async b=>{ b.disabled=true; try{ await rtSet(nx,true); toast(`${nx.name} · done`,async()=>{ try{ await rtSet(nx,false); znRender(); }catch(e){ toast(writeErr(e)); } }); znRender(); }catch(e){ toast(writeErr(e)); b.disabled=false; } },`Mark ${nx.name} done`); else if(nx) btn=zdhBtn("Open","",()=>show("you"),"Open routines on Me");
+      ring(dn/defs.length*100,"#D6EC63","weights",`${dn} of ${defs.length}`,"Routines",nx?`next · ${nx.name}`:"all done today",btn); } }
+    // calm nights: Future Me's count over the last two weeks
+    { let H=null; try{ H=znsHands(); }catch(e){} if(H) ring(H.clean14/14*100,"#CDBEFA","g-moon",`${H.clean14} of 14`,"Calm nights",H.hd.night?`tonight · ${H.hd.night==="none"?"calm":H.hd.night}`:"last two weeks",null).classList.add("zdh-nodone"); }
+    g.style.setProperty("--n",String(g.childElementCount||1)); return c; }
+  // Birdie: her own card, as on the phone: walks and meals as pips, the two log buttons, tap the picture for her full card
+  function znDhBirdie(){ let walks=[], meals={}, away=null; try{ walks=walksTodayAll(); }catch(e){} try{ meals=mealsToday()||{}; }catch(e){} try{ away=bdAway(); }catch(e){}
+    const c=zdhCard("zdh-bd","Birdie",away?"at camp":`${walks.length} walk${walks.length===1?"":"s"} today`,"#A6DEC5"); const r=el("div","zdh-bdr"); const im=el("button","zdh-bdp"); im.type="button"; im.setAttribute("aria-label","Open Birdie’s card"); im.innerHTML=`<img src="${ZN_ART}b-portrait.webp" alt="">`; im.addEventListener("click",()=>znBirdieDesk(im)); const d=el("div"); r.append(im,d); c.append(r);
+    const line=(k,on,tot,btn)=>{ const l=el("div","zdh-bl"); l.append(el("b",null,k)); const pp=el("span","zdh-pips"); pp.setAttribute("aria-label",`${on} of ${tot}`); for(let i=0;i<Math.max(tot,on);i++) pp.append(el("i",i<on?"on":"")); l.append(pp); if(btn) l.append(btn); d.append(l); };
+    if(away){ d.append(el("p",null,"She’s at camp. No walks to log.")); return c; }
+    const wb=zdhBtn("+ Walk","",b=>znWalkPicker2(b),"Log a walk for Birdie"); wb.disabled=!mcp; line("Walks",walks.length,2,wb);
+    const fed=(meals.breakfast?1:0)+(meals.dinner?1:0); const nk=!meals.breakfast&&nowH()<14?"breakfast":"dinner"; const mb=fed<2&&!meals[nk]?zdhBtn(nk==="breakfast"?"+ Breakfast":"+ Dinner","",b=>openMealSheet(nk,b),`Log Birdie’s ${nk}`):null; if(mb) mb.disabled=!mcp; line("Fed",fed,2,mb);
+    const last=walks.length?walks[walks.length-1]:null; d.append(el("p",null,last?`Last out at ${last.time}${last.spot?" · "+last.spot:""}.`:"No walk logged yet today.")); return c; }
+  // The team this week: each staffer posed beside their section, with the goal they hold and where today stands
+  function znDhTeam(){ const c=zdhCard("zdh-tm","The team this week","","#9CC8F2"); const lk=el("button","zdh-pill zdh-pillb","plans on Me ›"); lk.type="button"; lk.addEventListener("click",()=>show("you")); c.append(lk); const g=el("div","zdh-tg"); c.append(g);
+    let crew=[]; try{ crew=znsCrew(); }catch(e){} const by=k=>crew.find(s=>s.k===k);
+    const cell=(s,focus,stat,say)=>{ const d=el("div","zdh-tc"); d.style.setProperty("--c",s.col); d.innerHTML=`<img class="zdh-pose" src="${ZN_ART}${s.art}.webp" alt=""><div class="zdh-tcb"><h4>${zdhIc(s.k)}${znEsc(s.name)}</h4><small>${znEsc(ZDH_GOAL[s.k]||"")}</small><b>${znEsc(focus)}</b><em>${znEsc(stat)}</em>${say?`<q>${znEsc(say)}</q>`:""}</div>`; g.append(d); };
+    // Future Me
+    { let bits=[], dn=0, tot=0; try{ let R=routineDefs(); const want=R.length?R.filter(rtDays).filter(d=>d.k==="meds"||d.k==="supps"):[{k:"meds"},{k:"supps"}]; if(want.length){ tot++; if(want.every(d=>rtDone(ROW,d))) dn++; } }catch(e){} try{ if(practiceDefs().find(d=>d.type==="sit")){ tot++; if(num(ROW.Meditated)) dn++; } }catch(e){} let H=null; try{ H=znsHands(); }catch(e){} let say=""; try{ say=znsFmVoice(); }catch(e){}
+      cell(ZDH_FM,"Meds, a sit, and calm hands",`${dn} of ${tot} done today${H?` · ${H.clean14} of 14 calm nights`:""}`,say); }
+    ["house","glow"].forEach(k=>{ const s=by(k); if(!s) return; const dn=s.C.L.filter(x=>x.doneToday).length; const nx=s.today[0]; let say=""; try{ say=znsVoice(s,false,null); }catch(e){}
+      cell(s,nx?znm4Short(nx.it.name):dn?"Today’s list is done":"Nothing due today",`${dn} done today · ${s.today.length} to go${s.rest>0?` · ${s.rest} rolled to later`:""}`,say); });
+    { let P=[]; try{ P=ZN_PJ.list?znsProjects():[]; }catch(e){} let call=null; try{ call=P.length?znsBuildCall(P):null; }catch(e){} let bp=null; try{ bp=znsBuildPick(600); }catch(e){}
+      cell(ZNS_BUILD,bp?`${bp[1].pn}: ${bp[1].it.name}`:P.length?"Every project has its next step":ZN_PJ.list?"No active projects":"Projects are loading",P.length?`${P.length} active project${P.length===1?"":"s"}`:"",call&&call.why?call.why:""); }
+    return c; }
   function znMeA4(host,fold){ if(!host||!ROW) return; const SD=znStaffDesk(); host.classList.toggle("zns-desk",SD); const DESK=!SD&&(ZN_DESK()||!!(window.matchMedia&&window.matchMedia("(min-width:1000px)").matches)); /* 1000-1199 is a wide two-column page too */ const DM=DESK?znm4DeskMode():""; host.querySelectorAll(":scope > .znm4").forEach(x=>x.remove()); const T=TODAY(), n=nowH(), dt=new Date(T+"T12:00:00Z"); const tod=znm4Tod(n);
     host.classList.add("znm4-on"); host.style.setProperty("--znm4bg",`url("art/zone/scene-${ME()==="victoria"?"v-":""}${tod}.webp")`); /* Dec 13: Victoria has her own four scenes (Claire picked) */ host.dataset.tod=tod;
     const box=el("div","znm4"); const ok=!!(mcp&&LIVE);
