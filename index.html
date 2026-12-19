@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-18.9"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-18.10"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -3708,8 +3708,8 @@ body.zn :is(.zn-pill,.zn-btn,.zn-ztab,.zn-chip,.znd-ttgo,.zsky-go,.zsky-gh,.zn-d
 svg.zn-ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:var(--ic,currentColor);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 body.zn-night svg.zn-ic{stroke:color-mix(in srgb,var(--ic,currentColor) 60%,#fff)}
 /* ===== Dec 6 comic art (both Zones: body.zn-art) ===== */
-body.zn.zn-art .zn-daysky{background:#f2d6c2 url(art/zone/bg-day.webp) center 100%/cover no-repeat !important}
-body.zn.zn-art .zn-sky{background:#1d1a3a url(art/zone/bg-night.webp) center 100%/cover no-repeat !important}
+body.zn.zn-art .zn-daysky{background:#f2d6c2 var(--znbgd,url(art/zone/bg-day.webp)) center 100%/cover no-repeat !important}
+body.zn.zn-art .zn-sky{background:#1d1a3a var(--znbgn,url(art/zone/bg-night.webp)) center 100%/cover no-repeat !important}
 body.zn.zn-art .zn-daysky > *, body.zn.zn-art .zn-sky > *{display:none !important}
 body.zn.zn-art #znD2:not(.znd-night) .znd-card, body.zn.zn-art #znD2:not(.znd-night) .zbs{background-color:rgba(255,253,250,.94) !important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 /* Dec 13 the cats (switch cats): Jack and Gus drawings are wider than Birdie's, so they get a width cap */
@@ -3835,7 +3835,7 @@ body.zn-ink.zn-night:not(#zn-x):not(#zn-y) .znb-seg{background:transparent !impo
 body.zn-ink.zn-night:not(#zn-x):not(#zn-y) .znb-segb.on{background:#e6dcff !important;color:#1f2340 !important;border:2px solid #05060f !important}
 /* ===== Dec 10 night palette B dusk plum (Claire: the night navy was too dark; lifted toward the plum of the day phone strip). Both Zones, weekday and weekend night. Panel fill is in the night ink A block above ===== */
 html.clay, html.clay body, body.zn.zn-night, body.zn.riso.zn-night, body.zn.zn-skyon.zn-night{background-color:#221B3A !important}
-html body.zn.zn-art.zn-night .zn-sky{background:linear-gradient(rgba(90,56,112,.30),rgba(90,56,112,.30)),#221B3A url(art/zone/bg-night.webp) center 100%/cover no-repeat !important;filter:brightness(1.14)}
+html body.zn.zn-art.zn-night .zn-sky{background:linear-gradient(rgba(90,56,112,.30),rgba(90,56,112,.30)),#221B3A var(--znbgn,url(art/zone/bg-night.webp)) center 100%/cover no-repeat !important;filter:brightness(1.14)}
 html body.zn.zn-night #main::before{background:linear-gradient(180deg,rgba(27,21,48,.92),rgba(27,21,48,.8) 70%,rgba(27,21,48,0)) !important}
 html body.zn.zn-night .zn-ptile{background:color-mix(in srgb, var(--c) 26%, #221B3A) !important}
 html body.zn.zn-night .set{background:radial-gradient(90% 60% at 15% -10%,rgba(90,56,112,.9) 0%,transparent 55%),linear-gradient(180deg,#1B1530 0%,#221B3A 50%,#32294F 100%) !important}
@@ -13164,7 +13164,10 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     let o=null, pre=false; try{ o=offFor(T); if(!(o&&o.kind==="vacation")){ o=offFor(addDays(T,1)); pre=true; } }catch(e){} if(o&&o.kind==="vacation"){ for(const k of pre?["open","me","clear"]:["work","task","birdie","us","me","meet","open","clear"]) p[k]="gus-suitcase"; }
     return p; }
   const ZN_CAT_EMPTY=["gus-map","jack-dish","gus-window"];
-  function znArtPaint(){ let me="claire"; try{ me=ME(); }catch(e){} const zcalm=document.body.classList.contains("zn-calm"); /* Dec 13: the newer ElevenLabs art on desktop Today while deskcalm is on */ const zcats=true; /* Dec 17: cats switch folded in, on for both Zones */ let ZN_ART_PICK=(zcalm?ZDC_ART:ZN_ART_PICKS)[me]||ZN_ART_PICKS.claire; if(zcats) ZN_ART_PICK=znCatPick(ZN_ART_PICK); document.body.classList.toggle("zn-cats",zcats); document.body.classList.add("zn-art"); document.body.dataset.znme=me;
+  /* Dec 18: backdrop scenes take turns, one place a day (Claire picked A). Both Zones. ?bg=pier|street|beach|yard|skyline shows one. */
+  const ZN_BG=["skyline","pier","street","beach","yard"];
+  function znBgScene(){ let k=""; try{ k=(new URLSearchParams(location.search).get("bg")||"").toLowerCase(); }catch(e){} if(ZN_BG.indexOf(k)<0){ const d=new Date(), n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5); k=ZN_BG[n%ZN_BG.length]; } const b=document.body; if(b.dataset.znbg===k) return; b.dataset.znbg=k; if(k==="skyline"){ b.style.removeProperty("--znbgd"); b.style.removeProperty("--znbgn"); } else { b.style.setProperty("--znbgd",`url(art/zone/bg-day-${k}.webp)`); b.style.setProperty("--znbgn",`url(art/zone/bg-night-${k}.webp)`); } }
+  function znArtPaint(){ let me="claire"; try{ me=ME(); }catch(e){} const zcalm=document.body.classList.contains("zn-calm"); /* Dec 13: the newer ElevenLabs art on desktop Today while deskcalm is on */ const zcats=true; /* Dec 17: cats switch folded in, on for both Zones */ let ZN_ART_PICK=(zcalm?ZDC_ART:ZN_ART_PICKS)[me]||ZN_ART_PICKS.claire; if(zcats) ZN_ART_PICK=znCatPick(ZN_ART_PICK); document.body.classList.toggle("zn-cats",zcats); document.body.classList.add("zn-art"); document.body.dataset.znme=me; znBgScene();
     document.querySelectorAll(".znd-now[data-art]").forEach(c=>{ let k=c.dataset.art; if(zcats&&k==="us"){ const t=c.querySelector(".znd-title"); if(t&&/\bdate\b/i.test(t.textContent)) k="night"; } znArtPut(c,"zn-art-now",zcats&&k==="night"&&/\bdate\b/i.test(c.textContent)?"jack-coupe":(ZN_ART_PICK[k]||ZN_ART_PICK.open)); });
     document.querySelectorAll(".zn-timer[data-art]").forEach(c=>{ const nh=c.dataset.art==="night"&&c.closest(".zn-hero-night"); znArtPut(nh||c,nh?"zn-art-nite":"zn-art-tim",ZN_ART_PICK[c.dataset.art]||ZN_ART_PICK.open); });
     document.querySelectorAll("#znD2 .znd-tt.znd-tmint").forEach(t=>znArtPut(t,"zn-art-bd",zcalm?"b-portrait":"birdie-leash"));
