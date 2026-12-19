@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-18.8"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-18.9"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -5965,6 +5965,14 @@ html body.zn .r5-sport .zsx-poster img.zsx-part{position:absolute !important;rig
 .r5-sport .zsx-also .zsx-k{margin:0 4px 0 0}
 .r5-sport .zsx-pill{font-size:12px;font-weight:700;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--ink)}
 .r5-sport .zsx-pill small{color:var(--sub);font-weight:600}
+.r5-sport .zsx-sbon .zsx-pm{justify-content:space-between;gap:6px}
+.r5-sport .zsx-sbon .zsx-pm>span{max-width:none;flex:1}
+.r5-sport .zsx-board{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;background:rgba(15,17,32,.85);border:2px solid #1F2340;border-radius:10px;padding:8px 10px;box-shadow:0 3px 0 rgba(0,0,0,.35);cursor:pointer;font:inherit;color:inherit;text-align:center}
+.r5-sport .zsx-tiles{display:flex;gap:6px}
+.r5-sport .zsx-tiles b{display:grid;place-items:center;min-width:42px;height:50px;padding:0 4px;border-radius:6px;background:#2a2f4a;color:#FFC94A;font:800 27px/1 'Plus Jakarta Sans',system-ui,sans-serif;box-shadow:inset 0 -25px 0 rgba(0,0,0,.18),0 2px 0 #0b0d18}
+.r5-sport .zsx-board small{font-weight:800;font-size:12px;color:#FFC94A;letter-spacing:.05em}
+.r5-sport .zsx-tap{font-size:11px;color:#C9BFDC;font-weight:600}
+html body.zn .r5-sport .zsx-poster.zsx-sbon img.zsx-part{width:84px !important;top:-6px !important;right:-6px !important}
 #znMe .r5-sport .zsx{padding:2px 16px 14px}
 </style>
 </head>
@@ -9445,12 +9453,16 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const box=el("div","zsx"); const lines=raw.map(zsxLine); const mask=s=>hideAll?znMask(s):s; let star=null;
     if(g){ const [a,bb]=String(g.name).split(/\s+(?:at|vs\.?|v)\s+/i); const home=/\bat\b/i.test(g.name); const ta=zsxTeam(a||g.name), tb=zsxTeam(bb||""); const key=`${T}:${g.name}`; const hid=znHide(key); const started=!g.up&&g.state!=="pre";
       star=lines.find(x=>x.t.mine&&(x.t.c===ta.c||x.t.c===tb.c))||null;
-      const lab=g.up?`Next game · ${String(g.when||"upcoming").replace(/\s+CT\b/,"")}`:g.state==="in"?`Live${g.detail?" · "+g.detail:""}`:g.state==="post"?"Final":`Today · ${znMins(g.s)}`;
+      const tog=()=>{ if(hid) znReveal(key); else { try{ localStorage.setItem("zone:hide:"+key,"1"); }catch(e){} znSpoilSave(key,true); znRender(); } };
+      /* Dec 18: live and final games get the scoreboard (flip tiles between the badges); a score we can't split falls back to the chip */
+      const num=nm=>{ const m=String(g.score||"").match(new RegExp(String(nm).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\s+(\\d{1,3})","i")); return m?m[1]:null; };
+      const sa=num(a||""), sb=num(bb||""); const board=started&&(hid||(sa!=null&&sb!=null));
+      const lab=g.up?`Next game · ${String(g.when||"upcoming").replace(/\s+CT\b/,"")}`:g.state==="in"?(board?"Live":`Live${g.detail?" · "+g.detail:""}`):g.state==="post"?"Final":`Today · ${znMins(g.s)}`;
       const po=el("div","zsx-poster"); po.style.setProperty("--a",ta.c1); po.style.setProperty("--h",tb.c1);
       po.innerHTML=`<div class="zsx-pa"></div><div class="zsx-ph"></div><div class="zsx-pin"><span class="zsx-live">${g.state==="in"&&!g.up?'<i class="zsx-dot"></i>':""}${znEsc(lab)}</span>
-        <div class="zsx-pm"><span>${zsxBdg(ta,"lg")}<b>${znEsc(a||g.name)}</b></span><i>${home?"at":"vs"}</i><span>${zsxBdg(tb,"lg")}<b>${znEsc(bb||"")}</b></span></div><div class="zsx-pf"></div></div>`;
+        <div class="zsx-pm"><span>${zsxBdg(ta,"lg")}<b>${znEsc(a||g.name)}</b></span>${board?`<button type="button" class="zsx-board"><span class="zsx-tiles"><b>${hid?"–":znEsc(sa)}</b><b>${hid?"–":znEsc(sb)}</b></span><small>${znEsc(g.state==="in"?(g.detail||"Live"):"Final")}</small><span class="zsx-tap">${hid?"tap to show":"tap to hide"}</span></button>`:`<i>${home?"at":"vs"}</i>`}<span>${zsxBdg(tb,"lg")}<b>${znEsc(bb||"")}</b></span></div><div class="zsx-pf"></div></div>`;
       const pf=po.querySelector(".zsx-pf");
-      if(started){ const s=el("button","zsx-chip",hid?"Score hidden · tap to show":`${g.score||""}`); s.type="button"; s.addEventListener("click",()=>{ if(hid) znReveal(key); else { try{ localStorage.setItem("zone:hide:"+key,"1"); }catch(e){} znSpoilSave(key,true); znRender(); } }); pf.append(s); }
+      if(board){ po.classList.add("zsx-sbon"); po.querySelector(".zsx-board").addEventListener("click",tog); } else if(started){ const s=el("button","zsx-chip",hid?"Score hidden · tap to show":`${g.score||""}`); s.type="button"; s.addEventListener("click",tog); pf.append(s); }
       const meta=[g.lg,g.tv].filter(Boolean).join(" · "); if(meta) pf.append(el("small",null,meta));
       if(star&&star.news) po.querySelector(".zsx-pin").append(el("p","zsx-pnews",mask(star.news)));
       po.prepend(znArtImg("zsx-part",zdcSportArt(g,raw))); box.append(po); }
