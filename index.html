@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-21.1"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-21.2"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -3044,6 +3044,9 @@ body.zn #znD2 .zn-pgame .zn-plist span:nth-child(even){text-align:right;white-sp
 @keyframes zmPulse{50%{opacity:.35}}
 .zm-big{font:400 76px/1 'Fraunces',Georgia,serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .zm-sub{font:600 13px 'Plus Jakarta Sans',system-ui,sans-serif;color:#5F5B78;text-align:center}
+.zm-cabox{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 12px;border-radius:14px;background:rgba(31,35,64,.06);color:#1F2340;cursor:pointer}.zm-cai{display:flex;flex:none}.zm-cat{flex:1;display:flex;flex-direction:column;line-height:1.3}.zm-cat b{font:700 14px 'Plus Jakarta Sans',system-ui,sans-serif}.zm-cat span{font:500 12.5px 'Plus Jakarta Sans',system-ui,sans-serif;color:#5F5B78}.zm-cabox input{width:20px;height:20px;accent-color:#1F2340;flex:none;margin:0}
+.zm-callm{display:flex;align-items:center;gap:12px;margin-top:4px}.zm-callm b{font:700 12px 'Plus Jakarta Sans',system-ui,sans-serif;opacity:.75;white-space:nowrap}.zm-cbars{display:flex;align-items:center;gap:5px;height:40px}.zm-cbars span{width:6px;border-radius:3px;background:#FF8E70;transition:height .2s ease}
+.zm-cawarn{margin-top:10px}
 .zm-meter{display:flex;align-items:center;gap:5px;height:84px}.zm-meter span{width:6px;border-radius:3px;background:#B9A6F5;transition:height .2s ease}.zm-meter span.hot{background:#FF8E70}
 .zm-info{display:flex;gap:10px;align-items:flex-start;padding:14px;border-radius:18px;background:#F1ECFF;color:#2E2A55;font:500 13px/1.45 'Plus Jakarta Sans',system-ui,sans-serif}.zm-infoi{display:flex;color:#4A3CA8;flex:none}
 .zm-racts{display:flex;gap:10px}.zm-racts .zm-go{flex:1}
@@ -3153,7 +3156,7 @@ body.zn-night .zm-bar{background:#F3EEFF;color:#1F2340;box-shadow:0 10px 30px rg
 @media (min-width:700px){ .zm-bar{bottom:calc(120px + env(safe-area-inset-bottom,0px));left:50%;right:auto;width:min(560px,calc(100% - 24px));transform:translateX(-50%)} }
 @media (min-width:1200px){ .zm-bar{left:auto;right:24px;bottom:24px;width:380px;transform:none} }
 @media (orientation:landscape) and (max-height:500px){ .zm-bar{left:auto;right:calc(296px + env(safe-area-inset-right,0px));top:calc(4px + env(safe-area-inset-top,0px));bottom:auto;width:auto;max-width:230px;min-height:40px;padding:0 3px 0 10px;border-radius:999px;gap:8px;transform:none;z-index:45} .zm-bar .zm-btx b,.zm-bar .zm-bhint{display:none} .zm-bar .zm-bsub{color:inherit;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .zm-bar .zm-bmain{min-height:40px;gap:8px} .zm-bar .zm-bstop{min-height:34px;padding:0 12px} } /* the phone landscape board: a small pill in the empty part of its header, clear of the rail and the day buttons */
-@media (prefers-reduced-motion: reduce){ .zm-recp.on i,.zm-prog.zm-run i{animation:none} .zm-prog.zm-run i{width:100%;opacity:.5} .zm-meter span{transition:none} }
+@media (prefers-reduced-motion: reduce){ .zm-recp.on i,.zm-prog.zm-run i{animation:none} .zm-prog.zm-run i{width:100%;opacity:.5} .zm-meter span,.zm-cbars span{transition:none} }
 /* Nov 20, 7B: "Record something" inside the + button, and its New recording sheet */
 .zm-adhoc{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;margin:10px 0 4px;padding:8px 14px;border:0;border-radius:18px;background:#1F2340;color:#FFE27A;text-align:left;cursor:pointer;font-family:'Plus Jakarta Sans',system-ui,sans-serif;box-shadow:0 2px 10px rgba(31,35,64,.06)}
 .zm-adhoc:focus-visible{outline:3px solid #7B63E0;outline-offset:2px}.zm-adhoci{display:flex;flex:none}.zm-adhoct{display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -8948,6 +8951,25 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     find:'<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>'};
   const zmBtn=(cls,html,fn)=>{ const b=el("button",cls); b.type="button"; b.innerHTML=html; if(fn) b.addEventListener("click",e=>fn(b,e)); return b; };
   const zmQuiet=()=>{ try{ return matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){ return false; } };
+  /* Dec 18 (switch callaudio): with headphones on, the microphone only hears Claire. On a computer, Chrome can share the computer's own sound
+     (Entire screen + "Also share system audio"; Chrome 141+ on macOS 14.2+), which carries the Zoom app. The Zone keeps only that sound, mixes it
+     with the microphone and records the mix. iPhones give no app another app's call audio, so the phone only warns when headphones are in. */
+  const ZM_CA="zm-callaudio";
+  const zmPhone=()=>/iPhone|iPad|Android|Mobile/.test(navigator.userAgent)||!!window.Capacitor;
+  const zmCallOK=()=>{ try{ if(!(window.znOn&&window.znOn("callaudio"))||zmPhone()) return false; const md=navigator.mediaDevices; if(!md||!md.getDisplayMedia) return false;
+    const v=+((navigator.userAgent.match(/Chrome\/(\d+)/)||[])[1]||0); if(!v) return false; return /Mac/.test(navigator.userAgent)?v>=141:v>=105; }catch(e){ return false; } };
+  const zmCallPref=()=>{ try{ return localStorage.getItem(ZM_CA)!=="0"; }catch(e){ return true; } };
+  function zmCallBox(){ const l=el("label","zm-cabox"); l.innerHTML='<span class="zm-cai" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="2"/><rect x="17" y="14" width="4" height="7" rx="2"/></svg></span><span class="zm-cat"><b>Include call audio</b><span>For headphones. Chrome will ask to share: pick Entire screen and turn on Also share system audio.</span></span>';
+    const c=document.createElement("input"); c.type="checkbox"; c.checked=zmCallPref(); c.addEventListener("change",()=>{ try{ localStorage.setItem(ZM_CA,c.checked?"1":"0"); }catch(e){} }); l.append(c); return l; }
+  async function zmCallGet(){ /* runs first on the click, while Chrome still counts it as the person's tap */
+    try{ const d=await navigator.mediaDevices.getDisplayMedia({video:true,audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},systemAudio:"include",monitorTypeSurfaces:"include",selfBrowserSurface:"exclude",surfaceSwitching:"exclude"});
+      d.getVideoTracks().forEach(t=>t.stop()); if(!d.getAudioTracks().length){ d.getTracks().forEach(t=>t.stop()); return {note:"No call audio came with the share (Also share system audio was off), so only your microphone is recording."}; } return {disp:d}; }
+    catch(e){ return {note:e&&e.name==="NotAllowedError"?"Call audio wasn’t shared, so only your microphone is recording. If Chrome never asked, allow Chrome under System Settings › Privacy & Security › Screen & System Audio Recording.":"Call audio couldn’t start, so only your microphone is recording."}; } }
+  function zmCallMix(mic,disp){ const AC=window.AudioContext||window.webkitAudioContext; const ac=new AC(); const dest=ac.createMediaStreamDestination();
+    ac.createMediaStreamSource(mic).connect(dest); const c=ac.createMediaStreamSource(new MediaStream(disp.getAudioTracks())); c.connect(dest); const an=ac.createAnalyser(); an.fftSize=512; c.connect(an); try{ ac.resume(); }catch(e){}
+    return {ac,an,buf:new Uint8Array(512),out:dest.stream}; }
+  function zmCallLevel(R){ const M=R.mix; if(!M) return 0; try{ M.an.getByteTimeDomainData(M.buf); let s=0; for(let i=0;i<M.buf.length;i++){ const v=(M.buf[i]-128)/128; s+=v*v; } return Math.min(1,Math.sqrt(s/M.buf.length)*4); }catch(e){ return 0; } }
+  const zmHeadset=R=>{ try{ return /airpods|beats|headphone|headset|earbud|buds|bluetooth|bose|sony wh|wf-/i.test(((R.mic||R.stream).getAudioTracks()[0]||{}).label||""); }catch(e){ return false; } };
 
   // ----- the engine -----
   async function zmTok(){ try{ if(typeof APP==="undefined"||!APP.sb) return ""; const s=await APP.sb.auth.getSession(); return (s&&s.data&&s.data.session&&s.data.session.access_token)||""; }catch(e){ return ""; } }
@@ -8995,11 +9017,11 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
 
   // ----- recording -----
   async function zmWake(){ const R=ZM.rec; if(!R||!("wakeLock" in navigator)||document.visibilityState!=="visible") return; try{ if(R.wake&&!R.wake.released) return; R.wake=await navigator.wakeLock.request("screen"); }catch(e){ R.wake=null; } }
-  function zmMeter(R){ try{ const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return; const ac=new AC(); const src=ac.createMediaStreamSource(R.stream); const an=ac.createAnalyser(); an.fftSize=512; src.connect(an); R.ac=ac; R.an=an; R.buf=new Uint8Array(an.fftSize); try{ ac.resume(); }catch(e){} }catch(e){} }
+  function zmMeter(R){ try{ const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return; const ac=new AC(); const src=ac.createMediaStreamSource(R.mic||R.stream); const an=ac.createAnalyser(); an.fftSize=512; src.connect(an); R.ac=ac; R.an=an; R.buf=new Uint8Array(an.fftSize); try{ ac.resume(); }catch(e){} }catch(e){} }
   function zmLevel(R){ if(!R.an) return 0; try{ R.an.getByteTimeDomainData(R.buf); let s=0; for(let i=0;i<R.buf.length;i++){ const v=(R.buf[i]-128)/128; s+=v*v; } return Math.min(1,Math.sqrt(s/R.buf.length)*4); }catch(e){ return 0; } }
   function zmHold(why){ const R=ZM.rec; if(!R||R.state!=="recording") return; R.ms+=Date.now()-R.runAt; R.state=why==="user"?"paused":"held"; if(why==="user"){ try{ if(R.rec.state==="recording") R.rec.pause(); }catch(e){} } /* a mute from the phone only holds the clock: on iPhone (tested Nov 19, iOS 18.7, installed app) a lock mutes the mic and ends the recorder about 5 seconds later */ zmMeta(R); zmSync(); }
   function zmGo(){ const R=ZM.rec; if(!R||(R.state!=="paused"&&R.state!=="held")) return; if(R.rec.state==="inactive"){ R.dead=true; zmSync(); return; } try{ if(R.rec.state==="paused") R.rec.resume(); }catch(e){} R.runAt=Date.now(); R.state="recording"; zmWake(); zmSync(); }
-  function zmRelease(R){ try{ R.stream.getTracks().forEach(t=>t.stop()); }catch(e){} try{ R.wake&&R.wake.release(); }catch(e){} try{ R.ac&&R.ac.close(); }catch(e){} }
+  function zmRelease(R){ [R.stream,R.mic,R.disp].forEach(x=>{ try{ x&&x.getTracks().forEach(t=>t.stop()); }catch(e){} }); try{ R.mix&&R.mix.ac.close(); }catch(e){} try{ R.wake&&R.wake.release(); }catch(e){} try{ R.ac&&R.ac.close(); }catch(e){} }
   function zmHook(R,rec){ /* the recorder's handlers; a swapped-in recorder (zmNoData) gets the same ones */
     rec.ondataavailable=e=>{ if(R.gone||R.rec!==rec) return; if(e.data&&e.data.size){ const i=R.n++; R.mem.push(e.data); if(R.nodata){ R.nodata=false; zmSync(); } zmDbPut(R.id,i,e.data).then(ok=>{ if(!ok) R.saved=false; }); zmMeta(R); } };
     rec.onstop=()=>{ if(R.rec!==rec) return; if(R.onstop) R.onstop(); else if(ZM.rec===R&&!R.stopping){ R.dead=true; if(R.state==="recording"){ R.ms+=Date.now()-R.runAt; R.state="held"; } zmSync(); } };
@@ -9016,19 +9038,23 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     if(!R.swapped){ R.swapped=true; zmDiag(R,"no audio, swapping recorder"); let nr=null; try{ nr=new MediaRecorder(R.stream); }catch(e){}
       if(nr){ const old=R.rec; R.rec=nr; zmHook(R,nr); try{ if(old.state!=="inactive") old.stop(); }catch(e){} try{ nr.start(10000); R.mime=nr.mimeType||R.mime; zmMeta(R); R.chk=setTimeout(()=>zmNoData(R,1),15000); return; }catch(e){ R.rec=old; zmHook(R,old); } } }
     R.nodata=true; zmDiag(R,"no audio"); zmSync(); }
-  async function zmStart(ev,say){ if(ZM.rec||ZM.up||ZM.lost){ say("Finish the recording you already have going first."); return false; }
+  async function zmStart(ev,say,opt){ if(ZM.rec||ZM.up||ZM.lost){ say("Finish the recording you already have going first."); return false; }
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==="undefined"){ say(window.Capacitor?"The iPhone app can’t use the microphone yet. Record this one in Safari: open sharpbaet.github.io/the-zone there.":"This browser can’t record audio. Open the Zone in Safari."); return false; } /* Dec 17: the native iPhone app shipped without NSMicrophoneUsageDescription, so WebKit hid the microphone from it */
+    const CA=opt&&opt.call&&zmCallOK()&&zmCallPref()?await zmCallGet():null; const dropCA=()=>{ try{ CA&&CA.disp&&CA.disp.getTracks().forEach(t=>t.stop()); }catch(e){} };
     let stream; try{ stream=await navigator.mediaDevices.getUserMedia({audio:true}); }
-    catch(e){ const n=e&&e.name; say(n==="NotAllowedError"||n==="SecurityError"?"The microphone is turned off for the Zone. Allow the microphone for this site in your browser or phone settings, then tap Start recording again.":n==="NotFoundError"?"No microphone was found on this device.":"The microphone couldn’t start. Close anything else that is using it and try again."); return false; }
+    catch(e){ const n=e&&e.name; say(n==="NotAllowedError"||n==="SecurityError"?"The microphone is turned off for the Zone. Allow the microphone for this site in your browser or phone settings, then tap Start recording again.":n==="NotFoundError"?"No microphone was found on this device.":"The microphone couldn’t start. Close anything else that is using it and try again."); dropCA(); return false; }
     const chromey=/Chrome\/|Chromium|Edg\//.test(navigator.userAgent); const order=chromey?["audio/webm;codecs=opus","audio/webm","audio/mp4"]:["audio/mp4","audio/webm;codecs=opus","audio/webm"];
     const mime=order.find(t=>{ try{ return MediaRecorder.isTypeSupported(t); }catch(e){ return false; } })||""; const ext=/mp4/.test(mime)?"mp4":"webm";
-    const off=()=>{ try{ stream.getTracks().forEach(t=>t.stop()); }catch(e){} };
+    let mix=null, callNote=CA&&CA.note||""; if(CA&&CA.disp){ try{ mix=zmCallMix(stream,CA.disp); }catch(e){ dropCA(); callNote="Call audio couldn’t be mixed in, so only your microphone is recording."; } }
+    const recStream=mix?mix.out:stream;
+    const off=()=>{ try{ stream.getTracks().forEach(t=>t.stop()); }catch(e){} dropCA(); try{ mix&&mix.ac.close(); }catch(e){} };
     const j=await zmCall("start",{date:ev.d,title:ev.n,cal:ev.cal==="fam"?"fam":ev.cal==="work"?"work":ev.cal==="none"?"none":"me",event_id:ev.id||undefined,ext,name_first:true}); /* Dec 9: B2, name the speakers before the notes (the engine skips it for one voice) */
     if(!j||!j.ok||!j.id||!j.upload){ off(); say((j&&j.error)||"Couldn’t start the recording. Try again."); return false; }
-    let rec; try{ rec=new MediaRecorder(stream,mime?{mimeType:mime,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000}); }catch(e){ off(); zmCall("remove",{id:j.id}); say("This browser couldn’t start a recorder."); return false; }
-    const R=ZM.rec={id:j.id,key:zmKey(ev.d,ev.n),ev,upload:j.upload,mime:rec.mimeType||mime||"audio/webm",ext,rec,stream,startedAt:Date.now(),ms:0,runAt:Date.now(),state:"recording",n:0,mem:[],bars:[],saved:true,marks:[]};
+    let rec; try{ rec=new MediaRecorder(recStream,mime?{mimeType:mime,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000}); }catch(e){ off(); zmCall("remove",{id:j.id}); say("This browser couldn’t start a recorder."); return false; }
+    const R=ZM.rec={id:j.id,key:zmKey(ev.d,ev.n),ev,upload:j.upload,mime:rec.mimeType||mime||"audio/webm",ext,rec,stream:recStream,mic:stream,disp:mix?CA.disp:null,mix,call:!!mix,callNote,callAt:Date.now(),cbars:[],startedAt:Date.now(),ms:0,runAt:Date.now(),state:"recording",n:0,mem:[],bars:[],saved:true,marks:[]};
     zmHook(R,rec);
     const tr=stream.getAudioTracks()[0]; if(tr){ tr.addEventListener("mute",()=>{ if(ZM.rec===R) zmHold("phone"); }); tr.addEventListener("unmute",()=>{ if(ZM.rec===R&&R.state==="held") zmGo(); }); tr.addEventListener("ended",()=>{ if(ZM.rec===R&&!R.stopping){ R.dead=true; if(R.state==="recording"){ R.ms+=Date.now()-R.runAt; R.state="held"; } zmSync(); } }); }
+    if(mix){ const ct=CA.disp.getAudioTracks()[0]; if(ct) ct.addEventListener("ended",()=>{ if(ZM.rec===R&&!R.stopping){ R.callOff=true; zmSync(); } }); }
     try{ rec.start(10000); }catch(e){ off(); ZM.rec=null; zmCall("remove",{id:j.id}); say("This browser couldn’t start a recorder."); return false; }
     R.chk=setTimeout(()=>zmNoData(R,1),15000);
     zmMeta(R); zmMeter(R); zmWake(); clearInterval(ZM.tick); ZM.tick=setInterval(zmTick,250); zmSync(); return true; }
@@ -9051,7 +9077,10 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   async function zmDiscard(){ const R=ZM.rec, U=ZM.up, Lo=ZM.lost; const id=(R&&R.id)||(U&&U.id)||(Lo&&Lo.id); if(!id) return;
     if(R){ R.stopping=true; R.gone=true; clearTimeout(R.mkT); clearTimeout(R.chk); try{ if(R.rec.state!=="inactive") R.rec.stop(); }catch(e){} zmRelease(R); clearInterval(ZM.tick); ZM.rec=null; } ZM.up=null; ZM.lost=null; zmMetaClear(); await zmDbClear(id); await zmCall("remove",{id}); zmMetaClear(); zmDbClear(id); ZM.at=0; zmLoad(true); zmSync(); }
   function zmTick(){ const R=ZM.rec; if(!R){ clearInterval(ZM.tick); return; } if((ZM._bt=(ZM._bt||0)+1)%4===0) zmBarSync(); const t=zmClock(zmMs(R)); document.querySelectorAll(".zm-time").forEach(n=>{ if(n.textContent!==t) n.textContent=t; });
-    const host=document.querySelector(".zm-meter"); if(host&&!zmQuiet()&&R.state==="recording"){ R.bars.push(zmLevel(R)); if(R.bars.length>25) R.bars.shift(); const kids=host.children, off=25-R.bars.length; for(let i=0;i<kids.length;i++){ const v=i>=off?R.bars[i-off]:0; kids[i].style.height=Math.round(10+v*60)+"px"; } } }
+    const host=document.querySelector(".zm-meter"); if(host&&!zmQuiet()&&R.state==="recording"){ R.bars.push(zmLevel(R)); if(R.bars.length>25) R.bars.shift(); const kids=host.children, off=25-R.bars.length; for(let i=0;i<kids.length;i++){ const v=i>=off?R.bars[i-off]:0; kids[i].style.height=Math.round(10+v*60)+"px"; } }
+    if(R.callNote&&Date.now()-R.startedAt>20000){ R.callNote=""; zmSync(); }
+    if(R.mix&&R.state==="recording"&&!R.callOff){ const lv=zmCallLevel(R); if(lv>0.03) R.callAt=Date.now(); const q=Date.now()-Math.max(R.callAt,R.runAt)>60000; if(q!==!!R.callQuiet){ R.callQuiet=q; zmSync(); }
+      const ch=document.querySelector(".zm-callm .zm-cbars"); if(ch&&!zmQuiet()){ R.cbars.push(lv); if(R.cbars.length>25) R.cbars.shift(); const kids=ch.children, off=25-R.cbars.length; for(let i=0;i<kids.length;i++){ const v=i>=off?R.cbars[i-off]:0; kids[i].style.height=Math.round(4+v*30)+"px"; } } } }
   // after a reload or crash: is there an unfinished recording on this device?
   async function zmRecover(){ if(ZM.rec||ZM.up) return; let m=null; try{ m=JSON.parse(localStorage.getItem(ZM_META)||"null"); }catch(e){} if(!m||!m.id) return; if(m.person&&PERSON&&PERSON.person&&m.person!==PERSON.person) return; /* the other person's, on a shared device */
     const blobs=await zmDbAll(m.id); if(!blobs.length){ zmMetaClear(); zmCall("remove",{id:m.id}); return; } ZM.lost=m; zmSync(); }
@@ -9120,15 +9149,18 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       const t=el("div","zm-rtop"); const ic=el("span","zm-mic"); ic.innerHTML=ZM_IC.mic; const tx=el("div","zm-rtx"); tx.append(el("b",null,"Record this meeting"),el("span",null,"Get a transcript, notes and action items to review.")); t.append(ic,tx); c.append(t);
       const other=ZM.rec||ZM.up||ZM.lost;
       if(other){ c.append(el("p","zm-warn",`You already have a recording going (${(other.ev&&other.ev.n)||"another meeting"}). Finish that one first.`)); }
-      else { const go=zmBtn("zm-go",'<i class="zm-godot" aria-hidden="true"></i><span>Start recording</span>',async b=>{ if(busy) return; busy=true; b.disabled=true; b.querySelector("span").textContent="Starting…"; msg=""; const ok=await zmStart(ev,t2=>{ msg=t2; }); busy=false; if(!ok) draw(); }); c.append(go); if(msg){ const w=el("p","zm-warn",msg); w.setAttribute("role","alert"); c.append(w); } }
+      else { const go=zmBtn("zm-go",'<i class="zm-godot" aria-hidden="true"></i><span>Start recording</span>',async b=>{ if(busy) return; busy=true; b.disabled=true; b.querySelector("span").textContent="Starting…"; msg=""; const ok=await zmStart(ev,t2=>{ msg=t2; },{call:true}); busy=false; if(!ok) draw(); }); c.append(go); if(zmCallOK()) c.append(zmCallBox()); if(msg){ const w=el("p","zm-warn",msg); w.setAttribute("role","alert"); c.append(w); } }
       c.append(el("p","zm-fine",ZM_LINE.card)); { const pc=ppCard(); if(pc) box.append(pc); } box.append(c);
       if(ev.cal==="work"&&!o.id&&ev.s!=null&&!ev.task&&(ZB_DESK||(typeof APP!=="undefined"&&APP.sb))) box.append(zskCard(ev,()=>{ try{ ui.close&&ui.close(); }catch(e){} })); /* Dec 3: Mark A */
       const rows=el("div","zm-rows"); rows.append(row("Notes","None yet")); let p=null; try{ p=znPrepFor(ev.d,ev.n); }catch(e){} rows.append(p?row("Prep","Ready",r=>znPrepSheet(p,r,kick)):row("Prep","None")); rows.append(row("Linked tasks","0")); box.append(rows); }
     function discardLink(){ const w=el("div","zm-disc"); const a=zmBtn("zm-link","Discard recording",()=>{ w.replaceChildren(el("span",null,"Delete this recording? It can’t be brought back."),zmBtn("zm-mini zm-danger","Delete",b=>{ b.disabled=true; zmDiscard(); }),zmBtn("zm-mini","Keep",()=>{ w.replaceChildren(a); })); }); w.append(a); return w; }
     // --- 2: recording ---
     function drawRec(R){ const top=el("div","zm-rectop"); const st=R.dead?"Recording stopped":R.state==="recording"?"Recording":R.state==="held"?"Paused by your phone":R.state==="stopping"?"Stopping…":"Paused";
-      top.append(pill("zm-recp"+(R.state==="recording"?" on":""),`<i aria-hidden="true"></i>${st}`)); const tm=el("div","zm-big zm-time",zmClock(zmMs(R))); tm.setAttribute("role","timer"); top.append(tm,el("div","zm-sub",`${ev.n} · started ${zmAt(R.startedAt)}`));
-      const mt=el("div","zm-meter"); mt.setAttribute("aria-hidden","true"); const still=[14,26,40,22,54,36,62,30,48,70,44,58,28,66,38,20,50,34,60,24,42,16,30,52,26]; for(let i=0;i<25;i++){ const b=el("span",i>=18?"hot":null); b.style.height=(zmQuiet()?still[i]:10+Math.round((R.bars[i-(25-R.bars.length)]||0)*60))+"px"; mt.append(b); } top.append(mt); box.append(top);
+      top.append(pill("zm-recp"+(R.state==="recording"?" on":""),`<i aria-hidden="true"></i>${st}${R.call&&!R.callOff&&!R.dead?" · call audio on":""}`)); const tm=el("div","zm-big zm-time",zmClock(zmMs(R))); tm.setAttribute("role","timer"); top.append(tm,el("div","zm-sub",`${ev.n} · started ${zmAt(R.startedAt)}`));
+      const mt=el("div","zm-meter"); mt.setAttribute("aria-hidden","true"); const still=[14,26,40,22,54,36,62,30,48,70,44,58,28,66,38,20,50,34,60,24,42,16,30,52,26]; for(let i=0;i<25;i++){ const b=el("span",i>=18?"hot":null); b.style.height=(zmQuiet()?still[i]:10+Math.round((R.bars[i-(25-R.bars.length)]||0)*60))+"px"; mt.append(b); } top.append(mt);
+      if(R.call&&!R.callOff){ mt.classList.add("zm-you"); const cm=el("div","zm-callm"); const cb=el("div","zm-cbars"); cb.setAttribute("aria-hidden","true"); for(let i=0;i<25;i++){ const b=el("span"); b.style.height=(zmQuiet()?Math.round(still[i]/2):4+Math.round((R.cbars[i-(25-R.cbars.length)]||0)*30))+"px"; cb.append(b); } cm.append(el("b",null,"The call"),cb); top.append(cm); }
+      box.append(top);
+      { const t=R.dead?"":R.callOff?"Call audio sharing stopped, so only your microphone is recording now.":R.callQuiet?"No sound from the call for a minute. If you’re on a call, check that Also share system audio was on. Your voice is still recording.":R.callNote||(zmPhone()&&window.znOn&&window.znOn("callaudio")&&zmHeadset(R)?"Headphones are connected. On a call, the Zone only hears you: the iPhone doesn’t let any app hear the other side. For the whole call, record from your Mac.":""); if(t){ const w=el("p","zm-warn zm-cawarn",t); w.setAttribute("role","status"); box.append(w); } }
       const info=el("div","zm-info"); const li=el("span","zm-infoi"); li.innerHTML=ZM_IC.lock; info.append(li,el("span",null,R.dead?`The recording stopped at about ${zmClock(R.ms)} because the Zone was closed or went to the background. Everything up to then is saved. Tap Stop and write notes to use it.`:R.saved===false?ZM_LINE.rec+" This device couldn’t save a backup copy, so keep the Zone open until the upload finishes.":ZM_LINE.rec)); if(R.nodata&&!R.dead){ const w=el("p","zm-warn","No sound is reaching the Zone from the microphone, so nothing is being saved. Stop and discard this one, then record in Safari."); w.setAttribute("role","alert"); box.append(w); }
       box.append(zmMkUI(R)); /* Dec 9: A2; the screen line moves under Pause and Stop */
       const acts=el("div","zm-racts"); if(!R.dead&&R.state!=="stopping"){ const pb=zmBtn("zm-ghost",R.state==="recording"?ZM_IC.pause+"<span>Pause</span>":"<span>Resume</span>",()=>{ if(R.state==="recording") zmHold("user"); else zmGo(); }); acts.append(pb); }
@@ -9337,10 +9369,10 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const warn=el("p","zm-warn"); warn.setAttribute("role","alert"); warn.hidden=true;
     const go=zmBtn("zm-go",'<i class="zm-godot" aria-hidden="true"></i><span>Start recording</span>',async b=>{ if(busy) return; busy=true; b.disabled=true; b.querySelector("span").textContent="Starting…"; warn.hidden=true; const name=inp.value.replace(/\s+/g," ").trim()||`Recording, ${stamp}`;
       const ev=linked?{...linked}:{d:T,n:name,s:null,e:null,cal:"none",id:"",work:false,task:false}; /* a linked event goes to zone-meet start with its own date, calendar and id, the same as starting it from the event */
-      const ok=await zmStart(ev,m=>{ warn.textContent=m; warn.hidden=false; }); busy=false;
+      const ok=await zmStart(ev,m=>{ warn.textContent=m; warn.hidden=false; },{call:true}); busy=false;
       if(ok){ try{ close(); }catch(e){} setTimeout(()=>zmOpen(ev,from),260); } else { b.disabled=false; b.querySelector("span").textContent="Start recording"; } });
     inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); go.click(); } });
-    draw(); c.append(lb,lnk,pick,go,warn,el("p","zm-fine",ZM_LINE.card)); box.append(chips,c,fine);
+    draw(); c.append(lb,lnk,pick,go); if(zmCallOK()) c.append(zmCallBox()); c.append(warn,el("p","zm-fine",ZM_LINE.card)); box.append(chips,c,fine);
     const close=openSheet({kicker:`${zmDayLbl(T)} · ${zmAt(t0)}`,title:"New recording",body:[box],from,panel:true}); }
   // a recording that is not on a calendar gets its own row on that day (Plan's day on a phone, and Today's Your day)
   function zmLooseRows(d,riv){ try{ zmLoad(); }catch(e){} ZM.list.filter(m=>m.date===d&&m.cal==="none"&&m.status!=="recording").slice().reverse().forEach(m=>{ const rw=el("div","zn-rr zm-loose"); const ln=el("span","zn-rl"); const di=el("i"); di.style.background="#1F2340"; ln.append(di);
