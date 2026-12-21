@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-18.11"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-21.1"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -4997,6 +4997,28 @@ body.zn-night .zu-chips i{background:rgba(255,255,255,.12)}body.zn-night .zu-chi
 body.zn-night .zu-ag{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:inherit}
 body.zn-night .zu-ed{color:rgba(243,238,255,.6)}
 
+#znUs.zu-on .zu-dall{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 2px}
+#znUs.zu-on .zu-dchip{font:700 11px 'Plus Jakarta Sans',sans-serif;border-radius:6px;padding:2px 7px;background:#EEF5C7;color:#1F2340}
+#znUs.zu-on .zu-dchip.fam{background:#FFD3E4}#znUs.zu-on .zu-dchip.work{background:#D6EBFA}
+#znUs.zu-on .zu-lanes{display:grid;grid-template-columns:38px minmax(0,1fr) minmax(0,1fr);gap:0 6px;margin-top:8px}
+#znUs.zu-on .zu-lh{display:flex;align-items:center;gap:6px;font:800 12px 'Plus Jakarta Sans',sans-serif;padding-bottom:6px;min-width:0}
+#znUs.zu-on .zu-lh .zn-who{width:22px;height:22px;font-size:10px}
+#znUs.zu-on .zu-hrs{position:relative}
+#znUs.zu-on .zu-hr{position:absolute;right:2px;font:700 9.5px 'Plus Jakarta Sans',sans-serif;opacity:.55;transform:translateY(-50%);white-space:nowrap}
+#znUs.zu-on .zu-col{position:relative;border-left:1px dashed rgba(31,35,64,.14)}
+#znUs.zu-on .zu-blk{position:absolute;border-radius:7px;padding:2px 6px;font:700 10.5px/1.25 'Plus Jakarta Sans',sans-serif;overflow:hidden;color:#1F2340;box-sizing:border-box;background:#EEF5C7}
+#znUs.zu-on .zu-blk b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#znUs.zu-on .zu-blk small{display:block;font-weight:600;opacity:.7;font-size:9.5px}
+#znUs.zu-on .zu-blk.work{background:#D6EBFA}#znUs.zu-on .zu-col.v .zu-blk.work{background:#E3DBFF}
+#znUs.zu-on .zu-blk.fam{background:#FFD3E4}
+#znUs.zu-on .zu-blk.priv{background:repeating-linear-gradient(135deg,#ECE7DC 0 6px,#E2DCCF 6px 12px)}
+#znUs.zu-on .zu-blk.past{opacity:.62}
+#znUs.zu-on .zu-now{position:absolute;left:0;right:-6px;height:0;border-top:2px solid #E0457B;z-index:2}
+#znUs.zu-on .zu-now:before{content:"now";position:absolute;left:-44px;top:-8px;background:#E0457B;color:#fff;font:800 9px 'Plus Jakarta Sans',sans-serif;border-radius:4px;padding:1px 4px}
+#znUs.zu-on .zu-now.nolab:before{display:none}
+#znUs.zu-on .zu-dfree{margin-top:10px;background:#EEF5C7;color:#1F2340;border-radius:10px;padding:8px 10px;font:600 13px 'Plus Jakarta Sans',sans-serif}
+body.zn-night #znUs.zu-on .zu-blk,body.zn-night #znUs.zu-on .zu-blk *,body.zn-night #znUs.zu-on .zu-dfree,body.zn-night #znUs.zu-on .zu-dfree *,body.zn-night #znUs.zu-on .zu-dchip{color:#1F2340 !important}
+body.zn-night #znUs.zu-on .zu-col{border-left-color:rgba(255,255,255,.16)}
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
@@ -7529,15 +7551,50 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     F.forEach(([k,l])=>{ const b=el("button","zn-chip",l); b.type="button"; b.dataset.f=k; b.addEventListener("click",()=>{ ZU.ideaF=k; apply(); }); bar.append(b); });
     const h=c.querySelector(".zn-h"); if(h) h.after(bar); else c.prepend(bar); apply(); }
   // ---- the page
+  // ---- Our days (Dec 21, Claire picked A): both people's day side by side, from each one's calendar rows (own: zone-meet cal; the other: zone-partner).
+  // After 7pm it shows tomorrow. The other person's titles with "private" or a lock come back as Busy. Hidden until both lanes load.
+  async function zuPartnerCall(body){ const tk=await zmTok(); if(!tk) return {ok:false};
+    try{ const r=await fetch(APP.url+"/functions/v1/zone-partner",{method:"POST",headers:{"Content-Type":"application/json",Authorization:`Bearer ${tk}`},body:JSON.stringify(body||{})}); return (await r.json().catch(()=>null))||{ok:false}; }catch(e){ return {ok:false}; } }
+  function zuDaysLoad(d){ const D=ZU.days||(ZU.days={}); if(D.key===d&&D.p&&Date.now()-D.at<5*60*1000) return D.p; D.key=d; D.at=Date.now();
+    D.p=Promise.all([zmCall("cal",{from:d,to:d}),zuPartnerCall({from:d,to:d})]).then(([a,b])=>{ if(!a||!a.ok||!b||!b.ok){ D.at=0; return null; } return {me:(a.rows||[]).filter(x=>x.d===d),them:(b.rows||[]).filter(x=>x.d===d)}; }).catch(()=>{ D.at=0; return null; });
+    return D.p; }
+  function zuLaneItems(rows,who,d){ const out=[]; (rows||[]).forEach(x=>{ const s=+x.s, e=+x.e; if(!isFinite(s)||!isFinite(e)) return; if(zuChore(x.n)) return;
+      const fam=x.cal==="fam"; if(fam){ const ow=zuOwner(d,x.n); if(ow&&ow!=="both"&&ow!==who) return; }
+      out.push({s,e:Math.max(e,s+.25),n:String(x.n||""),k:fam?"fam":x.kind==="work"?"work":"me",priv:!!x.priv,all:s<0||e-s>=20}); });
+    return out.sort((a,b)=>a.s-b.s||b.e-a.e); }
+  function zuLaneCols(its){ const timed=its.filter(x=>!x.all); let cl=[], end=-1; const flush=()=>{ const k=Math.max(1,...cl.map(x=>x.col+1)); cl.forEach(x=>x.nc=k); cl=[]; };
+    timed.forEach(x=>{ if(x.s>=end&&cl.length) flush(); const used=new Set(cl.filter(y=>y.e>x.s).map(y=>y.col)); let c=0; while(used.has(c)) c++; x.col=c; cl.push(x); end=Math.max(end,x.e); }); flush(); return timed; }
+  function zuBothFree(a,b,from,to){ const busy=[...a,...b].filter(x=>!x.all).map(x=>[x.s,x.e]).sort((x,y)=>x[0]-y[0]); const gaps=[]; let t=from;
+    busy.forEach(([s,e])=>{ if(e<=t) return; if(s>t&&s-t>=.5) gaps.push([t,Math.min(s,to)]); t=Math.max(t,e); }); if(to-t>=.5) gaps.push([t,to]); return gaps.filter(g=>g[1]-g[0]>=.5&&g[0]<to); }
+  function zuDays(host,o){ const tom=o.night, d=tom?addDays(o.T,1):o.T; const c=znCard("zn-udays","","Our days"); c.hidden=true;
+    const me=ME(), them=o.other;
+    c.innerHTML=`<div class="zn-hrow"><span class="zn-date">Our <i>${tom?"tomorrow":"days"}</i></span><span class="zn-hr">${znEsc(tom?"Tomorrow, "+zuShort(d).replace(/^\w+, /,""):zuShort(d))}</span></div><div class="zu-dbody"></div>`;
+    host.append(c);
+    zuDaysLoad(d).then(D=>{ if(!D||!c.isConnected) return; const body=c.querySelector(".zu-dbody"); body.replaceChildren();
+      const L={[me]:zuLaneItems(D.me,me,d),[them]:zuLaneItems(D.them,them,d)};
+      const timed=[...L[me],...L[them]].filter(x=>!x.all); const H0=Math.max(5,Math.min(7,...timed.map(x=>Math.floor(x.s)))), H1=Math.min(24,Math.max(22,...timed.map(x=>Math.ceil(x.e)))); const PX=o.desk?26:30;
+      const alld=[me,them].map(p=>L[p].filter(x=>x.all)); if(alld[0].length||alld[1].length){ const ad=el("div","zu-dall"); [me,them].forEach((p,i)=>alld[i].forEach(x=>{ const s=el("span","zu-dchip "+x.k+(p===them?" them":""),`${p===me?"You":NAME(p)}: ${x.n}`); ad.append(s); })); body.append(ad); }
+      const g=el("div","zu-lanes"); g.append(el("div"),...[me,them].map(p=>{ const h=el("div","zu-lh"); h.innerHTML=`<span class="zn-who ${p==="victoria"?"v":"c"}">${znEsc(NAME(p)[0])}</span>${p===me?"You":znEsc(NAME(p))}`; return h; }));
+      const hrs=el("div","zu-hrs"); hrs.style.height=(H1-H0)*PX+"px"; for(let h=H0+(H0%2);h<H1;h+=2){ const t=el("span","zu-hr",zuTime(h)); t.style.top=(h-H0)*PX+"px"; hrs.append(t); } g.append(hrs);
+      const n=tom?-1:nowH(); [me,them].forEach((p,i)=>{ const col=el("div","zu-col"+(p==="victoria"?" v":"")); col.style.height=(H1-H0)*PX+"px";
+        zuLaneCols(L[p]).forEach(x=>{ if(x.e<=H0||x.s>=H1) return; const b=el("div","zu-blk "+(x.priv?"priv":x.k)+(x.e<=n?" past":"")); const top=(Math.max(x.s,H0)-H0)*PX, ht=Math.max(15,(Math.min(x.e,H1)-Math.max(x.s,H0))*PX-2);
+          b.style.top=top+"px"; b.style.height=ht+"px"; b.style.left=`calc(${(100/x.nc)*x.col}% + 2px)`; b.style.width=`calc(${100/x.nc}% - 4px)`; b.title=`${x.n} · ${zuTime(x.s)} to ${zuTime(x.e)}`;
+          b.innerHTML=`<b>${znEsc(x.n)}</b>${ht>=36?`<small>${zuTime(x.s)}</small>`:""}`; col.append(b); });
+        if(n>H0&&n<H1){ const ln=el("div","zu-now"+(i?" nolab":"")); ln.style.top=(n-H0)*PX+"px"; col.append(ln); } g.append(col); });
+      body.append(g);
+      const from=tom?8:Math.max(8,Math.ceil(nowH()*4)/4), gaps=zuBothFree(L[me],L[them],from,22.5);
+      const f=el("div","zu-dfree"); f.innerHTML=gaps.length?`<b>Both free</b> ${gaps.slice(0,3).map(([a,b])=>b>=22.5?`from ${zuTime(a)}`:`${zuTime(a)} to ${zuTime(b)}`).join(" · ")}`:`<b>No time free together</b> ${tom?"tomorrow":"the rest of today"}`; body.append(f);
+      c.hidden=false; const ut=c.parentElement&&c.parentElement.querySelector(".zu-today .zn-utv"); if(ut) ut.remove(); }).catch(e=>console.error("our days",e));
+    return c; }
   function znUs2(host){ const W=typeof usWeek==="function"?usWeek():null; const T=TODAY(), n=nowH(), other=OTHER(); const desk=ZN_DESK(); const night=document.body.classList.contains("zn-night");
     host.append((()=>{ const m=el("div","zn-mast zn-card"); m.innerHTML=`<span class="zn-mt">Us</span><span class="zn-md">${znEsc(new Date(T+"T12:00:00Z").toLocaleDateString("en-US",{timeZone:"UTC",weekday:"short",day:"numeric",month:"short"}).toUpperCase())}</span>`; return m; })());
     let next=null; if(W){ const nowM=n*60; for(const d of W.days){ for(const e of (d.shared||[])){ if(e.s===-1||zuChore(e.title)) continue; if(d.date===W.today&&e.s<nowM-30) continue; next={d,e}; break; } if(next) break; } }
     const freeDays=W?W.days.filter(d=>d.date>=T&&d.status==="both free"):[]; const o={next,nextFree:freeDays[0],freeDays,T,other,W};
-    const parts={}; const box=el("div"); parts.today=zuToday(box,o); parts.cal=zuCalendar(box,desk); parts.big=zuNextBig(box); parts.crew=zuCrew(box); zuIdeas(box); parts.ideas=box.querySelector(":scope > .zn-ideas");
+    const parts={}; const box=el("div"); parts.today=zuToday(box,o); parts.days=zuDays(box,{T,night,desk,other}); parts.cal=zuCalendar(box,desk); parts.big=zuNextBig(box); parts.crew=zuCrew(box); zuIdeas(box); parts.ideas=box.querySelector(":scope > .zn-ideas");
     try{ znUsProjects(box); }catch(e){ console.error("us projects",e); } parts.pj=box.querySelector(":scope > .zn-pjwrap"); parts.some=zuSomeday(box);
     if(desk){ const lane=el("div","znu-lane"), rail=el("div","znu-rail"); [parts.cal,parts.ideas,parts.pj].forEach(x=>{ if(x){ x.classList.add("znu-full"); lane.append(x); } }); if(parts.some) lane.append(parts.some);
-      [parts.today,parts.big,parts.crew].forEach(x=>{ if(x) rail.append(x); }); host.append(lane,rail); host.classList.add("znu-desk"); }
-    else { const order=night?["today","crew","big","cal","ideas","pj","some"]:["today","cal","big","crew","ideas","pj","some"]; order.forEach(k=>{ if(parts[k]) host.append(parts[k]); }); }
+      [parts.today,parts.days,parts.big,parts.crew].forEach(x=>{ if(x) rail.append(x); }); host.append(lane,rail); host.classList.add("znu-desk"); }
+    else { const order=night?["today","crew","days","big","cal","ideas","pj","some"]:["today","days","cal","big","crew","ideas","pj","some"]; order.forEach(k=>{ if(parts[k]) host.append(parts[k]); }); }
     host.classList.add("zu-on"); }
 
   function znUs(){ const host=$("#znUs"); if(!host) return; if(!znOn()||!ROW){ host.hidden=true; return; } host.hidden=false; host.replaceChildren(); host.classList.remove("zu-on","znu-desk");
