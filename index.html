@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-27.1"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-27.2"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -3091,6 +3091,17 @@ ul .zm-pen{list-style:none;margin-left:-1.3em;display:flex;gap:6px}.zm-pen svg{f
 .zm-ppsug{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:#FBFAFF;box-shadow:inset 0 0 0 1px rgba(31,35,64,.08)}
 .zm-ppst{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.zm-ppst b{font:700 13px 'Plus Jakarta Sans',system-ui,sans-serif;color:#1F2340;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.zm-ppst span{font:500 13px 'Plus Jakarta Sans',system-ui,sans-serif;color:#5F5B78}
 .zm-pppick{display:flex;flex-direction:column;gap:8px}
+/* Dec 27 (switch meetprep): all the prep and her notes on the meeting card */
+.zm-mp .zn-psheet,.znb-prep .zn-psheet{color:#1F2340}.zm-mp .zn-psheet h3{font:700 13px 'Plus Jakarta Sans',system-ui,sans-serif;margin:14px 0 4px}.zm-mp .zn-psheet li{font-size:15px;margin:5px 0}
+.zm-mp .zm-pp .hint{color:#5F5B78;font:500 13px/1.45 'Plus Jakarta Sans',system-ui,sans-serif;padding-left:0;margin-left:0}.zm-mp .zn-psum,.znb-prep .zn-psum,.zm-mp .zn-psheet a{font:500 15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}.zm-mp .zm-mineta{min-height:0}
+.zm-mpcols,.zm-mpL,.zm-mpR,.zm-mprec{display:flex;flex-direction:column;gap:14px;min-width:0}
+.zm-mpL:empty{display:none}
+.zm-mineh>:first-child{white-space:nowrap}.zm-mineh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.zm-minest{font:500 13px 'Plus Jakarta Sans',system-ui,sans-serif;color:#5F5B78}
+.zm-minere{align-self:flex-start;min-height:36px}.zm-minere[hidden]{display:none}
+.znb-prepk{margin-top:0}
+@media(min-width:1100px){.zm-mpwide .zm-mpcols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+  body.zn .zn-fw:has(.zm-mpwide){width:min(960px,calc(100vw - 48px))}.sheet.read:has(.zm-mpwide){max-width:min(960px,calc(100vw - 48px)) !important}}
+@media(max-width:1099px){.zm-mpgo{position:sticky;bottom:-24px;z-index:2;padding:10px 12px max(12px,env(safe-area-inset-bottom));gap:6px;box-shadow:0 -8px 24px rgba(31,35,64,.14)}.zm-mpgo .zm-fine{font-size:11px;line-height:1.35;text-align:center}}
 @media (min-width:1100px){ .zm-mkta{min-height:150px} }
 
 .zm-ghost{flex:none;min-height:52px;padding:0 20px;border:0;border-radius:999px;background:rgba(31,35,64,.08);color:#1F2340;font:700 15px 'Plus Jakarta Sans',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
@@ -6022,9 +6033,14 @@ body.zn.zn-night .zn-fw .zn-dpsec+.zn-dpsec{border-top-color:rgba(255,255,255,.1
 body.zn.zn-night .zn-fw .zn-dprow{border-bottom-color:rgba(255,255,255,.1)}
 body.zn.zn-night .zn-fw .zn-dpfoot{border-top-color:rgba(255,255,255,.14)}
 body.zn.zn-night .zn-fw .zn-card:not(.zn-glass){background:rgba(255,255,255,.08) !important;border:1px solid rgba(255,255,255,.12);color:#F3EEFF !important;box-shadow:none !important}
-body.zn.zn-night .zn-fw .zn-card:not(.zn-glass) *{color:inherit}
+body.zn.zn-night .zn-fw .zn-card:not(.zn-glass) *:not(:where(.zm-card,.zm-card *,.zm-rows *,.zm-pill,.zm-pill *,.zm-cal)){color:inherit}
 body.zn.zn-night .zn-fw .zn-chip.on{background:#F3EEFF !important;color:#1F2340 !important}
 body.zn.zn-night .zn-fw .zn-chip:not(.on){background:rgba(255,255,255,.12) !important;color:#F3EEFF !important}
+body.zn.zn-night .zn-fw .zm-card .zn-chip:not(.on){background:rgba(31,35,64,.08) !important;color:#1F2340 !important}
+body.zn.zn-night .zn-fw .zm-rows{color:#1F2340}
+body.zn-ink.zn-night:not(#zn-x):not(#zn-y) .zn-fw .zm-card .zn-pill:not(.zn-dark){color:#1F2340 !important;background:#fff !important;border-color:#1F2340 !important;box-shadow:3px 3px 0 #1F2340 !important}
+body.zn.zn-night .zn-fw .znb-prep .zn-rslot,body.zn.zn-night .zn-fw .znb-prep .hint{background:none !important;color:#CFC6EA !important}
+body.zn.zn-night .zn-fw .znb-prep .zn-chip:not(.on){color:#F3EEFF !important;background:rgba(255,255,255,.16) !important}
 body.zn.zn-night .zn-fw .zn-chip.soft{background:transparent !important;border-color:rgba(255,255,255,.35)}
 body.zn.zn-night .zn-fw .zn-tsbig,body.zn.zn-night .zn-fw .zn-rchk{border-color:rgba(243,238,255,.6)}
 body.zn.zn-night .zn-fw .zn-tsfold,body.zn.zn-night .zn-fw .zn-more{border-top-color:rgba(255,255,255,.14)}
@@ -8905,7 +8921,13 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   async function znPrepLoad(force){ if(ZN_PREP_BUSY||(!force&&Date.now()-ZN_PREP_AT<15*60e3)) return; ZN_PREP_BUSY=true; try{ const d=await znPrepCall("get",{date:TODAY()}); if(d&&Array.isArray(d.preps)){ const was=JSON.stringify(ZN_PREPS.map(p=>p.key)); ZN_PREPS=d.preps; if(Array.isArray(d.rhythms)) ZN_RHY=d.rhythms; ZN_PREP_AT=Date.now(); if(JSON.stringify(ZN_PREPS.map(p=>p.key))!==was){ znSoon(); try{ if(!$("#view-ahead").hidden) znPlanRender(); }catch(e){} } } }finally{ ZN_PREP_BUSY=false; } }
   const znPrepNorm=t=>String(t||"").toLowerCase().replace(/\s+/g," ").trim().slice(0,60);
   function znPrepFor(date,title){ const n=znPrepNorm(title); return ZN_PREPS.find(p=>p.date===date&&znPrepNorm(p.title)===n)||null; }
-  function znPrepSheet(p,from,when){ const P=p.prep||{}; const box=el("div","zn-psheet");
+  /* Dec 27 (switch meetprep): everything about a meeting sits on its one card, so any "open the prep" for a meeting still ahead or on today opens that card */
+  const mpOn=()=>{ try{ return !!(window.znOn&&window.znOn("meetprep")&&typeof APP!=="undefined"&&APP.sb); }catch(e){ return false; } };
+  function mpEvent(p){ if(!mpOn()||!p||p.kind!=="event"||!p.date||p.date<TODAY()) return null; const n=znPrepNorm(zmBare(p.title)); try{ const b=busyOn(p.date).find(x=>znPrepNorm(zmBare(x.n))===n); return b?zmEvOf(p.date,b.n,b.s,b.e,b.work?"work":""):null; }catch(e){ return null; } }
+  function znPrepSheet(p,from,when){ const ev=mpEvent(p); if(ev&&!ev.task){ zmOpen(ev,from); return; }
+    const {box,foot}=znPrepBody(p,{when,redone:np=>{ const o=$("#layer").querySelector(".ov:last-of-type .sheet > button.btn.ghost:last-of-type"); if(o) o.click(); znPrepSheet(np,from,when); }});
+    openSheet({kicker:"✨ Alice · prep",title:p.title,body:[box],from,foot:foot||undefined,panel:true,float:true}); }
+  function znPrepBody(p,o){ o=o||{}; const when=o.when; const P=p.prep||{}; const box=el("div","zn-psheet");
     if(when) box.append(el("p","hint zn-pwhen",when)); if(P.summary) box.append(el("p","zn-psum",P.summary));
     const list=(h,arr)=>{ if(!arr||!arr.length) return; box.append(el("h3",null,h)); const ul=el("ul"); arr.forEach(x=>ul.append(el("li",null,x))); box.append(ul); };
     list("Bring",P.bring); list("Ask",P.ask);
@@ -8914,7 +8936,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     if(p.kind==="event"&&Array.isArray(P.used)) box.append(el("p","hint zn-pused",P.used.length?"Built from "+P.used.map(u=>u==="invite"?"the invite":u==="attendees"?"the attendee list":u).join(" and ")+".":"Built from the title only: the invite had no description and this meeting has no earlier notes.")); /* Nov 10: say what the note rests on */
     const acts=el("div","zn-pacts");
     if(P.bring&&P.bring.length){ const add=el("button","zn-pill zn-dark","Add “Bring” to my List"); add.type="button"; add.disabled=!mcp||!LIVE; add.addEventListener("click",async()=>{ add.disabled=true; let n=0; for(const x of P.bring){ const ok=await listCreate({name:x.slice(0,120),kind:"To-do",area:p.kind==="event"?"Work":"Personal",status:"Open",due:p.date||""},"Plan"); if(ok) n++; } toast(`${n} on your List`); }); acts.append(add); }
-    const redo=el("button","zn-pill","Redo"); redo.type="button"; redo.addEventListener("click",async()=>{ redo.disabled=true; redo.textContent="Alice is rewriting…"; const d=await znPrepCall("one",{kind:p.kind,title:p.title,date:p.date,force:true}); if(d&&d.prep){ ZN_PREPS=ZN_PREPS.filter(x=>x.key!==d.key).concat([{key:d.key,title:p.title,kind:p.kind,date:p.date,prep:d.prep,notes:p.notes||"",feedback:p.feedback||"",feedback_note:p.feedback_note||""}]); const o=$("#layer").querySelector(".ov:last-of-type .sheet > button.btn.ghost:last-of-type"); if(o) o.click(); znPrepSheet(ZN_PREPS.find(x=>x.key===d.key),from,when); } else { redo.disabled=false; redo.textContent="Redo"; toast("Couldn’t redo it right now"); } }); acts.append(redo);
+    const redo=el("button","zn-pill","Redo"); redo.type="button"; redo.addEventListener("click",async()=>{ redo.disabled=true; redo.textContent="Alice is rewriting…"; const d=await znPrepCall("one",{kind:p.kind,title:p.title,date:p.date,force:true}); if(d&&d.prep){ ZN_PREPS=ZN_PREPS.filter(x=>x.key!==d.key).concat([{key:d.key,title:p.title,kind:p.kind,date:p.date,prep:d.prep,notes:p.notes||"",feedback:p.feedback||"",feedback_note:p.feedback_note||""}]); o.redone&&o.redone(ZN_PREPS.find(x=>x.key===d.key)); } else { redo.disabled=false; redo.textContent="Redo"; toast("Couldn’t redo it right now"); } }); acts.append(redo);
     box.append(acts);
     // Nov 10 (smarter prep): her verdict, and her notes from the meeting — both feed the next prep for this meeting
     let pfoot=null;
@@ -8922,8 +8944,8 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       const fb=el("div","zn-pfb"); fb.append(el("p","zn-pfk","Was this useful?")); const row=el("div","zn-pfrow"); const why=el("input","zn-cmini zn-pfwhy"); why.placeholder="What was missing?"; why.setAttribute("aria-label","What was missing?"); why.value=p.feedback_note||""; why.hidden=p.feedback!=="missed";
       const mk=(val,lab)=>{ const b=el("button","zn-chip"+(p.feedback===val?" on":""),lab); b.type="button"; b.setAttribute("aria-pressed",String(p.feedback===val)); b.addEventListener("click",async()=>{ const nv=p.feedback===val?"":val; if(await save({feedback:nv})){ row.querySelectorAll(".zn-chip").forEach(x=>{ const on=x===b&&!!nv; x.classList.toggle("on",on); x.setAttribute("aria-pressed",String(on)); }); why.hidden=nv!=="missed"; if(nv==="missed") why.focus({preventScroll:true}); toast(nv==="useful"?"Noted · more like this":nv==="missed"?"Noted · tell Alice what was missing":"Cleared"); } }); return b; };
       row.append(mk("useful","Useful"),mk("missed","Missed something")); const saveWhy=async()=>{ const v=why.value.trim(); if(v!==(p.feedback_note||"")) { if(await save({feedback_note:v})) toast("Alice will use that next time"); } }; why.addEventListener("blur",saveWhy); why.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); why.blur(); } }); fb.append(row,why); pfoot=fb;
-      if(p.kind==="event"){ const nb=el("div","zn-pnotes"); nb.append(el("p","zn-pfk","Your notes from this meeting")); const ta=el("textarea","zn-cta zn-pnta"); ta.rows=3; ta.placeholder="Decisions, open questions, who owes what. Alice opens the next prep for this meeting with these."; ta.setAttribute("aria-label","Your notes from this meeting"); ta.value=p.notes||""; const st=el("p","hint zn-pnst",p.notes?"Saved":""); const saveNotes=async()=>{ const v=ta.value.trim(); if(v===(p.notes||"")) return; st.textContent="Saving…"; st.textContent=(await save({notes:v}))?"Saved":"Not saved"; }; ta.addEventListener("blur",saveNotes); nb.append(ta,st); box.append(nb); } }
-    openSheet({kicker:"✨ Alice · prep",title:p.title,body:[box],from,foot:pfoot||undefined,panel:true,float:true}); }
+      if(p.kind==="event"&&!o.card){ const nb=el("div","zn-pnotes"); nb.append(el("p","zn-pfk","Your notes from this meeting")); const ta=el("textarea","zn-cta zn-pnta"); ta.rows=3; ta.placeholder="Decisions, open questions, who owes what. Alice opens the next prep for this meeting with these."; ta.setAttribute("aria-label","Your notes from this meeting"); ta.value=p.notes||""; const st=el("p","hint zn-pnst",p.notes?"Saved":""); const saveNotes=async()=>{ const v=ta.value.trim(); if(v===(p.notes||"")) return; st.textContent="Saving…"; st.textContent=(await save({notes:v}))?"Saved":"Not saved"; }; ta.addEventListener("blur",saveNotes); nb.append(ta,st); box.append(nb); } }
+    return {box,foot:pfoot}; }
   // ===== Nov 19: meeting recording, dashboard half (engine: zone-meet 6 since Dec 1; its header comment is the reference for every call here). =====
   // Any calendar event can be recorded, work meetings included (Nov 20; it was personal and Fam only on Nov 19). Each person sees only her
   // own recordings; nothing here writes to a calendar. Audio goes from this device straight to Storage, in 10 second chunks kept in
@@ -9141,6 +9163,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     function light(){ const U=ZM.up; if(U&&U.key===key&&U.state==="uploading"){ const b=box.querySelector(".zm-prog i"), t=box.querySelector(".zm-progt"); if(b) b.style.width=U.pct+"%"; if(t) t.textContent=`${U.pct}% sent`; } }
     function draw(){ clearTimeout(poll); poll=null; if(!box.isConnected&&shown) return; const R=ZM.rec&&ZM.rec.key===key?ZM.rec:null, U=ZM.up&&ZM.up.key===key?ZM.up:null, Lo=ZM.lost&&ZM.lost.key===key?ZM.lost:null; const m=mNow();
       const what=R?"rec":U?"up":Lo?"lost":m?"rev":"main"; shown=what; box.className="zm zm-"+what; box.replaceChildren(); setPill(null);
+      if(mpUse()&&(what==="rec"||(what==="main"&&!Lo))) return mpDraw(what,R);
       if(what==="rec") return drawRec(R); if(what==="up") return drawUp(U); if(what==="rev") return drawRev(m); return drawMain(Lo); }
     // --- 1: the event, with Record ---
     function drawMain(Lo){ box.append(head()); const c=card("zm-reccard");
@@ -9153,9 +9176,37 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       c.append(el("p","zm-fine",ZM_LINE.card)); { const pc=ppCard(); if(pc) box.append(pc); } box.append(c);
       if(ev.cal==="work"&&!o.id&&ev.s!=null&&!ev.task&&(ZB_DESK||(typeof APP!=="undefined"&&APP.sb))) box.append(zskCard(ev,()=>{ try{ ui.close&&ui.close(); }catch(e){} })); /* Dec 3: Mark A */
       const rows=el("div","zm-rows"); rows.append(row("Notes","None yet")); let p=null; try{ p=znPrepFor(ev.d,ev.n); }catch(e){} rows.append(p?row("Prep","Ready",r=>znPrepSheet(p,r,kick)):row("Prep","None")); rows.append(row("Linked tasks","0")); box.append(rows); }
+    // --- Dec 27 (switch meetprep): all of the prep, and her own notes, on this card, before the meeting and while it records ---
+    const MP={node:null,ta:null,st:null,re:null,text:"",saved:"",loaded:false,busy:false,t:null};
+    const mpUse=()=>mpOn()&&!o.id&&!!ev.n&&ev.cal!=="none"&&!ev.task;
+    const mpDraft="zone:meet:mine:"+key;
+    function mpNotes(){ if(MP.node) return MP.node; const c=MP.node=card("zm-mine"); const h=el("div","zm-mineh"); const st=MP.st=el("span","zm-minest"); st.setAttribute("aria-live","polite"); h.append(lab("Your notes"),st);
+      const ta=MP.ta=el("textarea","zm-mkta zm-mineta"); ta.maxLength=4000; ta.rows=2; ta.setAttribute("aria-label",`Your notes for ${ev.n}`); ta.placeholder="What you want to raise, ask or remember"; ta.disabled=true;
+      const re=MP.re=zmBtn("zm-link zm-minere","Rewrite the prep with these notes",async()=>{ re.hidden=true; await mpSave(); ppRedo(); }); re.hidden=true;
+      c.append(h,ta,re); const grow=()=>{ ta.style.height="auto"; ta.style.height=Math.max(innerWidth>=1100?150:72,Math.min(420,ta.scrollHeight+4))+"px"; }; MP.grow=grow;
+      ta.addEventListener("input",()=>{ MP.text=ta.value; grow(); try{ localStorage.setItem(mpDraft,MP.text); }catch(e){} st.textContent=""; clearTimeout(MP.t); MP.t=setTimeout(mpSave,1200); }); ta.addEventListener("blur",()=>mpSave());
+      ta.addEventListener("keydown",e=>{ if(e.key==="Escape"){ e.stopPropagation(); ta.blur(); } });
+      st.textContent="Loading…"; znPrepCall("mynotes",{date:ev.d,title:ev.n}).then(j=>{ let d=null; try{ d=localStorage.getItem(mpDraft); }catch(e){} if(j&&j.ok){ MP.loaded=true; MP.saved=j.notes||""; MP.text=d!=null?d:MP.saved; ta.value=MP.text; ta.disabled=false; st.textContent=""; setTimeout(grow,0); if(MP.text!==MP.saved) mpSave(); } else { ta.value=d||""; st.textContent="Couldn’t load your notes. Close this and open it again."; } });
+      return c; }
+    async function mpSave(){ clearTimeout(MP.t); if(!MP.loaded||MP.text===MP.saved) return true; if(MP.busy){ MP.t=setTimeout(mpSave,700); return false; } MP.busy=true; const v=MP.text; MP.st.textContent="Saving…"; const j=await znPrepCall("note",{key:key,date:ev.d,title:ev.n,notes:v.trim()}); MP.busy=false;
+      if(j&&j.ok){ MP.saved=v; if(MP.text===v){ MP.st.textContent="Saved"; try{ localStorage.removeItem(mpDraft); }catch(e){} } else MP.t=setTimeout(mpSave,300); let p=null; try{ p=znPrepFor(ev.d,ev.n); }catch(e){} if(p){ p.notes=v.trim(); if(ev.d>=TODAY()&&shown==="main"&&v.trim()) MP.re.hidden=false; } return true; }
+      MP.st.textContent="Not saved yet, kept on this device"; return false; }
+    function mpDraw(what,R){ const act=document.activeElement===MP.ta&&MP.ta, a=act&&[MP.ta.selectionStart,MP.ta.selectionEnd]; const wide=innerWidth>=1100; box.classList.add("zm-mp"); box.classList.toggle("zm-mpwide",wide);
+      const L=el("div","zm-mpL"), Rr=el("div","zm-mpR"); if(what==="main") box.append(head()); const cols=el("div","zm-mpcols"); cols.append(L,Rr); box.append(cols);
+      const pc=ppCard(true)||(what==="rec"?mpPrepOnly():null);
+      if(what==="rec"){ const hold=el("div","zm-mprec"); drawRec(R,hold); Rr.append(hold); if(wide) L.append(...[mpNotes(),pc].filter(Boolean)); else Rr.append(...[mpNotes(),pc].filter(Boolean)); }
+      else { const T0=mpTail(); if(wide){ if(pc) L.append(pc); Rr.append(mpNotes(),mpRec()); } else Rr.append(...[mpNotes(),pc,mpRec()].filter(Boolean)); if(T0) Rr.append(T0); }
+      if(!pc&&wide){ box.classList.remove("zm-mpwide"); }
+      if(act){ try{ MP.ta.focus({preventScroll:true}); MP.ta.setSelectionRange(a[0],a[1]); }catch(e){} } }
+    function mpPrepOnly(){ let p=null; try{ p=znPrepFor(ev.d,ev.n); }catch(e){} if(!p) return null; const c=card("zm-pp"); c.append(lab("Prep"),znPrepBody(p,{card:true}).box); return c; }
+    function mpRec(){ const c=card("zm-reccard zm-mpgo"); const other=ZM.rec||ZM.up||ZM.lost;
+      if(other) c.append(el("p","zm-warn",`You already have a recording going (${(other.ev&&other.ev.n)||"another meeting"}). Finish that one first.`));
+      else { const go=zmBtn("zm-go",'<i class="zm-godot" aria-hidden="true"></i><span>Start recording</span>',async b=>{ if(busy) return; busy=true; b.disabled=true; b.querySelector("span").textContent="Starting…"; msg=""; mpSave(); const ok=await zmStart(ev,t2=>{ msg=t2; },{call:true}); busy=false; if(!ok) draw(); }); c.append(go); if(zmCallOK()) c.append(zmCallBox()); if(msg){ const w=el("p","zm-warn",msg); w.setAttribute("role","alert"); c.append(w); } }
+      c.append(el("p","zm-fine",ZM_LINE.card)); return c; }
+    function mpTail(){ return ev.cal==="work"&&!o.id&&ev.s!=null&&!ev.task&&(ZB_DESK||(typeof APP!=="undefined"&&APP.sb))?zskCard(ev,()=>{ try{ ui.close&&ui.close(); }catch(e){} }):null; }
     function discardLink(){ const w=el("div","zm-disc"); const a=zmBtn("zm-link","Discard recording",()=>{ w.replaceChildren(el("span",null,"Delete this recording? It can’t be brought back."),zmBtn("zm-mini zm-danger","Delete",b=>{ b.disabled=true; zmDiscard(); }),zmBtn("zm-mini","Keep",()=>{ w.replaceChildren(a); })); }); w.append(a); return w; }
     // --- 2: recording ---
-    function drawRec(R){ const top=el("div","zm-rectop"); const st=R.dead?"Recording stopped":R.state==="recording"?"Recording":R.state==="held"?"Paused by your phone":R.state==="stopping"?"Stopping…":"Paused";
+    function drawRec(R,host){ const box=host||ui.box; const top=el("div","zm-rectop"); const st=R.dead?"Recording stopped":R.state==="recording"?"Recording":R.state==="held"?"Paused by your phone":R.state==="stopping"?"Stopping…":"Paused";
       top.append(pill("zm-recp"+(R.state==="recording"?" on":""),`<i aria-hidden="true"></i>${st}${R.call&&!R.callOff&&!R.dead?" · call audio on":""}`)); const tm=el("div","zm-big zm-time",zmClock(zmMs(R))); tm.setAttribute("role","timer"); top.append(tm,el("div","zm-sub",`${ev.n} · started ${zmAt(R.startedAt)}`));
       const mt=el("div","zm-meter"); mt.setAttribute("aria-hidden","true"); const still=[14,26,40,22,54,36,62,30,48,70,44,58,28,66,38,20,50,34,60,24,42,16,30,52,26]; for(let i=0;i<25;i++){ const b=el("span",i>=18?"hot":null); b.style.height=(zmQuiet()?still[i]:10+Math.round((R.bars[i-(25-R.bars.length)]||0)*60))+"px"; mt.append(b); } top.append(mt);
       if(R.call&&!R.callOff){ mt.classList.add("zm-you"); const cm=el("div","zm-callm"); const cb=el("div","zm-cbars"); cb.setAttribute("aria-hidden","true"); for(let i=0;i<25;i++){ const b=el("span"); b.style.height=(zmQuiet()?Math.round(still[i]/2):4+Math.round((R.cbars[i-(25-R.cbars.length)]||0)*30))+"px"; cb.append(b); } cm.append(el("b",null,"The call"),cb); top.append(cm); }
@@ -9193,7 +9244,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       // ready
       setPill(pill("zm-ok",ZM_IC.check+`<span>Notes ready · ${zmMin(full.seconds)} recorded</span>`)); const N=full.notes||{}; const wide=!!box.closest(".sheet")&&innerWidth>=1100; box.classList.toggle("zm-wide",wide); const sh=box.closest(".sheet"); if(sh) sh.classList.toggle("zm-widesheet",wide);
       const L=el("div","zm-colL"); L.append(head()); const s=card("zm-short"); s.append(lab("In short"),el("p",null,N.short||"No summary was written.")); L.append(s);
-      const pair=el("div","zm-pair"); const nc=card("zm-notes"); nc.append(lab("Notes")); const ul=el("ul"); (N.notes||[]).forEach(x=>ul.append(zmNoteLi(x))); if(!(N.notes||[]).length) nc.append(el("p","zm-fine","No notes were written.")); else nc.append(ul); pair.append(nc,actCard(full)); L.append(pair); /* Nov 22 (Us projects, step 4a) */ try{ if(!ZN_PJ.list&&!ZN_PJ.busy&&!o._pj){ o._pj=1; znPjLoad().then(ok=>{ if(ok&&box.isConnected) draw(); }).catch(()=>{}); } const pv=znPjReview(ev,full,()=>draw()); if(pv) L.append(pv); }catch(e){ console.error("pj review",e); }
+      const pair=el("div","zm-pair"); const nc=card("zm-notes"); nc.append(lab("Notes")); const ul=el("ul"); (N.notes||[]).forEach(x=>ul.append(zmNoteLi(x))); if(!(N.notes||[]).length) nc.append(el("p","zm-fine","No notes were written.")); else nc.append(ul); pair.append(nc,actCard(full)); L.append(pair); if(mpUse()) L.append(mpNotes()); /* Nov 22 (Us projects, step 4a) */ try{ if(!ZN_PJ.list&&!ZN_PJ.busy&&!o._pj){ o._pj=1; znPjLoad().then(ok=>{ if(ok&&box.isConnected) draw(); }).catch(()=>{}); } const pv=znPjReview(ev,full,()=>draw()); if(pv) L.append(pv); }catch(e){ console.error("pj review",e); }
       const rows=el("div","zm-rows"); if(!wide) rows.append(row("Transcript",zmMin(full.seconds),r=>trSheet(full,r))); const nt=(full.actions||[]).filter(a=>a.page_id).length; const lt=row("Linked tasks",nt?String(nt):"None yet",nt?(()=>{ openTr=!openTr; draw(); }):null); rows.append(lt); if(full.cal==="none") rows.append(moveRow()); try{ const pp=znPrepFor(ev.d,ev.n); if(pp) rows.append(row("Prep","Ready",r=>znPrepSheet(pp,r,kick))); }catch(e){} L.append(rows); if(mvOpen&&full.cal==="none") L.append(moveBox(full)); if(openTr&&nt) L.append(taskRows(full));
       if(Array.isArray(full.transcript)&&full.transcript.length){ const f=el("p","zm-foot"); const i=el("span"); i.innerHTML=ZM_IC.lock; f.append(i,el("span",null,"Audio was deleted after transcription. Only you can see these notes.")); L.append(f); }
       L.append(more(full)); if(wide){ const cols=el("div","zm-cols"); cols.append(L,zmTr(full,()=>draw(),()=>rewrite(full))); box.append(cols); } else box.append(...L.childNodes); }
@@ -9223,9 +9274,10 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       paint(); }
     const PP={links:null,sug:null,past:null,pastBusy:false,pick:false,q:"",busy:false,redo:false,loaded:false}; let ppT=null;
     function ppLoad(){ if(PP.loaded) return; PP.loaded=true; Promise.all([zmCall("links",{date:ev.d,title:ev.n}),zmCall("suggest",{date:ev.d,title:ev.n})]).then(([a,b])=>{ PP.links=a&&a.ok?(a.links||[]):[]; PP.sug=b&&b.ok?(b.items||[]):[]; if(box.isConnected&&shown==="main") draw(); }); }
-    function ppCard(){ if(o.id||!ev.n||ev.cal==="none"||ev.task||ev.d<TODAY()||typeof APP==="undefined"||!APP.sb) return null; ppLoad();
+    function ppCard(all){ if(o.id||!ev.n||ev.cal==="none"||ev.task||ev.d<TODAY()||typeof APP==="undefined"||!APP.sb) return null; ppLoad();
       const c=card("zm-pp"); c.append(lab("Prep")); let p=null; try{ p=znPrepFor(ev.d,ev.n); }catch(e){} const P=(p&&p.prep)||{};
       if(PP.redo) c.append(el("p","zm-fine","Rewriting the prep with the past meetings you picked…"));
+      else if(all&&p&&P.summary){ const B=znPrepBody(p,{card:true,redone:()=>draw()}); c.append(B.box); if(B.foot) c.append(B.foot); }
       else if(p&&P.summary){ const s=zmBtn("zm-ppsum","",r=>znPrepSheet(p,r,kick)); s.append(el("span",null,P.summary)); if((P.ask||[]).length) s.append(el("span","zm-ppask","Ask · "+P.ask.slice(0,2).join(" · "))); c.append(s); }
       else c.append(el("p","zm-fine",ev.d>addDays(TODAY(),1)?"Prep is written the evening before. Past meetings you pick here go into it.":"No prep yet. Past meetings you pick here go into it."));
       const L=PP.links||[]; if(L.length){ const u=el("div","zm-ppuse"); u.append(el("span","zm-ppk","Using")); L.forEach(x=>{ const ch=el("span","zm-ppchip"); ch.append(el("span",null,`${x.title}, ${zmDayLbl(x.date).replace(/^\w+ /,"")}`)); const b=zmBtn("zm-ppx","✕",()=>ppLink(x,false)); b.setAttribute("aria-label",`Stop using ${x.title}`); ch.append(b); u.append(ch); }); c.append(u); }
@@ -9289,7 +9341,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
         else { r.classList.add("zm-not"); const tx=el("span","zm-atext",a.text); r.append(el("span","zm-ack zm-no"),tx,el("span","zm-notl","Not added"),zmBtn("zm-mini","Add",async b=>{ if(!mcp) return; b.disabled=true; const name=a.text.slice(0,120); const before=new Set(LIST.map(x=>x.id)); const ok=await listCreate({name,kind:"To-do",area:ev.cal==="work"?"Work":"Personal",status:"Open",due:a.due||"",...znPjTaskExtra(ev,a,full)}); const it=ok?LIST.find(x=>x.name===name&&!before.has(x.id)&&!String(x.id).startsWith("tmp")):null; if(!it){ b.disabled=false; return; } a.page_id=it.id; a.picked=true; ZM.from[zmPid(it.id)]={id:full.id,t:full.title,d:full.date}; try{ localStorage.setItem("zone:meet:from",JSON.stringify(ZM.from)); }catch(e){} await zmCall("actions",{id:full.id,actions:[{n:a.n,picked:true,page_id:it.id}]}); const lm=ZM.list.find(x=>x.id===full.id); if(lm){ lm.tasks=(lm.tasks||0)+1; ZM.got[full.id]=lm.tasks; } draw(); })); }
         list.append(r); }); c.append(list); if(znMsOn()) c.append(znMsNew(full,()=>draw())); return c; }
     function trSheet(full,from2){ const w=zmTr(full,()=>{ draw(); },()=>rewrite(full)); openSheet({kicker:"Transcript",title:ev.n,body:[w],from:from2}); }
-    const close=openSheet({kicker:kick,title:ev.n,body:[box],from,float:true,panel:!(innerWidth>=1100&&(mNow()||{}).status==="naming"),onClose:()=>{ clearTimeout(poll); if(ZM.ui===ui) ZM.ui=null; zmBarSync(); }}); ui.close=close; ZM.ui=ui; draw(); zmBarSync(); }
+    const close=openSheet({kicker:kick,title:ev.n,body:[box],from,float:true,panel:!(innerWidth>=1100&&(mNow()||{}).status==="naming"),onClose:()=>{ clearTimeout(poll); if(MP.node) mpSave(); if(ZM.ui===ui) ZM.ui=null; zmBarSync(); }}); ui.close=close; ZM.ui=ui; draw(); zmBarSync(); }
   // the transcript: timestamps, speaker names she can rename, search, and the lines an action item came from highlighted
   function zmTr(full,redraw,rewrite){ const w=el("div","zm-tr"); const segs=Array.isArray(full.transcript)?full.transcript:[]; let q="", renamed=false;
     const labels=()=>{ const m={}; let n=0; segs.forEach(s=>{ if(!(s.speaker in m)){ n++; m[s.speaker]=String((full.speakers||{})[s.speaker]||"").trim()||`Speaker ${n}`; } }); return m; };
@@ -13436,6 +13488,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
           names.forEach(n=>opt(n,n)); if(it.project) opt("No project",""); const ni=el("input","znb-field"); ni.placeholder="New project…"; ni.setAttribute("aria-label","New project name"); const go=async()=>{ const v=ni.value.trim(); if(!v) return; await put({Project:v},{project:v}); drawC2(); }; ni.addEventListener("keydown",ev=>{ if(ev.key==="Enter"){ ev.preventDefault(); go(); } }); box.append(ni); row.after(box); ni.focus({preventScroll:true}); }); row.append(pj); };
       drawC2(); }
     // card 3: one sentence-case row style, each opens below
+    if(task&&!it.priv&&mpOn()){ const p1=ZN_PREPS.find(p=>p.kind==="task"&&znPrepNorm(p.title)===znPrepNorm(it.name)); if(p1&&p1.prep){ const cp=card(); const c0=wrap.querySelector(".znb-tscard"); if(c0&&c0!==cp) c0.before(cp); cp.classList.add("znb-prep"); cap(cp,"Prep").classList.add("znb-prepk"); const fill=q=>{ const B=znPrepBody(q,{redone:n=>{ cp.querySelectorAll(":scope>:not(.znb-prepk)").forEach(x=>x.remove()); fill(n); }}); cp.append(B.box); if(B.foot) cp.append(B.foot); }; fill(p1); } }
     const c3=card(); c3.classList.add("znb-tsrows");
     const fold=(label,valFn,build)=>{ const r=el("button","znb-tsrow"); r.type="button"; r.setAttribute("aria-expanded","false"); const v=el("strong","znb-tsval"); const upd=()=>{ v.textContent=valFn(); }; upd(); const gv=el("span","znb-tsgo"); gv.innerHTML=SV.chev; const lb=el("em","znb-tsrk",label); r.append(lb,v,gv);
       const body=el("div","znb-tsbody"); body.hidden=true; let built=false; r.addEventListener("click",()=>{ if(!built){ build(body,upd); built=true; } body.hidden=!body.hidden; r.setAttribute("aria-expanded",String(!body.hidden)); r.classList.toggle("open",!body.hidden); }); c3.append(r,body); return {r,upd}; };
@@ -13449,7 +13502,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     if(task) fold("Snooze or waiting on",()=>[it.snooze&&it.snooze>T?"Until "+dueLabel(it.snooze):"",it.waiting?"Waiting on "+it.waiting:""].filter(Boolean).join(" · ")||"No",(body,upd)=>{
       const snzI=fld(body,"Snooze until","date",it.snooze); snzI.addEventListener("change",async()=>{ await put({"date:Snooze Until:start":snzI.value||null},{snooze:snzI.value||""},snzI.value?"Snoozed until "+dueLabel(snzI.value):"Snooze off"); upd(); });
       const waitI=fld(body,"Waiting on","text",it.waiting,"who or what"); waitI.addEventListener("change",async()=>{ const wo=waitI.value.trim(); await put({"Waiting On":wo,"date:Waiting Since:start":wo?(wo!==it.waiting?T:it.wsince||T):null},{waiting:wo,wsince:wo?(wo!==it.waiting?T:it.wsince):""},wo?"Waiting on "+wo:"Not waiting"); upd(); }); });
-    if(task&&!it.priv){ const p0=ZN_PREPS.find(p=>p.kind==="task"&&znPrepNorm(p.title)===znPrepNorm(it.name)); fold("Prep",()=>p0?"Ready":"None",(body)=>{ const go=el("button","zn-pill zn-dark",p0?"Open the prep":"Ask Alice to prep this"); go.type="button"; go.disabled=!LIVE; body.append(go); go.addEventListener("click",async()=>{ if(p0){ znPrepSheet(p0,go,""); return; } go.disabled=true; go.textContent="Alice is preparing…"; const d=await znPrepCall("one",{kind:"task",title:it.name,project:it.project||"",steps:it.steps||"",notes:it.due?("due "+it.due):"",date:T}); go.disabled=false; go.textContent="Ask Alice to prep this"; if(d&&d.prep){ const p={key:d.key,title:it.name,kind:"task",date:T,prep:d.prep}; ZN_PREPS=ZN_PREPS.filter(x=>x.key!==d.key).concat([p]); znPrepSheet(p,go,""); } else toast("Couldn’t prep this right now"); }); }); }
+    if(task&&!it.priv){ const p0=ZN_PREPS.find(p=>p.kind==="task"&&znPrepNorm(p.title)===znPrepNorm(it.name)); if(!(p0&&p0.prep&&mpOn())) fold("Prep",()=>p0?"Ready":"None",(body)=>{ const go=el("button","zn-pill zn-dark",p0?"Open the prep":"Ask Alice to prep this"); go.type="button"; go.disabled=!LIVE; body.append(go); go.addEventListener("click",async()=>{ if(p0){ znPrepSheet(p0,go,""); return; } go.disabled=true; go.textContent="Alice is preparing…"; const d=await znPrepCall("one",{kind:"task",title:it.name,project:it.project||"",steps:it.steps||"",notes:it.due?("due "+it.due):"",date:T}); go.disabled=false; go.textContent="Ask Alice to prep this"; if(d&&d.prep){ const p={key:d.key,title:it.name,kind:"task",date:T,prep:d.prep}; ZN_PREPS=ZN_PREPS.filter(x=>x.key!==d.key).concat([p]); znPrepSheet(p,go,""); } else toast("Couldn’t prep this right now"); }); }); }
     if(it.anotes) fold("Alice’s notes",()=>"Read",(body)=>{ body.append(el("p","anotes znb-anotes",it.anotes)); });
     if(!c3.children.length) c3.remove();
     // actions: Place it · Tomorrow · Alice · •••
