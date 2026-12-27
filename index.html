@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-23.1"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-27.1"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -6125,7 +6125,7 @@ html body.zn .r5-sport .zsx-poster.zsx-sbon img.zsx-part{width:84px !important;t
 #znMe .r5-sport .zsx{padding:2px 16px 14px}
 </style>
 </head>
-<body class="loading">
+<body class="loading zn">
 <script>/* Dec 7 ink skin B: on unless switched off with ?ink=off */(function(){try{var q=/[?&]ink=(off|on)\b/.exec(location.search);if(q){if(q[1]==="off")localStorage.setItem("zone:ink","off");else localStorage.removeItem("zone:ink");}if(localStorage.getItem("zone:ink")!=="off")document.body.classList.add("zn-ink");}catch(e){document.body.classList.add("zn-ink");}})();</script>
 <main class="wrap" id="main">
   <header>
@@ -6284,11 +6284,11 @@ html body.zn .r5-sport .zsx-poster.zsx-sbon img.zsx-part{width:84px !important;t
 
     <div class="tabs" role="tablist" aria-label="Views">
       <button class="tab" role="tab" id="tab-today" data-view="today" aria-selected="true" aria-controls="view-today" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>Today</button>
-      <button class="tab" role="tab" id="tab-ahead" data-view="ahead" aria-selected="false" aria-controls="view-ahead" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M10 14.5h5m-2-2 2 2-2 2"/></svg>Ahead</button>
-      <button class="tab" role="tab" id="tab-list" data-view="list" aria-selected="false" aria-controls="view-list" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2"/><circle cx="5" cy="18" r="1"/></svg>List</button>
+      <button class="tab" role="tab" id="tab-ahead" data-view="ahead" aria-selected="false" aria-controls="view-ahead" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M10 14.5h5m-2-2 2 2-2 2"/></svg>Plan</button>
+      <button class="tab" role="tab" id="tab-list" hidden data-view="list" aria-selected="false" aria-controls="view-list" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2"/><circle cx="5" cy="18" r="1"/></svg>List</button>
       <button class="tab" role="tab" id="tab-us" data-view="us" aria-selected="false" aria-controls="view-us" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Us</button>
-      <button class="tab" role="tab" id="tab-alice" data-view="alice" aria-selected="false" aria-controls="view-alice" type="button"><span class="tabav" aria-hidden="true">A<i class="tabbadge" id="aliceBadge" hidden></i></span>Alice</button>
-      <button class="tab" role="tab" id="tab-you" data-view="you" aria-selected="false" aria-controls="view-you" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/></svg>You</button>
+      <button class="tab" role="tab" id="tab-alice" hidden data-view="alice" aria-selected="false" aria-controls="view-alice" type="button"><span class="tabav" aria-hidden="true">A<i class="tabbadge" id="aliceBadge" hidden></i></span>Alice</button>
+      <button class="tab" role="tab" id="tab-you" data-view="you" aria-selected="false" aria-controls="view-you" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/></svg>Me</button>
     </div>
   </div>
 </nav>
@@ -12152,7 +12152,8 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       const lv=$("#view-list"); if(lv){ const s2=seg.cloneNode(true); s2.id="znListSeg"; s2.querySelectorAll("button").forEach((b,i)=>{ b.setAttribute("aria-pressed",String(i===1)); b.addEventListener("click",()=>{ show(i?"list":"ahead"); document.querySelectorAll("#znPlanSeg button, #znListSeg button").forEach(x=>x.setAttribute("aria-pressed",String(x.textContent===b.textContent))); $("#tab-ahead").setAttribute("aria-selected","true"); }); }); lv.prepend(s2); } }
     const fab=el("button","zn-fab","+"); fab.type="button"; fab.setAttribute("aria-label","Capture anything"); fab.addEventListener("click",()=>$("#logBtn")?.click()); { const bar=$(".bottom"); if(bar){ fab.classList.add("zn-fab-mid"); bar.append(fab); } else document.body.append(fab); } /* Nov 1: the + sits in the middle of the tab bar (outside the tablist) */ }
   
-  setTimeout(()=>{ const zk=setInterval(()=>{ if(ROW){ try{ znShell(); znRender(); }catch(e){ console.error("zn",e); } clearInterval(zk); } },400); setInterval(()=>{ try{ znRender(); if(LIVE&&ROW&&!document.body.classList.contains("riso-night")){ if(!$("#view-ahead").hidden) znPlanRender(); if(!$("#view-you").hidden){ znMe(); } if(!$("#view-us").hidden){ znUs(); znOurShelf(); } } }catch(e){} },60000); /* Nov 1 (3c): by day Plan / Me / Us refresh with the minute too, as the riso layer did */ },0);
+  /* Dec 27: the menu bar and + are drawn at once; they used to wait for the first day row, so the old bar (Ahead, List, Alice, You) showed while loading */
+  setTimeout(()=>{ try{ znShell(); }catch(e){ console.error("zn",e); } const zk=setInterval(()=>{ if(ROW){ try{ znShell(); znRender(); }catch(e){ console.error("zn",e); } clearInterval(zk); } },400); setInterval(()=>{ try{ znRender(); if(LIVE&&ROW&&!document.body.classList.contains("riso-night")){ if(!$("#view-ahead").hidden) znPlanRender(); if(!$("#view-you").hidden){ znMe(); } if(!$("#view-us").hidden){ znUs(); znOurShelf(); } } }catch(e){} },60000); /* Nov 1 (3c): by day Plan / Me / Us refresh with the minute too, as the riso layer did */ },0);
   
 
   // the "now" card in work hours: the next unfinished Top 3 (Needs you takes this spot when something is waiting)
@@ -14288,6 +14289,11 @@ var APP={url:"https://mzofmpbkmwnpabtwhytk.supabase.co",anon:"eyJhbGciOiJIUzI1Ni
 // the Zone API, shaped like Claude's connector: callTool, watchTool (with a local cache so the app opens instantly and works offline), invalidate
 function zoneMcp(sb){
   const PFX="zapi:", watchers=new Set();
+  /* Dec 27: catch up when the app comes back into view. A phone (and a sleeping Mac) pauses the timers below while the app is away, so the brief,
+     calendar and settings kept their old answer for up to 10 minutes after opening. Now every read older than its own staleTime runs again at once,
+     and once more 8 seconds later for any that failed because the connection wasn't back yet. Only what is stale is asked for. */
+  let caughtUp=0; const catchUp=()=>{ if(document.visibilityState!=="visible"||Date.now()-caughtUp<15000) return; caughtUp=Date.now(); const go=quiet=>{ if(document.visibilityState==="visible") watchers.forEach(w=>w.fresh(quiet)); }; go(true); /* no "offline" notice on the first try */ setTimeout(()=>go(false),8000); };
+  document.addEventListener("visibilitychange",catchUp); addEventListener("pageshow",e=>{ if(e.persisted) catchUp(); }); addEventListener("online",()=>{ caughtUp=0; catchUp(); });
   const keyOf=(tool,args)=>PFX+tool+":"+JSON.stringify(args);
   const readLS=k=>{ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } };
   const writeLS=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){ try{ for(const x of Object.keys(localStorage)) if(x.startsWith(PFX)) localStorage.removeItem(x); localStorage.setItem(k,JSON.stringify(v)); }catch(e2){} } };
@@ -14302,13 +14308,13 @@ function zoneMcp(sb){
     callTool:async(_server,tool,args)=>{ const res=await call(tool,args,_server==="Google Calendar"?APP.api.replace(/zone-api$/,"zone-cal"):undefined); if(tool==="notion-fetch") writeLS(keyOf(tool,args),{at:Date.now(),payload:res.payload}); return res; },
     watchTool:(_server,tool,args,cb,opts)=>{ if(tool==="notion-fetch"&&!(args&&args.id)) return ()=>{}; opts=opts||{}; const k=keyOf(tool,args); let stop=false, timer=null;
       const stored=readLS(k); if(stored) setTimeout(()=>{ if(!stop) cb({type:"data",result:{payload:stored.payload,cache:{storedAt:stored.at}}}); },0);
-      const run=async(force,again)=>{ if(stop) return; const c=readLS(k), stale=(opts.cache&&opts.cache.staleTime)||60000; if(!force&&c&&Date.now()-c.at<stale) return;
+      const run=async(force,again,quiet)=>{ if(stop) return; const c=readLS(k), stale=(opts.cache&&opts.cache.staleTime)||60000; if(!force&&c&&Date.now()-c.at<stale) return;
         try{ const res=await call(tool,args); const at=Date.now(); writeLS(k,{at,payload:res.payload}); if(!stop) cb({type:"data",result:{payload:res.payload,cache:{storedAt:at}}}); }
         catch(e){ if(stop) return; if(e&&e.code==="not_signed_in") showSignin();
-          if(!again&&e&&e.code!=="not_signed_in"&&e.code!=="offline"){ await new Promise(r=>setTimeout(r,1500)); return run(true,true); } /* Nov 18: one quiet retry before saying anything */
-          if(!(stored&&e&&e.code==="offline")){ const c2=readLS(k); cb({type:"error",error:e,retry:()=>run(true,true),storedAt:c2&&c2.at||0}); } } };
+          if(!again&&e&&e.code!=="not_signed_in"&&e.code!=="offline"){ await new Promise(r=>setTimeout(r,1500)); return run(true,true,quiet); } /* Nov 18: one quiet retry before saying anything */
+          if(!((stored||quiet)&&e&&e.code==="offline")){ const c2=readLS(k); cb({type:"error",error:e,retry:()=>run(true,true),storedAt:c2&&c2.at||0}); } } };
       run(false); if(opts.refetchInterval) timer=setInterval(()=>run(true),opts.refetchInterval);
-      const w={run}; watchers.add(w); return ()=>{ stop=true; if(timer) clearInterval(timer); watchers.delete(w); }; },
+      let asking=null; const w={run,fresh:quiet=>asking||(asking=run(false,false,quiet).finally(()=>{ asking=null; }))}; watchers.add(w); return ()=>{ stop=true; if(timer) clearInterval(timer); watchers.delete(w); }; },
     invalidate:async()=>{ for(const k of Object.keys(localStorage)) if(k.startsWith(PFX)){ try{ const v=JSON.parse(localStorage.getItem(k)); v.at=0; localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } },
   };
 }
