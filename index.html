@@ -2474,7 +2474,7 @@ body.zn .znb-chips{display:flex;flex-wrap:wrap;gap:var(--zb-s2)}
 body.zn .znb-chip,body.zn.zn-night .sheet .znb-chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 var(--zb-s3);border-radius:var(--zb-rp);border:0;background:var(--zb-tile) !important;color:var(--zb-ink) !important;font:600 var(--zb-t2) var(--zb-sans);white-space:nowrap;cursor:pointer}
 body.zn .znb-chip.on,body.zn.zn-night .sheet .znb-chip.on{background:#1F2340 !important;color:#fff !important}
 body.zn.zn-night #znDeskPanel .znb-chip.on{background:#F3EEFF !important;color:#1F2340 !important}
-body.zn .znb-ts .znb-seg2{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.zn .znb-ts .znb-seg5{grid-template-columns:repeat(5,minmax(0,1fr))}body.zn .znb-ts .znb-seg2{grid-template-columns:repeat(2,minmax(0,1fr))}
 body.zn .sheet .znb-ts .znb-segb.on{background:#fff;color:#1F2340}
 body.zn .znb-date{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
 body.zn .znb-tsrows{padding:0 var(--zb-s4);gap:0}
@@ -8212,7 +8212,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     r.addEventListener("pointermove",e=>{ if(x0===null) return; dx=e.clientX-x0; if(!moved&&Math.abs(dx)>8){ moved=true; try{ r.setPointerCapture(e.pointerId); }catch(err){} } if(moved){ r.style.transform=`translateX(${Math.max(-120,Math.min(120,dx))}px)`; r.classList.toggle("sw-r",dx>40); r.classList.toggle("sw-l",dx<-40); } });
     const end=async e=>{ if(x0===null) return; const d=dx; x0=null; r.style.transform=""; r.classList.remove("sw-r","sw-l"); if(!moved) return; e.preventDefault();
       if(d>80){ r.classList.add("on"); try{ await setDone(it,true); znPlanRender(); }catch(err){ toast(writeErr(err)); r.classList.remove("on"); } }
-      else if(d<-80){ try{ if(await addToTomorrow([it.name],"On tomorrow's priorities")) znPlanRender(); }catch(err){ toast(writeErr(err)); } } };
+      else if(d<-80){ try{ if(await znToTomorrow(it)) znPlanRender(); }catch(err){ toast(writeErr(err)); } } };
     r.addEventListener("pointerup",end); r.addEventListener("pointercancel",end);
     r.addEventListener("click",e=>{ if(moved){ e.stopPropagation(); e.preventDefault(); moved=false; } },true); }
   function znPlanRender(){ try{ znDeskPlanRender(); }catch(e){ console.error("desk plan",e); } const host=$("#znPlan"); if(!host) return; if(!znOn()||!ROW){ host.hidden=true; return; } host.hidden=false; host.replaceChildren();
@@ -8476,14 +8476,14 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       pn.scrollTop=keep; };
     draw(); setTimeout(()=>{ try{ (pn.querySelector(".zt2-x")||pn).focus(); }catch(e){} },30); return close; }
   function znT2Later(it,from,after){ const T=TODAY(); const wd=new Date(T+"T12:00:00Z").getUTCDay(); const fri=wd>=5||wd===0?addDays(T,(12-wd)%7||7):addDays(T,5-wd);
-    const body=el("div","zt2-later"); const opt=(l,fn)=>{ const b=el("button","zn-pill",l); b.type="button"; b.addEventListener("click",async()=>{ body.querySelectorAll("button").forEach(x=>x.disabled=true); try{ await fn(); }catch(err){ toast(writeErr(err)); } try{ document.querySelector("#layer .x, #layer [aria-label='Close']")?.click(); }catch(e){} try{ closeSheet&&closeSheet(); }catch(e){} after&&after(); }); body.append(b); };
+    const body=el("div","zt2-later"); let shut=null; const opt=(l,fn)=>{ const b=el("button","zn-pill",l); b.type="button"; b.addEventListener("click",async()=>{ body.querySelectorAll("button").forEach(x=>x.disabled=true); try{ await fn(); }catch(err){ toast(writeErr(err)); } shut&&shut(); after&&after(); }); body.append(b); };
     opt("Tomorrow",()=>listUpdate(it,{"date:Due:start":addDays(T,1)},{due:addDays(T,1)},znDbOn()?"Moved to tomorrow":"Due tomorrow"));
     opt(wd>=5||wd===0?"Next Friday":"This week (Friday)",()=>listUpdate(it,{"date:Due:start":fri},{due:fri},(znDbOn()?"Moved to ":"Due ")+dueLabel(fri)));
     opt("Next week (Monday)",()=>{ const mon=addDays(T,((8-wd)%7)||7); return listUpdate(it,{"date:Due:start":mon},{due:mon},(znDbOn()?"Moved to ":"Due ")+dueLabel(mon)); });
-    const di=el("input"); di.type="date"; di.className="zn-tsdate"; di.setAttribute("aria-label","Pick a day"); di.min=T; di.addEventListener("change",async()=>{ if(!di.value) return; await listUpdate(it,{"date:Due:start":di.value},{due:di.value},(znDbOn()?"Moved to ":"Due ")+dueLabel(di.value)); try{ closeSheet&&closeSheet(); }catch(e){} after&&after(); }); body.append(di);
+    const di=el("input"); di.type="date"; di.className="zn-tsdate"; di.setAttribute("aria-label","Pick a day"); di.min=T; di.addEventListener("change",async()=>{ if(!di.value) return; await listUpdate(it,{"date:Due:start":di.value},{due:di.value},(znDbOn()?"Moved to ":"Due ")+dueLabel(di.value)); shut&&shut(); after&&after(); }); body.append(di);
     opt("No date",()=>listUpdate(it,{"date:Due:start":null},{due:""},"No date"));
     opt("Someday",()=>listUpdate(it,{Status:"Someday"},{status:"Someday"},"Moved to Someday"));
-    openSheet({kicker:"Move",title:it.name,body:[body],from}); }
+    shut=openSheet({kicker:"Move",title:it.name,body:[body],from}); }
   // ---- T2.2 the Duet inbox (Claire's Zone) ----
   const znDuetReady=it=>it.owner==="Alice"&&it.status==="Open"&&(it.astat==="Ready for you"||it.astat==="Done");
   const znDuetLink=it=>{ const t=[it.outcome||"",...alNotes(it)].join("\n"); const m=t.match(/https?:\/\/[^\s)\]]+/); return m?m[0]:""; };
@@ -8573,7 +8573,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     host.append(c); }
   function znPlaceOn(d,a,b,from){ const cand=LIST.filter(it=>it.status==="Open"&&isTask(it)&&forClaire(it)&&!isSnoozed(it)&&!it.waiting&&!it.sched&&(it.est||30)<=Math.round((b-a)*60)).sort((x,y)=>(y.star-x.star)||((x.due||"9999").localeCompare(y.due||"9999"))).slice(0,8);
     const dd=new Date(d+"T12:00:00Z"); const wrap=el("div","schd"); wrap.append(el("p","muted",`${DAYS_LONG[dd.getUTCDay()]} ${hToLabel(a)} to ${hToLabel(b)} is open.`)); const ul=el("ul","litems"); if(!cand.length) wrap.append(el("p","muted","Nothing on your list fits this gap."));
-    cand.forEach(it=>{ const li=el("li","litem frow"); li.append(el("span","ln",`${it.name} · ${it.est||30} min`)); const go=el("button","btn sm","Place it"); go.type="button"; go.addEventListener("click",async()=>{ go.disabled=true; const s0=Math.ceil(a*4)/4, e0=s0+(it.est||30)/60; try{ await queueCal("me",d,s0,e0,10,it.name); const iso=`${d}T${hm(s0)}:00`; await listUpdate(it,{"date:Scheduled:start":iso},{sched:iso}); toast(`Placed ${DAYS_LONG[dd.getUTCDay()]} at ${hLabel(s0)}`); close&&close(); znPlanRender(); }catch(e){ go.disabled=false; toast(writeErr(e)); } }); li.append(go); ul.append(li); });
+    cand.forEach(it=>{ const li=el("li","litem frow"); li.append(el("span","ln",`${it.name} · ${it.est||30} min`)); const go=el("button","btn sm","Place it"); go.type="button"; go.addEventListener("click",async()=>{ go.disabled=true; const s0=Math.ceil(a*4)/4, e0=s0+(it.est||30)/60; try{ await queueCal("me",d,s0,e0,10,it.name,false,it); const iso=`${d}T${hm(s0)}:00`; await listUpdate(it,{"date:Scheduled:start":iso},{sched:iso}); toast(`Placed ${DAYS_LONG[dd.getUTCDay()]} at ${hLabel(s0)}`); close&&close(); znPlanRender(); }catch(e){ go.disabled=false; toast(writeErr(e)); } }); li.append(go); ul.append(li); });
     wrap.append(ul); const close=openSheet({kicker:"Open time",title:`${znDur(Math.round((b-a)*60))} open`,body:[wrap],from}); }
   // ---------- weekend (Oct 24): warmer light; the reading and game day lead; the inbox waits for Monday ----------
   const ZN_TC={dash:["#E2583E","#2A7FA8"],longhorns:["#C8662B","#E6E1F0"],texas:["#C8662B","#E6E1F0"],saints:["#1B1B1B","#C6A15B"],wings:["#2A7FA8","#C6E24A"],mystics:["#B23A22","#2A7FA8"],uswnt:["#1F2340","#E2583E"],usa:["#1F2340","#E2583E"]};
@@ -8945,7 +8945,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     hero.querySelectorAll(".zn-fit").forEach(b=>{ const it=Q.fits[+b.dataset.i]; if(!it) return; b.setAttribute("aria-label",`${it.name}, fits in ${it.est||30} minutes. Open it`); b.addEventListener("click",()=>openListItem(it,b)); });
     const add=hero.querySelector(".zn-fitadd"); if(add){ add.disabled=!mcp||!LIVE; add.addEventListener("click",()=>$("#logBtn")?.click()); }
     const go=hero.querySelector(".zn-fitgo"); if(go){ go.disabled=!mcp||!LIVE||!calOK(); go.addEventListener("click",async()=>{ go.disabled=true; let s0=Math.ceil(Q.a*4)/4; let placed=0;
-      try{ for(const it of Q.fits){ const e0=s0+(it.est||30)/60; await queueCal("me",TODAY(),s0,e0,10,it.name); const iso=`${TODAY()}T${hm(s0)}:00`; await listUpdate(it,{"date:Scheduled:start":iso},{sched:iso}); placed++; s0=e0; }
+      try{ for(const it of Q.fits){ const e0=s0+(it.est||30)/60; await queueCal("me",TODAY(),s0,e0,10,it.name,false,it); const iso=`${TODAY()}T${hm(s0)}:00`; await listUpdate(it,{"date:Scheduled:start":iso},{sched:iso}); placed++; s0=e0; }
         toast(placed>1?`Placed ${placed} · on your calendar in a few minutes`:`Placed at ${hLabel(Math.ceil(Q.a*4)/4)} · on your calendar in a few minutes`); znRender(); }
       catch(e){ go.disabled=false; toast(writeErr(e)); } }); } }
   // Oct 29: tomorrow, prepared. Meetings by name (Work Week; Work Blocks for a person without names), events (Week Events), tasks due tomorrow
@@ -11406,7 +11406,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const tm=setTimeout(async()=>{ const cur=ZN_EV.get(x.id); if(!cur||!cur.pending) return; const ok=await znEvCall({op:"event_remove",event_id:x.id,cal:x.cal});
       if(ok){ delete cur.pending; znEvSave(); } else { back(); toast("Couldn’t reach your calendar, so nothing was removed. Try again in a moment."); } },5200);
     toast(`Removing ${x.n} from your calendar`,()=>{ clearTimeout(tm); back(); }); }
-  async function znBoardPlace(it,d,s0){ const e0=s0+(it.est||30)/60; const was=!!(it.sched&&it.sched.slice(0,10)>=TODAY()); const old=it.sched?it.sched.slice(0,10)+"|"+it.name:""; try{ if(calOK()) await queueCal("me",d,s0,e0,10,it.name); if(old) ZN_STALE.add(old); ZN_STALE.delete(d+"|"+it.name); const iso=`${d}T${hm(s0)}:00`; const ok=await listUpdate(it,{"date:Scheduled:start":iso},{sched:iso}); if(ok!==false) toast(`${was?"Moved to":"Placed"} ${d===TODAY()?"today":dueLabel(d)} at ${hLabel(s0)}${calOK()?(was?" · calendar updated":" · on your calendar"):""}`); }catch(err){ toast(writeErr(err)); } znPlanRender(); try{ znRender(); }catch(e){} }
+  async function znBoardPlace(it,d,s0){ const e0=s0+(it.est||30)/60; const was=!!(it.sched&&it.sched.slice(0,10)>=TODAY()); const old=it.sched?it.sched.slice(0,10)+"|"+it.name:""; try{ if(calOK()) await queueCal("me",d,s0,e0,10,it.name,false,it); if(old) ZN_STALE.add(old); ZN_STALE.delete(d+"|"+it.name); const iso=`${d}T${hm(s0)}:00`; const ok=await listUpdate(it,{"date:Scheduled:start":iso},{sched:iso}); if(ok!==false) toast(`${was?"Moved to":"Placed"} ${d===TODAY()?"today":dueLabel(d)} at ${hLabel(s0)}${calOK()?(was?" · calendar updated":" · on your calendar"):""}`); }catch(err){ toast(writeErr(err)); } znPlanRender(); try{ znRender(); }catch(e){} }
   async function znBoardPick(it,d){ const T=TODAY(); try{ if(d===T) await pickToday(it.name); else if(d===addDays(T,1)) await addToTomorrow([it.name],"On tomorrow’s picks"); else await listUpdate(it,{"date:Focus:start":d},{focus:d},`Picked for ${DAYS_LONG[new Date(d+"T12:00:00Z").getUTCDay()]}`); }catch(err){ toast(writeErr(err)); } znPlanRender(); try{ znRender(); }catch(e){} }
   function znBoard(host){ const T=TODAY(); const D0=addDays(T,znpWk()*7); const days=[...Array(7)].map((_,i)=>addDays(D0,i)); try{ znpPrep(days); }catch(e){} /* Dec 4: week paging */ const H0=Math.min(7,Math.floor(WORK_H.from)), H1=21, PX=ZN_DESK()?60:52, EV=18; /* Dec 9 Plan A: 60px hours on desktop */ /* Nov 16 (polish B): 7am to 9pm; rows from 6pm are half height */ const yOf=h=>Math.round(h<=EV?(h-H0)*PX:(EV-H0)*PX+(h-EV)*PX/2); const hOf=y=>y<=(EV-H0)*PX?H0+y/PX:EV+(y-(EV-H0)*PX)/(PX/2);
     const fmt=m=>m>=60?(m%60?`${Math.floor(m/60)}h ${m%60}m`:`${m/60}h`):`${m}m`; const AR={Work:"💼",Personal:"🌱",Home:"🏠",Birdie:"🐕",Us:"💕"};
@@ -12380,7 +12380,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function znPlace(a,b,from){ const cand=LIST.filter(it=>it.status==="Open"&&isTask(it)&&forClaire(it)&&!isSnoozed(it)&&!it.waiting&&!it.sched&&(it.est||30)<=Math.round((b-a)*60)).sort((x,y)=>(y.star-x.star)||((x.due||"9999").localeCompare(y.due||"9999"))).slice(0,8);
     const wrap=el("div","schd"); wrap.append(el("p","muted",`${hToLabel(a)} to ${hToLabel(b)} is open. Pick something that fits.`)); const ul=el("ul","litems");
     if(!cand.length) wrap.append(el("p","muted","Nothing on your list fits this gap."));
-    cand.forEach(it=>{ const li=el("li","litem frow"); li.append(el("span","ln",`${it.name} · ${it.est||30} min`)); const go=el("button","btn sm","Place it"); go.type="button"; go.addEventListener("click",async()=>{ go.disabled=true; const s0=Math.ceil(a*4)/4, e0=s0+(it.est||30)/60; try{ await queueCal("me",TODAY(),s0,e0,10,it.name); const iso=`${TODAY()}T${hm(s0)}:00`; await listUpdate(it,{"date:Scheduled:start":iso},{sched:iso}); toast(`Placed at ${hLabel(s0)} · on your calendar in a few minutes`); close&&close(); }catch(e){ go.disabled=false; toast(writeErr(e)); } }); li.append(go); ul.append(li); });
+    cand.forEach(it=>{ const li=el("li","litem frow"); li.append(el("span","ln",`${it.name} · ${it.est||30} min`)); const go=el("button","btn sm","Place it"); go.type="button"; go.addEventListener("click",async()=>{ go.disabled=true; const s0=Math.ceil(a*4)/4, e0=s0+(it.est||30)/60; try{ await queueCal("me",TODAY(),s0,e0,10,it.name,false,it); const iso=`${TODAY()}T${hm(s0)}:00`; await listUpdate(it,{"date:Scheduled:start":iso},{sched:iso}); toast(`Placed at ${hLabel(s0)} · on your calendar in a few minutes`); close&&close(); }catch(e){ go.disabled=false; toast(writeErr(e)); } }); li.append(go); ul.append(li); });
     wrap.append(ul); const close=openSheet({kicker:"Open time",title:`${znDur(Math.round((b-a)*60))} open`,body:[wrap],from}); }
   // the shell: tabs become Today · Plan · Us · Me, a floating capture button, the List inside Plan
   function znShell(){ if(!znOn()||znShell.done) return; znShell.done=true; document.body.classList.add("zn");
@@ -13134,11 +13134,14 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   const WD=["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
   const WD_RE="mon(?:day)?|tue(?:s|sday)?|wed(?:nesday)?|thu(?:r|rs|rsday)?|fri(?:day)?|sat(?:urday)?|sun(?:day)?";
   function wdIndex(w){ w=w.toLowerCase(); return WD.findIndex(d=>d.startsWith(w.slice(0,3))); }
+  /* Dec 30: "Jan 8" and "January 8th" are dates too */
+  const ZN_MON=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"], ZN_MD="(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?", ZN_MD_RE=/^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?$/;
   function resolveDate(tok,base){ base=base||TODAY(); const t=tok.toLowerCase().trim();
     if(t==="today"||t==="tonight") return base; if(t==="tomorrow"||t==="tmrw") return addDays(base,1);
     if(t==="next week"){ const d=new Date(base+"T12:00:00Z").getUTCDay(); return addDays(base,((8-d)%7)||7); }
     let m=t.match(/^in (\d+) days?$/); if(m) return addDays(base,+m[1]);
     m=t.match(/^(\d{1,2})\/(\d{1,2})$/); if(m){ const y=+base.slice(0,4); let iso=`${y}-${String(m[1]).padStart(2,"0")}-${String(m[2]).padStart(2,"0")}`; if(dayDiff(iso,base)<-30) iso=`${y+1}${iso.slice(4)}`; return iso; }
+    m=t.match(ZN_MD_RE); if(m){ const mo=ZN_MON.indexOf(m[1])+1, y=+base.slice(0,4); const at=yy=>`${yy}-${String(mo).padStart(2,"0")}-${String(m[2]).padStart(2,"0")}`; const iso=at(dayDiff(at(y),base)<-30?y+1:y); return addDays(iso,0)===iso?iso:""; }
     const wi=wdIndex(t); if(wi>=0){ const d=new Date(base+"T12:00:00Z").getUTCDay(); return addDays(base,((wi-d+7)%7)||7); }
     return ""; }
   function guessArea(t){ if(/\b(procore|sows?|csp|skus?|renee|stacie|pricing|deck|enablement|datagrid|seismic|ironclad|offerings?|meeting|1:1|standup|jira|stakeholder|collateral|work)\b/i.test(t)) return "Work";
@@ -13257,8 +13260,8 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       const r=await fetch(APP.url+"/functions/v1/zone-calmove",{method:"POST",headers:{"Content-Type":"application/json",Authorization:`Bearer ${tk}`},body:JSON.stringify(body)}); const j=await r.json().catch(()=>null); return !!(r.ok&&j&&j.ok); }catch(e){ return false; } }
   async function znUnplace(it){ if(!it||!it.sched) return false; if(calOK()&&!(await znCalMove("remove",it))){ toast("Couldn’t reach your calendar, so nothing changed. Try again in a moment."); return false; }
     const old=it.sched.slice(0,10)+"|"+it.name; const ok=await listUpdate(it,{"date:Scheduled:start":null},{sched:""}); if(ok!==false){ try{ ZN_STALE.add(old); }catch(e){} } if(ok!==false) toast(`Back in To place${calOK()?" · off your calendar":""}`); return ok!==false; }
-  async function queueCal(target,d,s,e,remind,title,plain){
-    if(target==="me"&&!plain){ let it=null; try{ it=LIST.find(x=>x.name===title&&x.status==="Open"&&isTask(x)&&x.id&&!/^tmp/.test(x.id)); }catch(e2){} if(it){ if(await znCalMove("place",it,d,s,e,remind)) return; throw {code:"cal",message:"Couldn’t reach your calendar, so nothing was placed. Try again in a moment."}; } }
+  async function queueCal(target,d,s,e,remind,title,plain,item){
+    if(target==="me"&&!plain){ let it=item&&item.id&&!/^tmp/.test(item.id)?item:null; try{ if(!it) it=LIST.find(x=>x.name===title&&x.status==="Open"&&isTask(x)&&x.id&&!/^tmp/.test(x.id)); }catch(e2){} if(it){ if(await znCalMove("place",it,d,s,e,remind)) return; throw {code:"cal",message:"Couldn’t reach your calendar, so nothing was placed. Try again in a moment."}; } }
     const line=`!cal|${target}|${d}T${hm(s)}:00|${d}T${hm(e)}:00|${remind==null?"-":remind}|${b64u(title)}|${Date.now()}`; await setInList("Inbox Cleared",line,true,"\n"); }
   function openScheduleSheet(it,from){ if(!calOK()){ toast("Scheduling works from Claire's Zone for now"); return; }
     const est=it.est||30; const ld=znLastDay(it); const slots=suggestSlots(est,ld); let pick=slots[0]||null;
@@ -13274,7 +13277,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const close=openSheet({kicker:"📅 Schedule it",title:`${it.name} · ${est} min`,body:[wrap],color:"var(--plan)",from});
     go.addEventListener("click",async()=>{ let sl=pick; if(!sl){ const [hh,mm]=String(ti.value||"12:00").split(":").map(Number); const s0=hh+(mm||0)/60; sl={d:di.value||TODAY(),s:s0,e:s0+est/60}; }
       go.disabled=true; go.textContent="Saving…";
-      try{ await queueCal("me",sl.d,sl.s,sl.e,10,it.name); const iso=`${sl.d}T${hm(sl.s)}:00`; await listUpdate(it,{"date:Scheduled:start":iso},{sched:iso});
+      try{ await queueCal("me",sl.d,sl.s,Math.min(sl.e,23.75),10,it.name,false,it); const iso=`${sl.d}T${hm(sl.s)}:00`; await listUpdate(it,{"date:Scheduled:start":iso},{sched:iso});
         toast(`On your calendar in a few minutes · ${dayWord(sl.d)} ${hLabel(sl.s)}`); close&&close(); }
       catch(e){ go.disabled=false; go.textContent="Put it on my calendar"; toast(writeErr(e)); } }); }
   function openAddEvent(from,pre){ pre=pre||{}; if(!calOK()){ toast("Adding events works from Claire's Zone for now"); return; }
@@ -13312,10 +13315,10 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     t=t.replace(/\s#(work|personal|home|birdie|us)\b/ig,(m,a)=>{ area=a[0].toUpperCase()+a.slice(1).toLowerCase(); return " "; });
     t=t.replace(/\s(?:!|⭐)(?=\s)/g,()=>{ star=true; return " "; });
     let wkTag=false; t=t.replace(/\s#weekend\b/ig,()=>{ wkTag=true; return " "; });
-    const DATE=`today|tonight|tomorrow|tmrw|next week|in \\d+ days?|\\d{1,2}\\/\\d{1,2}|${WD_RE}`;
+    const DATE=`today|tonight|tomorrow|tmrw|next week|in \\d+ days?|\\d{1,2}\\/\\d{1,2}|${ZN_MD}|${WD_RE}`;
     const withWord=new RegExp(`\\s(?:on|by|due|before|this|next)\\s+(${DATE})(?=[\\s.,!?]|$)`,"i"), atStart=new RegExp(`^\\s(${DATE})\\b[,]?`,"i"), atEnd=new RegExp(`\\s(${DATE})[.!?]?\\s*$`,"i");
     let by=""; if(znDbOn()&&!repeat){ const m=t.match(new RegExp(`\\s(by|due(?:\\s+(?:on|by))?|before)\\s+((?:this\\s+|next\\s+)?(?:${DATE}))(?=[\\s.,!?]|$)`,"i")); if(m){ const w=m[2].replace(/^this\s+/i,""); let d=/^next week$/i.test(w)?resolveDate(w):resolveDate(w.replace(/^next\s+/i,"")); if(d&&/^next\s+(?!week)/i.test(w)){ const T0=TODAY(), mon=addDays(T0,((8-new Date(T0+"T12:00:00Z").getUTCDay())%7)||7); if(d<mon) d=addDays(d,7); } /* "next Friday" is the one in next week, as the nightly tidy reads it */ if(d&&/^before$/i.test(m[1])&&d>TODAY()) d=addDays(d,-1); if(d&&d>=TODAY()){ by=d; t=t.replace(m[0]," "); } } }
-    for(const re of [withWord,atStart,atEnd]){ const m=t.match(re); if(m&&re!==withWord&&/^(sun|sat|wed)$/.test(m[1])) continue; if(m){ const d=resolveDate(m[1].replace(/^next\s+/i,"")==="week"?"next week":m[1]); if(d){ due=d; t=t.replace(m[0]," "); break; } } }
+    for(const re of [withWord,atStart,atEnd]){ const m=t.match(re); if(m&&re!==withWord&&(/^(sun|sat|wed)$/.test(m[1])||(re===atStart&&/^(sun|sat|wed)$/i.test(m[1])))) continue; /* "Sun hat for the beach" is a hat */ if(m){ const d=resolveDate(m[1].replace(/^next\s+/i,"")==="week"?"next week":m[1]); if(d){ due=d; t=t.replace(m[0]," "); break; } } }
     if(wkTag&&!due){ const d=new Date(TODAY()+"T12:00:00Z").getUTCDay(); due=d===6||d===0?TODAY():addDays(TODAY(),6-d); }
     let name=t.replace(/\s+/g," ").trim().replace(/^[,:;\-–\s]+|[,;\-–\s]+$/g,""); if(name) name=name[0].toUpperCase()+name.slice(1);
     if(repeat&&!due){ const first=repeatFirst(repeat,TODAY()); if(first) due=first; } if(by&&(!due||due>by)) due=znDoOn(by,area||guessArea(name));
@@ -13324,7 +13327,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   // day-of-month rules ("every Sun", "monthly on the 1st") land on the next matching day after it.
   function repeatParse(rule){ const r=String(rule||"").toLowerCase().trim(); if(!r) return null;
     const dom=r.match(/(?:monthly|month|months)\s+on(?:\s+the)?\s+(\d{1,2})/); if(dom) return {dom:Number(dom[1]),months:(r.match(/every\s+(\d+)\s+months/)||[])[1]?Number(r.match(/every\s+(\d+)\s+months/)[1]):1};
-    const wd=r.match(new RegExp(`(${WD_RE})`)); if(wd&&!/\d+\s+(days?|weeks?)/.test(r)) return {wd:wdIndex(wd[1]),weeks:/other/.test(r)?2:1};
+    const wd=r.match(new RegExp(`\\b(${WD_RE})s?\\b`)); /* Dec 30: whole words, or "monthly" and "every 3 months" read as Monday */ if(wd&&!/\d+\s+(days?|weeks?)/.test(r)) return {wd:wdIndex(wd[1]),weeks:/other/.test(r)?2:1};
     if(/weekdays?/.test(r)) return {weekdays:true};
     const n=Number((r.match(/(\d+)/)||[])[1]||(/other/.test(r)?2:1));
     if(/day|daily/.test(r)) return {days:n}; if(/week|weekly/.test(r)) return {days:7*n}; if(/month|monthly/.test(r)) return {months:n}; if(/year|yearly/.test(r)) return {months:12*n};
@@ -13377,21 +13380,27 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     if(k==="date:Due:start"&&/^\d{4}-\d{2}-\d{2}$/.test(String(v||""))) return {action:"move",extra:{date:v}};
     if(k==="date:Focus:start"&&/^\d{4}-\d{2}-\d{2}$/.test(String(v||""))) return {action:"pick",extra:{date:v}};
     return null; }
+  const znRollWas=it=>({due:it.due||"",lastDone:it.lastDone||"",snooze:it.snooze||"",steps:it.steps||""});
+  async function znUndoRoll(it,was){ it=znLiveRow(it); let ok=await znAct("undo",it,{prev:{due:was.due,lastDone:was.lastDone}}); const p={}, q={}; if(!ok){ p["date:Due:start"]=was.due||null; p["date:Last Done:start"]=was.lastDone||null; q.due=was.due; q.lastDone=was.lastDone; }
+    if(was.snooze!==(it.snooze||"")){ p["date:Snooze Until:start"]=was.snooze||null; q.snooze=was.snooze; } if(was.steps!==(it.steps||"")){ p.Steps=was.steps; q.steps=was.steps; }
+    if(Object.keys(p).length) ok=await listUpdate(it,p,q); if(ok) znPickSync(it,false); try{ znRender(); }catch(e){} return !!ok; }
   async function znActDone(it,on){ if(!ZN_ACT_ON(it)) return null;
-    if(on&&it.repeat&&repeatNext(it.repeat,TODAY())){ const was={due:it.due||"",lastDone:it.lastDone||""}; const j=await znAct("done",it); if(!j) return null;
-      toast(`Done. Back ${dueLabel(it.due)}`,async()=>{ if(!(await znAct("undo",it,{prev:was}))) await listUpdate(it,{"date:Due:start":was.due||null,"date:Last Done:start":was.lastDone||null},{due:was.due,lastDone:was.lastDone}); try{ znRender(); }catch(e){} }); return true; }
+    if(on&&it.repeat&&repeatNext(it.repeat,TODAY())){ const was=znRollWas(it); const j=await znAct("done",it); if(!j) return null;
+      toast(`Done. Back ${dueLabel(it.due)}`,()=>znUndoRoll(it,was)); return true; }
     const ex={}; if(on&&it.sched&&it.sched.slice(0,10)===TODAY()){ try{ const [h,m]=it.sched.slice(11,16).split(":").map(Number); const mins=Math.round((nowH()-(h+(m||0)/60))*60); const est=it.est||30;
       if(mins>=5&&mins<=480&&mins<=est*3){ ex.actual=mins; if(it.estSource==="Guessed"||!it.estSource) ex.learned=true; } }catch(e){} }
     if(!on&&it.actual) ex.clearActual=true;
     return (await znAct(on?"done":"undo",it,ex,on?{status:"Done",doneOn:TODAY()}:{status:"Open",doneOn:""}))?true:null; }
-  async function listUpdate(it,props,patch,msg,undoProps,undoPatch){ if(!mcp||!it.id||it.id.startsWith("tmp")){ toast("Still saving, try again in a second"); return false; }
+  /* Dec 30: the list is rebuilt every few minutes; a pop-up left open still holds the old row. Writes go to the row that is in the list now, and the open pop-up gets the result too. */
+  function znLiveRow(it){ return it&&it.id&&Array.isArray(LIST)&&!LIST.includes(it)?LIST.find(x=>x.id===it.id)||it:it; }
+  async function listUpdate(it,props,patch,msg,undoProps,undoPatch){ { const L=znLiveRow(it); if(L!==it){ const ok=await listUpdate(L,props,patch,msg,undoProps,undoPatch||(undoProps?{...L}:undefined)); Object.assign(it,L); return ok; } } if(!mcp||!it.id||it.id.startsWith("tmp")){ toast("Still saving, try again in a second"); return false; }
     { const a=znActOf(it,props); if(a){ const prev={...it}; const j=await znAct(a.action,it,a.extra,patch); if(j){ if(msg) toast(msg,undoProps?async()=>{ await listUpdate(it,undoProps,undoPatch||prev); }:null); return true; } } }
     const prev={...it}; Object.assign(it,patch); 
     try{ await mcp.callTool(SERVER,"notion-update-page",{page_id:it.id,command:"update_properties",properties:props,allow_async:false}); rememberLocal(it,patch);
       if(msg) toast(msg,undoProps?async()=>{ await listUpdate(it,undoProps,undoPatch||prev); }:null); return true; }
     catch(e){ Object.assign(it,prev);  toast(writeErr(e)); return false; } }
   const setDone0=(it,on)=>{ if(on&&it.repeat){ const nx=repeatNext(it.repeat,TODAY()); if(nx){ const steps=it.steps?it.steps.split(/\n/).map(l=>l.replace(/^\[x\]\s*/i,"")).join("\n"):"";
-      return listUpdate(it,{"date:Due:start":nx,"date:Last Done:start":TODAY(),"date:Snooze Until:start":null,...(it.steps?{Steps:steps}:{})},{due:nx,lastDone:TODAY(),snooze:"",...(it.steps?{steps}:{})},`Done. Back ${dueLabel(nx)}`,{"date:Due:start":it.due||null,"date:Last Done:start":it.lastDone||null},{due:it.due,lastDone:it.lastDone}); } }
+      return listUpdate(it,{"date:Due:start":nx,"date:Last Done:start":TODAY(),"date:Snooze Until:start":null,...(it.steps?{Steps:steps}:{})},{due:nx,lastDone:TODAY(),snooze:"",...(it.steps?{steps}:{})},`Done. Back ${dueLabel(nx)}`,{"date:Due:start":it.due||null,"date:Last Done:start":it.lastDone||null,"date:Snooze Until:start":it.snooze||null,...(it.steps?{Steps:it.steps}:{})},{due:it.due,lastDone:it.lastDone,snooze:it.snooze||"",...(it.steps?{steps:it.steps}:{})}); } }
     // Nov 2 (tasks & planning, step 4): the learning loop. Checking off a task that was placed today records Actual (minutes from its
     // placed start to now, 5 min to 8 h, skipped when it's wildly off the estimate) and turns an engine guess into Learned, so zone-size
     // sees it as one of her sizes next time. Unchecking clears both.
@@ -13400,7 +13409,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     if(!on&&it.actual){ unlearn.Actual=null; unlearn.actual=0; }
     const nP=o=>Object.fromEntries(Object.entries(o).filter(([k])=>/^[A-Z]/.test(k))), nL=o=>Object.fromEntries(Object.entries(o).filter(([k])=>/^[a-z]/.test(k)));
     return listUpdate(it,on?{Status:"Done","date:Done On:start":TODAY(),...nP(learn)}:{Status:"Open","date:Done On:start":null,...nP(unlearn)},on?{status:"Done",doneOn:TODAY(),...nL(learn)}:{status:"Open",doneOn:"",...nL(unlearn)}); };
-  const setDone=async(it,on)=>{ const r=(await znActDone(it,on))||await setDone0(it,on); if(r) znPickSync(it,on); return r; }; /* Nov 16: a task checked off anywhere checks off its pick */
+  const setDone=async(it,on)=>{ { const L=znLiveRow(it); if(L!==it){ const ok=await setDone(L,on); Object.assign(it,L); return ok; } } const r=(await znActDone(it,on))||await setDone0(it,on); if(r) znPickSync(it,on); return r; }; /* Nov 16: a task checked off anywhere checks off its pick */
   // a top 3 task checked off on Today also checks off its twin on the list
   function syncListDone(title,on){ const it=znPickTask(title)||twinOf(title); if(it&&(it.status==="Open"||it.status==="Done")&&(it.status==="Done")!==on) setDone(it,on); }
   // ---- task model (Oct 16): every top 3 line has a twin on the Zone List, with Focus = the day it's on her top 3 ----
@@ -13544,7 +13553,10 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function extraPicks(D){ const seen=[...D.tasks.map(t=>t.title),...D.untimed.map(u=>u.title),...D.unplaced].map(x=>bareTitle(x).toLowerCase());
     const ex=topField().map(bareTitle).filter(x=>!seen.some(s=>s===x.toLowerCase()||s.includes(x.toLowerCase())||x.toLowerCase().includes(s)));
     if(!znTasks1()) return ex; try{ return [...ex,...znFocusPicks([...seen,...ex])]; }catch(e){ return ex; } }
-  async function pickToday(name){ const cur=topField(); if(cur.length>=znPickCap()){ toast(`Today already has ${znPickCap()}`); return; } cur.push(name);
+  /* Dec 30: "Tomorrow" moves the day with the pick, so the task isn't left behind on today */
+  async function znToTomorrow(it){ const tm=tmrwISO(); if(it.due&&it.due<tm&&!it.repeat&&!(await listUpdate(it,{"date:Due:start":tm},{due:tm}))) return false; return await addToTomorrow([it.name],"On tomorrow's priorities"); }
+  const znDropIt=it=>{ const was={status:it.status,focus:it.focus||""}; return listUpdate(it,{Status:"Dropped"},{status:"Dropped"},it.sched&&it.sched.slice(0,10)>=TODAY()?"Dropped · off your calendar":"Dropped",{Status:was.status,"date:Focus:start":was.focus||null},was); };
+  async function pickToday(name){ const cur=topField(); { const nm=bareTitle(name).toLowerCase(); if(znPickTitles().some(t=>bareTitle(t).toLowerCase()===nm)&&!listOf("Top 3 Moved").some(x=>bareTitle(x).toLowerCase()===nm)){ toast("Already on today's priorities"); return; } } if(cur.length>=znPickCap()){ toast(`Today already has ${znPickCap()}`); return; } cur.push(name);
     try{ await writeToday({"Top 3":cur.map((x,i)=>`${i+1}. ${x}`).join("\n")},{silent:true});  toast("On today's priorities"); ensureTwin(name,TODAY()).catch(()=>{}); }catch(e){ toast(writeErr(e)); } }
   
   
@@ -13650,10 +13662,10 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     if(task&&(it.status==="Open"||it.status==="Done")) lab.textContent=it.status==="Done"?"Done":"Open";
     st.append(big,lab,fin,el("span","znb-tssp"),...(task?[starB]:[]),lockB); wrap.append(st);
     // title: grows with the text, no scrollbar, no underline
-    const ta=el("textarea","znb-title"); ta.rows=1; const taFit=()=>{ ta.style.height="auto"; ta.style.height=Math.max(30,ta.scrollHeight)+"px"; }; ta.addEventListener("input",taFit); setTimeout(taFit,0); setTimeout(taFit,250); ta.value=it.name; ta.setAttribute("aria-label","Title"); ta.addEventListener("blur",async()=>{ const name=ta.value.replace(/\s+/g," ").trim(); if(name&&name!==it.name){ const old=it.name; const fs=it.first?{"First Step":""}:{}; if(await put({Name:name,...fs},{name,...(it.first?{first:""}:{})})) znPickRename(old,name); } else if(!name) ta.value=it.name; }); wrap.append(ta);
+    const ta=el("textarea","znb-title"); ta.rows=1; const taFit=()=>{ ta.style.height="auto"; ta.style.height=Math.max(30,ta.scrollHeight)+"px"; }; ta.addEventListener("input",taFit); setTimeout(taFit,0); setTimeout(taFit,250); ta.value=it.name; ta.setAttribute("aria-label","Title"); ta.addEventListener("keydown",e=>{ if(e.key==="Enter"&&!e.isComposing){ e.preventDefault(); ta.blur(); } }); ta.addEventListener("blur",async()=>{ const name=ta.value.replace(/\s+/g," ").trim(); if(name&&name!==it.name){ const old=it.name; const fs=it.first?{"First Step":""}:{}; if(await put({Name:name,...fs},{name,...(it.first?{first:""}:{})})) znPickRename(old,name); } else if(!name) ta.value=it.name; }); wrap.append(ta);
     const stl=el("div","znb-tsstate"); const drawState=()=>{ const s=task?znState(it):null; stl.innerHTML=znbStHTML(s)+(task&&it.status==="Open"&&inToday()?`<em class="znb-m">in Today’s list</em>`:""); stl.hidden=!stl.innerHTML; }; drawState(); wrap.append(stl);
     try{ const hpc=znHpCard(it,put); if(hpc) wrap.append(hpc); }catch(e){}
-    big.addEventListener("click",async()=>{ big.disabled=true; const on=it.status!=="Done"; try{ await setDone(it,on); big.classList.toggle("on",on); big.textContent=on?"✓":""; lab.textContent=on?"Done":"Open"; fin.textContent=on?"Reopen":"✓ Mark done"; fin.classList.toggle("on",on); drawState(); }catch(e){ toast(writeErr(e)); } big.disabled=false; });
+    let rolled=null, redraw=null; big.addEventListener("click",async()=>{ big.disabled=true; let on=it.status!=="Done"; try{ /* Dec 30: a repeat stays Open when it rolls on, so Reopen used to finish it a second time */ if(rolled){ const w=rolled; if(!(await znUndoRoll(it,w))){ big.disabled=false; return; } Object.assign(it,znLiveRow(it)); rolled=null; on=false; } else { const w=on&&it.repeat&&repeatNext(it.repeat,T)?znRollWas(it):null; if(!(await setDone(it,on))){ big.disabled=false; return; } rolled=w; } big.classList.toggle("on",on); big.textContent=on?"✓":""; redraw&&redraw(); lab.textContent=on?(rolled?"Done · back "+dueLabel(it.due):"Done"):"Open"; fin.textContent=on?"Reopen":"✓ Mark done"; fin.classList.toggle("on",on); drawState(); }catch(e){ toast(writeErr(e)); } big.disabled=false; });
     const card=()=>{ const c=el("div","znb-tscard"); wrap.append(c); return c; };
     const cap=(parent,text,right)=>{ const h=el("div","znb-tsh"); h.append(el("em","znb-cap",text)); if(right) h.append(right); parent.append(h); return h; };
     const chipRow=(parent,items)=>{ const row=el("div","znb-chips"); items.forEach(([html,on,fn,aria])=>{ const c=el("button","znb-chip"+(on?" on":"")); c.type="button"; c.innerHTML=html; if(aria) c.setAttribute("aria-label",aria); c.setAttribute("aria-pressed",String(!!on)); c.addEventListener("click",()=>fn(c)); row.append(c); }); parent.append(row); return row; };
@@ -13670,9 +13682,9 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
           cap(c1,"Due by",br).classList.add("znb-tsh2"); const wd=new Date(T+"T12:00:00Z").getUTCDay(), fri=addDays(T,((5-wd)+7)%7||7); chipRow(c1,[["No deadline",!it.by,()=>{ if(it.by) setBy(""); }],[wd===4?"Tomorrow":"Friday",it.by===fri,()=>setBy(fri)],["Pick a day",!!it.by&&it.by!==fri,()=>{ try{ byI.showPicker(); }catch(e){ byI.focus(); byI.click(); } }]]); c1.append(byI);
           if(it.by&&it.due&&it.due>it.by) c1.append(el("p","znb-bynote",`You’re set to do it on ${dueTx}, after it’s due.`)); }
         const src=it.estSource==="Guessed"?"Alice’s guess":it.estSource==="Learned"?"learned from what it took":it.est?"your size":""; const sh=cap(c1,"Size",src?el("em","znb-m",src):null); sh.classList.add("znb-tsh2");
-        segRow(c1,[[15,"15m"],[30,"30m"],[60,"1h"],[120,"2h"]].map(([m,l])=>[l,it.est===m,async()=>{ await put({Estimate:m,"Estimate Source":"Mine"},{est:m,estSource:"Mine"}); drawC1(); },znDur(m)]));
+        segRow(c1,(z=>it.est&&!z.some(x=>x[0]===it.est)?[...z,[it.est,znDur(it.est)]].sort((a,b)=>a[0]-b[0]):z)([[15,"15m"],[30,"30m"],[60,"1h"],[120,"2h"]]).map(([m,l])=>[l,it.est===m,async()=>{ await put({Estimate:m,"Estimate Source":"Mine"},{est:m,estSource:"Mine"}); drawC1(); },znDur(m)]));
         segRow(c1,["Light","Deep"].map(v=>[v,it.energy===v,async()=>{ const nv=it.energy===v?"":v; await put({Energy:nv||null},{energy:nv}); drawC1(); }])); };
-      dateI.addEventListener("change",()=>{ if(dateI.value) setDue(dateI.value); }); drawC1(); }
+      dateI.addEventListener("change",()=>{ if(dateI.value) setDue(dateI.value); }); drawC1(); redraw=drawC1; }
     // card 2: Kind + Area (+ project)
     { const c2=card(); const KD=["To-do","Reminder","Note","Idea","Thought"];
       const drawC2=()=>{ c2.replaceChildren(); cap(c2,"Kind"); chipRow(c2,KD.map(k=>[k,it.kind===k,async()=>{ if(it.kind===k) return; await put({Kind:k},{kind:k},"Now a "+k.toLowerCase()); const o=$("#layer").querySelector(".ov:last-of-type .sheet > button.btn.ghost:last-of-type"); if(o) o.click(); setTimeout(()=>openListItem(it,from),150); },k]));
@@ -13701,11 +13713,11 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     if(!c3.children.length) c3.remove();
     // actions: Place it · Tomorrow · Alice · •••
     const acts=el("div","zn-tsacts znb-tsacts"); const act=(t,cls,fn)=>{ const b=el("button","zn-pill"+(cls?" "+cls:""),t); b.type="button"; b.addEventListener("click",fn); acts.append(b); return b; };
-    if(task&&it.status==="Open"){ if(calOK()) act("Place it","zn-dark",()=>{ close&&close(); setTimeout(()=>openScheduleSheet(it,from),220); }); if(!inToday()) act("Pick for today",calOK()?"":"zn-dark",async()=>{ await pickToday(it.name); try{ znRender(); }catch(e){} }); act("Tomorrow","",async()=>{ if(await addToTomorrow([it.name],"On tomorrow's priorities")) close&&close(); }); }
+    if(task&&it.status==="Open"){ if(calOK()) act("Place it","zn-dark",()=>{ close&&close(); setTimeout(()=>openScheduleSheet(it,from),220); }); if(!inToday()) act("Pick for today",calOK()?"":"zn-dark",async()=>{ await pickToday(it.name); try{ znRender(); }catch(e){} }); act("Tomorrow","",async()=>{ if(await znToTomorrow(it)) close&&close(); }); }
     if(!task&&it.status==="Open"){ act("Make it a task","zn-dark",async()=>{ await put({Kind:"To-do"},{kind:"To-do"},"Now a task"); close&&close(); setTimeout(()=>openListItem(it,from),150); }); if(!it.project) act("Start a project","",async()=>{ const nm=it.name.replace(/^(idea|note|thought):\s*/i,"").split(/[.:;,—–-]/)[0].trim().slice(0,40); if(!nm) return; await put({Project:nm},{project:nm},"Project “"+nm+"” started"); close&&close(); setTimeout(()=>znProjectSheet(nm,from),150); }); }
     if(it.status==="Open"&&it.owner!=="Alice"&&!(PERSON.features&&PERSON.features.alice===false)) act("Alice","",async()=>{ if(await put({Owner:"Alice","Alice Status":"Assigned","date:Alice Updated:start":T},{owner:"Alice",astat:"Assigned",aupd:T},"Handed to Alice")) close&&close(); });
     if(it.status==="Open"&&it.owner==="Alice") act("Take it back","",async()=>{ if(await put({Owner:"Claire","Alice Status":null},{owner:"Claire",astat:""},"Back with you")) close&&close(); });
-    const more=act("•••","",()=>{ more.hidden=true; if(it.status==="Open") act("Someday","",async()=>{ if(await put({Status:"Someday"},{status:"Someday"},"Moved to someday")) close&&close(); }); if(it.status!=="Open") act("Reopen","",async()=>{ if(await put({Status:"Open","date:Done On:start":null},{status:"Open",doneOn:""},"Back on your list")) close&&close(); }); act("Drop","zn-warn",async()=>{ if(await put({Status:"Dropped"},{status:"Dropped"},"Dropped")) close&&close(); }); }); more.setAttribute("aria-label","More actions");
+    const more=act("•••","",()=>{ more.hidden=true; if(it.status==="Open") act("Someday","",async()=>{ if(await listUpdate(it,{Status:"Someday"},{status:"Someday"},"Moved to someday",{Status:"Open"},{status:"Open"})) close&&close(); }); if(it.status!=="Open") act("Reopen","",async()=>{ if(await put({Status:"Open","date:Done On:start":null},{status:"Open",doneOn:""},"Back on your list")) close&&close(); }); act("Drop","zn-warn",async()=>{ if(await znDropIt(it)) close&&close(); }); }); more.setAttribute("aria-label","More actions");
     const deskMode=znDeskOn()||znFloatOn(); if(deskMode) wrap.append(acts); wrap.append(el("p","znb-tsauto","Changes save as you tap."));
     const kick=`${it.kind||"To-do"}${it.area?" · "+it.area:""}`;
     window.__znSel=it.id; const close=znFloatOpen(kick,wrap,{from})||znDeskPanelOpen(kick,wrap)||openSheet({kicker:kick,title:"",body:[wrap],color:"var(--plan)",from,foot:acts}); }
