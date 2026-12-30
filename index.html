@@ -5748,6 +5748,50 @@ body.zn .zns-pill.zns-pillin{position:static;display:inline-block;margin-top:4px
 html body.zn #znMe.zns-desk > .zns-fun{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 26px;align-items:start;max-width:none !important;width:auto !important}
 html body.zn #znMe.zns-desk > .zns-fun > .zns-funh{grid-column:1/-1}
 html body.zn #znMe.zns-desk .zns-nbrow{max-width:420px}
+/* Dec 30 round 2 (switch rightnow): the Right now card */
+body.zn .rnw{position:relative;box-sizing:border-box;background:#fffdf6;border:2px solid #1f2340;border-radius:10px;box-shadow:5px 5px 0 var(--k,#A6DEC5),5px 5px 0 2px #1f2340;color:#1f2340;padding:26px 18px 16px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;text-align:left}
+body.zn .rnw *{box-sizing:border-box}
+body.zn .rnw-tab{position:absolute;top:-13px;left:14px;background:var(--k,#A6DEC5);border:2px solid #1f2340;padding:3px 11px;font:800 11px/1.3 'Plus Jakarta Sans',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#1f2340}
+body.zn .rnw-pill{position:absolute;top:-12px;right:14px;background:#fff;border:2px solid #1f2340;border-radius:7px;padding:2px 10px;font:700 12px/1.3 'Plus Jakarta Sans',sans-serif;color:#1f2340}
+body.zn .rnw-g{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:end;margin-bottom:10px}
+body.zn .rnw-g > img{width:100%;max-height:200px;object-fit:contain;object-position:bottom}
+body.zn .rnw .rnw-who{margin:0 0 3px;font:700 12px/1.3 'Plus Jakarta Sans',sans-serif;color:#5b5672}
+body.zn .rnw .rnw-big{margin:0 0 6px;font:500 27px/1.12 'Fraunces',Georgia,serif;color:#1f2340;letter-spacing:0;text-transform:none;overflow-wrap:anywhere}
+body.zn .rnw .rnw-big.sm{font-size:20px;line-height:1.2}
+body.zn .rnw .rnw-say{margin:0;font:500 14px/1.45 'Plus Jakarta Sans',sans-serif;color:#1f2340}
+body.zn .rnw-step{background:#D8F08A;border:2px solid #1f2340;border-radius:9px;padding:8px 12px;margin:0 0 12px;font:600 15px/1.4 'Plus Jakarta Sans',sans-serif;color:#1f2340}
+body.zn .rnw-step small{display:block;font:800 12px/1.4 'Plus Jakarta Sans',sans-serif;color:#1f2340}
+body.zn .rnw-acts{display:flex;flex-wrap:wrap;gap:8px}
+body.zn button.rnw-b{display:inline-block;width:auto;height:auto;min-height:42px;margin:0;border:2px solid #1f2340;border-radius:99px;background:#fff;color:#1f2340;font:700 14px/1.2 'Plus Jakarta Sans',sans-serif;padding:9px 15px;box-shadow:none;cursor:pointer;text-transform:none;letter-spacing:0}
+body.zn button.rnw-b.on{background:#1f2340;color:#fff}
+body.zn button.rnw-b:disabled{opacity:.5}
+body.zn .rnw-more{border-top:1.5px dashed #b9b1cb;margin-top:14px;padding-top:9px}
+body.zn .rnw-more > b{display:block;margin:0 0 3px;font:700 13px/1.4 'Plus Jakarta Sans',sans-serif;color:#1f2340}
+body.zn .rnw .rnw-r{display:flex;gap:9px;align-items:center;width:100%;min-height:40px;height:auto;margin:0;padding:5px 0;border:0;background:none;box-shadow:none;color:#1f2340;text-align:left;font:500 14px/1.3 'Plus Jakarta Sans',sans-serif}
+body.zn .rnw button.rnw-r{cursor:pointer}
+body.zn .rnw .rnw-r img{width:24px;height:24px;object-fit:contain;flex:none}
+body.zn .rnw .rnw-r b{font-weight:700;flex:1;min-width:0;color:#1f2340}
+body.zn .rnw .rnw-r span{font-size:13px;color:#5b5672;white-space:nowrap}
+body.zn .rnw button.rnw-ck{width:30px;height:30px;min-height:0;padding:0;border:2px solid #1f2340;border-radius:50%;background:#fff;flex:none;cursor:pointer}
+body.zn .rnw .rnw-note{margin:8px 0;font:500 13px/1.4 'Plus Jakarta Sans',sans-serif;color:#5b5672}
+body.zn .rnw-run{display:flex;gap:18px;align-items:center;margin:4px 0 14px}
+body.zn .rnw-run p{margin:0;font:500 15px/1.5 'Plus Jakarta Sans',sans-serif;color:#1f2340}
+body.zn .rnw-ring{width:124px;height:124px;flex:none;border-radius:50%;border:2px solid #1f2340;background:conic-gradient(#efe9da 0 var(--p,0%),var(--k) var(--p,0%) 100%);display:grid;place-items:center}
+body.zn .rnw-ring div{width:90px;height:90px;border-radius:50%;border:2px solid #1f2340;background:#fffdf6;display:grid;place-items:center;font:500 27px/1 'Fraunces',Georgia,serif;color:#1f2340;font-variant-numeric:tabular-nums}
+body.zn .rnw-wide{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px}
+body.zn .rnw-wide .rnw-more{border-top:0;border-left:1.5px dashed #b9b1cb;margin:0;padding:0 0 0 20px}
+body.zn .rnw .zns-pick{background:#fff;color:#1f2340;border-color:#1f2340;box-shadow:2px 2px 0 #1f2340}
+body.zn .rnw .zns-pick .zns-tx b{color:#1f2340}body.zn .rnw .zns-pick .zns-tx small{color:#4a4d6b}
+body.zn .rnw .zns-pick .zns-ch:not(.on){background:#fffaf0;color:#1f2340;border-color:#1f2340}
+body.zn .rnw-shift{margin:26px 0 22px}
+body.zn .rnw-lab{margin:10px 0 4px !important;font:700 12.5px/1.3 'Plus Jakarta Sans',sans-serif !important;color:#4a4d6b !important}
+body.zn.zn-night .rnw-lab{color:#cdbfe0 !important}
+body.zn:not(.zn-night) .rnw-must{background:#F1F9D5 !important;border:2px solid #1f2340 !important;border-radius:10px !important;padding:10px 12px !important}
+body.zn .rnw-offer{margin:12px 0 2px;font:700 12.5px/1.3 'Plus Jakarta Sans',sans-serif;color:#5b5672}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-hab.rnw-soft{border:0;box-shadow:none;background:none;padding:3px 4px;margin:0}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-hab.rnw-soft b{font-weight:500;font-size:13.5px}
+html body.zn #znD2#znD2#znD2#znD2#znD2.zdh .zdh-hab.rnw-soft small{display:none}
+@media(max-width:360px){body.zn .rnw-g{grid-template-columns:84px minmax(0,1fr)}}
 body.zn .zns-dshift{margin:0 0 18px}body.zn .zns-dshift .zns-card{margin-top:8px}
 body.zn.zn-night .zns-hud{border-left-color:#5a5280}body.zn.zn-night .zns-hk,body.zn.zn-night .zns-htx small,body.zn.zn-night .zns-htx q{color:#cfc8e8}body.zn.zn-night .zns-hk b{color:#fff}
 body.zn.zn-night .zns-hrow{border-top-color:#5a5280}body.zn.zn-night .zns-hbar{border-color:#05060f;background:#3a3260}
@@ -10138,7 +10182,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function znD2Top3(){ const PK=window.__znPicks||{picks:[],done3:new Set()}; const picks=(PK.picks||[]).slice(0,5); const done3=PK.done3||new Set(); const dn=picks.filter(p=>done3.has(String(p.title).toLowerCase())).length;
     const SG=picks.length?null:znSugEl(true);
     const c=znD2Card("lime","Today’s priorities",picks.length?`${dn} of ${picks.length} done`:SG?"suggested":"nothing picked yet"); const b=c.querySelector(".znd-b"); c.classList.add("znd-prio");
-    if(SG){ const EN=znEaseNote(); if(EN) b.append(el("p","znd-empty",EN)); b.append(SG); return c; }
+    if(SG){ const EN=znEaseNote(); if(EN) b.append(el("p","znd-empty",EN)); b.append(SG); return znRnPri(c); }
     if(!picks.length){ b.append(el("p","znd-empty",znEaseNote()||"Nothing picked for today.")); const pb=el("button","zn-pill zn-dark","Pick today’s priorities"); pb.type="button"; pb.disabled=!mcp; pb.addEventListener("click",()=>openPickToday(pb)); b.append(pb); return c; }
     const slots={}; try{ parseDay().tasks.forEach(t=>{ if(t&&t.r&&t.title) slots[String(t.title).toLowerCase()]={s:t.r.start,e:t.r.end}; }); }catch(e){}
     picks.forEach(p=>{ const title=p.title, key=String(title).toLowerCase(), isD=done3.has(key); const it=znPickTask(title); const sl=slots[key]||null;
@@ -10148,7 +10192,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       const tx=el("button","zn-ttx znb-tx"); tx.type="button"; tx.setAttribute("aria-label",`Open ${title}`); tx.addEventListener("click",()=>znOpenPick(title,tx));
       tx.innerHTML=`<strong class="znb-tn">${znEsc(it?it.name:title)}</strong><div class="znb-meta">${it?znbAreaHTML(it.area):""}${znbStHTML(st)}${!st&&p.sub?`<em class="znb-m">${znEsc(p.sub)}</em>`:""}${it?znHpBadge(it):""}</div>`;
       r.append(chk,tx); const side=el("span","znb-size"); if(!isD&&it&&st&&(st.k==="over"||st.k==="slip")&&calOK()){ const pb=el("button","zn-pill znd-sm","Place it"); pb.type="button"; pb.addEventListener("click",e=>{ e.stopPropagation(); openScheduleSheet(it,pb); }); side.append(pb); } else if(it) side.textContent=znbSize(it); r.append(side); if(it&&!isD){ const se=znStepsEl(it); if(se) r.append(se); } b.append(r); });
-    return c; }
+    return znRnPri(c); }
   // This week · open hours (the seven-day strip the Plan column had), with Open the board
   function znD2Week(){ const T=TODAY(); const lk=el("button","znd-link","Open the board"); lk.type="button"; const go=()=>{ ZN_PLAN.seg="week"; show("ahead"); }; lk.addEventListener("click",go);
     const c=znD2Card("plain znd-week","This week · open hours",lk); const cap=el("div","zn-wcap zn-wcap7 znd-wstrip");
@@ -10515,13 +10559,13 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const pk=new Set(PK.picks.map(p=>p.title.toLowerCase())); const dn=PK.picks.filter(p=>PK.done3.has(p.title.toLowerCase())).length;
     const SG=PK.picks.length?null:znSugEl(false);
     c.innerHTML=znH("Today’s priorities",PK.picks.length?`${dn} of ${PK.picks.length} done`:SG?"suggested":"nothing picked yet"); const lst=el("div","zn-t3l");
-    if(SG){ const EN=znEaseNote(); if(EN) c.append(el("p","zn-t3n",EN)); c.append(SG); return c; }
+    if(SG){ const EN=znEaseNote(); if(EN) c.append(el("p","zn-t3n",EN)); c.append(SG); return znRnPri(c); }
     const row=(title,sub,cls,it)=>{ const b=el("button","zn-t3r"+(cls?" "+cls:"")); b.type="button"; b.append(el("b",null,title)); if(sub) b.append(el("span",null,sub)); { const hw=znHpEl(it); if(hw) b.append(hw); } if(it) b.addEventListener("click",()=>znEditTask(it,b)); else b.disabled=true; lst.append(b); if(it&&cls!=="zn-done"){ const se=znStepsEl(it,{cls:"znst-t3"}); if(se) lst.append(se); } };
     if(PK.picks.length) PK.picks.forEach(p=>{ const d=PK.done3.has(p.title.toLowerCase()); row(p.title,d?"Done":p.sub||"",d?"zn-done":"",znPickTask(p.title)); });
     else { const due=znT3Due();
       due.forEach(it=>{ const st=znState(it); row(it.name,[st&&st.t,it.est?znDur(it.est):""].filter(Boolean).join(" · "),st&&st.k==="over"?"zn-over":"",it); }); }
     c.append(lst); if(!PK.picks.length){ const EN=znEaseNote(); if(EN) c.append(el("p","zn-t3n",EN)); const b=el("button","zn-btn","Pick today’s priorities"); b.type="button"; b.disabled=!mcp; b.addEventListener("click",()=>openPickToday(b)); c.append(b); }
-    return c; }
+    return PK.picks.length?znRnPri(c):c; }
   // To do (Claire's Zone): the open Zone build tasks, read-only; each opens in Notion, where it is ticked or answered
   function znZbMini(){ if(typeof zbOn!=="function"||!zbOn()) return null; try{ zbListLoad(); }catch(e){} const open=zbTasks().filter(it=>it.status==="Open"); if(!open.length) return null;
     const c=znCard("zn-zbm","","Zone build"); c.innerHTML=znH("Zone build",`${open.length} need${open.length===1?"s":""} you`); const lst=el("div","zn-t3l");
@@ -10811,7 +10855,8 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     [["none","Calm"],["a little","A little"],["a rough one","Rough"]].forEach(([v,l])=>{ const b=el("button","zns-ch"+(H.hd.night===v?" on":""),l); b.type="button"; b.addEventListener("click",()=>znsAct(b,()=>setDayLine("Hands","night",`night|${v}`))); ch.append(b); });
     const u=el("button","zns-ch","+ urge"); u.type="button"; u.addEventListener("click",()=>znsAct(u,()=>addDayLine("Hands",`${hmNow()}|urge`))); ch.append(u); tx.append(ch); r.innerHTML=znsAv("staff-futureme","#9CC8F2"); r.append(tx); return r; }
   // ---------- Today: the Free time / Wind down card ----------
-  function znsShift(){ const n=nowH(), G=znm4Gap(n); const night=document.body.classList.contains("zn-night")||n>=G.wind; const crew=znsCrew(); const H=znsHands();
+  function znsShift(){ if(znRnOn()){ try{ const rc=znRnCard({}); if(rc){ const rw=el("div","zph-w zns-shift rnw-shift"); rw.dataset.zph="day"; rw.append(rc); return rw; } }catch(e){ console.error("right now",e); } }
+    const n=nowH(), G=znm4Gap(n); const night=document.body.classList.contains("zn-night")||n>=G.wind; const crew=znsCrew(); const H=znsHands();
     const w=el("div","zph-w zns-shift"); w.dataset.zph="day"; const c=el("div","zns-card"); c.style.setProperty("--c","#F2B84B"); w.append(c);
     const picks=[]; if(G.mins>=10||night){ let room=night?25:G.mins; crew.forEach(s=>{ const fit=x=>{ const m=znsBed(x.it)?0:(x.it.est||15); return m<=room&&(!night||m<=20); }; const p=s.today.find(fit)||(night&&!s.doneMin?s.due.find(fit):null); /* at night a quick one stands in when today's pick is a long one */ if(p){ picks.push([s,p]); room-=znsBed(p.it)?0:(p.it.est||15); } }); if(!night&&crew.length){ try{ const bp=znsBuildPick(room); if(bp) picks.push(bp); }catch(e){ console.error("build pick",e); } } }
     const used=picks.reduce((a,[,p])=>a+(p.it.est||15),0);
@@ -10834,9 +10879,89 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       f.innerHTML=`<div class="zns-avs">${ZNS_STAFF.map(s=>znsAv(s.art,s.col)).join("")}${znsAv("staff-futureme","#9CC8F2")}</div><p><b>You’re off duty.</b> ${znEsc(list)} ${doneNames.length>1?"are":"is"} done.${G.mins>=10?` The next ${znEsc(G.mins>=60?znDur(G.mins):G.mins+" minutes")} is just yours.`:""}</p><div class="zns-done">${doneNames.slice(0,6).map(x=>`<span>✓ ${znEsc(x)}</span>`).join("")}</div>`;
       if(crew.some(s=>s.rest>0)){ const m=el("button","zns-nn","I’ve got energy: one more"); m.type="button"; m.addEventListener("click",znsOneMore); f.append(m); } c.append(f); }
     return w; }
+  // ---------- Dec 30 round 2 (switch rightnow, Claire): the Right now card ----------
+  /* One offer at a time, with a first step small enough to start, a way to shrink it, a way out ("Not this"), and a timer that shows time passing.
+     Desktop: takes the Happening now spot between meetings (the meeting card comes back during one). Phone and desktop night: takes the Free time / Wind down card.
+     State is per device and per day (localStorage zn-rn): nah = passed on today, small = shrunk, pin = chosen from the short list, run = the timer. */
+  function znRnOn(){ try{ return ME()==="claire"&&!!window.znOn("rightnow")&&(znStaffOn()||znStaffDesk()); }catch(e){ return false; } }
+  function znRnGet(){ let o=null; try{ o=JSON.parse(localStorage.getItem("zn-rn")||"null"); }catch(e){} return o&&o.d===TODAY()?o:{d:TODAY(),nah:[],small:[],pin:"",run:null}; }
+  function znRnSet(p){ const o={...znRnGet(),...p}; try{ localStorage.setItem("zn-rn",JSON.stringify(o)); }catch(e){} ZNS_REV++; znsRedraw(); }
+  const ZN_RN_FM={k:"fm",name:"Future Me",col:"#9CC8F2",art:"staff-futureme"};
+  /* [what it matches, the first step, the bit after it, the smaller version, its minutes]. Plain and physical: something you can do with your hands in under a minute. */
+  const ZN_RN_STEP=[
+    [/laundry/i,"Carry one load to the washer.","Soap in, press start.","Just get one load to the washer",3],
+    [/dish/i,"Put five things in the dishwasher.","Five more, or press start.","Five dishes and stop",3],
+    [/kitchen/i,"Clear one stretch of counter.","Wipe what you just cleared.","One clear counter",3],
+    [/bathroom|toilet|shower clean/i,"Put the spray and a cloth on the counter.","Sink first, then the mirror.","Wipe the sink only",2],
+    [/birdie|bowl/i,"Pick up Birdie’s bowls and take them to the sink.","Hot water and soap.","Rinse the bowls",2],
+    [/sheet|bedding/i,"Pull the pillowcases off.","Now the rest of the bed.","Fresh pillowcases only",3],
+    [/dust/i,"Grab a cloth and do the surface nearest you.","The next one along.","One surface",2],
+    [/fridge/i,"Open the fridge and take out one thing that’s done.","One shelf at a time.","Toss three old things",3],
+    [/mop/i,"Fill the bucket.","Start in the far corner.","Spot clean the worst bit",4],
+    [/vacuum/i,"Plug the vacuum in.","Do the room you’re standing in.","One room only",5],
+    [/plant/i,"Fill the watering can.","Start with the one by the window.","Water the thirstiest one",2],
+    [/trash|recycl/i,"Tie up the kitchen bag.","Walk it out, then the recycling.","Just the kitchen bag",2],
+    [/in bed|early night/i,"Put your phone on the charger.","Teeth, then lights.","Lie down for ten minutes",2],
+    [/morning face|night face|wash.*face/i,"Turn the tap on warm.","Cleanser, then rinse.","Just a wipe",1],
+    [/face mask/i,"Get the mask out.","On it goes. Then do nothing.","Moisturizer instead",1],
+    [/hand cream/i,"Pick up the hand cream.","Rub it in slowly.","One hand counts",1],
+    [/nail/i,"Get the file out.","One hand, then the other.","One rough nail",2],
+    [/stretch|foam/i,"Sit down on the floor.","Whatever feels tight, go there.","One stretch",2],
+    [/exfoliat/i,"Set the scrub by the shower.","Small circles, then rinse.","Set it out for tomorrow",1],
+    [/bath|shower/i,"Start the water.","Towel within reach, then in.","Quick rinse",5],
+    [/walk/i,"Put your shoes on.","Out the door. Any direction.","To the corner and back",5],
+    [/^(call|phone|ring)\b/i,"Pull up the number.","Press call.","Find the number and save it",2],
+    [/^(message|text|email|e-mail|send|reply|ask|write|follow up|tell|share)\b/i,"Open the message and type the first line.","Finish it badly, then fix it once.","Write one rough line",2],
+    [/^(book|schedule|reserve|request|sign up|register|renew|pay)\b/i,"Open the page you need.","Fill in the first box.","Find the page and leave it open",2],
+    [/^(buy|order|get|pick up)\b/i,"Write down exactly what you need.","Order it, or put it on the list.","Add it to a cart",2],
+    [/^(look|research|find|check|compare|read|review|watch)\b/i,"Open one tab and look for one minute.","Write down the first useful thing.","One tab, one minute",2]];
+  function znRnStep(it,s){ const st=String(it.steps||"").replace(/\\_/g,"_").split(/\n|<br\s*\/?>/i).map(x=>x.trim()).filter(x=>x&&!/^https?:\/\//.test(x)&&!/^\[x\]/i.test(x)).map(x=>x.replace(/^(\[ ?\]|[-•*]|\d+[.)])\s*/,"")); const m=ZN_RN_STEP.find(r=>r[0].test(it.name));
+    if(st.length&&st[0].length<=90) return {a:st[0],b:st[1]&&st[1].length<=90?st[1]:"Whatever comes right after that.",s:m&&!["house","glow"].includes(s.k)?m[3]:"Two minutes of the first step",sm:2};
+    if(m) return {a:m[1],b:m[2],s:m[3],sm:m[4]};
+    return {a:"Open it and look at it for one minute.",b:"Do the first bit you can see.",s:"Two minutes, then stop",sm:2}; }
+  /* the order of offers: her priorities in work hours, the staff outside them; short ones first on a low day and in the slump */
+  function znRnList(){ const n=nowH(), G=znm4Gap(n), T=TODAY(); const night=document.body.classList.contains("zn-night")||n>=G.wind, wk=document.body.classList.contains("zn-wk"); const crew=znsCrew(); const work=!night&&!wk&&n>=9&&n<15; const out=[]; const has=new Set();
+    const add=(s,c,x)=>{ const id=String(c.it.id); if(has.has(id)) return; has.add(id); out.push({s,c,id,...x}); };
+    if(work){ try{ const PK=window.__znPicks||{picks:[],done3:new Set()}; (PK.picks||[]).forEach(p=>{ if(PK.done3&&PK.done3.has(String(p.title).toLowerCase())) return; const it=znPickTask(p.title); if(it&&it.status==="Open"&&it.lastDone!==T) add(ZN_RN_FM,{it},{pri:1}); }); if(!(PK.picks||[]).length){ const S=znSuggest(); if(S) S.rows.forEach(x=>add(ZN_RN_FM,{it:x.it},{pri:1})); } }catch(e){ console.error("right now picks",e); } }
+    if(!work||n>=12){ const room=night?20:Math.max(5,G.mins); /* bedtime things wait for the evening, and lights out is always the last offer */ const L=crew.map(s=>{ const a=(s.today.length||!night?s.today:s.due).filter(c=>night?znsMin(c)<=20:znsWhen(c.it)!=="pm"); return [s,[...a.filter(c=>!znsBed(c.it)),...a.filter(c=>znsBed(c.it))]]; }); if(night) L.reverse(); let bp=null; if(!night){ try{ bp=znsBuildPick(600); }catch(e){} }
+      const staff=[]; for(let i=0;i<6;i++){ L.forEach(([s,a])=>{ if(a[i]) staff.push([s,a[i]]); }); if(i===0&&bp) staff.push(bp); }
+      const easy=znLowDay()!=null||(!wk&&n>=15&&n<16); staff.map(([s,c],i)=>({s,c,i,m:znsMin(c)})).sort((a,b)=>(a.m>room)-(b.m>room)||(night?znsBed(a.c.it)-znsBed(b.c.it):0)||(easy?a.m-b.m:0)||a.i-b.i).forEach(x=>add(x.s,x.c,{})); }
+    const R=znRnGet(); const live=out.filter(o=>!R.nah.includes(o.id)); if(R.pin){ const i=live.findIndex(o=>o.id===R.pin); if(i>0) live.unshift(...live.splice(i,1)); }
+    return {night,wk,work,G,all:out,live,R,crew}; }
+  function znRnSay(o,D,small){ const {s,c}=o; if(small) return "Smaller is fine. This version counts."; if(o.pri) return "This is the one that matters today. You only have to open it."; if(c.pn) return `Next step for ${c.pn}. One step is plenty.`;
+    if(s.k==="glow"){ if(D.night) return znsBed(c.it)?"Lights out early tonight. That’s the whole job.":"Now, while you’re still up. Then you’re done for the day."; return znLowDay()!=null?"Take it slow today. This one’s for you.":"A small kind thing, just for you."; }
+    if(D.night) return "One quick one, then you’re off duty."; if(D.wk) return "Do this one and the rest of the day’s yours."; if(c.since==null||c.since>=7) return "It’s been a while, so any amount counts. You don’t have to finish it."; return "Quick one while you’re up. I’ll hold the rest."; }
+  const znRnLeft=r=>Math.max(0,Math.round(r.mins*60-(Date.now()-r.t0)/1000));
+  const znRnClock=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+  let ZN_RN_IV=0;
+  function znRnTickOn(){ if(ZN_RN_IV) return; ZN_RN_IV=setInterval(()=>{ const r=znRnGet().run, E=document.querySelectorAll(".rnw-ring"); if(!r||!E.length){ clearInterval(ZN_RN_IV); ZN_RN_IV=0; return; } const l=znRnLeft(r); E.forEach(e=>{ e.style.setProperty("--p",(100*(1-l/(r.mins*60))).toFixed(1)+"%"); e.firstElementChild.textContent=znRnClock(l); }); if(!l){ clearInterval(ZN_RN_IV); ZN_RN_IV=0; ZNS_REV++; znsRedraw(); } },1000); }
+  /* o.wide: the desktop day card (two columns, with what's next on the clock and Record something) */
+  function znRnCard(opt){ if(!znRnOn()) return null; const D=znRnList(), R=D.R; const run=R.run&&D.all.find(o=>o.id===R.run.id)||null; if(!D.all.length) return null; if(!run&&!D.night&&D.G.mins<5) return null;
+    const o=run||D.live[0]||null; const s=o?o.s:ZN_RN_FM; const c=el("section","rnw"+(opt.wide?" rnw-wide":"")); c.style.setProperty("--k",s.col); const btn=(t,on,fn,aria)=>{ const b=el("button","rnw-b"+(on?" on":""),t); b.type="button"; if(aria) b.setAttribute("aria-label",aria); b.addEventListener("click",()=>fn(b)); return b; };
+    const tab=D.night?"Wind down":D.G.cur?"After this":"Right now"; c.setAttribute("aria-label",tab); c.append(el("span","rnw-tab",tab)); const m=D.G.mins; c.append(el("span","rnw-pill",run?`${R.run.mins} minute ${R.run.mins>5?"stretch":"start"}`:D.night?"then you’re done":D.G.cur?`${znDur(m)} at ${hToLabel(D.G.g0)}`:D.G.nx||!D.wk?`${znDur(m)} open`:"wide open"));
+    const L=el("div","rnw-l"); c.append(L); const g=el("div","rnw-g"); const img=el("img"); img.alt=""; img.src=ZN_ART+s.art+".webp"; const tx=el("div"); g.append(img,tx); L.append(g); const acts=el("div","rnw-acts");
+    const say=(who,big,t)=>{ tx.append(el("p","rnw-who",who),el("h3","rnw-big"+(big.length>34?" sm":""),big),el("p","rnw-say",t)); };
+    if(!o){ say(s.name,"That’s every idea I had","Nothing else is waiting on you. Rest, or go through them again."); acts.append(btn("Show them again",false,()=>znRnSet({nah:[],pin:""}))); L.append(acts); }
+    else { const it=o.c.it, st=znRnStep(it,s), small=R.small.includes(o.id), short=o.pri||o.c.pn?it.name:znm4Short(it.name);
+      const done=b=>{ if(it.seed){ znsTick(o.c,b); return; } znsAct(b,async()=>{ if(await setDone(it,true)){ const x=znRnGet(); x.run=null; x.pin=""; try{ localStorage.setItem("zn-rn",JSON.stringify(x)); }catch(e){} ZNS_REV++; } }); };
+      if(run){ const l=znRnLeft(R.run); say(s.name,l?"You’re on it":"Time’s up. You started.",l?`${small?st.s:short}. I’ve got the clock, you’ve got the first bit.`:"That was the hard part. Keep going, or stop here. Both are good.");
+        const w=el("div","rnw-run"); const ring=el("div","rnw-ring"); ring.setAttribute("role","timer"); ring.setAttribute("aria-label","Time left"); ring.style.setProperty("--p",(100*(1-l/(R.run.mins*60))).toFixed(1)+"%"); ring.append(el("div",null,znRnClock(l))); const nx=el("p"); nx.append(el("b",null,l?"Start: ":"Next bit: "),document.createTextNode(l?st.a:st.b)); if(l){ nx.append(el("br"),el("b",null,"Then: "),document.createTextNode(st.b)); } w.append(ring,nx); L.append(w); if(l) znRnTickOn();
+        acts.append(btn("Done",true,done,"Done: "+it.name),btn("5 more minutes",false,()=>{ const r=R.run; znRnSet({run:znRnLeft(r)?{...r,mins:r.mins+5}:{...r,t0:Date.now(),mins:5}}); }),btn("Stop here, that counts",false,()=>{ znRnSet({run:null,pin:"",nah:[...R.nah,o.id]}); toast("That counts. It won’t come up again today."); })); }
+      else { const mm=znsMin(o.c); say(s.name,small?st.s:o.pri||o.c.pn||znsBed(it)?short:`${short}, ${mm>10?"5 minutes to start":mm===1?"1 minute":mm+" minutes"}`,znRnSay(o,D,small)); const b=el("div","rnw-step"); b.append(el("small",null,"Just start here"),document.createTextNode(st.a)); L.append(b);
+        acts.append(btn("Start with me",true,()=>znRnSet({run:{id:o.id,t0:Date.now(),mins:small?st.sm:Math.max(1,Math.min(5,mm||5))}}),`Start with me: ${it.name}`)); if(!small) acts.append(btn("Make it smaller",false,()=>znRnSet({small:[...R.small,o.id]}))); acts.append(btn("Not this",false,()=>znRnSet({nah:[...R.nah,o.id],pin:"",small:R.small.filter(x=>x!==o.id)}),`Not this: ${it.name}`)); if(o.pri) acts.append(btn("Open it",false,b2=>znEditTask(it,b2))); }
+      L.append(acts); }
+    const more=el("div","rnw-more"); const rows=run?[]:D.live.filter(x=>x!==o).slice(0,2);
+    if(rows.length){ more.append(el("b",null,D.night?"Or one of these":"Rather do one of these?")); rows.forEach(x=>{ const r=el("button","rnw-r"); r.type="button"; r.innerHTML=`<img src="${ZN_ART}icon-${ZDH_IC[x.s.k]}.png" alt=""><b>${znEsc((x.pri||x.c.pn?x.c.it.name:znm4Short(x.c.it.name)))}</b><span>${znEsc(x.pri?znDur(x.c.it.est||30):znsLen(x.c))}</span>`; r.setAttribute("aria-label","Offer this instead: "+x.c.it.name); r.addEventListener("click",()=>znRnSet({pin:x.id})); more.append(r); }); }
+    if(!opt.wide&&!run){ /* the basics the old card carried */
+      try{ if(!D.night&&nowH()<13){ let RD=[]; try{ RD=routineDefs(); }catch(e){} const want=RD.length?RD.filter(rtDays).filter(d=>d.k==="meds"||d.k==="supps"):[{k:"meds",name:"Meds"},{k:"supps",name:"Supplements"}]; const left=want.filter(d=>!rtDone(ROW,d)); if(left.length){ const r=el("div","rnw-r"); r.innerHTML=`<img src="${ZN_ART}icon-futureme.png" alt=""><b>${znEsc(left.map(d=>d.name).join(" + "))}</b>`; const ck=el("button","rnw-ck"); ck.type="button"; ck.setAttribute("aria-label","Took them"); ck.addEventListener("click",()=>znsAct(ck,async()=>{ for(const d of left) await rtSet(d,true); })); r.append(ck); more.prepend(r); } } }catch(e){ console.error("right now meds",e); }
+      try{ const H=D.night?znsHands():null; if(H&&!H.hd.night) more.append(znsHandsRow(H)); }catch(e){ console.error("right now hands",e); } }
+    if(opt.wide){ if(opt.nx) more.append(el("p","rnw-note",`Next on the clock: ${zdhName(opt.nx.name)}, ${hToLabel(opt.nx.s)}.`)); if(opt.rec) more.append(opt.rec); }
+    if(more.childElementCount) c.append(more); c._rn=o?o.id:""; return c; }
+  /* Today's priorities, sized: the first open one is The one, the rest are only if there's energy */
+  function znRnPri(c){ if(!c||!znRnOn()) return c; try{ const rows=[...c.querySelectorAll(".znd-pick,.zn-t3r,.zn-sgr")].filter(r=>!r.classList.contains("on")&&!r.classList.contains("zn-done")); if(!rows.length) return c; rows[0].classList.add("rnw-must"); rows[0].before(el("p","rnw-lab","The one")); if(rows[1]) rows[1].before(el("p","rnw-lab","If there’s energy")); }catch(e){ console.error("right now priorities",e); } return c; }
   function znStaffToday(box){ const on=znStaffOn(); document.body.classList.toggle("zn-staff",on); if(!on||!box) return; if(typeof ZN_TAB!=="undefined"&&ZN_TAB!=="day") ZN_TAB="day";
-    let rk=""; try{ rk=routineDefs().filter(rtDays).map(d=>d.k+(rtDone(ROW,d)?1:0)).join(""); }catch(e){} const key=TODAY()+"|"+ZNS_REV+"|"+rk+"|"+Math.floor(nowH()*12)+"|"+(LIST?LIST.length:0)+"|"+(ZN_PJ.list?ZN_PJ.list.length:"-")+"|"+(ROW?JSON.stringify([ROW.Hands,ROW.Meds,ROW.Supplements,ROW["Routines Done"]]):""); const old=box.querySelector(":scope > .zns-shift");
-    const join=()=>{ const w=box.querySelector(":scope > .zns-shift"), pt=box.querySelector(":scope > .zn-ptom"); const on=!!(w&&pt&&document.body.classList.contains("zn-night")); if(w) w.classList.toggle("zns-join",on); if(pt) pt.classList.toggle("zns-joined",on); if(on&&w.nextElementSibling!==pt) w.after(pt); };
+    let rk=""; try{ rk=routineDefs().filter(rtDays).map(d=>d.k+(rtDone(ROW,d)?1:0)).join(""); }catch(e){} const key=TODAY()+"|"+ZNS_REV+"|"+rk+"|"+Math.floor(nowH()*12)+"|"+(LIST?LIST.length:0)+"|"+(ZN_PJ.list?ZN_PJ.list.length:"-")+"|"+(ROW?JSON.stringify([ROW.Hands,ROW.Meds,ROW.Supplements,ROW["Routines Done"]]):"")+(znRnOn()?"|rn"+JSON.stringify(znRnGet())+(D=>D.live.slice(0,3).map(o=>o.id).join())(znRnList()):""); const old=box.querySelector(":scope > .zns-shift");
+    const join=()=>{ const w=box.querySelector(":scope > .zns-shift"), pt=box.querySelector(":scope > .zn-ptom"); const on=!!(w&&pt&&document.body.classList.contains("zn-night")&&!w.classList.contains("rnw-shift")); if(w) w.classList.toggle("zns-join",on); if(pt) pt.classList.toggle("zns-joined",on); if(on&&w.nextElementSibling!==pt) w.after(pt); };
     if(old&&old._key===key){ join(); return; } const w=znsShift(); if(old) old.remove(); if(!w){ join(); return; } w._key=key; const strip=box.querySelector(":scope > .zph-strip"); if(strip) strip.after(w); else box.prepend(w);
     const day=box.querySelector(":scope > .zn-day"), nd=box.querySelector(":scope > .zn-needs"), bd=box.querySelector(":scope > .zn-bd2"); if(day&&nd&&day.nextElementSibling!==nd) day.after(nd); if(bd&&nd&&nd.nextElementSibling!==bd) nd.after(bd); join(); }
   // ---------- Me ----------
@@ -10999,18 +11124,21 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const curB=blocks.find(b=>n>=b.a&&n<b.b)||blocks[blocks.length-1]; const canPlace=(()=>{ try{ return typeof calOK==="function"&&calOK(); }catch(e){ return false; } })();
     /* a habit whose block has passed and is still open moves to the block she is in now (never into work mode) */
     const slotOf=h=>{ let b=blocks.find(x=>x.k===h.slot)||blocks.find(x=>x.k==="wrap")||blocks[blocks.length-1]; if(!h.done&&n>=b.b&&h.slot!=="am"){ b=blocks.find(x=>x.b>n&&!x.quiet&&x.k)||blocks[blocks.length-1]; } return b; };
+    let rnId=null; if(znRnOn()){ try{ const D=znRnList(); rnId=D.R.run?D.R.run.id:D.live[0]?D.live[0].id:""; }catch(e){} }
     const byB=new Map(blocks.map(b=>[b,[]])); habits.forEach(h=>byB.get(slotOf(h)).push(h));
     blocks.forEach(b=>{ const past=n>=b.b, now=b===curB&&!past; const evs=items.filter(x=>x.s>=b.a&&x.s<b.b); const hs=byB.get(b); const row=el("div","zdh-blk"+(past?" past":"")+(now?" now":"")); const bt=el("div","zdh-bt"); bt.append(el("b",null,b.t),el("span",null,b.n)); const bb=el("div","zdh-bb");
-      const dn=hs.filter(h=>h.done).length; const sub=b.quiet?"the team stays quiet while you work":hs.length?`${dn} of ${hs.length} done`:""; if(sub) bb.append(el("p","zdh-sub",sub));
+      const dn=hs.filter(h=>h.done).length; const sub=now&&rnId!==null&&!b.quiet?"":b.quiet?"the team stays quiet while you work":hs.length?`${dn} of ${hs.length} done`:""; if(sub) bb.append(el("p","zdh-sub",sub));
       const rows=evs.map(x=>({s:x.s,x})); if(b.open&&!past){ try{ znD2Gaps(items,Math.max(n,b.a),b.b).filter(g=>g.a>=b.a&&g.b-g.a>=.5).forEach(g=>rows.push({s:g.a,g})); }catch(e){} } rows.sort((a,b2)=>a.s-b2.s);
       rows.forEach(r=>{ if(r.g){ const g=r.g, mins=Math.round((g.b-g.a)*60); const o=el(canPlace?"button":"div","zdh-open"); o.innerHTML=`<b>${znEsc(znDur(mins))} open for priorities</b><span>${znEsc(zdhT(g.a))} to ${znEsc(hToLabel(g.b))}${canPlace?" · place a task":""}</span>`; if(canPlace){ o.type="button"; o.addEventListener("click",()=>znPlace(g.a,g.b,o)); } bb.append(o); return; }
         const x=r.x, live=x.s<=n&&x.e>n; const e=el("button","zdh-ev"+(x.task?" task":"")+(x.done?" done":"")+(live?" live":"")); e.type="button"; const kind=x.task?"task":x.k==="work"||/^💼/.test(String(x.name))?"work":x.k==="us"?"together":x.k==="birdie"?"Birdie":"personal";
         e.innerHTML=`<time>${znEsc(zdhT(x.s))}</time><span><b>${znEsc(zdhName(x.name))}</b><small>${kind} · ${znEsc(live?znDur(Math.max(1,Math.round((x.e-n)*60)))+" left":znDur(Math.round((x.e-x.s)*60)))}</small></span>`; e.addEventListener("click",()=>zdhOpen(x,e)); bb.append(e); });
-      hs.sort((a,b2)=>(b2.done||0)-(a.done||0)).forEach(h=>bb.append(zdhHabRow(h)));
+      hs.sort((a,b2)=>(b2.done||0)-(a.done||0)); if(now&&rnId!==null){ const soft=hs.filter(h=>!h.done&&!h.fm&&String(h.c.it.id)!==rnId); hs.filter(h=>h.done||h.fm).forEach(h=>bb.append(zdhHabRow(h))); if(soft.length){ bb.append(el("p","rnw-offer","Also on offer, no pressure")); soft.forEach(h=>{ const r=zdhHabRow(h); r.classList.add("rnw-soft"); bb.append(r); }); } }
+      else hs.forEach(h=>bb.append(zdhHabRow(h)));
       if(!bb.childElementCount&&past) row.classList.add("bare"); row.append(bt,bb); c.append(row); });
     return c; }
   // Happening now: the meeting she is in (or the next thing), with Open, Record and I'm not attending; between things, what is next and a Record button
   function znDhNow(){ const T=TODAY(), n=nowH(); const items=zdhItems().filter(x=>!x.done); const cur=items.filter(x=>x.s<=n&&x.e>n).sort((a,b)=>(a.k==="focus")-(b.k==="focus")||a.e-b.e)[0]; const after=h=>items.filter(x=>x.s>=h-.001&&x!==cur).sort((a,b)=>a.s-b.s)[0]; const nx=items.filter(x=>x.s>n).sort((a,b)=>a.s-b.s)[0];
+    if(!cur&&znRnOn()){ try{ const rec=zdhBtn("Record something","zdh-rec",bb=>zmAdhoc(bb),"Record something that is not on a calendar"); rec.prepend(el("i")); const rc=znRnCard({wide:true,nx,rec}); if(rc) return rc; }catch(e){ console.error("right now",e); } }
     const c=zdhCard("zdh-now","Happening now",cur?`${znDur(Math.max(1,Math.round((cur.e-n)*60)))} left`:nx?`next in ${znDur(Math.max(1,Math.round((nx.s-n)*60)))}`:"nothing scheduled","#F2B84B"); const g=el("div","zdh-nw"), L=el("div","zdh-nwl"), R=el("div","zdh-nwr"); g.append(L,R); c.append(g);
     const info=(k,node)=>{ const d=el("div"); d.append(el("small",null,k)); if(typeof node==="string") d.append(el("span",null,node)); else d.append(node); R.append(d); };
     const recAny=()=>{ const b=zdhBtn("Record something","zdh-big zdh-rec",bb=>zmAdhoc(bb),"Record something that is not on a calendar"); b.prepend(el("i")); return b; };
