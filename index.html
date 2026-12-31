@@ -9673,7 +9673,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     let s=null, e=null, cal=m.cal||"me", eid=m.event_id||""; try{ const b=busyOn(m.date).find(x=>zmNorm(zmBare(x.n))===zmNorm(m.title)); if(b){ s=b.s; e=b.e; } }catch(e2){}
     zmOpen({d:m.date,n:m.title,s,e,cal,id:eid,work:cal==="work",task:false},from||null,{id}); }
   function zmHash(){ const h=(location.hash.match(/^#meet-([0-9a-f-]{36})$/)||[])[1]; if(!h) return; if(typeof APP==="undefined"||!APP.sb) return; /* not signed in yet: the next render tries again */ try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} setTimeout(()=>zmOpenId(h),350); }
-  function zmOnRender(){ if(typeof APP==="undefined"||!APP.sb) return; if(!ZM.booted){ ZM.booted=true; zmLoad(); zmRecover(); } zmHash(); try{ znPjHash(); }catch(e){} zmBarSync(); }
+  function zmOnRender(){ if(typeof APP==="undefined"||!APP.sb) return; if(!ZM.booted){ ZM.booted=true; zmLoad(); zmRecover(); } zmHash(); try{ znPjHash(); }catch(e){} try{ znTodoHash(); }catch(e){} zmBarSync(); }
   addEventListener("hashchange",()=>{ try{ zmHash(); }catch(e){} });
   try{ if("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message",e=>{ const d=e.data||{}; if(d.zone==="open"&&d.url){ const h=String(d.url).split("#")[1]||""; if(/^meet-/.test(h)) zmOpenId(h.slice(5)); } }); }catch(e){}
   // Dec 1 (Us projects, step 9): project links. #pj-<project id> opens the project page; #pj-<project id>.v-<visit id> opens that visit.
@@ -9681,6 +9681,10 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function znPjOpenHash(h){ const m=String(h||"").match(/^pj-([0-9a-f-]{36})(?:\.v-([0-9a-f-]{36}))?$/i); if(!m) return false; setTimeout(()=>{ try{ if(m[2]) znPjVisit(m[1],m[2],null); else znPjPage(m[1],null); }catch(e){ console.error("pj link",e); } },350); return true; }
   function znPjHash(){ const h=location.hash.slice(1); if(!/^pj-/.test(h)) return; if(typeof APP==="undefined"||!APP.sb) return; /* not signed in yet: the next render tries again */ try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} znPjOpenHash(h); }
   addEventListener("hashchange",()=>{ try{ znPjHash(); }catch(e){} });
+  /* Dec 31: the to-do widget on the iPhone opens one to-do with #todo-<id>. The list can still be loading, so it looks for up to 20 seconds. */
+  function znTodoHash(){ const h=(location.hash.match(/^#todo-([0-9a-f]{32})$/)||[])[1]; if(!h) return; if(typeof APP==="undefined"||!APP.sb) return; /* not signed in yet: the next render tries again */ try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+    let n=0; const go=()=>{ let it=null; try{ it=LIST.find(x=>String(x.id||"").replace(/-/g,"")===h); }catch(e){} if(it){ try{ openListItem(it,null); }catch(e){ console.error("todo link",e); } return; } if(++n<40) setTimeout(go,500); else toast("Couldn't find that to-do. It may be finished already."); }; setTimeout(go,350); }
+  addEventListener("hashchange",()=>{ try{ znTodoHash(); }catch(e){} });
   try{ if("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message",e=>{ const d=e.data||{}; if(d.zone==="open"&&d.url) znPjOpenHash(String(d.url).split("#")[1]||""); }); }catch(e){}
   // ----- Nov 20 (mockup 7B, picked by Claire): "Record something" inside the + button, for a recording that is not on a calendar (cal "none") -----
   function zmAdhocBtn(shut){ const b=zmBtn("zm-adhoc",`<span class="zm-adhoci">${ZM_IC.mic}</span><span class="zm-adhoct"><b>Record something</b><span>A transcript, notes and action items. Link it to a meeting, or not.</span></span>`,()=>{ const anchor=document.querySelector(".zn-fab"); try{ shut&&shut(); }catch(e){} setTimeout(()=>zmAdhoc(anchor),260); }); return b; }
