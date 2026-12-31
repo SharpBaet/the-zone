@@ -8620,11 +8620,12 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   /* Dec 9: Duet stamps the Zone Settings row "Duet check" (Value = ISO time) on every check; read it at most every 5 minutes. Claire's Zone only. */
   async function znDuetPing(){ if(!(PERSON&&PERSON.person==="claire")||typeof mcp==="undefined"||!mcp||Date.now()-ZN_DUET_PING<3e5) return; ZN_DUET_PING=Date.now();
     try{ const r=await mcp.callTool(SERVER,"notion-fetch",{id:"431ef44532cf8110b1a2d82b79659d53"}); const t=String((r&&r.payload&&r.payload.text)||""); const m=t.match(/"Value"\s*:\s*"([^"]*)"/); const v=m?m[1].replace(/\\/g,"").trim():"";
-      if(v&&Date.parse(v)&&v!==ZN_DUET_AT){ ZN_DUET_AT=v; if(document.querySelector(".zn-duetst")){ try{ znPlanRender(); }catch(e){} } } }catch(e){} }
+      if(v&&Date.parse(v)&&v!==ZN_DUET_AT){ ZN_DUET_AT=v; document.querySelectorAll(".zt2-inbox .zt2-st").forEach(x=>{ x.textContent=znDuetSt(); }); if(document.querySelector(".zn-duetst")){ try{ znPlanRender(); }catch(e){} } } }catch(e){} }
+  const znDuetSt=()=>`${znDuetAgo()} · checks 8am, noon and 4pm on weekdays, 10am on weekends`;
   function znDuetAgo(){ const t=Date.parse(ZN_DUET_AT||""); if(!t) return "Duet hasn’t checked in yet"; const d=new Date(t); const day=d.toLocaleDateString("en-CA",{timeZone:"America/Chicago"}); const tm=d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/Chicago"}).replace(":00","").replace(" AM","am").replace(" PM","pm"); return day===TODAY()?`Duet last checked ${tm}`:`Duet last checked ${day.slice(5).replace("-","/")} ${tm}`; }
   function znDuetChips(it){ if(!(PERSON&&PERSON.person==="claire")) return null; const T=TODAY(); const opts=String(it.aopts||"").split(/\n+/).map(x=>x.trim()).filter(Boolean).slice(0,4); if(!opts.length) return null; const ch=el("div","zn-duetch"); opts.forEach(o=>{ const b=el("button","zn-chip",o); b.type="button"; b.addEventListener("click",async(e)=>{ e.stopPropagation(); ch.querySelectorAll("button").forEach(x=>x.disabled=true); b.classList.add("on"); const line=`${T} · ${o}`; const cr=[line].concat(String(it.creply||"").split(/\n+/).filter(Boolean)).slice(0,10).join("\n"); AL_ANSWERED[it.id]=1; const ok=await listUpdate(it,{"Claire Reply":cr},{creply:cr},"Sent to Duet. It picks this up on its next check"); if(!ok){ delete AL_ANSWERED[it.id]; b.classList.remove("on"); ch.querySelectorAll("button").forEach(x=>x.disabled=false); } }); ch.append(b); }); return ch; }
   function znDuetCard(host){ if(!(PERSON&&PERSON.person==="claire")) return; const T=TODAY(), y=addDays(T,-1);
-    const mine=LIST.filter(it=>it.owner==="Alice"&&it.status==="Open"); const ask=mine.filter(it=>alNeedsYou(it)&&!alAnswered(it)), work=mine.filter(it=>!ask.includes(it)&&it.astat==="Working"), ready=mine.filter(it=>!ask.includes(it)&&!work.includes(it)&&(it.astat==="Ready for you"||it.astat==="Done")), wait=mine.filter(it=>!ask.includes(it)&&!work.includes(it)&&!ready.includes(it));
+    const mine=LIST.filter(znDuetHas); const ask=mine.filter(it=>alNeedsYou(it)&&!alAnswered(it)), work=mine.filter(it=>!ask.includes(it)&&it.astat==="Working"), ready=mine.filter(it=>!ask.includes(it)&&!work.includes(it)&&(it.astat==="Ready for you"||it.astat==="Done")), wait=mine.filter(it=>!ask.includes(it)&&!work.includes(it)&&!ready.includes(it));
     const done=LIST.filter(it=>it.owner==="Alice"&&it.status==="Done"&&it.doneOn>=y);
     const c=znCard("zn-duet",""); c.innerHTML=znH("With Duet",mine.length?`${mine.length} open`:""); const st=el("p","zn-duetst"); st.append(el("i","zn-duetdot"+(Date.parse(ZN_DUET_AT||"")>Date.now()-6*36e5?" on":"")),document.createTextNode(znDuetAgo()+" · it checks every few hours, or tell Duet “check the Zone”")); c.append(st);
     const grp=(lab,arr,row)=>{ if(!arr.length) return; c.append(el("p","zn-duetk",lab)); arr.forEach(it=>c.append(row(it))); };
@@ -8731,13 +8732,15 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     opt("Someday",()=>listUpdate(it,{Status:"Someday"},{status:"Someday"},"Moved to Someday"));
     shut=openSheet({kicker:"Move",title:it.name,body:[body],from}); }
   // ---- T2.2 the Duet inbox (Claire's Zone) ----
-  const znDuetReady=it=>it.owner==="Alice"&&it.status==="Open"&&(it.astat==="Ready for you"||it.astat==="Done");
+  /* Dec 31: Duet also works on Claire's own to-dos. It sets Alice Status there and leaves Owner alone, so Owner by itself missed its questions and drafts. */
+  const znDuetHas=it=>it.status==="Open"&&(it.owner==="Alice"||["Assigned","Working","Needs Claire","Ready for you"].includes(it.astat));
+  const znDuetReady=it=>znDuetHas(it)&&(it.astat==="Ready for you"||it.astat==="Done");
   const znDuetLink=it=>{ const t=[it.outcome||"",...alNotes(it)].join("\n"); const m=t.match(/https?:\/\/[^\s)\]]+/); return m?m[0]:""; };
-  function znDuetInbox(host,o){ o=o||{}; const T=TODAY(); const mine=(LIST||[]).filter(it=>it.owner==="Alice"&&it.status==="Open");
+  function znDuetInbox(host,o){ o=o||{}; const T=TODAY(); const mine=(LIST||[]).filter(znDuetHas);
     const ask=mine.filter(it=>alNeedsYou(it)&&!alAnswered(it)), ready=mine.filter(it=>!ask.includes(it)&&znDuetReady(it)), work=mine.filter(it=>!ask.includes(it)&&!ready.includes(it));
     const mail=(o.inboxLeft||[]); const isWork=it=>(it.area||"")==="Work"; const later=o.wk?[...ask,...ready].filter(isWork):[]; const ask2=ask.filter(it=>!later.includes(it)), ready2=ready.filter(it=>!later.includes(it));
     /* Dec 15: tasks Duet hands to Claire (its task page and briefs) come in as Owner Claire, Source Alice; show the recent open ones here too */
-    const added=(LIST||[]).filter(it=>it.source==="Alice"&&it.owner!=="Alice"&&it.status==="Open"&&(it.kind==="To-do"||it.kind==="Reminder")&&!isSnoozed(it)&&String(it.created||"").slice(0,10)>=addDays(T,-14)).sort((x,y)=>String(y.created||"").localeCompare(String(x.created||"")));
+    const added=(LIST||[]).filter(it=>it.source==="Alice"&&!znDuetHas(it)&&it.status==="Open"&&(it.kind==="To-do"||it.kind==="Reminder")&&!isSnoozed(it)&&String(it.created||"").slice(0,10)>=addDays(T,-14)).sort((x,y)=>String(y.created||"").localeCompare(String(x.created||"")));
     const nFor=ask2.length+ready2.length+added.length+(o.wk?0:mail.length);
     const c=znCard("zn-needs zt2-inbox","","Duet inbox"); c.innerHTML=znH("Duet inbox",nFor?`${nFor} for you`:(work.length?`${work.length} in progress`:"all clear"));
     const sec=(lab,cls)=>c.append(el("p","zt2-sec "+(cls||""),lab));
@@ -8746,9 +8749,10 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       const acts=el("div","zt2-acts2"); const btn=(l,cls,fn)=>{ const x=el("button","zt2-b "+(cls||""),l); x.type="button"; x.addEventListener("click",async e=>{ e.stopPropagation(); acts.querySelectorAll("button").forEach(y=>y.disabled=true); let ok=false; try{ ok=await fn(x); }catch(err){ toast(writeErr(err)); } if(ok===false) acts.querySelectorAll("button").forEach(y=>y.disabled=false); else try{ znRender(); }catch(e2){} }); acts.append(x); return x; };
       if(kind==="ask"){ const ch=znDuetChips(it); if(ch){ ch.classList.add("zt2-ch"); b.append(ch); } btn("Type an answer…","",()=>{ znDuetReply(it,b,"answer"); return false; }); }
       else { const lk=znDuetLink(it); if(lk){ const a=el("a","zt2-b",/docs\.google|drive\.google/.test(lk)?"Open doc ↗":"Open ↗"); a.href=lk; a.target="_blank"; a.rel="noopener"; acts.append(a); }
-        btn(lk?"Looks good, close":"Got it, close","ok",()=>listUpdate(it,{Status:"Done","date:Done On:start":T,"Alice Status":"Done"},{status:"Done",doneOn:T,astat:"Done"},"Closed",{Status:"Open","date:Done On:start":null,"Alice Status":it.astat||"Done"},{status:"Open",doneOn:"",astat:it.astat}));
+        const hers=it.owner!=="Alice"; btn(hers?"It’s done, close it":lk?"Looks good, close":"Got it, close","ok",()=>listUpdate(it,{Status:"Done","date:Done On:start":T,"Alice Status":"Done"},{status:"Done",doneOn:T,astat:"Done"},"Closed",{Status:"Open","date:Done On:start":null,"Alice Status":it.astat||"Done"},{status:"Open",doneOn:"",astat:it.astat}));
         btn("Ask for changes…","",()=>{ znDuetReply(it,b,"changes"); return false; });
-        btn("Make it a to-do for me","",async()=>{ const ok=await listUpdate(it,{Owner:"Claire","Alice Status":"Done","date:Due:start":T},{owner:"",astat:"Done",due:T},"On your list for today"); return ok; }); }
+        if(hers) btn("Keep it on my list","",()=>listUpdate(it,{"Alice Status":"Done"},{astat:"Done"},"Still on your list",{"Alice Status":it.astat},{astat:it.astat}));
+        else btn("Make it a to-do for me","",async()=>{ const ok=await listUpdate(it,{Owner:"Claire","Alice Status":"Done","date:Due:start":T},{owner:"",astat:"Done",due:T},"On your list for today"); return ok; }); }
       b.append(acts); return b; };
     if(ask2.length){ sec(`Needs your answer · ${ask2.length}`,"ask"); ask2.forEach(it=>c.append(item(it,"ask"))); }
     if(ready2.length){ sec(`Ready to review · ${ready2.length}`,"ready"); ready2.slice(0,4).forEach(it=>c.append(item(it,"ready"))); if(ready2.length>4) c.append(el("p","zt2-more",`and ${ready2.length-4} more in Plan › Waiting`)); }
@@ -8758,7 +8762,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     if(work.length){ sec(`Duet is on it · ${work.length}`,"work"); work.slice(0,3).forEach(it=>{ const r=el("button","zt2-wk"); r.type="button"; r.append(el("i"),el("span",null,it.name),el("small",null,it.astat==="Working"?"working":"next check")); r.addEventListener("click",()=>openListItem(it,r)); c.append(r); }); }
     if(later.length){ const l=el("p","zt2-later2",`${later.length} work ${later.length===1?"item":"items"} can wait until Monday`); c.append(l); }
     if(!ask2.length&&!ready2.length&&!added.length&&!(mail.length&&!o.wk)) znDuetQuiet(c,work.length);
-    c.append(znDuetAsk()); const st=el("p","zt2-st"); st.textContent=`${znDuetAgo()} · checks 8am, noon and 4pm on weekdays, 10am on weekends`; c.append(st);
+    c.append(znDuetAsk()); const st=el("p","zt2-st"); st.textContent=znDuetSt(); c.append(st);
     host.append(c); return c; }
   // Dec 15 (Claire picked "Done lately, art when none"): when nothing needs her, the inbox lists what Duet finished in the last 7 days; with none, a drawing. Desktop stretches the card to its row.
   function znDuetQuiet(c,nWork){ const T=TODAY(), from=addDays(T,-7); c.classList.add("zt2-quiet");
@@ -9779,7 +9783,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     const sec=el("div","zn-dpsec"); const n=rows.length+(nosize.length?1:0); sec.append(el("p","zn-dpk",n?`Waiting on you · ${rows.length+nosize.length}`:"Waiting on you"));
     if(!n){ sec.append(el("p","zn-dpe","Nothing is waiting on you.")); c.append(sec); return; }
     const mk=(it,label,title)=>{ const b=el("button","zn-dprow"); b.type="button"; b.append(el("b",null,title||it.name),el("small",null,label)); { const hw=znHpEl(it); if(hw) b.append(hw); } b.addEventListener("click",()=>openListItem(it,b)); return b; };
-    rows.slice(0,5).forEach(([it,label])=>{ sec.append(mk(it,label)); if(it.owner==="Alice"&&!alAnswered(it)){ const ch=znDuetChips(it); if(ch){ ch.classList.add("zn-duetdp"); sec.append(ch); } } }); if(rows.length>5) sec.append(el("p","zn-dps",`and ${rows.length-5} more in the Plan list`));
+    rows.slice(0,5).forEach(([it,label])=>{ sec.append(mk(it,label)); if(znDuetHas(it)&&!alAnswered(it)){ const ch=znDuetChips(it); if(ch){ ch.classList.add("zn-duetdp"); sec.append(ch); } } }); if(rows.length>5) sec.append(el("p","zn-dps",`and ${rows.length-5} more in the Plan list`));
     if(nosize.length) sec.append(mk(nosize[0],nosize.length===1?"No size yet · size it to plan the week":`and ${nosize.length-1} more with no size · size them to plan the week`,nosize.length===1?nosize[0].name:`${nosize[0].name}`));
     c.append(sec); }
   function znDeskPanelEmpty(){ const pn=$("#znDeskPanel"); if(!pn) return; window.__znSel=""; pn.replaceChildren(); if(znD2Active()){ pn.hidden=true; return; } /* Nov 16: A+B 2 drawer */ const c=znCard("zn-deskpanel zn-deskempty","");
@@ -12878,7 +12882,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     // ---------- needs you: compact rows ----------
     const clr=inboxCleared(); const inboxLeft=(INBOX.items||[]).filter(l=>{ const [ic]=iconOf(l); return !INBOX_SKIP.has(ic)&&!clr.has(inboxKey(l)); });
     const lateL=LIST.filter(it=>it.status==="Open"&&isTask(it)&&forClaire(it)&&it.due&&it.due<=T&&it.owner!=="Alice"&&!ZN_STAFF_PJ.includes(it.project)/* Dec 9: chores live on Me */&&!(it.area==="Zone build"&&typeof zbOn==="function"&&zbOn()) /* Dec 8 W1 */);
-    const alL=LIST.filter(it=>it.owner==="Alice"&&alNeedsYou(it)&&it.status==="Open"&&!alAnswered(it));
+    const alL=LIST.filter(it=>znDuetHas(it)&&alNeedsYou(it)&&!alAnswered(it));
     const total=inboxLeft.length+lateL.length+alL.length;
     if(znT2Duet()&&!night){ try{ znDuetInbox(box,{inboxLeft,wk}); }catch(e){ console.error("duet inbox",e); } } else {
     if(total&&wk){ const ln=el("button","zn-boundary"); ln.type="button"; ln.innerHTML=`<span><b>${total} ${total===1?"thing":"things"} can wait until Monday.</b> <span>Nothing urgent.</span></span><span class="zn-peek">Peek</span>`; ln.addEventListener("click",()=>znNeedsSheet(inboxLeft,lateL,alL,ln)); end.append(ln); }
@@ -14221,7 +14225,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     // ----- where to start, steps, prep, Duet
     const steps=()=>znStepsList(it); const saveSteps=async a=>{ const t=a.join("\n"); return put({Steps:t},{steps:t}); };
     const body=()=>{ const w=el("div","zk-b"); const S=steps(); const nd=S.filter(x=>/^\[x\]/i.test(x)).length; const left=S.length-nd;
-      if(it.owner==="Alice"||it.anotes){ const d=el("section","zk-duet"); const nn=alNotes(it); const ask=it.owner==="Alice"&&alNeedsYou(it)&&!alAnswered(it); d.append(el("b",null,it.owner==="Alice"?(ask?"Alice has a question":it.astat==="Ready for you"||it.astat==="Done"?"Ready for you to look at":it.astat==="Working"?"Alice is on it":"With Alice, next check"):"Notes from Alice")); const tx=String(it.outcome||nn[nn.length-1]||"").replace(/^\d{4}-\d{2}-\d{2}\s*·\s*/,""); if(tx) d.append(el("p",null,tx)); const lk=znDuetLink(it); if(lk){ const a=el("a",null,"Open it ↗"); a.href=lk; a.target="_blank"; a.rel="noopener"; d.append(a); } if(ask){ const ch=znDuetChips(it); if(ch) d.append(ch); } w.append(d); }
+      if(it.owner==="Alice"||it.anotes){ const d=el("section","zk-duet"); const nn=alNotes(it); const has=znDuetHas(it), ask=has&&alNeedsYou(it)&&!alAnswered(it); d.append(el("b",null,has?(ask?"Alice has a question":it.astat==="Ready for you"||it.astat==="Done"?"Ready for you to look at":it.astat==="Working"?"Alice is on it":"With Alice, next check"):"Notes from Alice")); const tx=String((!ask&&it.outcome)||nn[nn.length-1]||"").replace(/^\d{4}-\d{2}-\d{2}\s*·\s*/,""); if(tx) d.append(el("p",null,tx)); const lk=znDuetLink(it); if(lk){ const a=el("a",null,"Open it ↗"); a.href=lk; a.target="_blank"; a.rel="noopener"; d.append(a); } if(ask){ const ch=znDuetChips(it); if(ch) d.append(ch); } w.append(d); }
       if(task()&&open()&&!left&&it.first&&it.owner!=="Alice"){ const fs=it.first.split("|").map(x=>x.trim()); if(fs[0]){ const d=el("div","zk-first"); d.append(el("small",null,"Start here"),el("b",null,fs[0])); if(fs[1]) d.append(el("span",null,"Then: "+fs[1])); d.append(B("zk-lk","Make these my steps",()=>saveSteps([...S,...fs.slice(0,2).filter(Boolean)]),"Turn the first step into a checklist")); w.append(d); } }
       if(task()){ const sx=el("section","zk-st"); if(S.length){ const h=el("div","zk-sh"); h.append(el("span",null,"Steps"),el("em",null,left?`${nd} of ${S.length}`:"all done")); const br=el("i","zk-bar"); br.append(Object.assign(el("i"),{style:`width:${Math.round(nd/S.length*100)}%`})); sx.append(h,br); }
         const nx=S.findIndex(x=>!/^\[x\]/i.test(x)); S.forEach((ln,i)=>{ const on=/^\[x\]/i.test(ln), tx=ln.replace(/^\[x\]\s*/i,""); const r=el("div","zk-r"+(on?" on":"")+(i===nx?" nx":"")); const c=B("zk-ck"+(on?" on":""),on?"✓":"",()=>{ const a=steps(); a[i]=(on?"":"[x] ")+tx; saveSteps(a); },(on?"Not done: ":"Done: ")+tx); c.setAttribute("aria-pressed",String(on)); const url=/^https?:\/\/\S+$/.test(tx); const t=url?Object.assign(el("a",null,tx.replace(/^https?:\/\/(www\.)?/,"").slice(0,48)),{href:tx,target:"_blank",rel:"noopener"}):el("span",null,tx); r.append(c,t,B("zk-rm","✕",()=>{ const a=steps(); a.splice(i,1); saveSteps(a); },"Remove step: "+tx)); sx.append(r); });
@@ -15058,7 +15062,10 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   const alNotes=it=>Array.isArray(it.anotes)?it.anotes:String(it.anotes||"").split(/\n+/).map(x=>x.trim()).filter(Boolean);
   
   const AL_ANSWERED={}; 
-  const alAnswered=it=>{ const latest=String(it.creply||"").split(/\n+/).map(x=>x.trim()).filter(Boolean)[0]||""; const ld=(latest.match(/^(\d{4}-\d{2}-\d{2})/)||[])[1]||""; return !!latest&&(!!AL_ANSWERED[it.id]||(!!ld&&ld>=(it.aupd||""))); };
+  const alAnswered=it=>{ const L=String(it.creply||"").split(/\n+/).map(x=>x.trim()).filter(Boolean), latest=L[0]||""; const ld=(latest.match(/^(\d{4}-\d{2}-\d{2})/)||[])[1]||""; return !!ld&&ld>=(it.aupd||"")&&!alAskedAgain(it,L); };
+  /* Dec 31: answers and updates only carry a date, so a second question on the same day used to count as answered. Duet's notes repeat her answer
+     ("you chose 32 oz") before the next question, so a question after that line is a new one. */
+  function alAskedAgain(it,L){ const say=x=>x.replace(/^\d{4}-\d{2}-\d{2}\s*·\s*/,"").replace(/^Changes:\s*/,"").replace(/[.!\s]+$/,"").toLowerCase(); const a=say(L[0]||""); if(!a) return false; const N=alNotes(it).map(x=>String(x).toLowerCase()); const hit=N.map((n,i)=>/\byou (chose|said|picked|answered|asked)\b/.test(n)&&n.includes(a)?i:-1).filter(i=>i>=0); if(!hit.length||hit.length<L.filter(x=>say(x)===a).length) return false; return N.slice(hit[hit.length-1]+1).some(n=>/\?\s*\)?\s*$/.test(n)); }
   // Oct 16: a question in Alice's latest note means she needs Claire, even if she left the status at Working
   const alAsks=it=>{ const n=alNotes(it); const l=String(n[n.length-1]||""); return /\?\s*\)?\.?\s*$/.test(l)||/\b(asked claire|waiting on claire|need(s)? (your|claire's) (answer|ok|okay|decision|pick))\b/i.test(l); };
   const alNeedsYou=it=>it.astat==="Needs Claire"||(it.status==="Open"&&it.astat!=="Done"&&alAsks(it));
