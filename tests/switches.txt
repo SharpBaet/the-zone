@@ -13,3 +13,4 @@ taskcard
 staffmeet
 todaylist
 goodboy
+foldday
