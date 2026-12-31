@@ -17,3 +17,4 @@ foldday
 growing
 duetpart
 duetsend
+planweek
