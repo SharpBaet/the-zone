@@ -12,3 +12,4 @@ quietmode
 taskcard
 staffmeet
 todaylist
+goodboy
