@@ -3871,6 +3871,7 @@ body:not(.zn-ink) .zn-cap{display:none}
 body.zn-ink .zn-spot{float:right;height:112px;width:auto;margin:-4px 0 4px 10px;pointer-events:none}
 body.zn-ink .zn-spot.zn-spot-b{height:58px;margin-top:4px}
 @media (max-width:700px){body.zn-ink .zn-spot{height:88px}body.zn-ink .zn-spot.zn-spot-b{height:50px}}
+body.zn .zn-spotw{display:flow-root;min-width:0;grid-column:1 / -1}
 body:not(.zn-ink) .zn-spot{display:none}
 /* Dec 9 non-person art (Claire's Zone picks): coffee-and-note panel framed like a comic panel, smaller ink check, forecast sticker in the desktop weather ribbon */
 img.zn-art[data-n="note-panel"]{height:92px !important;border:3px solid #fbf6ec;border-radius:8px;box-shadow:4px 4px 0 #05060f;transform:rotate(-3deg);bottom:16px;right:16px !important}
@@ -15004,6 +15005,8 @@ if("serviceWorker" in navigator && !(window.claude&&typeof window.claude.use==="
 var EMP=[[/brief hasn.t landed/i,"Same porch, paper's late."],[/waiting on anyone/i,"Same inbox, nobody waiting."],[/ideas for the coming nights/i,"Same couch, open nights."],[/Nothing planned yet/i,"Same calendar, blank page."],[/Nothing (was )?picked/i,"Same desk, clear slate."],[/^No meetings on/i,"Same day, no meetings."],[/Every pick is done|^Done today/i,"Same list, all done."],[/Send the first thing/i,"Same mailbox, quiet day."],[/start a book/i,"Same shelf, next book."],[/^Nothing logged/i,"Same day, fresh page."],[/Nothing else on the clock/i,"Same sky, open evening."],[/^Nothing (here|captured|on this day|with a date)/i,"Same page, nothing yet."]];
 function spot(e,x){/* Dec 8 spot art B: a drawing beside the caption in an empty card (both Zones) */if(!document.body.classList.contains("zn-art")||e.classList.contains("znd-empty"))return;var par=e.parentElement;if(!par||par.querySelector(":scope > .zn-spot"))return;var v=document.body.dataset.znme==="victoria",f="birdie-sleep";
 if(/Nothing planned yet/i.test(x))f=v?"victoria-laptop":"claire-clipboard";else if(/ideas for the coming nights/i.test(x))f="couch";else if(/brief hasn.t landed/i.test(x))f=/Victoria/.test(x)?"victoria-read":"claire-coffee";
+/* Dec 30: Your day's list is a flex column, which ignores the float and stretched the drawing wide and flat at the top of the list. There the drawing, caption and line get a plain box of their own */
+if(/flex|grid/.test(getComputedStyle(par).display)){var w=document.createElement("div"),c=e.previousElementSibling;w.className="zn-spotw";e.before(w);if(c&&c.classList.contains("zn-cap"))w.append(c);w.append(e);par=w;}
 var i=document.createElement("img");i.src="art/zone/"+f+".webp";i.alt="";i.className="zn-spot"+(f==="birdie-sleep"?" zn-spot-b":"");i.loading="lazy";par.prepend(i);}
 function cap(t,c){var s=document.createElement("span");s.className="zn-cap "+c;s.textContent=t;s.setAttribute("aria-hidden","true");return s;}
 function run(){if(!document.body.classList.contains("zn-ink"))return;
