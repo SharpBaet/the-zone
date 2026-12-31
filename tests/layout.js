@@ -7,7 +7,7 @@ const {chromium} = require('playwright'); const fs = require('fs'); const path =
 const [,, html, fixDir, sw = '', report, conc = '6'] = process.argv;
 const ALL = sw.split(',').filter(Boolean), PAGE = 'file://' + path.resolve(html), H = 900;
 const SW_PAGE = '433ef44532cf8169b4b6db11d254f8f2'; // Zone Settings, "Switches"
-const DAYS = {wk: {date: '2026-12-10', data: '2026-12-10', time: '10:30'}, sat: {date: '2026-12-12', data: '2026-12-12', time: '10:30'}, night: {date: '2026-12-10', data: '2026-12-10', time: '21:30'}};
+const DAYS = {wk: {date: '2026-12-10', data: '2026-12-10', time: '10:30'}, sat: {date: '2026-12-12', data: '2026-12-12', time: '10:30'}, night: {date: '2026-12-10', data: '2026-12-10', time: '21:30'}, late: {date: '2026-12-10', data: '2026-12-10', time: '17:06'}};
 const caches = {}; const cacheFor = d => caches[d] || (caches[d] = JSON.parse(fs.readFileSync(path.join(fixDir, `cache-${d}.json`))));
 
 // where everything sits: runs in the page
@@ -45,12 +45,19 @@ async function resize(day, on, widths, name) { const p = await open(widths[0], d
   for (const w of widths.slice(1)) { await p.setViewportSize({width: w, height: H}); await p.waitForTimeout(800); look(`${name}, window ${was} to ${w} wide`, diff(await fresh(w, day, on), await p.evaluate(measure))); was = w; } await p.context().close(); }
 async function redraw(day, on, name) { const p = await open(1370, day, on); look(`${name}, opened`, (await p.evaluate(measure)).bad); const hit = await press(p); await p.evaluate(() => document.getElementById('znToday').append(document.createElement('i'))); await p.waitForTimeout(900);
   const a = await p.evaluate(measure); const can = await p.evaluate(() => { if (!window.__znRedraw) return false; window.__znRedraw(); return true; }); await p.waitForTimeout(900); look(`${name}, after ${hit ? 'pressing Start' : 'a small update'}`, can ? diff(await p.evaluate(measure), a) : ['window.__znRedraw is gone; this check needs it']); await p.context().close(); }
+// scroll down the page: no column may scroll out of sight while the others go on (Dec 31: late in the day two of the three ended a full screen early)
+async function scroll(day, w, h, on, name) { const p = await open(w, day, on); await p.setViewportSize({width: w, height: h}); await p.waitForTimeout(700);
+  const bad = await p.evaluate(async () => { const out = []; const root = document.querySelector('#znD2.zl-desk .znd-cols'); if (!root) return ['the three columns are not there']; const head = 70;
+    for (let y = 0; y <= document.documentElement.scrollHeight - innerHeight; y += 100) { scrollTo(0, y); await new Promise(r => requestAnimationFrame(() => setTimeout(r, 30))); const R = root.getBoundingClientRect(), end = Math.min(innerHeight, R.bottom), room = end - Math.max(head, R.top); if (room < 250) continue;
+      for (const c of root.querySelectorAll('.znd-col')) { const r = c.getBoundingClientRect(); if (r.height < 1) continue; const seen = Math.min(end, r.bottom) - Math.max(head, r.top); if (seen < Math.min(150, r.height - 40)) out.push(`column ${c.dataset.col} is out of sight ${y}px down the page, with ${Math.round(room)}px of the others showing`); } }
+    scrollTo(0, 0); return out; }); look(`${name}, scrolling at ${w} by ${h}`, bad); await p.context().close(); }
 async function arrive(day, n) { const cached = ALL.slice(0, ALL.length - n); const p = await open(1370, day, ALL, cached); await p.waitForTimeout(1500); look(`${day}, ${n === ALL.length ? 'no switches remembered' : ALL.slice(-n).join(' and ') + ' turned on since the last visit'}`, diff(await fresh(1370, day, ALL), await p.evaluate(measure))); await p.context().close(); }
 
 (async () => { browser = await chromium.launch(); const t = Date.now(); const jobs = [];
-  for (const day of Object.keys(DAYS)) { jobs.push(() => resize(day, ALL, [1370, 1240, 1100, 800, 1100, 1370], day), () => resize(day, ALL, [800, 1370, 1440], day), () => redraw(day, ALL, day)); for (const n of new Set([1, 2, 4, ALL.length])) if (n && n <= ALL.length) jobs.push(() => arrive(day, n)); }
+  for (const day of ['wk', 'sat', 'night']) { jobs.push(() => resize(day, ALL, [1370, 1240, 1100, 800, 1100, 1370], day), () => resize(day, ALL, [800, 1370, 1440], day), () => redraw(day, ALL, day)); for (const n of new Set([1, 2, 4, ALL.length])) if (n && n <= ALL.length) jobs.push(() => arrive(day, n)); }
+  if (['todaylist', 'staffmeet', 'halves', 'deskcalm'].every(x => ALL.includes(x))) for (const day of ['wk', 'sat', 'late']) for (const [w, h] of [[1309, 751], [1440, 900]]) jobs.push(() => scroll(day, w, h, ALL, day));
   jobs.push(() => resize('wk', [], [1370, 800, 1370], 'no switches on'), () => redraw('wk', [], 'no switches on'));
   for (const s of ALL) jobs.push(() => redraw('wk', ALL.filter(x => x !== s), `without ${s}`), () => resize('wk', ALL.filter(x => x !== s), [1370, 800, 1370], `without ${s}`));
   await Promise.all(Array.from({length: +conc}, async () => { while (jobs.length) { const j = jobs.shift(); try { await j(); } catch (e) { problems.push('did not finish: ' + e.message.split('\n')[0]); } } })); await browser.close();
-  const md = `\n---\n### Layout after a change: ${problems.length ? '**failed**' : 'passed'}\n\n${looks} looks at Today after resizing, a press, a switch arriving, and with each switch off by itself. Each must match the same page opened fresh. **${problems.length} did not.**\n${problems.map(x => '- ' + x).join('\n')}\n`;
+  const md = `\n---\n### Layout after a change: ${problems.length ? '**failed**' : 'passed'}\n\n${looks} looks at Today after resizing, a press, a switch arriving, scrolling down, and with each switch off by itself. Each must match the same page opened fresh. **${problems.length} did not.**\n${problems.map(x => '- ' + x).join('\n')}\n`;
   if (report) fs.appendFileSync(report, md); console.log(md, `${Math.round((Date.now() - t) / 1000)}s`); process.exit(problems.length ? 1 : 0); })();
