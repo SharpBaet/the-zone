@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-31.7"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-31.8"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -991,6 +991,8 @@ body.zn-night .zn-hero-night .zn-qcard{background:rgba(255,255,255,.1)}body.zn-n
 @media (min-width:1000px){ body.zn #view-today.spread:not([hidden]){ display:block !important } body.zn #main.wrap{ max-width:640px; padding-left:16px; padding-right:16px } } /* Oct 29: the zn pages are one centered column on wide screens until there is a desktop design */
 .zn-qlogs .zn-chip.on{opacity:.6}
 @media (min-width:1000px){ body.zn #main.wrap{ max-width:1040px } body.zn #znToday,body.zn #znPlan,body.zn #znUs,body.zn #znMe{ display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start } body.zn #znToday > *,body.zn #znPlan > *,body.zn #znUs > *,body.zn #znMe > *{ margin:0 !important } body.zn #znToday > .zn-mast,body.zn #znToday > .zn-hero,body.zn #znToday > .zn-else,body.zn #znPlan > .zn-mast,body.zn #znPlan > .zn-seg,body.zn #znUs > .zn-mast,body.zn #znMe > .zn-mast,body.zn #znMe > .zn-seclab,body.zn #znMe > .zn-ptiles,body.zn #znMe > .zn-empty{ grid-column:1 / -1 } body.zn #znToday > .zn-wids{ grid-column:1 / -1 } body.zn .zn-else{ display:grid; grid-template-columns:1fr 1fr; gap:14px } body.zn .zn-else > .zn-seclab{ grid-column:1 / -1 } body.zn #znMe > .zn-ptiles{ grid-template-columns:repeat(4,1fr) } }
+/* Dec 31: Today in a window 1000 to 1199px wide is the phone page in one column, as it is just below 1000px. The two-column grid above dates from before Today had its own desktop page, and split the phone page's cards apart (both Zones) */
+@media (min-width:1000px) and (max-width:1199px){ html body.zn #main.wrap:has(#view-today:not([hidden]) > #znToday.zn-tabs){max-width:520px;padding-left:16px;padding-right:16px} html body.zn #znToday.zn-tabs{display:flex;flex-direction:column;align-items:stretch;gap:12px} html body.zn #znToday.zn-tabs > .zl-note{margin-top:16px !important} }
 /* Oct 29: night reaches every tab. Under body.zn-night every zn card is dark glass; colored cards keep a whisper of their tint; text goes light. */
 body.zn.zn-night #znPlan .zn-card:not(.zn-glass), body.zn.zn-night #znUs .zn-card:not(.zn-glass), body.zn.zn-night #znMe .zn-card:not(.zn-glass), body.zn.zn-night #znToday .zn-card:not(.zn-glass):not(.zn-hero):not(.zn-mast){ background:rgba(255,255,255,.08) !important; border:1px solid rgba(255,255,255,.12); color:#F3EEFF !important; box-shadow:none !important; }
 body.zn.zn-night #znPlan .zn-card:not(.zn-glass) *, body.zn.zn-night #znUs .zn-card:not(.zn-glass) *, body.zn.zn-night #znMe .zn-card:not(.zn-glass) *{ color:inherit; }
@@ -9869,7 +9871,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   var ZN_D2_MODES=new Set(["day","wk","night"]); /* weekend and night are added in later stages */
   function znD2Mode(){ const b=document.body.classList; return b.contains("zn-night")?"night":b.contains("zn-wk")?"wk":"day"; }
   function znD2Active(){ try{ const v=$("#view-today"); return !!(v&&ZN_D2_MODES&&ZN_DESK()&&znOn()&&ROW&&(LIVE||LATE)&&ZN_D2_MODES.has(znD2Mode())); }catch(e){ return false; } }
-  var ZN_D2_OBS=null, ZN_D2_BUSY=false, ZN_D2_WIDE=null, ZN_D2_T=0;
+  var ZN_D2_OBS=null, ZN_D2_BUSY=false, ZN_D2_WIDE=null, ZN_D2_T=0, ZN_D2_NEW=false; /* true once the phone page has been drawn again and its cards are waiting to be moved over */
   // a card with a tinted header strip (the planning polish B look, the mockup's tints)
   function znD2Card(tone,title,right){ const c=el("section","znd-card znd-"+tone); c.setAttribute("aria-label",title); const h=el("div","znd-h"); const t=el("span","znd-ht",title); const r=el("span","znd-hr"); if(right!=null&&right!=="") r.append(typeof right==="string"?document.createTextNode(right):right); h.append(t,r); const b=el("div","znd-b"); c.append(h,b); return c; }
   /* Dec 8 desktop Today C: a wide main lane (c1, two inner columns) and a side rail (c3); c2 left empty. full = spans the lane, tall = two rows */
@@ -10142,12 +10144,18 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     // gita and recovery pair under Reading when they are there
     ["gita","recov"].forEach(k=>{ const s=S(k); if(s&&s.firstElementChild){ s.classList.remove("zdc-full"); s.removeAttribute("data-full"); } });
     if(pick&&!pick.firstElementChild&&ws) ws.classList.add("zdc-full"); }
-  function znD2Sync(full){ const v=$("#view-today"); if(!v) return; ZN_D2_WIDE=ZN_DESK(); const on=znD2Active(); v.classList.toggle("zn-d2",on); document.body.classList.toggle("zn-d2on",on&&!v.hidden);
+  // Dec 31: the phone page and the desktop page mark the body with their own classes. Leaving one for the other (a resized window) takes the other's marks away, so nothing of it stays behind.
+  function znSkinClean(desk){ const c=document.body.classList; if(desk){ c.remove("zn-staff","zl-p","zl-day","zn-pcalm","zn-pn"); const h=document.getElementById("zlHead"); if(h) h.remove(); } else c.remove("zl-d","zn-calm"); }
+  // which page this width gets: 0 phone, 1 in between, 2 desktop. Every tab redraws in full when it changes
+  const znWidthKind=()=>{ try{ return ZN_DESK()?2:matchMedia("(min-width:1000px)").matches?1:0; }catch(e){ return 0; } };
+  // everything on screen, drawn again from what is already loaded
+  function znRedrawAll(){ [()=>znRender(),()=>znPlanRender(),()=>znUs(),()=>znMe()].forEach(f=>{ try{ f(); }catch(e){ console.error("redraw",e); } }); }
+  function znD2Sync(full){ const v=$("#view-today"); if(!v) return; ZN_D2_WIDE=ZN_DESK(); const on=znD2Active(); v.classList.toggle("zn-d2",on); document.body.classList.toggle("zn-d2on",on&&!v.hidden); znSkinClean(on);
     let root=$("#znD2"); const pn=$("#znDeskPanel");
     if(!on){ if(root) root.hidden=true; if(pn&&pn.parentElement!==v) v.append(pn); return; }
     const mode=znD2Mode(); const L=znT2Layout(mode); const DH=mode!=="night"&&znDhOn(); const mkey=mode+(znT2()?"+t2":"")+(DH?"+dh":"")+(DH&&zlDesk()?"+zl":"");
     if(!root){ root=el("div","znd"); root.id="znD2"; v.append(root); }
-    if(root.dataset.mode!==mkey){ root.dataset.mode=mkey; root.replaceChildren(); const band=el("div","znd-band"); const strip=el("div","znd-zbrow"); const cols=el("div","znd-cols"); root.append(band,strip,cols); full=true;
+    const fresh=ZN_D2_NEW; ZN_D2_NEW=false; const kept={}; if(root.dataset.mode!==mkey){ if(!fresh) root.querySelectorAll(".znd-slot").forEach(s=>{ if(s.firstChild) kept[s.dataset.slot]=[...s.childNodes]; }); /* Dec 31: cards moved over from the phone page can only be cleared when that page was just drawn again. A second pass used to find them gone and empty their places, so the Duet inbox vanished after a press on the short list */ root.dataset.mode=mkey; root.replaceChildren(); const band=el("div","znd-band"); const strip=el("div","znd-zbrow"); const cols=el("div","znd-cols"); root.append(band,strip,cols); full=true;
       const slot=(host,k)=>{ const s=el("div","znd-slot"); s.dataset.slot=k; if((L.full||[]).includes(k)) s.dataset.full="1"; if((L.tall||[]).includes(k)) s.dataset.tall="1"; host.append(s); }; root.classList.toggle("znd-lanes",!!L.lane);
       L.band.forEach(k=>slot(band,k)); (L.strip||[]).forEach(k=>slot(strip,k)); ["c1","c2","c3"].forEach(ck=>{ const c=el("div","znd-col"); c.dataset.col=ck; L[ck].forEach(k=>slot(c,k)); cols.append(c); }); if(L.foot){ const f=el("div","zl-foot"); L.foot.forEach(k=>slot(f,k)); root.append(f); } }
     root.hidden=false; root.classList.toggle("zdh",DH); root.classList.toggle("znd-night",mode==="night"); root.classList.toggle("znd-wk",mode==="wk");
@@ -10156,10 +10164,10 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     ZN_D2_BUSY=true; try{
       const put=(k,nodes)=>{ const s=S(k); if(!s) return; s.replaceChildren(); nodes.filter(Boolean).forEach(n=>{ n.classList.remove("zn-tfold-hide","zn-folded"); s.append(n); }); };
       // phone cards, moved
-      Object.entries(ZN_D2_TAKE).forEach(([k,q])=>{ if(!S(k)) return; const got=box?[...box.querySelectorAll(q)]:[]; if(got.length) put(k,got); else if(full) put(k,[]); });
+      Object.entries(ZN_D2_TAKE).forEach(([k,q])=>{ if(!S(k)) return; const got=box?[...box.querySelectorAll(q)]:[]; if(got.length) put(k,got); else if(fresh) put(k,[]); else if(kept[k]) put(k,kept[k]); });
       const els=(box&&box.querySelector(":scope > .zn-else"))||(mode==="wk"&&$("#znMid")?$("#znMid").querySelector(":scope > .zn-funwk"):null);
-      if(els){ const rd=els.querySelector(":scope > .zn-reads"); if(S("reads")) put("reads",rd?[rd]:[]); znD2Else(els,S); els.remove(); } else if(full){ ["teams","listen","heads","reads"].forEach(k=>{ const s=S(k); if(s) s.replaceChildren(); }); }
-      if(S("boundary")){ const bl=$("#znEnd")&&$("#znEnd").querySelector(":scope > .zn-boundary"); if(bl) put("boundary",[bl]); else if(full) put("boundary",[]); }
+      if(els){ const rd=els.querySelector(":scope > .zn-reads"); if(S("reads")) put("reads",rd?[rd]:[]); znD2Else(els,S); els.remove(); } else ["teams","listen","heads","reads"].forEach(k=>{ const s=S(k); if(!s) return; if(fresh) s.replaceChildren(); else if(kept[k]) put(k,kept[k]); });
+      if(S("boundary")){ const bl=$("#znEnd")&&$("#znEnd").querySelector(":scope > .zn-boundary"); if(bl) put("boundary",[bl]); else if(fresh) put("boundary",[]); else if(kept.boundary) put("boundary",kept.boundary); }
       // desktop-only cards, rebuilt on a full render
       if(full){ const mk=(k,fn)=>{ const s=S(k); if(!s) return; try{ const n=fn(); s.replaceChildren(); if(n) s.append(n); }catch(e){ console.error("desk "+k,e); } };
         mk("band",znD2BandDay); mk("nband",znD2BandNight); mk("closeout",znD2CloseOut); mk("tom3",znD2Tom3); mk("needsline",znD2NeedsLine); mk("prep",znD2Prep); mk("tomwx",znD2TomWx); mk("top3",znD2Top3); mk("pick",znD2Pick); { const s=S("heads"); if(s&&!s.firstChild){ try{ const n=znD2Heads(); if(n) s.append(n); }catch(e){ console.error("desk heads",e); } } } mk("shelf",znD2Shelf); mk("week",znD2Week); mk("planline",znD2PlanLine); mk("zbuild",znD2Build);
@@ -10473,7 +10481,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     b.addEventListener("click",()=>{ ZN_PLAN.seg="list"; show("ahead"); }); return b; }
   // async redraws (readings, Birdie, prep) insert cards into #znToday after the render; pick them up
   function znD2Watch(){ const box=$("#znToday"); if(!box||ZN_D2_OBS) return; ZN_D2_OBS=new MutationObserver(()=>{ if(ZN_D2_BUSY||!znD2Active()) return; clearTimeout(ZN_D2_T); ZN_D2_T=setTimeout(()=>{ try{ znD2Sync(false); }catch(e){ console.error("desk sync",e); } },30); }); ZN_D2_OBS.observe(box,{childList:true}); }
-  window.addEventListener("resize",()=>{ const w=ZN_DESK(); if(ZN_D2_WIDE!==null&&w!==ZN_D2_WIDE&&(LIVE||LATE)&&ROW){ ZN_D2_WIDE=w; try{ znRender(); }catch(e){} } });
+  { let kind=znWidthKind(); window.addEventListener("resize",()=>{ const k=znWidthKind(); if(k===kind) return; kind=k; if((LIVE||LATE)&&ROW){ ZN_D2_WIDE=ZN_DESK(); znRedrawAll(); } }); }
   document.addEventListener("keydown",e=>{ if(e.key!=="Escape"||!znD2Active()) return; const pn=$("#znDeskPanel"); if(!pn||pn.hidden) return; if(document.getElementById("layer")&&document.getElementById("layer").children.length) return; const x=pn.querySelector(".zn-dpx"); if(x) x.click(); });
   // ---- Nov 16 (A+B 2, stage 2): the band. Sundial (outer ring calendar, inner ring placed tasks), the Now card, the next 8 hours ----
   // colour by meaning, as planning polish B: work ink tint, Birdie mint, Fam/Us pink, her own events lilac, tasks lime, overdue coral
@@ -11073,7 +11081,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
      The checklist, Areas and kept-up meters leave Me. Staff and Future Me are Claire's only; Victoria gets the same layout without them. */
   /* Dec 18: the staff on desktop (Claire's pick: one team dashboard). Same switch, Claire only; needs the calm Me look it is built on. */
   function znStaffDesk(){ try{ return (ZN_DESK()||!!(window.matchMedia&&window.matchMedia("(min-width:1000px)").matches))&&!!(window.znOn&&window.znOn("staff"))&&ME()==="claire"&&znMeCalmOn(); }catch(e){ return false; } }
-  function znStaffOn(){ try{ if(ZN_DESK()||(window.matchMedia&&window.matchMedia("(min-width:1000px)").matches)) return false; }catch(e){} return !!(window.znOn&&window.znOn("staff")); }
+  function znStaffOn(){ try{ if(ZN_DESK()) return false; }catch(e){} /* Dec 31: up to 1200px, where the desktop page starts; windows between 1000 and 1200 used to get neither page */ return !!(window.znOn&&window.znOn("staff")); }
   const ZNS_STAFF=[{k:"house",name:"House Boy",pj:"House Boy",col:"#A6DEC5",art:"staff-houseboy"},{k:"glow",name:"Glow Boy",pj:"Glow Boy",col:"#F7B6C8",art:"staff-glowboy"}];
   const ZNS_GLOW_SEED=[["Morning face","daily",3],["Night face","daily",5],["Hand cream","daily",1],["Face mask","every 4 days",15],["Stretch or foam roll","every 2 days",10],["Early night (in bed by 9)","every 3 days",5],["Long bath or shower","weekly",30],["Nails","weekly",15],["Exfoliate","weekly",5],["Slow solo walk, no podcast","weekly",30]]; /* Claire's list (Dec 17); the real tasks are Zone List rows with Project "Glow Boy" */
   function znsChores(s){ if(s.k==="house") return znm4Chores(); const T=TODAY(); let L=LIST.filter(it=>isTask(it)&&it.project===s.pj&&(it.status==="Open"||(it.status==="Done"&&it.doneOn===T))); let sample=false;
@@ -12930,7 +12938,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function znMindTrad(){ return (SIT&&SIT.trad)||"Today's teaching"; }
   function znRenderInner(){ try{ znLegacyClasses(); }catch(e){} const box=$("#znToday"); if(!box) return; const on=znOn()&&ROW; document.body.classList.toggle("zn",!!on); if(!on){ box.hidden=true; return; }
     try{ znLateSync(); }catch(e){}
-    if(!LIVE&&!LATE){ znBetween(box); return; } /* Oct 25: before the brief lands (or if it failed), never fall back to the old, empty layout */ box.hidden=false; box.replaceChildren();
+    if(!LIVE&&!LATE){ znBetween(box); return; } /* Oct 25: before the brief lands (or if it failed), never fall back to the old, empty layout */ box.hidden=false; box.replaceChildren(); ZN_D2_NEW=true;
     const T=TODAY(), dt=new Date(T+"T12:00:00Z"), n=nowH(), wk=wkDay(); const night=wk?(NIGHT||wk==="fri"):MODE==="evening"; /* Dec 10: weekday night from 7pm (was 4pm), weekend from 7pm (was sunset) */ document.body.classList.toggle("zn-night",!!night); document.body.classList.toggle("zn-wk",!!wk&&!night); document.body.classList.toggle("zn-pn",!!night&&!ZN_DESK()); /* Nov 18: the phone night page (night hybrid) */
     let items=[]; try{ items=risoItems(); }catch(e){} const w=wxNow(), hi=num(ROW.High), lo=num(ROW.Low);
     const DN=DAYS_LONG[dt.getUTCDay()], ord=(d=>d+(d%10===1&&d!==11?"st":d%10===2&&d!==12?"nd":d%10===3&&d!==13?"rd":"th"))(dt.getUTCDate());
@@ -15252,8 +15260,9 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   let ZN_SW={}; const ZN_SW_ID="433ef44532cf8169b4b6db11d254f8f2";
   try{ ZN_SW=JSON.parse(localStorage.getItem("zone:switches")||"{}")||{}; }catch(e){ ZN_SW={}; }
   function znSwParse(v){ const o={}; String(v||"").split("\n").forEach(l=>{ l=l.split(String.fromCharCode(92)).join("").trim(); if(!l||l[0]==="#") return; const p=l.split("|").map(x=>x.trim()); if(p[0]) o[p[0].toLowerCase()]={claire:/^on$/i.test(p[1]||""),victoria:/^on$/i.test(p[2]||""),until:p[3]||"",note:p[4]||""}; }); return o; }
-  async function znSwLoad(){ if(!mcp) return; try{ const r=await mcp.callTool(SERVER,"notion-fetch",{id:ZN_SW_ID}); const pr=parseProps(r&&r.payload); if(pr&&typeof pr.Value==="string"){ ZN_SW=znSwParse(clean(pr.Value)); try{ localStorage.setItem("zone:switches",JSON.stringify(ZN_SW)); }catch(e){} } }catch(e){} }
-  window.znOn=function(n){ n=String(n||"").toLowerCase(); try{ const q=new URLSearchParams(location.search).get("on"); if(q&&q.split(",").map(x=>x.trim().toLowerCase()).indexOf(n)>=0) return true; }catch(e){} const s=ZN_SW[n]; if(!s) return false; let w="claire"; try{ w=window.ZN_WHO||PERSON.person||"claire"; }catch(e){} return !!s[w]; };
+  const znSwKey=()=>Object.keys(ZN_SW).sort().filter(n=>window.znOn(n)).join();
+  async function znSwLoad(){ if(!mcp) return; try{ const r=await mcp.callTool(SERVER,"notion-fetch",{id:ZN_SW_ID}); const pr=parseProps(r&&r.payload); if(pr&&typeof pr.Value==="string"){ const was=znSwKey(); ZN_SW=znSwParse(clean(pr.Value)); if(znSwKey()!==was&&ROW&&(LIVE||LATE)) setTimeout(znRedrawAll,0); /* Dec 31: a switch that changed since the last visit redraws the whole page at once; before, the old page stayed up and turned into the new one piece by piece */ try{ localStorage.setItem("zone:switches",JSON.stringify(ZN_SW)); }catch(e){} } }catch(e){} }
+  window.__znRedraw=znRedrawAll; window.znOn=function(n){ n=String(n||"").toLowerCase(); try{ const q=new URLSearchParams(location.search).get("on"); if(q&&q.split(",").map(x=>x.trim().toLowerCase()).indexOf(n)>=0) return true; }catch(e){} const s=ZN_SW[n]; if(!s) return false; let w="claire"; try{ w=window.ZN_WHO||PERSON.person||"claire"; }catch(e){} return !!s[w]; };
   function primeSettings(){ if(SET_PRIMED||!mcp) return; SET_PRIMED=true; znSwLoad(); loadSettings(PRIME_KEYS).then(()=>{ try{ znMe(); }catch(e){} try{ znRender(); }catch(e){} try{ znUs(); }catch(e){} }); }
 
   // ---------- render all ----------

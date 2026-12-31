@@ -23,5 +23,7 @@ if [ -n "$SW" ]; then
   { printf '\n---\n### With switches on: %s\n\n' "$SW"; sed '1,2d' "$W/report/on/report.md"; } >> "$W/report/report.md"
   [ $CMP2 = 0 ] || CMP=1
 fi
+# Layout after a change (Dec 31): resizes, presses and late switches must leave the page as if it had just been opened.
+node "$T/layout.js" "$HEAD" "$W/fix" "$SW" "$W/report/report.md" "${CONC:-6}" || CMP=1
 if [ $SYN = 1 ]; then printf '\n**Syntax error in a page script (see the log). This fails the check.**\n' >> "$W/report/report.md"; fi
 [ $SYN = 0 ] && [ $CMP = 0 ]

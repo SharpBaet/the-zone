@@ -11,6 +11,10 @@ Every pull request to `main` runs `.github/workflows/zone-checks.yml`:
 5. **Compare**: `tests/compare.py` fails on new page errors, console errors, failed clicks or blank views.
    Changed pictures never fail the run; they are listed so the chat can match them to its impact list.
 
+6. **Layout after a change**: `tests/layout.js` opens Claire's Today, then resizes the window, presses a button, lets a switch
+   that turned on since the last visit arrive late, and turns each switch off by itself (weekday, Saturday and night). Every card
+   must sit where it sits on the same page opened fresh, with nothing missing, overlapping or sticking out. A difference fails the run.
+
 Run locally (needs Playwright and Pillow): `tests/run.sh <main index.html> <changed index.html> /tmp/zc`,
 then open `/tmp/zc/report/index.html`.
 
