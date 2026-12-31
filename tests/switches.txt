@@ -10,3 +10,4 @@ rightnow
 dueby
 quietmode
 taskcard
+staffmeet
