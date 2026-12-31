@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2026-12-30.7"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2026-12-30.8"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -8439,7 +8439,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   const znPrefsDirty=(add)=>{ let d=[]; try{ d=JSON.parse(localStorage.getItem("zone:prefs:dirty")||"[]")||[]; }catch(e){} if(add){ d=[...new Set([...d,...add])]; try{ localStorage.setItem("zone:prefs:dirty",JSON.stringify(d)); }catch(e){} } return d; };
   async function znPrefsCall(part,payload){ try{ if(typeof APP==="undefined"||!APP.sb) return null; const ss=await APP.sb.auth.getSession(); const tk=ss&&ss.data&&ss.data.session&&ss.data.session.access_token; if(!tk) return null;
     const r=await fetch(APP.url+"/functions/v1/zone-prefs?part="+part,{method:"POST",headers:{"Content-Type":"application/json",Authorization:`Bearer ${tk}`},body:JSON.stringify(payload||{})}); const j=await r.json(); return r.ok&&j.ok?j:null; }catch(e){ return null; } }
-  async function znPrefsLoad(force){ if(ZN_PREFS_BUSY||(!force&&Date.now()-ZN_PREFS_AT<10*60e3)) return; if(typeof APP==="undefined"||!APP.sb) return; ZN_PREFS_BUSY=true; ZN_PREFS_AT=Date.now();
+  async function znPrefsLoad(force){ if(ZN_PREFS_BUSY||(!force&&Date.now()-ZN_PREFS_AT<10*60e3&&!zkDesk())) return; if(typeof APP==="undefined"||!APP.sb){ zkPull(force); return; } ZN_PREFS_BUSY=true; ZN_PREFS_AT=Date.now();
     try{ const d=await znPrefsCall("get",{}); if(!d){ ZN_PREFS_STATE="offline"; return; } const remote=d.prefs||{}; const push={};
       znPrefsDirty().forEach(k=>{ if(ZN_PREFS[k]!==undefined) push[k]=ZN_PREFS[k]; });
       if(remote.workFrom===undefined&&push.workFrom===undefined){ try{ const v=JSON.parse(localStorage.getItem("zone:workhours")||"null"); if(v&&v.to>v.from){ push.workFrom=v.from; push.workTo=v.to; } }catch(e){} }
@@ -8448,7 +8448,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
       let merged={...ZN_PREFS,...remote}; if(Object.keys(push).length){ const r=await znPrefsCall("set",{patch:push}); if(r){ merged=r.prefs||merged; try{ localStorage.removeItem("zone:prefs:dirty"); }catch(e){} } else merged={...merged,...push}; }
       const changed=JSON.stringify(merged)!==JSON.stringify(ZN_PREFS); ZN_PREFS=merged; znPrefsKeep(); ZN_PREFS_STATE="synced"; if(changed){ try{ znRender(); }catch(e){} }
     } finally { ZN_PREFS_BUSY=false; } }
-  async function znPrefSet(patch){ Object.assign(ZN_PREFS,patch); znPrefsKeep(); const r=await znPrefsCall("set",{patch}); if(r){ ZN_PREFS=r.prefs||ZN_PREFS; znPrefsKeep(); ZN_PREFS_STATE="synced"; return true; } znPrefsDirty(Object.keys(patch)); ZN_PREFS_STATE=(typeof APP!=="undefined"&&APP.sb)?"offline":"device"; return false; }
+  async function znPrefSet(patch){ Object.assign(ZN_PREFS,patch); znPrefsKeep(); if(zkDesk()&&znHushCan()&&"quiet" in patch) return zkHushPut(); const r=await znPrefsCall("set",{patch}); if(r){ ZN_PREFS=r.prefs||ZN_PREFS; znPrefsKeep(); ZN_PREFS_STATE="synced"; return true; } znPrefsDirty(Object.keys(patch)); ZN_PREFS_STATE=(typeof APP!=="undefined"&&APP.sb)?"offline":"device"; return false; }
   function znWindH(){ const p=Number(znPref("windDown",NaN)); if(p>=17&&p<=23.99) return p; try{ const v=Number(localStorage.getItem("zone:winddown")); if(v>=17&&v<=23.99) return v; }catch(e){} return 21; } /* Nov 11: when the evening ends, for the night ring; default 9pm */
   function znWorkHours(){ const f=Number(znPref("workFrom",NaN)), t=Number(znPref("workTo",NaN)); if(f>=0&&t>f) return {from:f,to:t}; try{ const v=JSON.parse(localStorage.getItem("zone:workhours")||"null"); if(v&&v.from>=0&&v.to>v.from) return v; }catch(e){} return {from:9,to:17}; }
   function znPlacedOn(d){ return LIST.filter(it=>it.sched&&it.sched.slice(0,10)===d&&it.status==="Open").map(it=>{ const [h,m]=it.sched.slice(11,16).split(":").map(Number); const s=h+(m||0)/60; return {s,e:s+(it.est||30)/60,n:it.name,placed:true}; }); } /* Nov 2: what she already placed is busy too */
@@ -11147,7 +11147,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
      The day's call is the pref meet {d,size,auto,lead,by,ans,at,held,no,prev,f}; zone-prefs also files each day in zone_day_calls. */
   const ZK={small:{t:"Small day",pri:1,house:10,push:"Easy",say:"easy"},mid:{t:"Regular day",pri:2,house:25,push:"Firm",say:"firm"},big:{t:"Big day",pri:3,house:40,push:"Full",say:"full push"}};
   const ZK_ORD=["small","mid","big"]; const ZK_WHO={house:ZNS_STAFF[0],glow:ZNS_STAFF[1],build:{k:"build",name:"Build Boy",col:"#CDBEFA",art:"staff-buildboy"},fm:ZN_RN_FM};
-  let ZK_SHOW="", ZK_BUSY=false; const ZK_F={t:0,v:null}, ZK_SY={at:0,ok:false,busy:false};
+  let ZK_SHOW="", ZK_BUSY=false; const ZK_F={t:0,v:null}, ZK_SY={at:0,ok:false,busy:false,rev:0};
   function zkCan(){ try{ return znRnOn()&&!!window.znOn("staffmeet"); }catch(e){ return false; } }
   function zkOn(){ return zkCan()&&!znHushOn()&&!!ROW&&(LIVE||LATE); }
   /* meeting hours, without work blocks; the same reading znHeavyDay uses */
@@ -11175,7 +11175,17 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   const zkDesk=()=>!(typeof APP!=="undefined"&&APP.sb)&&ZB_DESK&&!!mcp;
   async function zkDeskCall(part,b){ try{ const q=`select (extensions.http(('POST','https://mzofmpbkmwnpabtwhytk.supabase.co/functions/v1/zone-prefs?part=${part}',array[extensions.http_header('x-zone-key',(select value from zone_config where key='zone_job_key'))],'application/json',${zskQ(JSON.stringify({...b,person:"claire"}))})::extensions.http_request)).content as zs`; const j=zskRows(await mcp.callTool("Supabase","execute_sql",{project_id:"mzofmpbkmwnpabtwhytk",query:q})); return j&&j.ok?j:null; }catch(e){ return null; } }
   function zkPut(r){ if(!zkDesk()){ znPrefSet({meet:r}); return; } ZN_PREFS.meet=r; znPrefsKeep(); zkDeskCall("set",{patch:{meet:r}}).then(j=>{ if(!j) ZK_SY.at=0; }); }
-  function zkPull(){ if(!zkDesk()||ZK_SY.busy||Date.now()-ZK_SY.at<5*60e3) return; ZK_SY.busy=true; ZK_SY.at=Date.now(); const was=JSON.stringify(zkRec()); zkDeskCall("get",{}).then(j=>{ ZK_SY.busy=false; if(!j) return; ZK_SY.ok=true; const m=j.prefs&&j.prefs.meet, mine=zkRec(); if(m&&!(ZN_PREFS.meet&&ZN_PREFS.meet.d===m.d&&(ZN_PREFS.meet.at||0)>=(m.at||0))){ ZN_PREFS.meet=m; znPrefsKeep(); } if(mine&&(!m||m.d<mine.d||(m.d===mine.d&&(m.at||0)<(mine.at||0)))) zkDeskCall("set",{patch:{meet:mine}}); ZNS_REV++; if(JSON.stringify(zkRec())!==was||!mine) zkRedraw(); }); }
+  /* Dec 30: Quiet mode takes the same road, so it follows her to the Mac app and back. A change made here that hasn't been saved yet is sent first; otherwise the saved copy wins, as on the phone. */
+  function zkClean(k){ try{ const d=znPrefsDirty().filter(x=>x!==k); localStorage.setItem("zone:prefs:dirty",JSON.stringify(d)); }catch(e){} }
+  async function zkHushPut(){ const q=ZN_PREFS.quiet, n=++ZK_SY.rev; znPrefsDirty(["quiet"]); const j=await zkDeskCall("set",{patch:{quiet:q}}); if(n!==ZK_SY.rev) return !!j; if(j) zkClean("quiet"); else ZK_SY.at=Date.now()-4*60e3; return !!j; }
+  function zkPull(force){ const H=znHushCan(), M=zkCan(); if((!H&&!M)||!zkDesk()||ZK_SY.busy||Date.now()-ZK_SY.at<(force?60e3:5*60e3)) return; ZK_SY.busy=true; ZK_SY.at=Date.now(); const rev=ZK_SY.rev, was=JSON.stringify([zkRec(),ZN_PREFS.quiet||null]);
+    zkDeskCall("get",{}).then(j=>{ ZK_SY.busy=false; if(!j) return; const first=!ZK_SY.ok; ZK_SY.ok=true;
+      if(M){ const m=j.prefs&&j.prefs.meet, mine=zkRec(); if(m&&!(ZN_PREFS.meet&&ZN_PREFS.meet.d===m.d&&(ZN_PREFS.meet.at||0)>=(m.at||0))){ ZN_PREFS.meet=m; znPrefsKeep(); } if(mine&&(!m||m.d<mine.d||(m.d===mine.d&&(m.at||0)<(mine.at||0)))) zkDeskCall("set",{patch:{meet:mine}}); }
+      if(H&&rev===ZK_SY.rev){ const q=j.prefs&&j.prefs.quiet; const mq=ZN_PREFS.quiet, dirty=znPrefsDirty().includes("quiet"); if(mq&&(!q||(dirty&&!(String(q.from)>String(mq.from))))) zkHushPut(); /* a quiet that started later elsewhere beats an unsaved older one */ else if(q&&JSON.stringify(q)!==JSON.stringify(ZN_PREFS.quiet)){ ZN_PREFS.quiet=q; znPrefsKeep(); zkClean("quiet"); } }
+      ZNS_REV++; if(first||JSON.stringify([zkRec(),ZN_PREFS.quiet||null])!==was) zkRedraw(); }).catch(e=>{ ZK_SY.busy=false; console.error("prefs desk",e); }); }
+  /* coming back to the app picks up what the other device changed */
+  const zkBack=()=>{ try{ if(document.visibilityState==="visible"&&znHushCan()&&Date.now()-ZN_PREFS_AT>60e3) znPrefsLoad(true); }catch(e){} }; document.addEventListener("visibilitychange",zkBack); window.addEventListener("focus",zkBack);
+  setInterval(()=>{ try{ if(document.visibilityState==="visible"&&zkDesk()) zkPull(); }catch(e){} },60000);
   function zkSave(p,quiet){ const c=zkCall(); const r={d:TODAY(),size:c.size,auto:c.auto||c.size,lead:c.lead||"",by:c.by||"",ans:c.ans||"",held:c.held||null,no:c.no||[],prev:c.prev||null,f:c.f||zkFacts(),...p,at:Date.now()}; try{ localStorage.setItem("zn-meet",JSON.stringify(r)); }catch(e){} zkPut(r); ZNS_REV++; if(!quiet) zkRedraw(); return r; }
   function zkRedraw(){ znsRedraw(); try{ znD2Sync(true); }catch(e){} }
   /* what she'd do first: her own picks, else what the app suggests */
