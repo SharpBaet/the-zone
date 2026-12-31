@@ -13,7 +13,7 @@ Every pull request to `main` runs `.github/workflows/zone-checks.yml`:
 
 6. **Layout after a change**: `tests/layout.js` opens Claire's Today, then resizes the window, presses a button, lets a switch
    that turned on since the last visit arrive late, and turns each switch off by itself (weekday, Saturday and night). Every card
-   must sit where it sits on the same page opened fresh, with nothing missing, overlapping or sticking out. A difference fails the run.
+   must sit where it sits on the same page opened fresh, with nothing missing, overlapping or sticking out. A difference fails the run. It also scrolls the planning desk and fails if a column runs out while the others go on.
 
 Run locally (needs Playwright and Pillow): `tests/run.sh <main index.html> <changed index.html> /tmp/zc`,
 then open `/tmp/zc/report/index.html`.
