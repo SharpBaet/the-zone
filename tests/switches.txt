@@ -18,3 +18,4 @@ growing
 duetpart
 duetsend
 threecards
+planweek
