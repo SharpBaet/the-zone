@@ -16,6 +16,7 @@ goodboy
 foldday
 growing
 duetpart
+pjlink
 duetsend
 threecards
 planweek
