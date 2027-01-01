@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2027-01-01.1"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2027-01-01.2"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -6713,6 +6713,27 @@ body.zn .zk textarea.zk-h{font-size:23px}
 body.zn .zk label.zk-c{margin:0;flex-direction:row;box-sizing:border-box;letter-spacing:0;text-transform:none}
 body.zn .zk .zk-duet button{min-height:40px;padding:8px 13px;border:1.5px solid var(--i);border-radius:9px;background:var(--p);margin:4px 8px 4px 0}
 body.zn .zk .zk-duet button:hover{background:var(--hi)}
+/* Jan 1 2027: pop-ups that stay light at night get the daytime colors back. The night skin was reaching into them, so text went white on cream or navy on plum. */
+html body.zn.zn-night:not(#zn-x):not(#zn-y) .sheet:not(:has(.zn-finsheet,.zn-asksheet,.zn-pjdark,.zpa-pg)){color-scheme:light}
+html body.zn.zn-night:not(#zn-x):not(#zn-y) .sheet:not(:has(.zn-finsheet,.zn-asksheet,.zn-pjdark,.zpa-pg)),html body.zn.zn-night:not(#zn-x):not(#zn-y) .zt2-pn{--bg:#EFEBF6;--card:#FBF8FF;--tile:#E6E1F0;--line:rgba(31,35,64,.14);--ink:#1F2340;--muted:#5F5B78;--zn-muted:#5F5B78;--blue:#2A7FA8;--red:#C23F26;--green:#1D7A58;--lav:#8C7AE6;
+ --zb-ink:#1F2340;--zb-muted:#5F5B78;--zb-faint:#75718C;--zb-line:rgba(31,35,64,.10);--zb-card:rgba(255,255,255,.80);--zb-tile:rgba(31,35,64,.06);--zb-corD:#A63A20;--zb-lilD:#6C5BC9;--zb-limD:#3F4A0B;--zb-mintD:#1D5C43}
+html body.zn.zn-night:not(#zn-x):not(#zn-y) .sheet:not(:has(.zn-finsheet,.zn-asksheet,.zn-pjdark,.zpa-pg)) .zn-card.zn-body{background:#FFFDF6 !important;color:#1F2340 !important}
+html body.zn.zn-night:not(#zn-x):not(#zn-y) .sheet:not(:has(.zn-finsheet,.zn-asksheet,.zn-pjdark,.zpa-pg)) .zn-card.zn-body :is(.zn-k,.zn-hr,.zn-gsub){color:#5F5B78 !important;opacity:1}
+html body.zn.zn-night:not(#zn-x):not(#zn-y):not(#zn-z) .sheet:not(:has(.zn-finsheet,.zn-asksheet,.zn-pjdark,.zpa-pg)) .zn-chip.on{color:#FFE27A !important}
+html body.zn.zn-night:not(#zn-x):not(#zn-y) .sheet:not(:has(.zn-finsheet,.zn-asksheet,.zn-pjdark,.zpa-pg)) :is(.zu-ag,.zu-ed,.zu-agt small,.zns-li small){color:#5F5B78}
+html body.zn.zn-night:not(#zn-x):not(#zn-y) .sheet:not(:has(.zn-finsheet,.zn-asksheet,.zn-pjdark,.zpa-pg)) .zn-bodyln b{color:#8A5A00}
+html body.zn.zn-night:not(#zn-x):not(#zn-y) .sheet:not(:has(.zn-finsheet,.zn-asksheet,.zn-pjdark,.zpa-pg)) :is(input,textarea)::placeholder{color:#67637F !important}
+html body.zn.zn-night:not(#zn-x):not(#zn-y) .zt2-pn .znb-chk{border-color:rgba(31,35,64,.45)}
+html body.zn.zn-night:not(#zn-x):not(#zn-y) .zt2-pn .znb-st.due{background:rgba(214,236,99,.55) !important}
+html body.zn.zn-night:not(#zn-x):not(#zn-y) .zt2-pn .zt2-add :is(b,input){color:#1F2340}
+html body.zn.zn-night:not(#zn-x):not(#zn-y) .zt2-pn .zt2-add input::placeholder,html body.zn.zn-night:not(#zn-x):not(#zn-y) .zt2-pn .zt2-addh{color:#5C6074}
+html body.zn.zn-night:not(#zn-x):not(#zn-y) #znDeskPanel .zm-card,html body.zn.zn-night:not(#zn-x):not(#zn-y) #znDeskPanel .zm-card :is(b,span,label,input,a,p):not(:is(.zm-go,.zn-dark,.zn-btn) *){color:#1F2340}
+html body.zn.zn-night:not(#zn-x):not(#zn-y) #znDeskPanel .zm-card .zm-go{color:#fff}
+html body.zn.zn-night:not(#zn-x):not(#zn-y) .znk-tag.znk-ask{color:#F3EEFF}
+html body.zn.zn-night:not(#zn-x):not(#zn-y) #znDeskPanel .zev-sh{color:#1F2340}
+html body.zn.zn-night:not(#zn-x):not(#zn-y) :is(.znk-inp,.znp-q)::placeholder{color:#CFC6EA !important;opacity:1 !important}
+html body.zn.zn-night:not(#zn-x):not(#zn-y) #znDeskPanel .zm-fine:not(.zm-card *){color:#CFC6EA;opacity:1}
+html body.zn.zn-night:not(#zn-x):not(#zn-y) :is(#znDeskPanel,.zn-fw) .dsb,html body.zn.zn-night:not(#zn-x):not(#zn-y) :is(#znDeskPanel,.zn-fw) .dsb :is(.dsh,.dsh *){color:#1F2340}
 </style>
 </head>
 <body class="loading zn">
