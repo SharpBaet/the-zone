@@ -18,4 +18,5 @@ growing
 duetpart
 pjlink
 duetsend
+threecards
 planweek
