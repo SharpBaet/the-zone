@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Zone</title>
-<meta name="zone-build" content="2027-01-01.4"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
+<meta name="zone-build" content="2027-01-01.5"><script>/* Dec 11 process round 2: error reports. Script errors and failed promises on Claire's and Victoria's devices go to
    Supabase zone_errors through zone_error_log() (signed-in session on phone and browser; execute_sql in the installed desktop app).
    Each error is cut to 300 characters and scrubbed server side; one send per error per device per day, at most 20 a day. */
 (function(){
@@ -10196,7 +10196,7 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
     let s=null, e=null, cal=m.cal||"me", eid=m.event_id||""; try{ const b=busyOn(m.date).find(x=>zmNorm(zmBare(x.n))===zmNorm(m.title)); if(b){ s=b.s; e=b.e; } }catch(e2){}
     zmOpen({d:m.date,n:m.title,s,e,cal,id:eid,work:cal==="work",task:false},from||null,{id}); }
   function zmHash(){ const h=(location.hash.match(/^#meet-([0-9a-f-]{36})$/)||[])[1]; if(!h) return; if(typeof APP==="undefined"||!APP.sb) return; /* not signed in yet: the next render tries again */ try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} setTimeout(()=>zmOpenId(h),350); }
-  function zmOnRender(){ if(typeof APP==="undefined"||!APP.sb) return; if(!ZM.booted){ ZM.booted=true; zmLoad(); zmRecover(); } zmHash(); try{ znPjHash(); }catch(e){} try{ znTodoHash(); }catch(e){} zmBarSync(); }
+  function zmOnRender(){ if(typeof APP==="undefined"||!APP.sb) return; if(!ZM.booted){ ZM.booted=true; zmLoad(); zmRecover(); } zmHash(); try{ znPjHash(); }catch(e){} try{ znTodoHash(); }catch(e){} try{ znFunHash(); }catch(e){} zmBarSync(); }
   addEventListener("hashchange",()=>{ try{ zmHash(); }catch(e){} });
   try{ if("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message",e=>{ const d=e.data||{}; if(d.zone==="open"&&d.url){ const h=String(d.url).split("#")[1]||""; if(/^meet-/.test(h)) zmOpenId(h.slice(5)); } }); }catch(e){}
   // Dec 1 (Us projects, step 9): project links. #pj-<project id> opens the project page; #pj-<project id>.v-<visit id> opens that visit.
@@ -10208,6 +10208,15 @@ function clean(s){return decode(String(s??"").replace(/<br\s*\/?>/gi,"\n").repla
   function znTodoHash(){ const h=(location.hash.match(/^#todo-([0-9a-f]{32})$/)||[])[1]; if(!h) return; if(typeof APP==="undefined"||!APP.sb) return; /* not signed in yet: the next render tries again */ try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
     let n=0; const go=()=>{ let it=null; try{ it=LIST.find(x=>String(x.id||"").replace(/-/g,"")===h); }catch(e){} if(it){ try{ openListItem(it,null); }catch(e){ console.error("todo link",e); } return; } if(++n<40) setTimeout(go,500); else toast("Couldn't find that to-do. It may be finished already."); }; setTimeout(go,350); }
   addEventListener("hashchange",()=>{ try{ znTodoHash(); }catch(e){} });
+  /* Jan 1 2027: the stickers on the done-for-today widget open #fun-read, #fun-sport, #fun-listen (their cards under Just for you) or #fun-tonight (the evening sheet).
+     At night the reading card is not on the page, so Readings opens the next unread reading itself. The cards can still be loading, so it looks for up to 20 seconds. */
+  function znFunHash(){ const k=(location.hash.match(/^#fun-(read|sport|listen|tonight)$/)||[])[1]; if(!k) return; if(typeof APP==="undefined"||!APP.sb||!ROW) return; /* not ready yet: the next render tries again */ try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+    if(k==="tonight"){ setTimeout(()=>{ try{ znEveningSheet(TODAY(),null); }catch(e){ console.error("tonight link",e); } },350); return; }
+    show("you"); let n=0; const see=()=>{ const c=document.querySelector(`#znMe .zph-${k}`); return c&&c.offsetHeight>20?c:null; };
+    const go=()=>{ const c=see(); if(c){ const at=()=>{ const x=see(); if(x) window.scrollTo({top:Math.max(0,x.getBoundingClientRect().top+window.scrollY-84)}); }; at(); setTimeout(at,500); setTimeout(at,1400); return; } /* cards above it can still grow */
+      if(k==="read"&&n>3){ const L=znReadingsList({prophet:true}), r=L.find(x=>!x.read)||L[0]; if(r){ znOpenReadingRow(r,null); return; } const b=document.querySelector("#znMe .znm4-books"); if(b&&n>8){ b.scrollIntoView({block:"center"}); return; } }
+      if(++n<40) setTimeout(go,500); }; setTimeout(go,350); }
+  addEventListener("hashchange",()=>{ try{ znFunHash(); }catch(e){} });
   try{ if("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message",e=>{ const d=e.data||{}; if(d.zone==="open"&&d.url) znPjOpenHash(String(d.url).split("#")[1]||""); }); }catch(e){}
   // ----- Nov 20 (mockup 7B, picked by Claire): "Record something" inside the + button, for a recording that is not on a calendar (cal "none") -----
   function zmAdhocBtn(shut){ const b=zmBtn("zm-adhoc",`<span class="zm-adhoci">${ZM_IC.mic}</span><span class="zm-adhoct"><b>Record something</b><span>A transcript, notes and action items. Link it to a meeting, or not.</span></span>`,()=>{ const anchor=document.querySelector(".zn-fab"); try{ shut&&shut(); }catch(e){} setTimeout(()=>zmAdhoc(anchor),260); }); return b; }
