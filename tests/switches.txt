@@ -25,3 +25,4 @@ evening
 pencil
 mornings
 daysize
+workday
